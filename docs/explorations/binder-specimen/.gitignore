@@ -4,3 +4,6 @@
 heroes/
 captures/
 reference.jpg
+
+# Opus pass stills of the app spike; integration-check.mjs regenerates them.
+opus-captures/

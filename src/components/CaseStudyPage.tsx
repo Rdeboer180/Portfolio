@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import projects, { ANON_CLIENT, Project, ProjectBeat, ProjectImage, orderedProjects } from '../data/projects';
 import CoverSchematic, { hasSchematic } from './CoverSchematic';
 import { getHomeHref, getProjectsHref } from '../utils/homeSession';
+import { redactClient } from '../utils/disclosure';
 import OverlayCard from './OverlayCard';
 import LinkedInLink from './LinkedInLink';
 import { PlayDraftDownload, PlayDraftLaunch } from './PlayDraftRelease';
@@ -131,28 +132,8 @@ const allLightboxImages = (project: Project): { src: string; alt: string }[] => 
 
 const SECTION_LABELS = ['Problem', 'Gaps & Opportunity', 'Constraints', 'Approach', 'Outcome'];
 
-/**
- * Employer and product names, stripped from any copy still visible while locked.
- *
- * Gating the sections wasn't enough on its own — the problem statement and the
- * next/prev pager both name the client in their own prose. Rather than gate the
- * last readable section too (which would leave the page with nothing to index),
- * the name is swapped for a neutral stand-in and the narrative survives intact.
- */
-// Only the employer's own name. "WheelRack" is deliberately NOT in here: it's a
-// publicly launched product at wheelrack.com, so redacting it would mangle
-// titles and page identity to hide something that isn't hidden.
-const CLIENT_PATTERN = /\bTire\s?Rack(?:’s|'s)?/g;
-
-// ANON_CLIENT, the descriptor that stands in for the client on a locked page,
-// now lives in data/projects.ts so the homepage navigator can use the same one.
-
-const redactClient = (text: string, locked: boolean): string => {
-  if (!locked) return text;
-  return text.replace(CLIENT_PATTERN, (match) =>
-    /(’s|'s)$/.test(match) ? 'the client’s' : 'the client'
-  );
-};
+// redactClient, the one rule for client names on a locked page, lives in
+// utils/disclosure.ts so the binder's cards follow it too.
 
 
 /**

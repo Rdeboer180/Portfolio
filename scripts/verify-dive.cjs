@@ -34,6 +34,22 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
+// The work section is the carousel, where each card is its study link, or,
+// in a REACT_APP_BINDER=on build, the binder, where a card comes out of its
+// sleeve and the study link is on its back. Either way this opens PlayDraft.
+const openPlayDraft = async (page, href) => {
+  if (!(await page.locator('.binder').count())) {
+    await page.locator(`a[href="${href}"]`).click();
+    return;
+  }
+  await page.getByRole('button', { name: 'Take out the PlayDraft card' }).click();
+  await page.locator('dialog.binder-inspect[open][data-out="true"]').waitFor();
+  await page.getByRole('button', { name: 'Turn over' }).click();
+  const link = page.getByRole('link', { name: 'Read the full study' });
+  assert.equal(await link.getAttribute('href'), href, 'Binder study link differs from the carousel link');
+  await link.click();
+};
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
@@ -54,7 +70,7 @@ const server = http.createServer((req, res) => {
       const publicExternalLinks = await externalHrefs();
       assert.equal(requests.length, 0, 'Inflight requested on ordinary homepage');
       assert.equal(await page.locator('a[href^="/dive"]').count(), 0);
-      await page.locator('a[href="/work/playdraft"]').click();
+      await openPlayDraft(page, '/work/playdraft');
       await page.locator('dialog[open] h1').waitFor();
       assert.equal(requests.length, 0, 'Inflight requested on ordinary case study');
       await page.getByRole('button', { name: 'Close case study', exact: true }).click();
@@ -76,7 +92,7 @@ const server = http.createServer((req, res) => {
       };
       await checkLinks();
       await page.screenshot({ path: path.join(tmpdir(), `dive-home-${width}.png`) });
-      await page.locator('a[href="/dive/work/playdraft"]').click();
+      await openPlayDraft(page, '/dive/work/playdraft');
       await page.locator('.project-overview h1').waitFor();
       assert.equal(new URL(page.url()).pathname, '/dive/work/playdraft');
       assert.equal(await page.locator('dialog[open]').count(), 0, 'Review reading uses the reusable full-page view');

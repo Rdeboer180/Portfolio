@@ -253,7 +253,8 @@ async function main() {
     report.directRequests = await directRequests(origin, protectedPaths);
 
     // Gate cases. Each starts from a fresh profile on the homepage.
-    const lockLines = (page) => page.locator('.case-playground__lock').count();
+    // The carousel's lock line, or the binder's lock badge (REACT_APP_BINDER=on).
+    const lockLines = (page) => page.locator('.case-playground__lock, .cf-lock').count();
     {
       const { context, page, requested } = await visit(browser, origin, '/', {});
       const before = new Set([...requested].filter((p) => protectedPaths.has(p))).size;

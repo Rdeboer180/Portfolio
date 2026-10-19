@@ -13,6 +13,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "3100", "--bind", "127.0.0.1"],
       "port": 3100
+    },
+    {
+      "name": "build-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "3200", "--bind", "127.0.0.1", "--directory", "build"],
+      "port": 3200
     }
   ]
 }

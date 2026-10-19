@@ -28,6 +28,14 @@ import { WORK_VIEWS, WorkView, useWorkNavigator } from '../context/WorkNavigator
 import { useAuthorMode } from '../context/AuthorModeContext';
 import CoverSchematic, { hasSchematic } from './CoverSchematic';
 import ProjectBrand from './ProjectBrand';
+import type { BinderCollectionProps } from './binder/BinderCollection';
+
+// The collectible-binder spike (docs/explorations/binder-specimen/opus-pass.md).
+// Only a build with REACT_APP_BINDER=on has it: everywhere else the condition
+// is the constant "off" (.env), so webpack never follows the require and the
+// module and its stylesheet stay out of the bundle.
+const BinderCollection: React.ComponentType<BinderCollectionProps> | null =
+  process.env.REACT_APP_BINDER === 'on' ? require('./binder/BinderCollection').default : null;
 
 const PreviewLockIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
@@ -228,7 +236,11 @@ const CaseStudyPlayground: React.FC = () => {
   const resetTimers = useRef<Record<string, number>>({});
   const nav = useWorkNavigator();
   const { authoring } = useAuthorMode();
-  const view = nav.view;
+  // With the binder, Publisher shows the binder and nothing else; List and
+  // Grid are Author views. Derived, not stored, so a List an author left
+  // selected can never survive the switch back to Publisher, and is still
+  // there when they switch to Author again.
+  const view = BinderCollection && !authoring ? 'cards' : nav.view;
 
   useEffect(() => {
     const timers = resetTimers.current;
@@ -314,10 +326,11 @@ const CaseStudyPlayground: React.FC = () => {
   // selection, from a folder or an old deep link, only applies while authoring.
   const group = nav.group === 'client' && !authoring ? null : nav.group;
   const clientKey = group === 'client' ? nav.clientKey : null;
+  const visibleStudies = useMemo(() => studiesFor(group, clientKey), [group, clientKey]);
   const visibleCards = useMemo(() => {
-    const shown = new Set(studiesFor(group, clientKey).map((project) => project.slug));
+    const shown = new Set(visibleStudies.map((project) => project.slug));
     return cards.filter((card) => shown.has(card.slug));
-  }, [cards, group, clientKey]);
+  }, [cards, visibleStudies]);
 
   const { unlocked, resolving, openPrompt, lockedReady } = useUnlock();
 
@@ -634,7 +647,8 @@ const CaseStudyPlayground: React.FC = () => {
             ))}
           </div>
           <div className="case-playground__nav-end">
-            {view === 'cards' && (
+            {/* The binder pages from under its own spread. */}
+            {view === 'cards' && !BinderCollection && (
               <div
                 className={`case-playground__pager${pageCount > 1 ? '' : ' case-playground__pager--single'}`}
                 aria-hidden={pageCount > 1 ? undefined : true}
@@ -660,6 +674,7 @@ const CaseStudyPlayground: React.FC = () => {
                 </button>
               </div>
             )}
+            {(!BinderCollection || authoring) && (
             <div className="case-playground__views" role="group" aria-label="View">
               {WORK_VIEWS.map((option) => (
                 <button
@@ -675,11 +690,17 @@ const CaseStudyPlayground: React.FC = () => {
                 </button>
               ))}
             </div>
+            )}
           </div>
         </div>
 
+        {/* ── Cards: the binder, where the build has it ── */}
+        {view === 'cards' && BinderCollection && (
+          <BinderCollection projects={visibleStudies} selectionKey={`${group ?? 'all'}/${clientKey ?? ''}`} />
+        )}
+
         {/* ── Cards: the carousel ── */}
-        {view === 'cards' && (
+        {view === 'cards' && !BinderCollection && (
         <div className="case-playground__grid" ref={gridRef}>
           {visibleCards.map((card, i) => {
             const phase: CoinPhase = phases[card.slug] ?? 'idle';
