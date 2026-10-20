@@ -19,6 +19,18 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "3200", "--bind", "127.0.0.1", "--directory", "build"],
       "port": 3200
+    },
+    {
+      "name": "binder-review",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 3002,
+      "env": {
+        "BROWSER": "none",
+        "PORT": "3002",
+        "REACT_APP_BINDER": "on",
+        "REACT_APP_BINDER_HEROES": "review"
+      }
     }
   ]
 }

@@ -1,9 +1,12 @@
 /* The binder's app half: a first render no visitor can change, paging that
-   survives resizes and filters, and a pull that never becomes a navigation. */
+   survives resizes and filters, a card that is its study's link, and a
+   raised strip that turns it over. The lift is CSS (hover, focus-visible),
+   checked in the browser by
+   docs/explorations/binder-specimen/integration-check.mjs. */
 /* eslint-disable testing-library/no-container, testing-library/no-node-access */
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import BinderCollection from './BinderCollection';
 import { orderedProjects } from '../../data/projects';
@@ -28,21 +31,6 @@ const resizeTo = (layout: 'desktop' | 'tablet' | 'phone') => {
   act(() => listeners.forEach((listener) => listener()));
 };
 
-const layoutRect = Element.prototype.getBoundingClientRect;
-beforeAll(() => {
-  // jsdom has the element but not its modal behaviour.
-  HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) { this.setAttribute('open', ''); };
-  HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) { this.removeAttribute('open'); };
-  // jsdom lays nothing out. A pocket on the page gets a real box; one off
-  // it gets none, as display: none would give it.
-  Element.prototype.getBoundingClientRect = function getBoundingClientRect(this: Element) {
-    if (!(this instanceof HTMLElement) || !this.classList.contains('binder__pocket')) return layoutRect.call(this);
-    const on = this.dataset.on !== 'false';
-    return { x: 100, y: 300, left: 100, top: 300, width: on ? 320 : 0, height: on ? 435 : 0, right: on ? 420 : 100, bottom: on ? 735 : 300, toJSON: () => ({}) } as DOMRect;
-  };
-});
-afterAll(() => { Element.prototype.getBoundingClientRect = layoutRect; });
-
 beforeEach(() => {
   Object.assign(media, { phone: false, tablet: false, reduce: true });
   Object.assign(mockUnlock, { unlocked: false, lockedReady: true, skipAutomaticPrompt: false });
@@ -60,7 +48,7 @@ beforeEach(() => {
 const ALL = orderedProjects();
 const AEM = studiesInGroup('aem');
 
-/** The section's current path, so a test can tell a pull from a navigation. */
+/** The section's current path, so a test can tell a navigation happened. */
 const Path = () => <output data-testid="path">{useLocation().pathname}</output>;
 /** The homepage's own route interceptor, on, the way App mounts it. */
 const WithInterceptor: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -82,15 +70,6 @@ const onSlugs = (container: HTMLElement) =>
 const count = () => screen.getByText(/^Page \d+ of \d+$/).textContent;
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
 
-/** A pull, run until the card is out. Reduced motion makes every wait zero; the copy still takes two frames to leave. */
-const takeOut = async (title: string) => {
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: `Take out the ${title} card` })); });
-  const dialog = await screen.findByRole('dialog', { name: `${title} card` });
-  await waitFor(() => expect(dialog).toHaveAttribute('data-out', 'true'));
-  return dialog;
-};
-const settle = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 10)); });
-
 test('the first render is the same whatever the visitor brings: unlock, viewport, motion', () => {
   const html = () => renderToString(
     <MemoryRouter><BinderCollection projects={ALL} selectionKey="all/" /></MemoryRouter>,
@@ -104,19 +83,27 @@ test('the first render is the same whatever the visitor brings: unlock, viewport
   expect(html()).toBe(baseline);
 
   // That render is the static file: the spread's first page, each card a
-  // real link to its study, and every professional card's lock line.
+  // real link to its study, both faces of every card with every back face
+  // down, and every professional card's lock line.
   expect(baseline).not.toContain('data-measured');
+  expect(baseline).not.toContain('data-turned');
   expect(baseline.match(/data-on="true"/g)).toHaveLength(6);
   expect(baseline.match(/class="binder-card__control" [^>]*href="\/work\/[a-z-]+"/g)).toHaveLength(12);
+  expect(baseline.match(/class="binder-face binder-face--back" aria-hidden="true"/g)).toHaveLength(12);
+  expect(baseline.match(/class="binder-card__turn" aria-pressed="false"/g)).toHaveLength(12);
   expect(baseline.match(/cf-lock/g)).toHaveLength(ALL.filter((project) => project.stream === 'professional').length);
   expect(baseline).toContain('Page 1 of 2');
-  expect(baseline).not.toContain('<dialog');
+  // The count corrects itself after mount on a phone; that is not announced.
+  expect(baseline).toContain('aria-live="off"');
+  // Back captures wait for a reader: none ships in the first render.
+  expect(baseline).not.toMatch(/class="cb-shot"[^>]*><img/);
 });
 
 test('after mount a phone pages by three, and a resize keeps the reader on the same cards', () => {
   media.phone = true;
   const { container } = mount();
   expect(container.querySelector('.binder')).toHaveAttribute('data-measured', 'true');
+  expect(screen.getByText(/^Page \d+ of \d+$/)).toHaveAttribute('aria-live', 'polite');
   expect(onSlugs(container)).toEqual(ALL.slice(0, 3).map((project) => project.slug));
   expect(count()).toBe('Page 1 of 4');
   next(); next(); next();
@@ -149,72 +136,78 @@ test('a new filter starts on its first page, and empty sleeves keep a short spre
   expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
 });
 
-test('taking a card out and turning it never navigates; the study link on its back does', async () => {
+test('each card holds one link, its study, and one control that turns it; the back adds no link', () => {
   const { container } = mount();
-  const dialog = await takeOut('PlayDraft');
-  expect(screen.getByTestId('path')).toHaveTextContent(/^\/$/);
-  expect(container.querySelector('[data-slug="playdraft"]')).toHaveAttribute('data-phase', 'away');
-
-  // The back is inert until the card is turned, so its link is unreachable.
-  const back = dialog.querySelector('.binder-face--back')!;
-  expect(back).toHaveAttribute('inert');
-  await act(async () => { fireEvent.click(within(dialog).getByRole('button', { name: 'Turn over' })); });
-  await settle();
-  expect(back).not.toHaveAttribute('inert');
-  expect(dialog.querySelector('.binder-face--front')).toHaveAttribute('inert');
-  expect(screen.getByTestId('path')).toHaveTextContent(/^\/$/);
-
-  await act(async () => { fireEvent.click(within(dialog).getByRole('link', { name: 'Read the full study' })); });
-  expect(screen.getByTestId('path')).toHaveTextContent('/work/playdraft/');
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  // Focus is back on the card's own control, where the reading panel returns it.
-  expect(screen.getByRole('button', { name: 'Take out the PlayDraft card' })).toHaveFocus();
+  container.querySelectorAll('.binder-card').forEach((card) => {
+    expect(card.querySelectorAll('a')).toHaveLength(1);
+    expect(card.querySelectorAll('button')).toHaveLength(1);
+    expect(card.querySelector('.binder-face--back a')).toBeNull();
+    // The back's call to action is the card's link showing through.
+    expect(card.querySelector('.cb-study')).toHaveTextContent('See the work');
+  });
 });
 
-test('a locked study link closes the card first, then raises the existing prompt', async () => {
+test('the raised strip turns a card over and back, and goes nowhere', () => {
+  const { container } = mount();
+  const pocket = (slug: string) => container.querySelector<HTMLElement>(`[data-slug="${slug}"]`)!;
+  const turn = screen.getByRole('button', { name: 'Turn over: PlayDraft' });
+  expect(turn).toHaveAttribute('aria-pressed', 'false');
+  expect(pocket('playdraft').querySelector('.binder-face--back')).toHaveAttribute('aria-hidden', 'true');
+
+  fireEvent.click(turn);
+  expect(turn).toHaveAttribute('aria-pressed', 'true');
+  expect(pocket('playdraft')).toHaveAttribute('data-turned', 'true');
+  // Turned, the back reaches screen readers, as it reaches sight.
+  expect(pocket('playdraft').querySelector('.binder-face--back')).not.toHaveAttribute('aria-hidden');
+  expect(screen.getByTestId('path')).toHaveTextContent(/^\/$/);
+  // Its neighbours stay face up.
+  expect(pocket('wheelrack')).not.toHaveAttribute('data-turned');
+
+  // Turned, the rest of the card still opens the study.
+  fireEvent.click(screen.getByRole('link', { name: 'See the work: PlayDraft: A social drafting game' }));
+  expect(screen.getByTestId('path')).toHaveTextContent('/work/playdraft/');
+
+  fireEvent.click(turn);
+  expect(turn).toHaveAttribute('aria-pressed', 'false');
+  expect(pocket('playdraft')).not.toHaveAttribute('data-turned');
+  expect(pocket('playdraft').querySelector('.binder-face--back')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('a card stays turned while the reader pages away and back', () => {
+  const { container } = mount();
+  fireEvent.click(screen.getByRole('button', { name: 'Turn over: WheelRack' }));
+  next();
+  fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+  expect(container.querySelector('[data-slug="wheelrack"]')).toHaveAttribute('data-turned', 'true');
+});
+
+test('a click on a self-built card opens its study through the panel interceptor', () => {
   mount();
-  const dialog = await takeOut('WheelRack');
-  await act(async () => { fireEvent.click(within(dialog).getByRole('button', { name: 'Turn over' })); });
-  await settle();
-  const link = within(dialog).getByRole('link', { name: /Read the full study/ });
-  expect(link).toHaveTextContent('password for the detail');
-  await act(async () => { fireEvent.click(link); });
+  fireEvent.click(screen.getByRole('link', { name: 'See the work: PlayDraft: A social drafting game' }));
+  expect(screen.getByTestId('path')).toHaveTextContent('/work/playdraft/');
+});
+
+test('a click on a locked card raises the existing prompt, and goes nowhere yet', () => {
+  mount();
+  fireEvent.click(screen.getByRole('link', { name: 'See the work: WheelRack: Design system to full product' }));
   expect(mockUnlock.openPrompt).toHaveBeenCalledWith('/work/wheelrack/', expect.anything());
   expect(screen.getByTestId('path')).toHaveTextContent(/^\/$/);
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Take out the WheelRack card' })).toHaveFocus();
 });
 
-test('Escape puts the card back in its own sleeve and returns focus to it', async () => {
+test('a back capture loads once its card is pointed at or focused, not with the page', () => {
   const { container } = mount();
-  const dialog = await takeOut('LoopStack');
-  await act(async () => { fireEvent(dialog, new Event('cancel', { cancelable: true })); });
-  await settle();
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(container.querySelector('[data-slug="loopstack"]')).not.toHaveAttribute('data-phase');
-  expect(screen.getByRole('button', { name: 'Take out the LoopStack card' })).toHaveFocus();
-  expect(screen.getByTestId('path')).toHaveTextContent(/^\/$/);
+  const bolus = () => container.querySelector<HTMLElement>('[data-slug="bolus-binder"]')!;
+  expect(bolus().querySelector('.cb-shot img')).toBeNull();
+  fireEvent.pointerEnter(bolus());
+  expect(bolus().querySelector('.cb-shot img')).toHaveAttribute('src', '/images/work/bolus-binder/app/04-recipe-detail-hero.png');
+
+  const loopstack = () => container.querySelector<HTMLElement>('[data-slug="loopstack"]')!;
+  expect(loopstack().querySelector('.cb-shot img')).toBeNull();
+  fireEvent.focus(loopstack().querySelector('a')!);
+  expect(loopstack().querySelector('.cb-shot img')).not.toBeNull();
 });
 
-test('a page turned during the lift cancels the pull instead of flying a card from nowhere', async () => {
-  jest.useFakeTimers();
-  try {
-    media.reduce = false;
-    const { container } = mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Take out the WheelRack card' }));
-    expect(container.querySelector('[data-slug="wheelrack"]')).toHaveAttribute('data-phase', 'lifting');
-    next();
-    // The lift's timer, then the sequence that resumes after it.
-    await act(async () => { jest.advanceTimersByTime(600); });
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(container.querySelector('[data-slug="wheelrack"]')).not.toHaveAttribute('data-phase');
-    expect(count()).toBe('Page 2 of 2');
-  } finally {
-    jest.useRealTimers();
-  }
-});
-
-test('the prerender keeps the links: it mounts but never measures', () => {
+test('the prerender mounts but never measures, so the static page is the spread\'s', () => {
   (window as Window & { __PORTFOLIO_PRERENDER__?: boolean }).__PORTFOLIO_PRERENDER__ = true;
   media.phone = true;
   const { container } = mount();
