@@ -3,7 +3,7 @@
 // Ten trait words and the design system's own catalog (every component,
 // style block and custom property in /system/catalog.json) start as a messy
 // map around the portrait, tidy into rings, zoom out and pour into the photo.
-// Three words stay behind as stickers around the ring.
+// Four words stay behind as stickers around the ring.
 //
 // The canvas lives in the portrait column: it fades out before the copy, so
 // the headline and paragraph read from the first frame. Hero owns the stage
@@ -15,24 +15,42 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-type Word = { text: string; to?: string; desktop?: number; mobile?: number };
+type Word = { text: string; to?: string; desktop?: number; mid?: number; midLift?: number; mobile?: number };
 
-// desktop / phone: the angle each sticker settles at (deg, 0 = right, clockwise).
+// The angle each sticker settles at (deg, 0 = right, clockwise), per width:
+// desktop (1280 and up) spreads the four over the top of the ring; mid
+// (1024–1279) stacks them in a staggered cluster above it, midLift raising a
+// sticker into a second row; mobile puts them on the portrait's four corners.
+// Each set was searched in a headless browser to stay clear of the copy, the
+// Roles panel, the nav, the screen edge and each other at every width.
 // Words without an angle pour into the portrait with the catalog.
 const WORDS: Word[] = [
-  { text: 'Ambitious', desktop: -160, mobile: -145 },
+  { text: 'Ambitious', desktop: -145, mid: -118, midLift: 0, mobile: -125 },
   { text: 'Point of View' },
-  { text: 'Driven', to: '/design-system', desktop: -116, mobile: -35 },
+  { text: 'System Driven', to: '/design-system', desktop: -108, mid: -102, midLift: 30, mobile: -55 },
   { text: 'Craft' },
-  { text: 'Curious', to: '/talent-tree', desktop: -64, mobile: 145 },
+  { text: 'Ruthlessly Curious', to: '/talent-tree', desktop: -72, mid: -65, midLift: 50, mobile: 125 },
+  { text: 'Committed', to: '/work/wheelrack/', desktop: -35, mid: -48, midLift: 0, mobile: 55 },
   { text: 'Care' },
   { text: 'Visual Problem Solver' },
   { text: 'Restless' },
   { text: 'Adaptive' },
 ];
 
-export const BUBBLES_DURATION = 2400;
-const SESSION_KEY = 'hero-bubbles-played';
+// The timeline is authored at 2.4s and played at 3.4s (Ryan, 20 November):
+// every beat stretches evenly, so the choreography keeps its proportions.
+const AUTHORED = 2400;
+export const BUBBLES_DURATION = 3400;
+export const BUBBLES_STRETCH = BUBBLES_DURATION / AUTHORED;
+
+// Settled stickers are placed by the browser, not by script: CSS anchor
+// positioning ties each one to the portrait's ring (_hero-bubbles.scss), so a
+// resize moves them on the same frame as the portrait, with nothing to
+// recalculate or glide. The geometry here and in the stylesheet is the same:
+// a radius of half the profile plus 30px on desktop (the sticker's near edge
+// on that circle), and the sticker's centre at 1.02 of the radius on a phone.
+// Browsers without anchor positioning keep the script placement below.
+const anchorable = () => typeof CSS !== 'undefined' && CSS.supports('position-anchor: --hero-ring') && CSS.supports('left: anchor(center)');
 
 type Mark = { kind: 'comp' | 'block' | 'prop'; prod: boolean; x: number; y: number; k: number; j: number; sz: number };
 type Pt = { x: number; y: number };
@@ -77,6 +95,9 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
   const catalog = useRef<Catalog>(FALLBACK);
   const raf = useRef(0);
   const [placed, setPlaced] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [anchored, setAnchored] = useState(false);
+  const [gliding, setGliding] = useState(false);
 
   // ---- measure: the portrait's ring, the copy, the Roles panel ----
   const measure = useCallback(() => {
@@ -137,10 +158,23 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
     });
     // where the stickers settle: just outside the ring at their angle, then
     // pushed clear of each other, the copy, the panel and the section's edges
+    const anchored = anchorable();
     words.forEach((s, i) => {
       const deg = mobile ? WORDS[i].mobile : WORDS[i].desktop;
       if (deg === undefined) return;
       const a = (deg * Math.PI) / 180;
+      if (anchored) {
+        // read the stylesheet's angle, lift and push for this width, so the
+        // intro's last frame is exactly where CSS will hold the sticker
+        const el = wordRefs.current[i];
+        const cs = el ? getComputedStyle(el) : null;
+        const ca = cs ? (parseFloat(cs.getPropertyValue('--a')) * Math.PI) / 180 : a;
+        const lift = cs ? parseFloat(cs.getPropertyValue('--lift')) || 0 : 0;
+        const push = cs ? parseFloat(cs.getPropertyValue('--push')) : mobile ? 0 : 1;
+        const r = push ? R + 30 + lift : R * 1.02;
+        s.fin = { x: C.x + Math.cos(ca) * r + push * Math.cos(ca) * s.w / 2, y: C.y + Math.sin(ca) * r + push * Math.sin(ca) * s.h / 2 };
+        return;
+      }
       if (mobile) {
         const r = R * 1.02;
         s.fin = { x: Math.max(14 + s.w / 2, Math.min(W - 14 - s.w / 2, C.x + Math.cos(a) * r)), y: C.y + Math.sin(a) * r };
@@ -150,7 +184,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
       const r = R + 30 + ext;
       s.fin = { x: C.x + Math.cos(a) * r, y: C.y + Math.sin(a) * r };
     });
-    if (!mobile) {
+    if (!mobile && !anchored) {
       const shown = words.filter((s) => s.show).map((s) => ({ s, hw: s.w / 2 + 6, hh: s.h / 2 + 5 }));
       const rects = [{ x0: copy.x0 - 10, y0: copy.y0 - 10, x1: copy.x1 + 24, y1: copy.y1 + 10 }];
       if (panel) rects.push({ x0: panel.x0 - 10, y0: panel.y0 - 10, x1: panel.x1 + 10, y1: panel.y1 + 10 });
@@ -206,8 +240,9 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
     geo.current = { C, R, mobile, W, H, words, marks, colours };
   }, [sectionRef]);
 
-  // ---- one frame of the timeline ----
-  const render = useCallback((t: number) => {
+  // ---- one frame of the timeline (played time in, authored time inside) ----
+  const render = useCallback((played: number) => {
+    const t = played / BUBBLES_STRETCH;
     const g = geo.current, canvas = canvasRef.current, section = sectionRef.current;
     if (!g || !canvas || !section) return;
     const ctx = canvas.getContext('2d');
@@ -271,17 +306,60 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
     const profile = section.querySelector<HTMLElement>('.hero__profile');
     if (profile) {
       const grow = ease(clamp((t - 1450) / 520));
-      profile.style.transform = t >= BUBBLES_DURATION ? '' : `scale(${t < 1450 ? 0.0001 : lerp(5 / R, 1, grow)})`;
-      profile.style.opacity = t >= BUBBLES_DURATION ? '' : String(clamp((t - 1450) / 200));
+      profile.style.transform = t >= AUTHORED ? '' : `scale(${t < 1450 ? 0.0001 : lerp(5 / R, 1, grow)})`;
+      profile.style.opacity = t >= AUTHORED ? '' : String(clamp((t - 1450) / 200));
     }
+  }, [sectionRef]);
+
+  // Settled. Where the browser can anchor, hand each sticker to the stylesheet:
+  // drop the script's transform and let CSS hold it to the ring. Elsewhere,
+  // each sticker keeps its offset from the ring's centre and is re-anchored to
+  // wherever the ring is now, every frame of a resize.
+  const anchor = useCallback(() => {
+    const g = geo.current, section = sectionRef.current;
+    const ring = section?.querySelector('.hero__intro-ring');
+    if (!g || !section || !ring) return;
+    if (anchorable()) {
+      g.words.forEach((s, i) => {
+        const el = wordRefs.current[i];
+        if (!el || !s.show) return;
+        el.style.setProperty('--tilt', `${s.tilt}deg`);
+        el.style.opacity = '1';
+      });
+      // the script's transform comes off in the layout effect below, after
+      // the anchored class is on the page, so no frame shows neither
+      setAnchored(true);
+      return;
+    }
+    const sr = section.getBoundingClientRect(), rr = ring.getBoundingClientRect();
+    const cx = (rr.left + rr.right) / 2 - sr.left, cy = (rr.top + rr.bottom) / 2 - sr.top;
+    g.words.forEach((s, i) => {
+      const el = wordRefs.current[i];
+      if (!el || !s.show) return;
+      el.style.transform = `translate(${cx + s.fin.x - g.C.x - s.w / 2}px, ${cy + s.fin.y - g.C.y - s.h / 2}px) rotate(${s.tilt}deg)`;
+      el.style.opacity = '1';
+    });
   }, [sectionRef]);
 
   const settle = useCallback(() => {
     measure();
     render(BUBBLES_DURATION);
     canvasRef.current?.getContext('2d')?.clearRect(0, 0, geo.current?.W ?? 0, geo.current?.H ?? 0);
+    anchor();
     setPlaced(true);
-  }, [measure, render]);
+    setSettled(true);
+  }, [measure, render, anchor]);
+
+  // Hand the stickers to the stylesheet once the anchored class is committed,
+  // before the browser paints: the script's last transform and the CSS spot
+  // are the same place, so nothing moves.
+  useLayoutEffect(() => {
+    if (!anchored) return;
+    geo.current?.words.forEach((s, i) => {
+      const el = wordRefs.current[i];
+      if (el && s.show) el.style.transform = '';
+    });
+  }, [anchored]);
 
   // the catalog: fetched once, quietly
   useEffect(() => {
@@ -302,12 +380,12 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
   // play, or open settled
   useLayoutEffect(() => {
     if (!playing) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let seen = false;
-    try { seen = sessionStorage.getItem(SESSION_KEY) === '1'; sessionStorage.setItem(SESSION_KEY, '1'); } catch { /* storage blocked: play */ }
-    if (reduce || seen) { settle(); return; }
+    // plays on every load; reduced motion opens settled
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); return; }
     measure();
     setPlaced(true);
+    setSettled(false);
+    setAnchored(false);
     const start = performance.now();
     const frame = (now: number) => {
       const t = Math.min(BUBBLES_DURATION, now - start);
@@ -320,24 +398,45 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
     return () => cancelAnimationFrame(raf.current);
   }, [playing, measure, render, settle]);
 
-  // keep the stickers placed when the layout changes
+  // Keep the stickers with the portrait as the layout changes. Every frame of a
+  // resize re-anchors them to the ring; once the resize settles, the spots are
+  // worked out again, and only if they moved (a breakpoint, a sticker that
+  // would now touch the copy) do the stickers glide to them.
   useEffect(() => {
-    if (!placed) return;
-    let timer: ReturnType<typeof setTimeout>;
-    const onResize = () => { clearTimeout(timer); timer = setTimeout(() => { measure(); render(BUBBLES_DURATION); canvasRef.current?.getContext('2d')?.clearRect(0, 0, geo.current?.W ?? 0, geo.current?.H ?? 0); }, 80); };
+    if (!settled || anchored) return;   // anchored stickers need no script on resize
+    let frame = 0, timer: ReturnType<typeof setTimeout>, glideTimer: ReturnType<typeof setTimeout>;
+    const offsets = () => (geo.current?.words ?? []).map((s) => `${Math.round(s.fin.x - (geo.current?.C.x ?? 0))},${Math.round(s.fin.y - (geo.current?.C.y ?? 0))}`).join('|');
+    const onResize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(anchor);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const before = offsets();
+        measure();
+        canvasRef.current?.getContext('2d')?.clearRect(0, 0, geo.current?.W ?? 0, geo.current?.H ?? 0);
+        if (offsets() !== before) {
+          setGliding(true);
+          clearTimeout(glideTimer);
+          glideTimer = setTimeout(() => setGliding(false), 460);
+        }
+        anchor();
+      }, 160);
+    };
     window.addEventListener('resize', onResize);
-    return () => { window.removeEventListener('resize', onResize); clearTimeout(timer); };
-  }, [placed, measure, render]);
+    return () => { window.removeEventListener('resize', onResize); cancelAnimationFrame(frame); clearTimeout(timer); clearTimeout(glideTimer); };
+  }, [settled, anchored, measure, anchor]);
 
   return (
-    <div className={`hero-bubbles${placed ? ' hero-bubbles--placed' : ''}`}>
+    <div className={`hero-bubbles${placed ? ' hero-bubbles--placed' : ''}${gliding ? ' hero-bubbles--gliding' : ''}${anchored ? ' hero-bubbles--anchored' : ''}`}>
       <canvas ref={canvasRef} className="hero-bubbles__canvas" aria-hidden="true" />
       {WORDS.map((word, i) => {
         const shown = word.desktop !== undefined || word.mobile !== undefined;
-        const className = `hero-bubbles__word${shown ? '' : ' hero-bubbles__word--pours'}${word.desktop === undefined ? ' hero-bubbles__word--phone-only' : ''}${word.mobile === undefined ? ' hero-bubbles__word--desktop-only' : ''}`;
+        const className = `hero-bubbles__word${shown ? ' hero-bubbles__word--sticker' : ' hero-bubbles__word--pours'}${word.desktop === undefined ? ' hero-bubbles__word--phone-only' : ''}${word.mobile === undefined ? ' hero-bubbles__word--desktop-only' : ''}`;
         const ref = (el: HTMLElement | null) => { wordRefs.current[i] = el; };
-        if (word.to) return <Link key={word.text} ref={ref as React.Ref<HTMLAnchorElement>} to={word.to} className={className}>{word.text}</Link>;
-        return <span key={word.text} ref={ref} className={className} aria-hidden={shown ? undefined : true}>{word.text}</span>;
+        // each sticker's angle around the ring, read by the stylesheet
+        const style = shown ? ({ '--a-desktop': `${word.desktop ?? 0}deg`, '--a-mid': `${word.mid ?? word.desktop ?? 0}deg`, '--lift-mid': `${word.midLift ?? 0}px`, '--a-phone': `${word.mobile ?? 0}deg` } as React.CSSProperties) : undefined;
+        if (word.to) return <Link key={word.text} ref={ref as React.Ref<HTMLAnchorElement>} to={word.to} className={className} style={style}>{word.text}</Link>;
+        return <span key={word.text} ref={ref} className={className} style={style} aria-hidden={shown ? undefined : true}>{word.text}</span>;
       })}
     </div>
   );
