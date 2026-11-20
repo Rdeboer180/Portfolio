@@ -37,6 +37,8 @@ const WORDS: Word[] = [
   { text: 'Adaptive' },
 ];
 
+export const heroTraits = WORDS.filter(word => word.desktop !== undefined);
+
 // The timeline is authored at 2.4s and played at 3.4s (Ryan, 20 November):
 // every beat stretches evenly, so the choreography keeps its proportions.
 const AUTHORED = 2400;
@@ -86,9 +88,10 @@ interface HeroBubblesProps {
   sectionRef: React.RefObject<HTMLElement | null>;
   /** Set when the intro should start; Hero flips its stages on the same clock. */
   playing: boolean;
+  stickersOnly?: boolean;
 }
 
-const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
+const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing, stickersOnly = false }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wordRefs = useRef<(HTMLElement | null)[]>([]);
   const geo = useRef<{ C: Pt; R: number; mobile: boolean; W: number; H: number; words: WordState[]; marks: Mark[]; colours: Record<string, string> } | null>(null);
@@ -363,6 +366,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
 
   // the catalog: fetched once, quietly
   useEffect(() => {
+    if (stickersOnly) return;
     let alive = true;
     Promise.all([
       fetch('/system/catalog.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -375,13 +379,13 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
       catalog.current = { components: cat.components, blocks, props, production };
     });
     return () => { alive = false; };
-  }, []);
+  }, [stickersOnly]);
 
   // play, or open settled
   useLayoutEffect(() => {
     if (!playing) return;
     // plays on every load; reduced motion opens settled
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); return; }
+    if (stickersOnly || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { settle(); return; }
     measure();
     setPlaced(true);
     setSettled(false);
@@ -396,7 +400,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({ sectionRef, playing }) => {
     render(0);
     raf.current = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf.current);
-  }, [playing, measure, render, settle]);
+  }, [playing, stickersOnly, measure, render, settle]);
 
   // Keep the stickers with the portrait as the layout changes. Every frame of a
   // resize re-anchors them to the ring; once the resize settles, the spots are

@@ -3,7 +3,7 @@ import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'reac
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import LayersPanel from './LayersPanel';
-import HeroBubbles, { BUBBLES_STRETCH } from './HeroBubbles';
+import HeroBubbles, { BUBBLES_STRETCH, heroTraits } from './HeroBubbles';
 import { progression } from './About';
 import AuthoredSection from './AuthoredSection';
 import { AUTHORED_COMPONENTS } from '../data/authorChrome';
@@ -129,7 +129,16 @@ const Hero: React.FC = () => {
         <div className="hero-intro__grid">
           <div className="hero-intro__copy">
             <AuthoredSection {...AUTHORED_COMPONENTS.heroTitle} className="authored--above">
-            {study === 'type' && <p className="hero-study__traits">Curious <span aria-hidden="true">/</span> Driven <span aria-hidden="true">/</span> Ambitious</p>}
+            {study === 'type' && (
+              <p className="hero-study__traits">
+                {heroTraits.map(({ text, to }, i) => (
+                  <React.Fragment key={text}>
+                    {i > 0 && <span aria-hidden="true"> / </span>}
+                    {to ? <Link to={to}>{text}</Link> : text}
+                  </React.Fragment>
+                ))}
+              </p>
+            )}
             <h1 ref={headlineRef} className={`hero__typed-wrap hero-intro__headline${headlineVisible ? ' is-visible' : ''}`}>
                 <span className="hero-intro__headline-line"><span className="hero-intro__headline-text hero__typed-final-gradient">{study === 'type' ? 'Designer' : 'Passionate Designer'}</span></span>
                 <span className="hero-intro__headline-line"><span className="hero-intro__headline-text">{study === 'type' ? '/ Builder' : 'Curious Builder'}</span></span>
@@ -242,11 +251,6 @@ const Hero: React.FC = () => {
 
               </div>
             </div>
-            {study === 'selection' && <div className="hero-study__orbit" role="group" aria-label="Curious, Driven, Ambitious">
-              <span className="hero-bubbles__word" aria-hidden="true">Curious</span>
-              <span className="hero-bubbles__word" aria-hidden="true">Driven</span>
-              <span className="hero-bubbles__word" aria-hidden="true">Ambitious</span>
-            </div>}
             <div className="hero-intro__roles hero__ui-element hero__ui-element--layers">
               {/* The hand that drags the panel into place as the intro ends, drawn the
                   way the cursor looks in Photoshop and Figma: a pointing finger on the
@@ -282,7 +286,9 @@ const Hero: React.FC = () => {
           })}
         </ol>}
       </div>
-      {!study && <HeroBubbles sectionRef={sectionRef} playing={bubblesPlaying} />}
+      {study !== 'type' && (
+        <HeroBubbles sectionRef={sectionRef} playing={study === 'selection' ? inkStarted : bubblesPlaying} stickersOnly={study === 'selection'} />
+      )}
     </section>
   );
 };
