@@ -1,0 +1,86 @@
+// Two URL-selected hero motion studies. Both reuse the existing portrait,
+// headline, words, role panel, and site tokens.
+.hero--contract.hero--study-type,
+.hero--contract.hero--study-selection {
+  .hero-intro__headline {
+    .hero-intro__headline-line::before,
+    .hero-intro__headline-line::after { display: none; }
+    .hero-intro__headline-text,
+    .hero-intro__headline-line:nth-child(2) .hero-intro__headline-text {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  .hero__intro-sketch,
+  .hero__intro-crop { opacity: 0; }
+  .hero-intro__grab { display: none; }
+}
+
+.hero--contract.hero--study-type {
+  .hero-study__traits {
+    margin: 0 0 var(--space-md);
+    font: var(--weight-semibold) var(--text-body-sm)/1.3 var(--font-body);
+    color: var(--color-text-secondary);
+    letter-spacing: 0.01em;
+    span { color: var(--color-primary); padding: 0 var(--space-xs); }
+    animation: heroStudyRise 400ms var(--ease-out) both;
+  }
+  .hero-intro__copy h1 .hero-intro__headline-text { animation: heroStudyRise 520ms var(--ease-out) 180ms both; }
+  .hero-intro__copy h1 .hero-intro__headline-line:nth-child(2) .hero-intro__headline-text { animation-delay: 310ms; }
+  .hero__profile-frame { animation: heroStudyPortrait 700ms var(--ease-out) 430ms both; }
+  &[data-intro-stage="done"] .hero__ui-element--layers { animation: heroStudyRise 400ms var(--ease-out) 920ms both; }
+}
+
+.hero--contract.hero--study-selection {
+  .hero-intro__portrait-slot { position: relative; }
+  .hero__profile-frame { animation: heroStudyColor 650ms var(--ease-out) 820ms both; }
+  .hero__profile-selection { animation: heroStudyRise 400ms var(--ease-out) 700ms both; }
+  &[data-intro-stage="done"] .hero__ui-element--layers { animation: heroStudyPanel 650ms var(--ease-out) 180ms both; }
+  .hero-study__orbit {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    .hero-bubbles__word { opacity: 1; transform: none; animation: heroStudyRise 400ms var(--ease-out) 1180ms both; }
+    .hero-bubbles__word:nth-child(1) { top: 4%; left: 8%; }
+    .hero-bubbles__word:nth-child(2) { top: 9%; left: 67%; animation-delay: 1310ms; }
+    .hero-bubbles__word:nth-child(3) { top: 70%; left: 2%; animation-delay: 1440ms; }
+  }
+}
+
+@keyframes heroStudyRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroStudyPortrait {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes heroStudyPanel {
+  from { opacity: 0; transform: translate(48px, 28px) rotate(3deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes heroStudyColor {
+  from { filter: grayscale(1); }
+  to { filter: grayscale(0); }
+}
+
+@media (max-width: #{$breakpoint-lg - 1}) {
+  .hero--contract.hero--study-selection .hero-study__orbit {
+    .hero-bubbles__word:nth-child(1) { top: 8%; left: 6%; }
+    .hero-bubbles__word:nth-child(2) { top: 14%; left: auto; right: 5%; }
+    .hero-bubbles__word:nth-child(3) { top: 72%; left: 2%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--contract.hero--study-type,
+  .hero--contract.hero--study-selection {
+    .hero-study__traits,
+    .hero__profile-frame,
+    .hero__profile-selection,
+    .hero-study__orbit .hero-bubbles__word { animation: none; opacity: 1; transform: none; filter: none; }
+    .hero-intro__copy h1 .hero-intro__headline-text,
+    &[data-intro-stage="done"] .hero__ui-element--layers { animation: none; opacity: 1; transform: none; }
+  }
+}

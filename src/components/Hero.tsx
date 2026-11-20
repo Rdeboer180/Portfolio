@@ -26,12 +26,16 @@ const roleDescriptions: React.ReactNode[] = [
 ];
 
 const Hero: React.FC = () => {
+  // URL-selected studies for comparing two hero directions.
+  const requestedStudy = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('hero');
+  const study = requestedStudy === 'type' || requestedStudy === 'selection' ? requestedStudy : null;
   const [headlineRef, headlineVisible] = useReveal<HTMLHeadingElement>(0.3);
   const portraitRef = useRef<HTMLDivElement>(null);
   const [introStage, setIntroStage] = useState('done');
   const [inkStarted, setInkStarted] = useState(false);
   const [bubblesPlaying, setBubblesPlaying] = useState(false);
   useLayoutEffect(() => {
+    if (study) { setInkStarted(true); return; }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     // reduced motion, and later visits in the same session, open settled
     let seen = false;
@@ -63,7 +67,7 @@ const Hero: React.FC = () => {
     };
     motion.addEventListener('change', settle);
     return () => { observer.disconnect(); timers.forEach(clearTimeout); motion.removeEventListener('change', settle); };
-  }, []);
+  }, [study]);
   const { selectedRole, displayedRole, switching, input, selectRole } = useHeroRoleTransition(defaultRole);
   const roleStoryId = useId();
   const [navOpen, setNavOpen] = useState(false);
@@ -78,7 +82,7 @@ const Hero: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [navOpen]);
   return (
-    <section id="intro" className="hero hero--contract hero--bubbles" ref={sectionRef} data-intro-stage={introStage} data-ink-started={inkStarted}>
+    <section id="intro" className={`hero hero--contract hero--bubbles${study ? ` hero--study-${study}` : ''}`} ref={sectionRef} data-intro-stage={introStage} data-ink-started={inkStarted}>
       <nav className="hero__nav" aria-label="Primary">
         <div className="hero__nav-logo">Ryan DeBoer</div>
         <div className="hero__nav-links">
@@ -126,9 +130,10 @@ const Hero: React.FC = () => {
         <div className="hero-intro__grid">
           <div className="hero-intro__copy">
             <AuthoredSection {...AUTHORED_COMPONENTS.heroTitle} className="authored--above">
+            {study === 'type' && <p className="hero-study__traits">Curious <span aria-hidden="true">/</span> Driven <span aria-hidden="true">/</span> Ambitious</p>}
             <h1 ref={headlineRef} className={`hero__typed-wrap hero-intro__headline${headlineVisible ? ' is-visible' : ''}`}>
-                <span className="hero-intro__headline-line"><span className="hero-intro__headline-text hero__typed-final-gradient">Passionate Designer</span></span>
-                <span className="hero-intro__headline-line"><span className="hero-intro__headline-text">Curious Builder</span></span>
+                <span className="hero-intro__headline-line"><span className="hero-intro__headline-text hero__typed-final-gradient">{study === 'type' ? 'Designer' : 'Passionate Designer'}</span></span>
+                <span className="hero-intro__headline-line"><span className="hero-intro__headline-text">{study === 'type' ? '/ Builder' : 'Curious Builder'}</span></span>
               </h1>
             </AuthoredSection>
             <AuthoredSection {...AUTHORED_COMPONENTS.heroText} className="authored--above">
@@ -238,6 +243,11 @@ const Hero: React.FC = () => {
 
               </div>
             </div>
+            {study === 'selection' && <div className="hero-study__orbit" role="group" aria-label="Curious, Driven, Ambitious">
+              <span className="hero-bubbles__word" aria-hidden="true">Curious</span>
+              <span className="hero-bubbles__word" aria-hidden="true">Driven</span>
+              <span className="hero-bubbles__word" aria-hidden="true">Ambitious</span>
+            </div>}
             <div className="hero-intro__roles hero__ui-element hero__ui-element--layers">
               {/* The hand that drags the panel into place as the intro ends, drawn the
                   way the cursor looks in Photoshop and Figma: a pointing finger on the
@@ -273,7 +283,7 @@ const Hero: React.FC = () => {
           })}
         </ol>}
       </div>
-      <HeroBubbles sectionRef={sectionRef} playing={bubblesPlaying} />
+      {!study && <HeroBubbles sectionRef={sectionRef} playing={bubblesPlaying} />}
     </section>
   );
 };
