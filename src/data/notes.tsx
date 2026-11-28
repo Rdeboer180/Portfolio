@@ -46,6 +46,16 @@ export const KIND_LABEL: Record<NoteKind, string> = {
 
 export const NOTES: Note[] = [
   {
+    slug: 'my-discernment-deployed-as-an-agent',
+    kind: 'practice',
+    origin: 'portfolio',
+    date: 'November 28, 2026',
+    dateISO: '2026-11-28',
+    title: 'My discernment, deployed as an agent',
+    dek: 'The taste agent’s prompt, the daily routine that updates it, and a log that includes a miss.',
+    read: '4 min',
+  },
+  {
     slug: 'my-training-didnt-go-anywhere',
     kind: 'reflection',
     date: 'November 23, 2026',

@@ -127,6 +127,86 @@ const StackItem: React.FC<{
 );
 
 export const NOTE_BODIES: Record<string, React.ReactNode> = {
+  'my-discernment-deployed-as-an-agent': (
+    <>
+      <p>I keep a private git repo called ryan-agents. It holds three Claude subagents, taste, mentor and headhunt, and one plain-markdown log for each. The taste agent is the one that works most like me. This note shows its prompt, the routine that keeps it current, and what its log looks like, including a day it failed.</p>
+      <p>In July I published the first version of this as <Link to="/notes/ryan-design-taste-skill/">a design-taste system an agent can follow</Link>: modes, dials, anti-defaults and a pre-flight check. That was a file. This is the next step. The file now has a loop that keeps it current.</p>
+
+      <h2>I ask for twenty and keep three</h2>
+      <p>You can hear it in the recorded talk on my <Link to="/about/">About page</Link>. I ask for concepts, then I pick.</p>
+      <blockquote>
+        <p>&ldquo;Give me 20 concepts pitched on these ideas.&rdquo;</p>
+        <p>&ldquo;I really like one, three, and seven.&rdquo; &ldquo;Let&rsquo;s iterate on those and give me ten new ideas.&rdquo;</p>
+      </blockquote>
+      <p>The tool does the producing. The part that&rsquo;s mine is the picking, and in the Nov 4 talk I put it this way: take an agentic concept, get the agentic output, then use my design discernment to push it that extra mile and make it different from anything else on the web right now.</p>
+      <p>Picking is a pattern, and patterns can be written down. I wrote <Link to="/notes/the-fundamentals-make-room-for-more/">the fundamentals give me discernment and direction</Link> in October. This is where I put the direction so an agent can read it.</p>
+
+      <h2>The taste agent is one short prompt and one log</h2>
+      <p>The agent lives in <code>.claude/agents/taste.md</code>. This is its prompt, without the refresh mode that comes next.</p>
+      <pre>
+        <code>{`You are Ryan's taste agent. Your job: make the first output
+better, not longer.
+
+Run order:
+1. Read AGENTS.md and memory/MEMORY.md, then memory/taste-log.md.
+2. Load only Part 1 of ryans-taste plus the one mode (A–E) or
+   Part 3 that matches the task. Do not read the whole file.
+3. Do the task. Lead with the one-line read. Then the artifact,
+   then a short check (hierarchy, system use, mobile,
+   accessibility, voice).
+4. Ask once whether mentor should also review.
+5. Append what Ryan picked or rejected to memory/taste-log.md.`}</code>
+      </pre>
+      <p>Step 2 keeps it from reading the whole skill file. Step 5 is the one that matters most. Every pick and rejection goes into the log, and the log is what the agent reads first next time. The mentor agent, a board of eleven design mentors, only comes in when a call is contested.</p>
+
+      <h2>The routine that keeps it current is my daily upgrade</h2>
+      <p>A skill goes stale the day it&rsquo;s written. So I wrote a routine in <code>routines/weekly-refresh.md</code>, and this is the prompt, in my words.</p>
+      <pre>
+        <code>{`Use the taste agent in refresh mode. Since the last dated
+heading in "Learned from shipped choices", collect: links and
+posts Ryan saved, options he picked in /design or /mentor, new
+Figma files, and new interview transcripts. Add dated lines to
+ryans-taste (Part 1; copy and voice go to Part 3), keep the home
+and repo copies identical, append to memory/taste-log.md, commit
+with "memory: weekly refresh", and notify only if something
+changed.`}</code>
+      </pre>
+      <p>The agent collects and writes the lines. What goes in is what I already decided: the links I saved, the options I picked, the files and transcripts I handed over. It is written as weekly, but the log has an entry for every day from Nov 24 to Nov 28, so it runs daily now. The lines it adds are short and dated, like these from Nov 9&ndash;12:</p>
+      <ul>
+        <li>Plain names beat invented ones: &ldquo;skill tree&rdquo;, not &ldquo;Forge&rdquo;. Rename to what it is.</li>
+        <li>Quieter is the default. One loud element per page; cut pills, labels and restated headlines first.</li>
+        <li>Show the prompts in case studies when AI did part of the work. Name what it did, then what Ryan decided.</li>
+      </ul>
+
+      <h2>The log shows the day it didn&rsquo;t work</h2>
+      <p>Most entries are plain bookkeeping.</p>
+      <pre>
+        <code>{`2026-11-25  Tekmetric pause emails (Nov 23–24) logged as
+            voice and pitch lessons.
+2026-11-26  Portfolio chrome-parking (Author/Publisher flag)
+            and the About canvas logged.
+2026-11-28  No new lessons.`}</code>
+      </pre>
+      <p>The Nov 28 entry says more than that. The agent flagged that the home copy of the skill was stale. Its write to fix it was refused, so it reported that &ldquo;the copies are NOT identical. Needs a manual copy.&rdquo;</p>
+      <p>I would rather read that than a clean entry. The routine is supposed to keep two copies identical, and it told me when it couldn&rsquo;t. That copy is mine to make by hand.</p>
+
+      <h2>Before: &ldquo;streamlined repetitive design work.&rdquo; After: three named tools.</h2>
+      <p>The clearest example of the loop is a voice audit I ran on my own site in August. Here is a line from it, before.</p>
+      <blockquote>
+        <p>Agentic internal application development: a connected layer of plugins and web applications that streamlined repetitive design work, standardized project communication, and reduced manual review cycles.</p>
+      </blockquote>
+      <p>And after.</p>
+      <blockquote>
+        <p>I built three internal tools that removed repeat setup and review work: a Figma metadata plugin, a production-accurate crop simulator, and a componentized presentation system.</p>
+      </blockquote>
+      <p>The rules that came out of the pass: name the artifact before the capability, replace &ldquo;I am good at&rdquo; with a decision, an action or a shipped result, and say what the tool sped up before what I chose, checked, rejected or owned.</p>
+
+      <h2>Today it reviewed the page that links here</h2>
+      <p>I rebuilt my <Link to="/prototypingPlayground/">playground page</Link>, &ldquo;Restless, on purpose,&rdquo; and ran it past the taste agent. It sent back 15 ranked edits. It caught a footer claiming Tire Rack names were removed, when the page names Tire Rack. It caught two overclaims: &ldquo;Each first draft starts closer to mine,&rdquo; and &ldquo;Now the loop runs until it passes&rdquo; over an illustrated loop. It also caught two button states that looked identical.</p>
+      <p>It also wanted two of my headings renamed. I kept both as I wrote them: &ldquo;The hardest spot on a tire page is the size&rdquo; and &ldquo;The code behind the motion.&rdquo;</p>
+      <p><strong>The agent proposes. I decide.</strong></p>
+    </>
+  ),
   'my-training-didnt-go-anywhere': (
     <>
       <p>I spent years earning skills an agent now runs in minutes. Six semesters of Photoshop, Illustrator and InDesign. More than 180 hours on Figma and Tokens Studio. More front-end courses than I can count, learning to build light, fast visual work for the web. For a long time, that was how I knew I was good at this.</p>
