@@ -632,6 +632,14 @@
       }
     }
 
+    blockquote {
+      margin: 0 0 $spacing-xl;
+      padding-left: $spacing-lg;
+      border-left: 3px solid $color-primary;
+
+      p { margin-bottom: $spacing-sm; }
+    }
+
     pre {
       background: $color-neutral-dark;
       color: #e8e8e8;

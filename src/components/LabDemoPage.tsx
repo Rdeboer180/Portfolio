@@ -27,8 +27,9 @@ const DEMOS: Record<'fitment' | 'playground', Demo> = {
   playground: {
     path: PLAYGROUND_DEMO_PATH,
     src: '/lab/playground/',
-    title: 'Prototype playground',
-    description: 'A prototype playground between Figma and production, and a study in simplicity: what each tire option actually changes, on one car with four colors.',
+    // rebuilt 28 Nov 2026 as short notes on what Ryan is exploring, each with something to play with
+    title: 'Restless, on purpose',
+    description: 'Short notes on what I’m exploring, from Paper and Inflight to my own agents, each with something to play with: a binder of case-study cards, icon rarities, a sidewall decoder and more.',
   },
 };
 
