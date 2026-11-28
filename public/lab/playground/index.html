@@ -1778,9 +1778,9 @@ notify only if something changed.</pre>
   </div>
   <figure class="pg-board">
     <figcaption class="pg-frame"><span>loopstack / <b>dashboard → favorite food</b></span><span>sample patient</span></figcaption>
-    <div class="pg-art pg-ls" id="ls" aria-label="LoopStack desktop preview with sample data" role="group">
+    <div class="pg-art pg-ls loading" id="ls" aria-label="LoopStack desktop preview with sample data" role="group">
       <div class="pg-ls__bar"><b><i></i>LOOPSTACK</b><span>Sam R. · last 30 days</span></div>
-      <p class="pg-ls__status" id="lsStatus" role="status"></p>
+      <p class="pg-ls__status" id="lsStatus" role="status">Reading your Nightscout: glucose, treatments and profile…</p>
       <div class="pg-ls__grid">
         <div class="pg-tile"><h5>Glucose now</h5><div class="body"><div class="pg-big">112<small>mg/dL →</small></div><svg class="pg-spark" viewBox="0 0 200 60" aria-hidden="true"><rect x="0" y="18" width="200" height="24" fill="rgba(92,194,92,.12)"/><path d="M0 34 C20 30 30 22 50 26 S80 44 100 38 S130 14 150 24 S185 36 200 32" fill="none" stroke="#3C434A" stroke-width="2"/></svg></div></div>
         <div class="pg-tile"><h5>Time in range</h5><div class="body"><div class="pg-big">78<small>%</small></div><div class="pg-tir"><i class="lo-c" style="flex:3"></i><i class="in-c" style="flex:78"></i><i class="hi-c" style="flex:19"></i></div><span style="font-size:11.5px;color:#5F676F">3% low · 19% high</span></div></div>
@@ -2060,12 +2060,26 @@ notify only if something changed.</pre>
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => RM.matches;
   const $ = id => document.getElementById(id);
-  const onView = (el, fn) => {
-    if (!el) return;
-    if (!('IntersectionObserver' in window)) { fn(); return; }
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: .4 });
-    io.observe(el);
+  // Is a thing on the reader's screen? On rdeboerdesigns.com this page runs in a frame that grows to
+  // the page's full height, so inside the frame everything is always "in view" and every snippet would
+  // play on load. When framed, measure against the window the reader is actually scrolling.
+  const hostWin = (() => { try { return window.frameElement && window.parent.document ? window.parent : null; } catch (_) { return null; } })();
+  const seen = el => {
+    const r = el.getBoundingClientRect();
+    let top = r.top, bottom = r.bottom, vh = innerHeight;
+    if (hostWin) { const f = window.frameElement.getBoundingClientRect(); top += f.top; bottom += f.top; vh = hostWin.innerHeight; }
+    const vis = Math.max(0, Math.min(bottom, vh) - Math.max(top, 0));
+    return r.height ? vis / Math.min(r.height, vh) : 0;
   };
+  const watchers = new Set();
+  const check = () => watchers.forEach(w => w());
+  [window, hostWin].filter(Boolean).forEach(w => { w.addEventListener('scroll', check, { passive: true }); w.addEventListener('resize', check); });
+  const onView = (el, fn, at = .4) => {
+    if (!el) return;
+    const w = () => { if (seen(el) >= at) { watchers.delete(w); fn(); } };
+    watchers.add(w); requestAnimationFrame(w);
+  };
+  const onLeave = (el, fn) => { if (el) watchers.add(() => { if (seen(el) === 0) fn(); }); };
   const press = (group, btn) => group.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
   const money = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
@@ -2183,7 +2197,7 @@ notify only if something changed.</pre>
   caption(0); paint();
   jrPlaying = false; $('jrPlay').textContent = 'Play';
   onView($('binder'), () => { if (!reduced()) { jrPlaying = true; $('jrPlay').textContent = 'Pause'; go(0); } });
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && jrPlaying) setPlaying(false); }), { threshold: 0 }).observe($('jr'));
+  onLeave($('jr'), () => { if (jrPlaying) setPlaying(false); });
 
   /* ── How I work: the method sections in a fly-out, opened from the header or a #how-i-work link ── */
   const fly = $('howFly'), flyPanel = fly.querySelector('.pg-fly__panel'), flyBtn = $('howOpen');
