@@ -83,6 +83,20 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
     doc.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
       if (!a.getAttribute('href')!.startsWith('#') && !a.target) a.target = '_top';
     });
+    // the frame is as tall as its page and never scrolls itself, so a hash that names a
+    // snippet (a case study's link to /prototypingPlayground/#motion) scrolls the window to it
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? doc.getElementById(id) : null;
+    if (target && frame.current) {
+      const toTarget = () => {
+        const top = frame.current!.getBoundingClientRect().top + target.getBoundingClientRect().top;
+        const navHeight = nav.current?.getBoundingClientRect().height ?? 84;
+        window.scrollTo({ top: Math.max(0, window.scrollY + top - navHeight - 24) });
+      };
+      toTarget();
+      // again once images above it have set their heights
+      window.setTimeout(toTarget, 500);
+    }
   }, []);
   useEffect(() => () => observer.current?.disconnect(), []);
 

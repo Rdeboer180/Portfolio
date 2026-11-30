@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import LinkedInLink from './LinkedInLink';
+import { PLAYGROUND_PATH } from '../data/playground';
 
 const Footer: React.FC = () => {
   return (
@@ -28,6 +29,7 @@ const Footer: React.FC = () => {
           </p>
           <div className="footer__meta-links">
             <Link to="/notes" className="footer__site-index">Notes</Link>
+            <Link to={PLAYGROUND_PATH} className="footer__site-index">Playground</Link>
             <Link to="/talent-tree/" className="footer__site-index">Skill tree</Link>
             <Link to="/design-system" className="footer__site-index">Design system</Link>
             <Link to="/sitemap" className="footer__site-index">Site index</Link>

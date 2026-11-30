@@ -11,6 +11,7 @@ import OutboundLink, { outboundKind } from './OutboundLink';
 import { PlayDraftDownload, PlayDraftLaunch } from './PlayDraftRelease';
 import { useUnlock } from '../context/UnlockContext';
 import { SITE, EMAIL_HREF } from '../data/site';
+import { playgroundHref, PLAYGROUND_CTA } from '../data/playground';
 import { AUTHOR } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
@@ -1149,6 +1150,10 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           <div className="cs__continue-actions">
             <a href={EMAIL_HREF} className="cs__continue-mail">Get in touch</a>
             <LinkedInLink label="Follow the work in progress" surface="case_study_close" />
+            {/* the playground snippet this work grew into */}
+            <Link to={playgroundHref(project.slug)} className="cs__continue-mail">
+              {PLAYGROUND_CTA}
+            </Link>
             <Link to="/design-system" className="cs__continue-mail">
               See this site&rsquo;s own design system
             </Link>
