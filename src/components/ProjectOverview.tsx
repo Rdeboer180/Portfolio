@@ -8,6 +8,7 @@ import LoopVideo from './LoopVideo';
 import { Project, ProjectImage, ProjectOverview as ProjectOverviewData } from '../data/projects';
 import { getHomeHref, getProjectsHref, HOME_TOP_STATE } from '../utils/homeSession';
 import { PlayDraftStoreLink } from './PlayDraftRelease';
+import { playgroundHref, PLAYGROUND_CTA } from '../data/playground';
 import '../styles/components/_project-overview.scss';
 import { ProjectContext } from './ProjectBrand';
 import FramedViewport from './FramedViewport';
@@ -224,6 +225,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
         </section>
         <nav className="project-overview__close" aria-label="Continue exploring">
           {overview.relatedNote && <Link to={overview.relatedNote.href}>{overview.relatedNote.label} →</Link>}
+          <Link to={playgroundHref(project.slug)}>{PLAYGROUND_CTA} →</Link>
           <Link to={getProjectsHref()}>Back to all work</Link>
         </nav>
       </div>
