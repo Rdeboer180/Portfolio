@@ -3,6 +3,8 @@
 // Source of truth: Figma Design System
 // ============================================
 
+@use 'variables' as vars;
+
 :root {
   // ==========================================
   // COLORS
@@ -217,6 +219,8 @@
   //   optimum at 50-75), under WCAG 1.4.8's 80-character ceiling.
   // - gutter: fluid side space, 16px on a 320px phone up to 32px from about
   //   960px, so small screens keep their width and large ones their margin.
+  --reading-panel-width: 95vw;
+  @media (min-width: vars.$breakpoint-lg) { --reading-panel-width: 92vw; }
   --container-max: 1186px;
   --width-wide: 960px;
   --copy-max-width: 900px;

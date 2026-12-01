@@ -329,7 +329,7 @@ export function useDesk(root: React.RefObject<HTMLElement | null>, { folderHeigh
     };
     setTaps((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
     // an archive card on the hybrid's mat keeps its place in the stack: a click only opens its note
-    const still = flat && kind === 'card';
+    const still = kind === 'pack' || (flat && kind === 'card');
     if (!still) {
       top.current += 1;
       setZ((prev) => ({ ...prev, [id]: top.current }));

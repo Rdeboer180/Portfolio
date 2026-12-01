@@ -302,7 +302,7 @@
   .stops .proof b { display: block; font: 700 var(--text-caption)/var(--leading-caption) var(--font-heading); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-neutral-muted); }
 
   // ── get in touch, as a fly-out ─────────────────────────────────────────
-  &__scrim { position: fixed; inset: 0; z-index: 900; background: rgba(20, 18, 15, 0.56); border: 0; padding: 0; cursor: pointer; transition: background-color 250ms var(--ease-out); }
+  &__scrim { position: fixed; inset: 0; z-index: 900; background: $color-drawer-scrim; border: 0; padding: 0; cursor: pointer; transition: background-color 250ms var(--ease-out); }
   &__flyout {
     position: fixed;
     top: 0;
@@ -486,7 +486,7 @@
 
   // ── the notes, sliding in from the side away from the thing ─────────────
   // the same veil the homepage's case studies and notes draw over the page (.project-panel::backdrop)
-  &__scrim--note { background: rgba(0, 0, 0, 0.48); animation: desk-fade 200ms ease-out both; }
+  &__scrim--note { animation: desk-fade 200ms ease-out both; }
   @keyframes desk-fade { from { opacity: 0; } }
   // 550 at most (1 Nov; 480 before), so a draft board and a thread read without crowding
   .note { width: min(550px, 100vw); animation: desk-note-in 300ms var(--desk-out) both; }
@@ -516,12 +516,11 @@
     &:hover { color: var(--color-primary-dark); }
   }
   .note__cards { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
-  // the archive note: the seven cards in a page of sleeves, three across. Pointed at
-  // or focused, a card untucks 10% and tips back 4°, as the binder's cards do;
-  // nothing changes its z-index
-  .note__sleeves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+  // The archive grid follows the space available inside the drawer.
+  .note__sleeves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
   .note__sleeve {
-    display: grid; gap: 4px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--desk-ink);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--desk-ink);
+    > b, > small { overflow-wrap: anywhere; }
     b { margin-top: 6px; font: 700 var(--text-body-sm)/1.25 var(--font-heading); }
     small { font: 400 var(--text-caption)/1.35 var(--font-body); color: var(--color-neutral-muted); }
     &:hover b { color: var(--color-primary-dark); }
@@ -529,13 +528,12 @@
   }
   // the sleeve: a clear pocket the card sits down in, its top edge a hairline of plastic
   .note__sleeve-well {
-    position: relative; display: block; border-radius: 8px; padding: 4px 4px 0; overflow: visible;
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; container-type: inline-size; border-radius: 8px; padding: 4px 4px 0; overflow: visible;
     background: linear-gradient(180deg, rgba(27, 27, 27, 0.04), rgba(27, 27, 27, 0.08));
     box-shadow: inset 0 0 0 1px rgba(27, 27, 27, 0.08);
   }
   // the card sizes all of its type from --cw, so it takes a length, not a percentage
-  .note__sleeve-well .pocket--archive { --cw: 112px; margin: 0 auto; }
-  .note__sleeve-well { display: grid; justify-items: center; }
+  .note__sleeve-well .pocket--archive { --cw: min(192px, 100cqi); margin: 0 auto; }
   .note__sleeve:hover .pocket--archive, .note__sleeve:focus-visible .pocket--archive { --lift: -10%; --rx: -4deg; }
   .note__sleeve:hover .card__shadow::before, .note__sleeve:focus-visible .card__shadow::before { opacity: 0; }
   .note__sleeve:hover .card__shadow::after, .note__sleeve:focus-visible .card__shadow::after { opacity: 1; }
@@ -773,19 +771,11 @@
   &--hybrid > .about-desk__flyout { z-index: 901; }
   // the way back from a note or the fly-out (DismissStrip.tsx, as on the homepage's
   // drawer): the rest of the window, over the scrim, with the return cursor above it
-  > .dismiss-strip { z-index: 902; }
+  // Keep the exposed desk clickable even while the drawer is moving. The drawer
+  // itself always owns pointer events inside its visible bounds.
+  > .dismiss-strip { z-index: 900; }
   > .dismiss-strip__cursor { z-index: 903; }
   &--hybrid > .dismiss-strip, &--hybrid > .dismiss-strip__cursor { position: fixed; }
-  @media (hover: hover) and (min-width: $breakpoint-lg) {
-    // pointed at, the desk behind brightens: it is where the way back goes
-    &:has(> .dismiss-strip:hover) > .about-desk__scrim { background-color: rgba(20, 18, 15, 0.2); }
-  }
-  @media (hover: hover) and (min-width: $breakpoint-lg) and (prefers-reduced-motion: no-preference) {
-    // and the slide-out steps 8px aside, away from the pointer; the gap it opens is
-    // scrim, so moving onto it ends the hover and it settles back without flicker
-    &:has(> .dismiss-strip:hover) > .about-desk__flyout { translate: 8px 0; }
-    &:has(> .dismiss-strip:hover) > .note--left { translate: -8px 0; }
-  }
   // the paper: it lies on the boards, so its shadow is short at the top and long at the foot
   &--hybrid &__body { box-shadow: var(--cast-contact), 0 6px 14px -6px rgba(46, 34, 20, 0.14), 0 34px 64px -28px rgba(46, 34, 20, 0.30); }
   &--hybrid .ftab { box-shadow: 0 -1px 2px rgba(46, 34, 20, 0.06); }
@@ -910,3 +900,60 @@
 // as the sticker link (sticker, label, off-site arrow in a row)
 .about-desk .panel .more.linkedin-link { display: inline-flex; }
 .about-desk .panel .more.linkedin-link:hover { text-decoration: none; }
+
+// The notebook and skill tree use the case-study reading drawer.
+.about-desk {
+  .note.note--reading {
+    width: var(--reading-panel-width, 95vw);
+    overscroll-behavior: contain;
+    padding-inline: var(--gutter);
+  }
+  .note__reading-body {
+    max-width: var(--copy-max-width);
+    margin-inline: auto;
+    p { max-width: var(--measure); }
+  }
+  .note--archive .note__reading-body { container: archive-grid / inline-size; }
+  @container archive-grid (min-width: 410px) {
+    .note__sleeves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  &__compact-pack {
+    display: block;
+    margin: 0 auto var(--space-md);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    img { display: block; }
+  }
+  [data-pack-away] { opacity: 0; }
+  .pack-reveal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(185px, 35vw, 24vh);
+    aspect-ratio: 222 / 340;
+    height: auto;
+    pointer-events: none;
+    z-index: 904;
+    img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  }
+  // Follow the printed bottom crimp, including its shallow scallops.
+  --foil-bottom: 90% 82%, 90.4% 91%, 91.5% 97.8%, 90.8% 98.45%, 86% 98.7%, 84% 98.25%, 80% 98.7%, 76% 98.25%, 72% 98.7%, 69% 98.35%, 65% 98.85%, 62% 98.4%, 57% 98.8%, 53% 98.45%, 48% 98.9%, 45% 98.4%, 40% 98.85%, 36% 98.4%, 32% 98.85%, 28% 98.45%, 24% 98.85%, 20% 98.4%, 16% 98.8%, 13% 98.4%, 8% 98.7%, 7.3% 98.2%, 7.7% 93.5%, 8.5% 89%, 8.7% 82%;
+  .loose--pack img, &__compact-pack img {
+    clip-path: polygon(0 0, 100% 0, 100% 78%, var(--foil-bottom), 0 78%);
+  }
+  .loose--pack .loose__body, &__compact-pack {
+    filter: drop-shadow(var(--cast-contact, 0 1px 1.5px rgba(46,34,20,.16))) drop-shadow(2px 3px 3px rgba(46,34,20,.20));
+  }
+  .pack-reveal__print {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 1.5px 1px rgba(46,34,20,.32)) drop-shadow(4px 7px 6px rgba(46,34,20,.23)) drop-shadow(10px 16px 16px rgba(46,34,20,.16));
+  }
+  .pack-reveal__body { clip-path: polygon(0 12%, 17% 11%, 33% 10%, 52% 11%, 72% 9%, 88% 8%, 100% 14%, 100% 78%, var(--foil-bottom), 0 78%); }
+  .pack-reveal__seal { clip-path: polygon(0 0, 100% 0, 100% 14%, 88% 8%, 72% 9%, 52% 11%, 33% 10%, 17% 11%, 0 12%); transform-origin: 88% 9%; }
+  @media (prefers-reduced-motion: reduce) {
+    .note.note--archive { animation: none; }
+  }
+}

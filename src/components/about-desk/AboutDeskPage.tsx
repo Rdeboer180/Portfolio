@@ -494,6 +494,9 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
           <div className="about-desk__intro-video"><AboutIntroVideo fit turn={-2} /></div>
           {folderMarkup}
           <section className="about-desk__deck" aria-label="The archive, first edition">
+            <button id="t-envelope" className="about-desk__compact-pack" type="button" aria-label="Open the first edition pack of seven early work cards" onClick={() => onNote('archive', 'envelope')}>
+              <img src="/images/desk/foil-pack.webp" width="111" height="170" alt="" />
+            </button>
             <ul className="archive-deck__hand">
               {ARCHIVE_CARDS.map((card, i) => (
                 <li key={card.slug} className="archive-deck__slot" style={{ '--i': i, '--d': Math.abs(i - 3) } as React.CSSProperties}>
