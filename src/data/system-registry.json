@@ -211,6 +211,21 @@
         "AboutHero",
         "Hero"
       ]
+    },
+    "ArchivePackReveal": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #55",
+      "path": "src/components/about-desk/ArchivePackReveal.tsx",
+      "blocks": [
+        "pack-deal",
+        "pack-reveal"
+      ],
+      "relatives": [
+        "ArchiveCard",
+        "ScrollReveal"
+      ]
     }
   },
   "patterns": {
