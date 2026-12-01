@@ -33,48 +33,68 @@
   .dismiss-strip--left { inset: 0 0 0 var(--dismiss-width, 0px); }
 }
 
-// One mark for both states: following the pointer, and parked in the strip
-// on keyboard focus. White with an ink edge and a soft shadow, no disc: it
-// reads as a cursor, and it holds on the light homepage and the dimmed
-// backdrop alike. Ink, not orange: it marks an exit, not a state.
-.dismiss-strip__cursor,
-.dismiss-strip__mark {
-  display: block;
-  // the chevron's 57×94 box at 26px tall
-  width: 16px;
-  height: 26px;
-  pointer-events: none;
-  svg {
-    display: block; width: 100%; height: 100%; overflow: visible;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .2));
-  }
-  // 1px on screen whatever the box's scale
-  path { fill: $color-white; stroke: $color-text-primary; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-}
-// it points back to the page: to the left beside a drawer on the right, to the right beside one on the left
-.dismiss-strip--left .dismiss-strip__mark svg, .dismiss-strip__cursor--left svg { scale: -1 1; }
-
+// The cursor over the strip: the exit arrow as a die-cut sticker, 42px, with
+// the exit's name on a label sticker hanging under it, both in the sticker
+// recipe (white die-cut, steel kiss-cut, orange foil line, gloss, a shadow
+// down and right). The arrow's centre is the hotspot. Three spans: the outer
+// takes the pointer's position from script, the body centres the arrow on
+// it, the pop runs the arrival.
 .dismiss-strip__cursor {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 40;
-  // centred on the pointer, as the native cursor it replaces is aimed
-  margin: -13px 0 0 -8px;
+  pointer-events: none;
   will-change: transform;
-  // A quiet arrival: it fades in and settles from a touch smaller, on the
-  // inner mark, since the outer span's transform is the pointer's position.
-  // It starts already half there: the native cursor is gone the moment this
-  // one is drawn, and a fade from nothing left a beat with no cursor (24 Oct).
-  svg { animation: dismiss-strip-cursor-in 140ms cubic-bezier(.2, .7, .3, 1) both; }
 }
-@keyframes dismiss-strip-cursor-in { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: none; } }
-
-.dismiss-strip__mark { opacity: 0; }
-.dismiss-strip:focus-visible .dismiss-strip__mark { opacity: 1; }
-
-// Hover-capable pointers only. The cursor is also never rendered for touch
-// (DismissStrip checks the pointer type), so this is belt and braces.
+.dismiss-strip__cursor-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  // the arrow's centre on the pointer; the label starts at the arrow's left
+  // edge and runs right, so it never leaves the window on the narrow strip
+  transform: translate(-21px, -21px);
+}
+.dismiss-strip__sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  transform-origin: 21px 21px;
+  animation: dismiss-strip-cursor-in 180ms var(--ease-out) both;
+  .holo-sticker {
+    filter: drop-shadow(1.4px 2.2px 1.2px rgba(27, 27, 27, .32)) drop-shadow(3px 5px 6px rgba(27, 27, 27, .18));
+  }
+}
+.dismiss-strip__label {
+  display: block;
+  padding: 4px 9px 5px;
+  border: 1px solid transparent;   // the orange foil kiss-cut line
+  border-radius: 7px;
+  font-family: $font-family-heading;
+  font-weight: $font-weight-extrabold;
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: .005em;
+  white-space: nowrap;
+  color: $color-text-primary;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(27, 27, 27, .04)) padding-box,
+    linear-gradient($color-white, $color-white) padding-box,
+    var(--sticker-foil) border-box;
+  // white die-cut, steel kiss-cut edge, then the shadow from the upper-left light
+  box-shadow:
+    0 0 0 3px var(--sticker-die-cut),
+    0 0 0 3.6px var(--sticker-kiss-cut),
+    1.4px 2.2px 1.4px rgba(27, 27, 27, .26),
+    3px 6px 10px -4px rgba(27, 27, 27, .3);
+  transform: rotate(-3deg);
+}
+@keyframes dismiss-strip-cursor-in { from { opacity: .55; transform: scale(.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
 @media (hover: none) { .dismiss-strip__cursor { display: none; } }
-@media (prefers-reduced-motion: reduce) { .dismiss-strip__cursor svg { animation-name: dismiss-strip-cursor-fade; } }
-@keyframes dismiss-strip-cursor-fade { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dismiss-strip__sticker { animation: none; } }
+
+.dismiss-strip__mark { visibility: hidden; }
+.dismiss-strip:focus-visible .dismiss-strip__mark { visibility: visible; }
+.dismiss-strip--left .holo-sticker,
+.dismiss-strip__cursor--left .holo-sticker { scale: -1 1; }

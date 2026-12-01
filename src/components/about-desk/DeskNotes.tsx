@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import DismissStrip from '../DismissStrip';
 import { ARCHIVE_CARDS } from '../../data/archiveCards';
 import ArchiveCard from '../ArchiveCard';
+import ArchivePackReveal from './ArchivePackReveal';
 import { KIND_LABEL, NOTES_BY_DATE } from '../../data/notes';
 import { RYAN_CLASS_SHORT } from '../../data/talent/ryan';
 import { DRAFTS } from './deskDrafts';
@@ -191,7 +192,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
       <ul className="note__sleeves">
         {ARCHIVE_CARDS.map((c) => (
           <li key={c.slug}>
-            <button type="button" className="note__sleeve" onClick={() => open(`card:${c.slug}`)}>
+            <button type="button" className="note__sleeve" data-card={c.slug} onClick={() => open(`card:${c.slug}`)}>
               <span className="note__sleeve-well" aria-hidden="true"><ArchiveCard card={c} total={ARCHIVE_CARDS.length} eager /></span>
               <b>{c.title}</b>
               <small>{c.subtitle} · {c.year}</small>
@@ -281,15 +282,40 @@ export const noteExists = (key: string) => key.startsWith('card:') || key.starts
 /** the note fly-out: one panel, its side chosen away from the thing that opened it */
 export const DeskNote: React.FC<{ note: string; side: 'left' | 'right'; onClose: () => void; open: (note: string) => void; back: React.ReactNode }> = ({ note, side, onClose, open, back }) => {
   const panel = useRef<HTMLElement>(null);
+  const card = note.startsWith('card:');
+  const archive = card || note === 'archive';
+  const reading = note === 'notes' || note === 'tree';
+  const returnCard = useRef('');
+  const collectionScroll = useRef(0);
+  const selectNote = (next: string) => {
+    if (note === 'archive' && next.startsWith('card:')) {
+      returnCard.current = next.slice(5);
+      collectionScroll.current = panel.current?.scrollTop ?? 0;
+    }
+    open(next);
+  };
+  const goBack = React.useCallback(() => {
+    if (card) {
+      if (!returnCard.current) returnCard.current = note.slice(5);
+      open('archive');
+    } else onClose();
+  }, [card, note, onClose, open]);
   useEffect(() => {
-    panel.current?.querySelector<HTMLElement>('.about-desk__close')?.focus({ preventScroll: true });
-    panel.current?.scrollTo({ top: 0 });
+    const sheet = panel.current;
+    if (!sheet) return;
+    const returning = note === 'archive' && returnCard.current;
+    sheet.scrollTop = returning ? collectionScroll.current : 0;
+    const target = returning
+      ? sheet.querySelector<HTMLElement>(`[data-card="${returnCard.current}"]`)
+      : sheet.querySelector<HTMLElement>('.about-desk__close');
+    target?.focus({ preventScroll: true });
+    if (returning) target?.scrollIntoView({ block: 'nearest' });
   }, [note]);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') goBack(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [goBack]);
   // the way back shows its cursor once the note has slid in (300ms; at once with reduced motion)
   const [settled, setSettled] = useState(false);
   useEffect(() => {
@@ -299,16 +325,17 @@ export const DeskNote: React.FC<{ note: string; side: 'left' | 'right'; onClose:
   const body = note.startsWith('card:') ? <CardNote slug={note.slice(5)} open={open} />
     : note.startsWith('songs:') ? <SongsNote />
     : note.startsWith('thread:') ? <ThreadNote name={note.slice(7)} open={open} />
-    : NOTES[note]?.({ open });
+    : NOTES[note]?.({ open: selectNote });
   return (
     <>
       <button type="button" className="about-desk__scrim about-desk__scrim--note" onClick={onClose} aria-label="Close the note" tabIndex={-1} />
-      <aside ref={panel} className={`about-desk__flyout note note--${side}`} role="dialog" aria-modal="false" aria-labelledby="desk-note-title" key={note}>
-        <button type="button" className="btn btn--secondary btn--md about-desk__close" onClick={onClose}>{back}Back to the desk</button>
-        {body}
+      <aside ref={panel} className={`about-desk__flyout note note--${side}${reading ? ' note--reading' : ''}${note === 'archive' ? ' note--archive' : ''}`} role="dialog" aria-modal="false" aria-labelledby="desk-note-title" key={archive ? 'early-work' : note}>
+        <button type="button" className="btn btn--secondary btn--md about-desk__close" onClick={goBack}>{back}{card ? 'Back to Early Work' : 'Back to the desk'}</button>
+        {reading || archive ? <div className="note__reading-body">{body}</div> : body}
       </aside>
       {/* the rest of the window is the way back, with the homepage drawer's return cursor */}
-      <DismissStrip label="Back to the desk" open={settled} onDismiss={onClose} side={side} width="min(550px, 100vw)" />
+      <DismissStrip label="Back to the desk" open={settled} onDismiss={onClose} side={side} width={reading ? 'var(--reading-panel-width)' : 'min(550px, 100vw)'} />
+      {note === 'archive' && !returnCard.current && <ArchivePackReveal panel={panel} />}
     </>
   );
 };

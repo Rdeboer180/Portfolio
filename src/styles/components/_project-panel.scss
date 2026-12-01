@@ -6,9 +6,7 @@
   border: 0;
   padding: 0;
   // Shared with the dismiss strip, which covers exactly what this leaves.
-  // 92vw at 1024px and up (Ryan, 11 November; was 95vw); below 1024px the
-  // narrow rule further down keeps it at 95vw.
-  --panel-width: 92vw;
+  --panel-width: var(--reading-panel-width);
   width: var(--panel-width);
   max-width: none;
   height: 100dvh;
@@ -35,7 +33,7 @@
   &[data-phase='closing']::backdrop { transition-duration: 200ms; }
   &__article { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
   // twice the veil it had (31 Oct): the page behind reads as set aside
-  &::backdrop { background: rgba(0, 0, 0, .48); }
+  &::backdrop { background: $color-drawer-scrim; }
   --panel-header-height: 68px;
   &__header {
     position: relative;
@@ -77,36 +75,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .project-panel { transform: none; transition: none; &::backdrop { transition: none; } } }
 
-// ── Dismiss strip ────────────────────────────────────────────────────────────
-// The homepage strip left of the drawer, as a real exit (DismissStrip in
-// ProjectPanel.tsx). Hidden at 850px and below: the strip there is under 43px
-// of a phone or a narrow window, the existing backdrop tap still closes, and
-// the narrow layout stays exactly as it was.
-.project-panel__dismiss { display: none; }
-
 @media (min-width: $breakpoint-lg) {
-  .project-panel__dismiss {
-    // Fixed against the viewport, which the dialog is not a containing block
-    // for while open (no transform; see the transition note above). `right`
-    // is the panel width, so the button ends where the dialog begins.
-    position: fixed;
-    inset: 0 var(--panel-width) 0 0;
-    z-index: 30;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: $color-text-primary;
-    cursor: pointer;
-    // The native cursor goes only once the sticker is actually drawn, so a
-    // visitor without JS, or before hydration, still sees a pointer.
-    &[data-cursor] { cursor: none; }
-    &:focus-visible { outline: 2px solid $color-primary-text; outline-offset: -6px; }
-  }
-  // Mid-slide the strip moves with the dialog; it is not a target then.
-  .project-panel:not([data-phase='open']) > .project-panel__dismiss { pointer-events: none; }
+  .project-panel:not([data-phase='open']) > .dismiss-strip { pointer-events: none; }
 }
 
 // The way back as a paper peel (ProjectPanel.tsx, 11 November 2026). The
@@ -129,8 +99,8 @@
   // The panel's own edge shadow is drawn round its whole rectangle, cut or not,
   // so with the corner turned it showed as a hard box round the gap: it goes
   // while the corner is peeled (the backdrop carries the depth there).
-  .project-panel[data-phase='open']:has(> .project-panel__dismiss:hover),
-  .project-panel[data-phase='open']:has(> .project-panel__dismiss:focus-visible) {
+  .project-panel[data-phase='open']:has(> .dismiss-strip:hover),
+  .project-panel[data-phase='open']:has(> .dismiss-strip:focus-visible) {
     clip-path: polygon(-100vw 0, 0 0, 0 96px, 96px 0, 100% 0, 100% 100%, -100vw 100%);
     box-shadow: none;
   }
@@ -148,8 +118,8 @@
     transform-origin: 0 0;
     transition: transform 400ms var(--ease-out);
   }
-  .project-panel[data-phase='open'] > .project-panel__dismiss:hover .project-panel__peel,
-  .project-panel[data-phase='open'] > .project-panel__dismiss:focus-visible .project-panel__peel { transform: scale(1); }
+  .project-panel[data-phase='open'] > .dismiss-strip:hover .project-panel__peel,
+  .project-panel[data-phase='open'] > .dismiss-strip:focus-visible .project-panel__peel { transform: scale(1); }
 
   // The flap's shadow on the panel. A turned page is lifted least at the fold
   // and most at its tip, so the shadow is nothing along the fold and deepest
@@ -200,67 +170,6 @@
   .project-panel[data-phase], .project-panel__peel { transition: none; }
 }
 
-// The cursor over the strip: the exit arrow as a die-cut sticker, 42px, with
-// the exit's name on a label sticker hanging under it, both in the sticker
-// recipe (white die-cut, steel kiss-cut, orange foil line, gloss, a shadow
-// down and right). The arrow's centre is the hotspot. Three spans: the outer
-// takes the pointer's position from script, the body centres the arrow on
-// it, the pop runs the arrival.
-.project-panel__cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 40;
-  pointer-events: none;
-  will-change: transform;
-}
-.project-panel__cursor-body {
-  position: absolute;
-  left: 0;
-  top: 0;
-  // the arrow's centre on the pointer; the label starts at the arrow's left
-  // edge and runs right, so it never leaves the window on the narrow strip
-  transform: translate(-21px, -21px);
-}
-.project-panel__cursor-pop {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  transform-origin: 21px 21px;
-  animation: project-panel-cursor-in 180ms var(--ease-out) both;
-  .holo-sticker {
-    filter: drop-shadow(1.4px 2.2px 1.2px rgba(27, 27, 27, .32)) drop-shadow(3px 5px 6px rgba(27, 27, 27, .18));
-  }
-}
-.project-panel__cursor-label {
-  display: block;
-  padding: 4px 9px 5px;
-  border: 1px solid transparent;   // the orange foil kiss-cut line
-  border-radius: 7px;
-  font-family: $font-family-heading;
-  font-weight: $font-weight-extrabold;
-  font-size: 12px;
-  line-height: 1.1;
-  letter-spacing: .005em;
-  white-space: nowrap;
-  color: $color-text-primary;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(27, 27, 27, .04)) padding-box,
-    linear-gradient(#fff, #fff) padding-box,
-    var(--sticker-foil) border-box;
-  // white die-cut, steel kiss-cut edge, then the shadow from the upper-left light
-  box-shadow:
-    0 0 0 3px var(--sticker-die-cut),
-    0 0 0 3.6px var(--sticker-kiss-cut),
-    1.4px 2.2px 1.4px rgba(27, 27, 27, .26),
-    3px 6px 10px -4px rgba(27, 27, 27, .3);
-  transform: rotate(-3deg);
-}
-@keyframes project-panel-cursor-in { from { opacity: .55; transform: scale(.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
-@media (hover: none) { .project-panel__cursor { display: none; } }
-@media (prefers-reduced-motion: reduce) { .project-panel__cursor-pop { animation: none; } }
-
 // The backdrop holds its one veil (.48) while the pointer is over the strip;
 // it no longer lightens to .28 (Ryan, 11 November: one overlay, the darker).
 // The drawer's 8px nudge aside on hover (22 October) gave way to the peel,
@@ -284,7 +193,6 @@
   .notes__header--article { padding-top: $spacing-2xl; }
 
   @media (max-width: #{$breakpoint-lg - 1}) {
-    width: 95vw;
     &__header { padding-inline: $spacing-lg; gap: $spacing-md; }
     .project-overview { display: block; padding: $spacing-xl; }
     .project-overview__rail { position: static; max-height: none; overflow: visible; padding: 0; margin-bottom: $spacing-2xl; gap: $spacing-lg; }

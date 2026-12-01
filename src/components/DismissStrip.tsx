@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import HoloSticker from './HoloSticker';
 import '../styles/components/_dismiss-strip.scss';
 
 // The way back: Ryan's notched chevron pointing left to the page behind (25
@@ -13,25 +14,25 @@ export const ReturnArrow = ({ className }: { className?: string }) => (
   </svg>
 );
 
-// The exposed page beside an open slide-out, made an explicit exit: the
-// homepage's case-study and notes drawer (ProjectPanel.tsx), and the about
-// desk's notes and get-in-touch fly-out. `side` is the side the slide-out is
-// on; the strip covers the rest of the window, `width` across from it (or
-// --dismiss-width, as the drawer sets it), and the chevron points to it.
-//
-// On the homepage the dialog already closed on a click left of its bounds,
-// but nothing said so, and keyboard and screen-reader users had no
-// equivalent; the desk's scrim was the same. This is a real button covering
-// the strip (CSS shows it only above 850px, where the strip is wide enough to
-// aim at), plus a 32px custom cursor that follows the pointer while it is
-// over the strip, after claire.io's case-study layer.
-//
-// It is its own component on purpose. Hover state changes on every strip
-// entry; held in ProjectPanel, each change would re-render the reading
-// Suspense boundary beside it, and an update that reaches a still-dehydrated
-// boundary makes React 19 throw the prerendered article away. Here the
-// re-renders stop at this subtree.
-export default function DismissStrip({ label, open, onDismiss, side = 'right', width }: { label: string; open: boolean; onDismiss: () => void; side?: 'left' | 'right'; width?: string }) {
+const EXIT_ARROW = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
+
+function BackSticker({ label }: { label: string }) {
+  return <span className="dismiss-strip__sticker">
+    <HoloSticker markup={EXIT_ARROW} size={42} weights={{ kiss: 9.6, cut: 8.6, foil: 3.6, ink: 2.5 }} />
+    <span className="dismiss-strip__label">{label}</span>
+  </span>;
+}
+
+type DismissStripProps = {
+  label: string;
+  open: boolean;
+  onDismiss: () => void;
+  side?: 'left' | 'right';
+  width: string;
+  children?: React.ReactNode;
+};
+
+export default function DismissStrip({ label, open, onDismiss, side = 'right', width, children }: DismissStripProps) {
   // Pointer-driven UI must not exist in the first client render, which has
   // to equal the prerendered HTML (see the mounted gates in
   // CaseStudyPlayground.tsx). Hover can only begin after mount anyway; the
@@ -62,7 +63,7 @@ export default function DismissStrip({ label, open, onDismiss, side = 'right', w
     <button
       type="button"
       className={`dismiss-strip${side === 'left' ? ' dismiss-strip--left' : ''}`}
-      style={width ? ({ '--dismiss-width': width } as React.CSSProperties) : undefined}
+      style={{ '--dismiss-width': width } as React.CSSProperties}
       aria-label={label}
       data-cursor={showCursor ? 'return' : undefined}
       onClick={onDismiss}
@@ -70,14 +71,12 @@ export default function DismissStrip({ label, open, onDismiss, side = 'right', w
       onPointerMove={track}
       onPointerLeave={() => setHovering(false)}
     >
-      {/* Keyboard focus parks the same mark in the strip, so a focused exit
-          looks like the hovered one. */}
-      <span className="dismiss-strip__mark" aria-hidden="true"><ReturnArrow /></span>
+      {children ?? <span className="dismiss-strip__mark" aria-hidden="true"><BackSticker label={label} /></span>}
     </button>
     {showCursor && <span
       className={`dismiss-strip__cursor${side === 'left' ? ' dismiss-strip__cursor--left' : ''}`}
       aria-hidden="true"
       ref={el => { cursor.current = el; if (el) el.style.transform = `translate3d(${point.current.x}px, ${point.current.y}px, 0)`; }}
-    ><ReturnArrow /></span>}
+    ><span className="dismiss-strip__cursor-body"><BackSticker label={label} /></span></span>}
   </>;
 }

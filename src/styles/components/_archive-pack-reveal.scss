@@ -1,0 +1,20 @@
+// The foil sits between the emerging stack and a card that has cleared
+// the tear. The viewport owns travel so the drawer cannot crop a flight.
+.about-desk > .pack-deal {
+  position: fixed;
+  inset: 0;
+  z-index: 904;
+  overflow: clip;
+  pointer-events: none;
+  isolation: isolate;
+
+  .pack-deal__face {
+    position: absolute;
+    margin: 0;
+    transform-origin: center;
+  }
+}
+.about-desk .pack-deal > .pack-reveal { z-index: 12; }
+.note__sleeve[data-dealing] {
+  .pocket, > b, > small { opacity: 0; }
+}
