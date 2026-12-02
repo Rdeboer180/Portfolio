@@ -2,6 +2,7 @@
 // The copy is the About page's own, from the same data it reads: nothing is
 // rewritten here. What this adds is the way into the desk: a [[link]] under a
 // section draws a line to the thing it names.
+import { IntroVideoLink } from '../AboutIntroVideo';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { processBeats, processCloser, storySections } from '../../data/about';
@@ -125,7 +126,7 @@ const FrontReveal: React.FC = () => {
           </svg>
         </span></span>
       </h1>
-      <p className="about-desk__dek reveal-fade" style={delay(1000)}>I’m a senior product designer who kept moving closer to how the work gets built.</p>
+      <p className="about-desk__dek reveal-fade" style={delay(1000)}>I’m a senior product designer who kept moving closer to how the work gets built. <IntroVideoLink /></p>
       {/* the old About hero's three paragraphs, kept in their place under the line (Ryan, 1 Nov) */}
       <div className="about-desk__intro reveal-fade" style={delay(1050)}>
         <p>My work spans UX, product design, and design systems for the web and React Native. I partner with engineers to carry interaction and brand decisions into reusable components and working products.</p>

@@ -10,7 +10,7 @@ import { ARCHIVE_CARDS } from '../../data/archiveCards';
 export type DeskGroup = 'side' | 'lower';
 
 /** how a thing moves when it is dragged and what it does when it is clicked (plans/006) */
-export type DeskKind = 'ball' | 'disc' | 'football' | 'pods' | 'bud' | 'pad' | 'card' | 'sketch' | 'pencil' | 'book' | 'phone' | 'cart' | 'console' | 'almanac' | 'shuffle' | 'pack';
+export type DeskKind = 'ball' | 'disc' | 'football' | 'pods' | 'bud' | 'pad' | 'card' | 'sketch' | 'book' | 'phone' | 'cart' | 'console' | 'almanac' | 'shuffle' | 'pack';
 
 export interface DeskThing {
   id: string;
@@ -20,9 +20,9 @@ export interface DeskThing {
   tag?: string;
   /** which drawing, or which archive card, or the pack image */
   draw: 'pokemon-red' | 'gameboy-color' | 'almanac' | 'ipod-mini' | 'dragon-ball' | 'disc' | 'phone' | 'airpods' | 'trackpad' | 'football' | 'pack'
-    | 'sketch' | 'pencil' | 'notebook-open' | 'card' | 'bud';
+    | 'sketch' | 'notebook-open' | 'card' | 'bud';
   kind: DeskKind;
-  /** the note a click opens (deskNotes.tsx); none for the pencil */
+  /** the note a click opens (deskNotes.tsx) */
   note?: string;
   /** a thing that only comes out of another one: the AirPods come out of their case */
   from?: string;
@@ -83,7 +83,6 @@ export const DESK_THINGS: DeskThing[] = [
   { id: 'envelope', label: 'The foil pack the archive cards came in, torn open: 1st Edition, The Early Work, Ryan DeBoer Project Archive, 7 original project cards. Drag to move, or use the arrow keys.', tag: 'before any of this · 2009–14', draw: 'pack', kind: 'pack', note: 'archive', width: 222, height: 340, start: [236, 296, 12, 1], group: 'lower', bare: true },
   ...cards,
   { id: 'sketch', label: 'A pencil sketch of my skill tree. Drag to move, or open it for the full tree.', draw: 'sketch', kind: 'sketch', note: 'tree', width: 470, height: 400, start: [1050, 390, -3, 3], group: 'lower' },
-  { id: 'pencil', label: 'Drawing pencil, 8H. Drag to move, or use the arrow keys.', draw: 'pencil', kind: 'pencil', width: 556, height: 31, start: [944, 598, -18, 5], group: 'lower' },
   { id: 'book', label: 'My notebook, open. Click to turn the page to more notes.', tag: 'opens the notes', draw: 'notebook-open', kind: 'book', note: 'notes', width: 984, height: 685, start: [-120, 796, 2, 3], group: 'lower' },
 ];
 
@@ -138,9 +137,8 @@ export const CONTAINED_STARTS: Record<string, [number, number, number, number]> 
     if (t.group === 'side') return [t.id, TRAY_SPOTS[t.id] ?? [...t.start]];
     // the notebook comes all the way into the container, in full view
     if (t.id === 'book') return [t.id, [40, 820, 1, 3]];
-    // the skill tree sketch and the pencil on it come in from the edge, so the whole sheet shows
+    // the skill tree sketch comes in from the edge, so the whole sheet shows
     if (t.id === 'sketch') return [t.id, [t.start[0] - OFFSET - 110, t.start[1], t.start[2], t.start[3]]];
-    if (t.id === 'pencil') return [t.id, [t.start[0] - OFFSET - 110, t.start[1], t.start[2], t.start[3]]];
     return [t.id, [t.start[0] - OFFSET, t.start[1], t.start[2], t.start[3]]];
   }),
 );
@@ -161,8 +159,8 @@ export const HYBRID_LOWER_MIN = 1010;
 // 28 Oct). The notebook leads: it lies open in front, on top. The seven archive
 // cards fan from beneath its top edge like a hand tucked under it, so their
 // title strips read and a pointer pulls one out; the torn pack lies where they
-// spilled from. The skill tree sketch sits on the mat to the right with the pencil
-// across it, its corner under the notebook. Nothing here drags.
+// spilled from. The skill tree sketch sits on the mat to the right
+// with its corner under the notebook. Nothing here drags.
 const HAND = ['baxter-building', 'veggietales-toys', 'grandville-gremlins', 'dc-lawncare', 'grand-lan', 'fusion', 'vitamin-giant'];
 const HYBRID_SPOTS: Record<string, [number, number, number, number]> = {
   envelope: [24, 46, -14, 1],
@@ -171,7 +169,6 @@ const HYBRID_SPOTS: Record<string, [number, number, number, number]> = {
     return [`card-${slug}`, [100 + i * 90, 84 + o * o * 9, o * 5, 2 + i]];
   })),
   sketch: [900, 86, 4, 3],
-  pencil: [858, 318, -18, 12],
   book: [48, 300, -2, 20],
 };
 export const HYBRID_STARTS: Record<string, [number, number, number, number]> = Object.fromEntries(

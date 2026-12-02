@@ -159,7 +159,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
   ),
   tree: () => (
     <>
-      <h3>The sketch under the pencil</h3>
+      <h3>The skill tree sketch</h3>
       <h2 id="desk-note-title">The skill tree</h2>
       <p>My skill tree, drawn out: where my points sit across design, the technical work that connects it, and code. The class it computes is {RYAN_CLASS_SHORT}.</p>
       <div className="note__links">
@@ -329,12 +329,12 @@ export const DeskNote: React.FC<{ note: string; side: 'left' | 'right'; onClose:
   return (
     <>
       <button type="button" className="about-desk__scrim about-desk__scrim--note" onClick={onClose} aria-label="Close the note" tabIndex={-1} />
-      <aside ref={panel} className={`about-desk__flyout note note--${side}${reading ? ' note--reading' : ''}${note === 'archive' ? ' note--archive' : ''}`} role="dialog" aria-modal="false" aria-labelledby="desk-note-title" key={archive ? 'early-work' : note}>
+      <aside ref={panel} className={`about-desk__flyout note note--${side}${note === 'archive' ? ' note--archive' : ''}`} role="dialog" aria-modal="false" aria-labelledby="desk-note-title" key={archive ? 'early-work' : note}>
         <button type="button" className="btn btn--secondary btn--md about-desk__close" onClick={goBack}>{back}{card ? 'Back to Early Work' : 'Back to the desk'}</button>
         {reading || archive ? <div className="note__reading-body">{body}</div> : body}
       </aside>
       {/* the rest of the window is the way back, with the homepage drawer's return cursor */}
-      <DismissStrip label="Back to the desk" open={settled} onDismiss={onClose} side={side} width={reading ? 'var(--reading-panel-width)' : 'min(550px, 100vw)'} />
+      <DismissStrip label="Back to the desk" open={settled} onDismiss={onClose} side={side} width="min(550px, 100vw)" />
       {note === 'archive' && !returnCard.current && <ArchivePackReveal panel={panel} />}
     </>
   );

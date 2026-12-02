@@ -311,6 +311,11 @@
       "status": "proposed",
       "introduced": "this branch",
       "stylesheet": "src/styles/components/_hero-bubbles.scss"
+    },
+    "about-video-dialog": {
+      "status": "proposed",
+      "introduced": "PR #56",
+      "stylesheet": "src/styles/components/_about-ipad.scss"
     }
   }
 }

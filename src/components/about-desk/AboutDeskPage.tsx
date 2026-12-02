@@ -24,21 +24,18 @@ import { DeskFront, PANELS, WikiLink } from './AboutDeskPanels';
 import { ReactComponent as Disc } from '../../assets/desk/objects/disc.svg';
 import { ReactComponent as Phone } from '../../assets/desk/objects/phone.svg';
 import { ReactComponent as Sketch } from '../../assets/desk/objects/sketch.svg';
-import { ReactComponent as Pencil } from '../../assets/desk/objects/pencil.svg';
 import { ReactComponent as CuttingMat } from '../../assets/desk/objects/cutting-mat.svg';
 import { AirPodsCase, Bud, DragonBall, Football, Notebook, TrackpadSurface } from './DeskDrawings';
 import { GameBoyColor, GraysAlmanac, IpodMini, PokemonRedCart } from './PropDrawings';
 import { LoopScreen } from './LoopScreen';
 import { DeskNote } from './DeskNotes';
 import DismissStrip, { ReturnArrow } from '../DismissStrip';
-import { HybridMargin, GUTTER_MIN } from './HybridMargin';
+import { HybridMargin } from './HybridMargin';
 import { SketchPaper } from './SketchPaper';
-import AboutIntroVideo from '../AboutIntroVideo';
 import { NoteOpener } from './noteOpener';
 import LayersPanel from '../LayersPanel';
 import SectionBadge from '../SectionBadge';
 import Footer from '../Footer';
-import { FreePencil } from './FreePencil';
 import { FlavorEffects } from './FlavorEffects';
 import '../../styles/styles.scss';
 // the page's own styles ride in its lazy chunk, not in every page's stylesheet
@@ -47,7 +44,6 @@ import './aboutDesk.scss';
 const DRAWINGS: Partial<Record<DeskThing['draw'], React.FC<React.SVGProps<SVGSVGElement>>>> = {
   disc: Disc,
   sketch: Sketch,
-  pencil: Pencil,
 };
 /** the drawings that are components of their own, sized by the thing */
 const SIZED: Partial<Record<DeskThing['draw'], React.FC<{ width: number; height: number }>>> = {
@@ -490,20 +486,11 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
 
       {compact ? (
         <div className="about-desk__compact">
-          {/* no gutters on a phone: the "How I work" iPad leads the folder instead */}
-          <div className="about-desk__intro-video"><AboutIntroVideo fit turn={-2} /></div>
           {folderMarkup}
           <section className="about-desk__deck" aria-label="The archive, first edition">
             <button id="t-envelope" className="about-desk__compact-pack" type="button" aria-label="Open the first edition pack of seven early work cards" onClick={() => onNote('archive', 'envelope')}>
-              <img src="/images/desk/foil-pack.webp" width="111" height="170" alt="" />
+              <img src="/images/desk/foil-pack.webp" width="222" height="340" alt="" />
             </button>
-            <ul className="archive-deck__hand">
-              {ARCHIVE_CARDS.map((card, i) => (
-                <li key={card.slug} className="archive-deck__slot" style={{ '--i': i, '--d': Math.abs(i - 3) } as React.CSSProperties}>
-                  <ArchiveCard card={card} total={ARCHIVE_CARDS.length} />
-                </li>
-              ))}
-            </ul>
           </section>
         </div>
       ) : hybrid ? (
@@ -523,8 +510,6 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
                 controlsId={`about-desk-panel-${tab}`}
               />
               <p className="site-rail__meta">layer / {DESK_TABS.find((t) => t.key === tab)?.index} {DESK_TABS.find((t) => t.key === tab)?.label}</p>
-              {/* gutters too narrow for the props: the "How I work" iPad comes into the rail instead */}
-              {shelf.gutter < GUTTER_MIN && <AboutIntroVideo fit turn={-3} />}
             </aside>
             <HybridMargin gutter={shelf.gutter} onNote={onNote} />
           </div>
@@ -540,7 +525,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
               </div>
               <p className="shelf__note shelf__note--archive" aria-hidden="true">the early work, 1st edition. point at one</p>
               <p className="shelf__note shelf__note--book" aria-hidden="true">my notes. click to turn the page</p>
-              {DESK_THINGS.filter((t) => t.group === 'lower' && t.id !== 'pencil').map(renderThing)}
+              {DESK_THINGS.filter((t) => t.group === 'lower').map(renderThing)}
             </div>
           </section>
         </div>
@@ -591,8 +576,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
       )}
 
       {/* the site's get-in-touch footer closes the page, pulled up over the foot of the desk */}
-      {hybrid && !compact && <Footer />}
-      {hybrid && !compact && <FreePencil root={stage} scale={shelf.lower} measure={flavor === 'c'} />}
+      {hybrid && <Footer />}
       {hybrid && flavor && !compact && <FlavorEffects flavor={flavor} tab={tab} inspect={inspect} />}
 
       {note && <DeskNote note={note.key} side={note.side} onClose={closeNote} open={switchNote} back={<BackChevron />} />}

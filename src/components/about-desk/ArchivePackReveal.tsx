@@ -25,15 +25,20 @@ export default function ArchivePackReveal({ panel }: { panel: React.RefObject<HT
 
     const sleeves = Array.from(sheet.querySelectorAll<HTMLButtonElement>('.note__sleeve'));
     const source = document.getElementById('t-envelope');
-    const home = source?.getBoundingClientRect();
+    const compact = source?.classList.contains('about-desk__compact-pack');
+    const print = compact ? source?.querySelector('img') : source;
+    const home = print?.getBoundingClientRect();
     const onDesk = home && home.width > 0 && home.bottom > 0 && home.top < window.innerHeight;
     layer.hidden = false;
     pack.hidden = false;
-    const angle = source ? new DOMMatrix(getComputedStyle(source).transform) : new DOMMatrix();
+    const angle = print ? new DOMMatrix(getComputedStyle(print).transform) : new DOMMatrix();
     const turn = Math.atan2(angle.b, angle.a);
     const projection = Math.abs(Math.cos(turn)) + (340 / 222) * Math.abs(Math.sin(turn));
     const deskWidth = onDesk ? home.width / projection : 150;
-    pack.style.width = `${Math.min(Math.max(184, deskWidth * 1.28), window.innerWidth * .48, window.innerHeight * .27)}px`;
+    const revealWidth = compact
+      ? Math.min(deskWidth, window.innerHeight * .36)
+      : Math.min(Math.max(184, deskWidth * 1.28), window.innerWidth * .48, window.innerHeight * .27);
+    pack.style.width = `${revealWidth}px`;
     const box = pack.getBoundingClientRect();
     const cx = box.x + box.width / 2;
     const cy = box.y + box.height / 2;
@@ -85,15 +90,22 @@ export default function ArchivePackReveal({ panel }: { panel: React.RefObject<HT
     const touch = lastLanding + 470;
     const handoff = touch + 145;
     const end = handoff + (deskPrint ? 380 : 0);
+    // On phones the drawer covers the footer. Carry the foil fully beyond its
+    // right edge before removing the flight layer; the desk print is underneath.
+    const exitFrames: Keyframe[] = compact ? [
+      { transform: pose(window.innerWidth - box.left + box.width * .2, 12, 7, .92), opacity: 1 },
+    ] : [
+      { transform: dock + lead, filter: 'brightness(.58)', opacity: 1, offset: touch / end, easing: 'linear' },
+      { transform: dock + lip, filter: 'brightness(.52)', opacity: 0, offset: handoff / end },
+      { transform: dock, filter: 'brightness(.52)', opacity: 0 },
+    ];
     const packFlight = play(pack, [
       { transform: dock, opacity: onDesk ? 1 : 0, easing: settle },
       { transform: 'rotate(-3deg)', opacity: 1, offset: 310 / end, easing: glide },
       { transform: 'rotate(1.5deg)', offset: 440 / end, easing: settle },
       { transform: 'none', offset: 530 / end },
       { transform: 'none', filter: 'brightness(1)', opacity: 1, offset: lastLanding / end, easing: glide },
-      { transform: dock + lead, filter: 'brightness(.58)', opacity: 1, offset: touch / end, easing: 'linear' },
-      { transform: dock + lip, filter: 'brightness(.52)', opacity: 0, offset: handoff / end },
-      { transform: dock, filter: 'brightness(.52)', opacity: 0 },
+      ...exitFrames,
     ], end);
     play(pack.querySelector('.pack-reveal__seal')!, [
       { transform: 'none', easing: glide },
@@ -127,7 +139,9 @@ export default function ArchivePackReveal({ panel }: { panel: React.RefObject<HT
 
       const dx = cx - (rect.left - shift.m41 + rect.width / 2);
       const dy = seamY - (rect.top - shift.m42 + rect.height / 2);
-      const s = box.width * .79 / rect.width;
+      // Leave headroom for the tilted cards above the larger mobile pack.
+      const mouthScale = box.width * .79 / rect.width;
+      const s = compact ? Math.min(mouthScale, (seamY - 24) / (rect.height + rect.width * .28)) : mouthScale;
       const halfHeight = rect.height * s / 2;
       const spread = slots.length > 1 ? (2 * i / (slots.length - 1) - 1) : 0;
       const fanX = spread * Math.min(window.innerWidth * .25, box.width * 1.42);
