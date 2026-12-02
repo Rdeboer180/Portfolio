@@ -17,10 +17,6 @@ const POSTER = '/videos/about/how-i-work-poster.jpg';
 const LENGTH = '1:37';
 const DEEP_LINK = '#video';
 
-// The phone, rail and gutter iPads swap as the page measures itself, so the link is spent
-// once per page load, by whichever iPad is on the page when the layout has settled.
-let deepLinkPending = typeof window !== 'undefined' && window.location.hash === DEEP_LINK;
-
 // flipping: the desk iPad turns edge-on · opening: the player tumbles in · open
 // closing: the player tumbles back, edge-on · returning: the desk iPad turns back
 type Phase = 'closed' | 'flipping' | 'opening' | 'open' | 'closing' | 'returning';
@@ -90,6 +86,43 @@ const HomeScreen: React.FC = () => (
     </div>
   </div>
 );
+
+export function IntroVideoLink() {
+  const link = useRef<HTMLAnchorElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useLayoutEffect(() => {
+    if (!playing || !dialog.current || dialog.current.open) return;
+    dialog.current.showModal();
+    video.current?.play().catch(() => {}); // A linked visit can require a tap.
+  }, [playing]);
+  useEffect(() => {
+    const followLink = () => { if (window.location.hash === DEEP_LINK) setPlaying(true); };
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, []);
+
+  return <>
+    <a ref={link} href={SRC} aria-haspopup="dialog" onClick={event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setPlaying(true);
+    }}>How I work</a>
+    {playing && createPortal(<dialog ref={dialog} className="about-video-dialog" aria-label="How I work, video" onClick={event => {
+      if (event.target === dialog.current) dialog.current?.close();
+    }} onClose={() => {
+      video.current?.pause();
+      setPlaying(false);
+      link.current?.focus({ preventScroll: true });
+      if (window.location.hash === DEEP_LINK) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }}>
+      <button type="button" className="btn btn--secondary btn--sm" onClick={() => dialog.current?.close()}>Close video</button>
+      <video ref={video} controls playsInline preload="none" src={SRC} poster={POSTER} />
+    </dialog>, document.body)}
+  </>;
+}
 
 interface Props {
   /** how far the desk iPad is turned, so the tumble starts and ends on it */
@@ -165,33 +198,6 @@ const AboutIntroVideo: React.FC<Props> = ({ turn = 0, reach, fit = false }) => {
       video.current?.play().catch(() => {});
     });
   }, [phase, turn]);
-
-  // A linked visitor gets the same flip and tumble, once the page has settled. With no click
-  // behind it the browser may refuse sound; the player then waits on its own play button.
-  const openRef = useRef(open);
-  openRef.current = open;
-  useEffect(() => {
-    let timer = 0;
-    const arrive = () => {
-      if (!deepLinkPending) return;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        deepLinkPending = false;
-        openRef.current();
-      }, 700);
-    };
-    const onHash = () => {
-      if (window.location.hash !== DEEP_LINK) return;
-      deepLinkPending = true;
-      arrive();
-    };
-    arrive();
-    window.addEventListener('hashchange', onHash);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('hashchange', onHash);
-    };
-  }, []);
 
   // 3. back: the player tumbles to the desk and arrives edge-on; the desk iPad turns flat again
   const close = useCallback(() => {

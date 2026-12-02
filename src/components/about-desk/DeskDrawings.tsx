@@ -817,31 +817,49 @@ const NotesPage: React.FC<{ page: PageKey }> = ({ page }) => {
 /** a spread's two pages: the front, then notes pages 2s-2 and 2s-1 */
 const pagesOf = (spread: number): [PageKey, PageKey] => (spread === 0 ? ['intro', 'graph'] : [2 * spread - 2, 2 * spread - 1]);
 
+export const NOTEBOOK_TURN_MS = 780;
+
+// Three connected sections let the free edge lift while the inner margin
+// stays on the binding. Each section shows its slice of the same printed page.
+function turningSheet(front: PageKey, back: PageKey) {
+  return [0, 1, 2].reduceRight<React.ReactNode>((outer, index) => (
+    <div className={`book__section book__section--${index}`}>
+      <div className="book__slice"><div style={{ left: `${-100 * index}%` }}><NotesPage page={front} /></div></div>
+      <div className="book__slice book__slice--back"><div style={{ left: `${-100 * (2 - index)}%` }}><NotesPage page={back} /></div></div>
+      {outer}
+    </div>
+  ), null);
+}
+
 export const Notebook: React.FC<{ width: number; height: number; taps: number }> = ({ width, height, taps }) => {
   const spread = taps % SPREADS;
-  const [shown, setShown] = useState(0);
-  const [turning, setTurning] = useState<{ from: number; to: number } | null>(null);
+  const [shown, setShown] = useState(spread);
+  const [turning, setTurning] = useState<number | null>(null);
   useEffect(() => {
-    if (spread === shown) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(spread); return undefined; }
-    setTurning({ from: shown, to: spread });
-    const t = window.setTimeout(() => { setShown(spread); setTurning(null); }, 660);
-    return () => window.clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spread]);
+    if (turning !== null || shown === spread) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setShown(spread);
+    else setTurning(spread);
+  }, [shown, spread, turning]);
+  useEffect(() => {
+    if (turning === null) return;
+    const finish = () => { setShown(turning); setTurning(null); };
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = window.setTimeout(finish, NOTEBOOK_TURN_MS);
+    motion.addEventListener('change', finish);
+    return () => { window.clearTimeout(timer); motion.removeEventListener('change', finish); };
+  }, [turning]);
   const [l, r] = pagesOf(shown);
-  const next = turning ? pagesOf(turning.to) : null;
+  const next = turning !== null ? pagesOf(turning) : null;
   const k = width / 984;
   const box = (side: 'left' | 'right'): React.CSSProperties => ({ left: (side === 'left' ? PAGE.left : PAGE.right) * k, top: PAGE.top * k, width: PAGE.width * k, height: PAGE.height * k });
   return (
-    <div className="book" style={{ width, height }}>
+    <div className="book" data-turning={next ? true : undefined} style={{ width, height, '--turn-time': `${NOTEBOOK_TURN_MS}ms`, '--binding-offset': `${(PAGE.left + PAGE.width - PAGE.right) * k / 2}px` } as React.CSSProperties}>
       <NotebookOpen className="s" style={{ width, height }} aria-hidden="true" focusable="false" />
-      <div className="book__slot" style={box('left')}><NotesPage page={l} /></div>
-      <div className="book__slot" style={box('right')}><NotesPage page={next ? next[1] : r} /></div>
-      {turning && next && (
-        <div className="book__leaf" style={box('right')}>
-          <div className="book__leaf-front"><NotesPage page={r} /></div>
-          <div className="book__leaf-back"><NotesPage page={next[0]} /></div>
+      <div className="book__slot book__slot--left" style={box('left')}><NotesPage page={l} /></div>
+      <div className="book__slot book__slot--right" style={box('right')}><NotesPage page={next ? next[1] : r} /></div>
+      {next && (
+        <div className="book__leaf" style={box('right')} aria-hidden="true">
+          {turningSheet(r, next[0])}
         </div>
       )}
       <span className="book__hint" aria-hidden="true">{shown === 0 ? 'Click to turn the page' : `Spread ${shown + 1} of ${SPREADS}`}</span>

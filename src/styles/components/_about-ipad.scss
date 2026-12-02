@@ -413,14 +413,18 @@ $ipad-glass: linear-gradient(158deg, #202024 0%, #0c0c0e 38%, #101013 70%, #1919
   .about-ipad__pip { width: 78%; }
 }
 
-.about-desk__intro-video {
-  display: flex;
-  justify-content: center;
-  padding: $spacing-lg $spacing-xl $spacing-2xl;
-
-  .about-ipad--fit { width: min(100%, 280px); margin-top: 0; }
-  .about-ipad__desk { rotate: -2deg; }
+.about-video-dialog {
+  width: min(92vw, 960px, 140dvh);
+  max-height: 95dvh;
+  padding: $spacing-md;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: $color-white;
+  &::backdrop { background: $color-drawer-scrim; }
+  &[open] { display: grid; justify-items: end; gap: $spacing-sm; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: $color-neutral-dark; }
 }
+.about-desk__dek a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: .15em; }
 
 // ── The player ─────────────────────────────────────────────────────────────
 

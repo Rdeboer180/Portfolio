@@ -11,11 +11,10 @@ import React, { useRef, useState } from 'react';
 import { DESK_THINGS, GUTTER_PROPS, GutterProp, PROP_NAMES } from './deskObjects';
 import { AirPodsCase, DragonBall, Football, TrackpadSurface, rollFootball, summonBall } from './DeskDrawings';
 import { LoopScreen } from './LoopScreen';
-import { pressGlass, pressShuffle, pushFlat, rollPencilOff, spinDisc } from './deskMotion';
+import { pressGlass, pressShuffle, pushFlat, spinDisc } from './deskMotion';
 import { GameBoyColor, GraysAlmanac, IpodMini, PokemonRedCart } from './PropDrawings';
 import { DRAFTS } from './deskDrafts';
 import { ReactComponent as Sketch } from '../../assets/desk/objects/sketch.svg';
-import { ReactComponent as Pencil } from '../../assets/desk/objects/pencil.svg';
 import { ReactComponent as Disc } from '../../assets/desk/objects/disc.svg';
 import { ReactComponent as Phone } from '../../assets/desk/objects/phone.svg';
 import AboutIntroVideo from '../AboutIntroVideo';
@@ -75,8 +74,6 @@ const Prop: React.FC<PropProps> = ({ prop, onNote }) => {
       // each thing by its own physics and weight (deskMotion.ts)
       const label = el.querySelector<SVGElement>('[data-part="spin"]');
       if (prop.id === 'cd' && label) spinDisc(label);
-      const pencil = el.querySelector<HTMLElement>('.prop__pencil');
-      if (prop.id === 'sketch' && pencil && !pencil.getAnimations().length) rollPencilOff(pencil);
       // a 20 g cartridge flicks away; a 190 g console gathers speed under the finger; a paper cover grips
       if (prop.id === 'pkred') wait = pushFlat(el, from, { dist: 12, reach: 30, turn: 3, ms: 180 });
       // the console barely moves under the finger (a fifth of the first push, 1 Nov): the press is for the power, not the shove
@@ -114,7 +111,6 @@ const Prop: React.FC<PropProps> = ({ prop, onNote }) => {
     drawing = (
       <>
         <Sketch className="s" style={{ width: thing.width, height: thing.height }} aria-hidden="true" focusable="false" />
-        <span className="prop__pencil" aria-hidden="true"><Pencil className="s" style={{ width: 556, height: 31 }} focusable="false" /></span>
       </>
     );
   } else if (prop.id === 'pkred') drawing = <PokemonRedCart width={w} height={h} />;

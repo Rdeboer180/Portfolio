@@ -9,18 +9,6 @@ type Vec = { x: number; y: number };
 /** slowing at a constant rate, as friction slows a thing: distance 1 - (1 - t)², exactly */
 export const FRICTION = 'cubic-bezier(0.333, 0.667, 0.667, 1)';
 
-/**
- * How bright a hexagonal pencil looks once it has rolled s px (radius r),
- * having rolled ds px in the last frame. Each facet flashes as it turns to the
- * light, six a turn; when they pass faster than a frame can hold, the flashes
- * blur together (a box average of the cosine over the frame: sin(w/2)/(w/2)).
- */
-export const facetLight = (s: number, ds: number, r: number) => {
-  const w = (6 * Math.abs(ds)) / r;
-  const blur = w < 1e-3 ? 1 : Math.sin(w / 2) / (w / 2);
-  return 1 + 0.2 * Math.cos((6 * s) / r) * blur;
-};
-
 /** the rotation a transform holds, in degrees */
 const angleOf = (transform: string) => {
   if (!transform || transform === 'none') return 0;
@@ -39,26 +27,6 @@ export function spinDisc(part: SVGElement) {
   const to = from + 900;
   const spin = part.animate([{ transform: `rotate(${from}deg)` }, { transform: `rotate(${to}deg)` }], { duration: 1800, easing: FRICTION });
   spin.finished.then(() => { part.style.transform = `rotate(${to % 360}deg)`; spin.cancel(); }).catch(() => {});
-}
-
-/**
- * The pencil on the skill tree sketch, rolled off it: it rolls 215px across its own
- * length (it lies at -18°, so that is down and a little right), slowing at a
- * constant rate, its eraser end lagging so it swings 4°, and flashing over its
- * facets as it goes: fast and blurred at first, slower and distinct as it stops.
- * Sampled every frame, so the flashes are true to the distance rolled.
- */
-export function rollPencilOff(pencil: HTMLElement) {
-  const D = 215, R = 11, T = 760, N = Math.round(T / (1000 / 60));
-  const dir = { x: 64 / D, y: 205 / D };
-  const frames: Keyframe[] = [];
-  let prev = 0;
-  for (let i = 0; i <= N; i += 1) {
-    const t = i / N, s = D * (1 - (1 - t) ** 2);
-    frames.push({ transform: `translate(${(dir.x * s).toFixed(2)}px, ${(dir.y * s).toFixed(2)}px) rotate(${(-18 + (4 * s) / D).toFixed(3)}deg)`, filter: `brightness(${facetLight(s, s - prev, R).toFixed(3)})` });
-    prev = s;
-  }
-  pencil.animate(frames, { duration: T, easing: 'linear', fill: 'forwards' });
 }
 
 const slid = new WeakMap<Element, { at: Vec; turn: number }>();

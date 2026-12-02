@@ -11,7 +11,6 @@
 //                   register.
 //   C · Instrument  the page is a design tool. Hover any text for its real type
 //                   spec in a selection frame (props are never framed); the
-//                   pencil reports how far it has been carried;
 //                   a [[link]] is drawn as a dimension line.
 //
 // Everything here is wired onto the rendered page, so the page itself stays the
@@ -24,7 +23,7 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 /** which desk thing an element on the page is, if any */
 const thingOf = (el: Element | null): { id: string; el: HTMLElement } | null => {
-  const host = el?.closest<HTMLElement>('.prop, .loose, .free-pencil');
+  const host = el?.closest<HTMLElement>('.prop, .loose');
   if (!host?.id?.startsWith('t-')) return null;
   return { id: host.id.slice(2), el: host };
 };
@@ -143,7 +142,7 @@ export const FlavorEffects: React.FC<{ flavor: HybridFlavor; tab: string; inspec
     const onMove = (e: PointerEvent) => {
       const t = e.target;
       if (!(t instanceof Element)) return;
-      if (t.closest('.about-desk__nav, .about-desk__flyout, .free-pencil.is-held')) { setFrame(null); return; }
+      if (t.closest('.about-desk__nav, .about-desk__flyout')) { setFrame(null); return; }
       // a studio stop is one card: one frame around the whole of it, whatever part is pointed at
       const card = t.closest<HTMLElement>('.about-desk__folder .stops > li');
       if (card) {

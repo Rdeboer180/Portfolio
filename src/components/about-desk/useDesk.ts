@@ -10,7 +10,7 @@
 // height of the tallest tab, and the desk is laid out from that.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DESK_THINGS, DeskKind, DeskThing, FOLDER, LOWER_MIN_TOP } from './deskObjects';
-import { BALL_REST, BallTurn, paintStars, rollTurn } from './DeskDrawings';
+import { BALL_REST, BallTurn, NOTEBOOK_TURN_MS, paintStars, rollTurn } from './DeskDrawings';
 
 type Pos = [number, number, number, number];
 type Vec = { x: number; y: number };
@@ -135,7 +135,6 @@ export function useDesk(root: React.RefObject<HTMLElement | null>, { folderHeigh
     if (kind === 'disc') { spin.current[id] = (spin.current[id] || 0) + Math.hypot(dx, dy) * 0.5 * Math.sign(dx || 1); paintSpin(id); }
     if (kind === 'card') { tilt.current[id] = { x: clamp(v.x * 9, -5, 5), y: clamp(-v.y * 9, -5, 5) }; paintTilt(id, kind); }
     if (kind === 'football') { tilt.current[id] = { x: clamp(v.x * 6, -8, 8), y: 0 }; paintTilt(id, kind); }
-    if (kind === 'sketch') rollPencilOff();
   };
 
   /** let go: a rolling thing keeps rolling, a spun one keeps spinning */
@@ -200,20 +199,6 @@ export function useDesk(root: React.RefObject<HTMLElement | null>, { folderHeigh
     });
     live.current = next;
     commit();
-  };
-
-  // the pencil rests across the skill tree sketch; move the sketch and it rolls off
-  const pencilOn = useRef(true);
-  const rollPencilOff = () => {
-    if (!pencilOn.current) return;
-    pencilOn.current = false;
-    const p = live.current.pencil;
-    const a = (p[2] * Math.PI) / 180;
-    const nx = -Math.sin(a), ny = Math.cos(a);
-    const to: Pos = [Math.round(p[0] + nx * 210), Math.round(p[1] + ny * 210), p[2] + 4, p[3]];
-    settle({ pencil: to }, 760);
-    const svg = els.current.pencil?.querySelector('svg');
-    if (svg && !reduced.current) svg.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.5)' }, { filter: 'brightness(.8)' }, { filter: 'brightness(1.4)' }, { filter: 'brightness(.85)' }, { filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }], { duration: 760, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
   };
 
   // ── pointer handling ─────────────────────────────────────────────────────
@@ -346,7 +331,6 @@ export function useDesk(root: React.RefObject<HTMLElement | null>, { folderHeigh
       const a = away();
       settle({ [id]: [p[0] + a.x * 6, p[1] + a.y * 6, p[2] + (a.x >= 0 ? 1.5 : -1.5), p[3]] }, 260);
     }
-    if (kind === 'sketch') rollPencilOff();
     if ((kind === 'cart' || kind === 'console') && b && !rm) b.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(3px) rotate(-2deg)' }, { transform: 'translateY(1px) rotate(1.5deg)' }, { transform: 'translateY(0) rotate(0)' }], { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
     if ((kind === 'almanac' || kind === 'pack') && b && !rm) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.985)' }, { transform: 'scale(1)' }], { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
     if (kind === 'pad' && b && !rm) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.985)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
@@ -363,10 +347,9 @@ export function useDesk(root: React.RefObject<HTMLElement | null>, { folderHeigh
       }
     }
     window.clearTimeout(noteTimer.current);
-    // the notebook opens its note on the first turn only; after that, a click just turns the page
-    if (thing.note && !(kind === 'book' && (taps[id] || 0) > 0)) {
+    if (thing.note) {
       const note = thing.note;
-      noteTimer.current = window.setTimeout(() => onNote(note, id), rm || still ? 0 : 380);
+      noteTimer.current = window.setTimeout(() => onNote(note, id), rm || still ? 0 : kind === 'book' ? NOTEBOOK_TURN_MS + 70 : 380);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [taps, onNote]);
@@ -379,16 +362,14 @@ export function useDesk(root: React.RefObject<HTMLElement | null>, { folderHeigh
     const p = live.current[id];
     live.current = { ...live.current, [id]: [p[0] + v[0], p[1] + v[1] / geo.current.stretch(id), p[2], p[3]] };
     if (kindOf(id) === 'ball') rollBall(v[0], v[1]);
-    if (kindOf(id) === 'sketch') rollPencilOff();
     commit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Tidy the desk: everything slides home, the case closes, the pencil goes back on the sketch */
+  /** Tidy the desk: everything slides home, the case closes */
   const reset = useCallback(() => {
     Object.keys(frames.current).forEach((k) => cancelAnimationFrame(frames.current[k]));
     frames.current = {};
-    pencilOn.current = true;
     ball.current = BALL_REST;
     paintBall();
     spin.current = {};

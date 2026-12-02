@@ -161,10 +161,6 @@
     &[data-turn='back'] .panel:not(.is-away) { animation-name: flavor-c-back; }
   }
 }
-.free-pencil__readout {
-  position: absolute; left: 50%; top: -40px; translate: -50% 0; padding: 5px 8px; border-radius: 4px; white-space: nowrap; pointer-events: none;
-  background: #1b1b1b; color: #fff; font: 600 12px/1 var(--font-mono);
-}
 @keyframes flavor-c-next { from { opacity: 0; transform: translateX(32px); } }
 @keyframes flavor-c-back { from { opacity: 0; transform: translateX(-32px); } }
 
