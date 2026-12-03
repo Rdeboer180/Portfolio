@@ -1280,7 +1280,7 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
 @keyframes pg-x-in{from{opacity:0;transform:scale(.8)}}
 @media (prefers-reduced-motion:reduce){html.pg-fullon .pg-x{animation:none}}
 /* PlayDraft fills the screen edge to edge, under a dark bar that holds the X */
-#draft.is-full .pg-board{padding:calc(env(safe-area-inset-top,0px) + 68px) 0 0;background:#0d1626;overflow:hidden}
+#draft.is-full .pg-board{padding:calc(env(safe-area-inset-top,0px) + 68px) 0 0;background:#0d1626;overflow-x:hidden;overflow-y:auto}
 #draft.is-full .pg-frame,#draft.is-full .pdx__rules{display:none}
 #draft.is-full .pdx{display:block}
 #draft.is-full .pdx__stage{width:100%;height:auto;overflow:visible;border-radius:0}
@@ -1565,7 +1565,18 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
 @keyframes pd-breathe{0%,100%{transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}50%{transform:scale(1.012);animation-timing-function:cubic-bezier(.45,0,.55,1)}}
 .pd-cell.land{animation:pd-zoom .26s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pd-zoom{from{transform:scale(0)}}
-.pd-rail{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 16px;background:var(--c-surface);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);transition:background-color .24s var(--pd-decel)}
+.pd-rail{position:relative;touch-action:none;display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:16px 16px 10px;background:var(--c-surface);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);transition:background-color .24s var(--pd-decel)}
+/* the list is a drawer: drag the rail (or tap its handle) up and the board folds away; drag it down to bring it back */
+.pd-board{overflow:hidden;transition:max-height .36s var(--pd-decel),opacity .24s var(--pd-ease),margin-top .36s var(--pd-decel)}
+.pdv--room.is-up .pd-board{max-height:0;opacity:0;margin-top:0}
+.pdv--room.pd-drag .pd-board{transition:none}
+.pd-tabs{touch-action:none}
+.pd-grab{position:absolute;left:50%;top:0;width:72px;height:16px;margin-left:-36px;padding:0;border:0;background:none;cursor:grab;touch-action:none}
+.pd-grab i{position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--c-line2,rgba(232,236,242,.3));transition:background-color .16s,transform .24s var(--pd-decel)}
+.pd-grab:hover i,.pd-grab:focus-visible i,.pdv--room.pd-drag .pd-grab i{background:var(--c-t2)}
+.pd-grab:focus-visible{outline:2px solid var(--c-gold);outline-offset:-2px;border-radius:6px}
+.pdv--room.pd-drag,.pdv--room.pd-drag *{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){.pd-board{transition:none}}
 .pd-rail.mine{background:linear-gradient(0deg,var(--c-gold-soft),var(--c-gold-soft)),var(--c-surface)}
 .pd-rail .pd-av{--s:32px}
 .pd-rail__t{min-width:0}
@@ -1934,6 +1945,7 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
               <div class="pd-roombar"><img id="pdRoomIcon" src="" alt=""><b id="pdRoomPack"></b><span id="pdRoomPick"></span></div>
               <div class="pd-board" id="pdBoard" aria-label="Draft board"></div>
               <div class="pd-rail" id="pdRail">
+                <button type="button" class="pd-grab" id="pdGrab" aria-expanded="false" aria-controls="pdBoard" aria-label="Show more of the list"><i aria-hidden="true"></i></button>
                 <span class="pd-rail__who" id="pdRailWho"></span>
                 <div class="pd-rail__t"><div class="pd-rail__h" id="pdRailH" aria-live="polite"></div><div class="pd-rail__d" id="pdRailD"></div></div>
                 <div class="pd-clock" id="pdClock" aria-hidden="true"></div>
@@ -3153,7 +3165,7 @@ notify only if something changed.</pre>
       later(() => { lobby(); later(closeSheet, 260); }, still() ? 0 : 380);
     }
     q('pdSheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) { closeSheet(); live('Pick a pack to open the room.'); } });
-    q('pdSheet').addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+    q('pdSheet').addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } });
     q('pdTear').addEventListener('click', tearOpen);
     q('pdTear').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tearOpen(); } });
     q('pdGo').addEventListener('click', tearOpen);
@@ -3256,10 +3268,75 @@ notify only if something changed.</pre>
       q('pdQN').textContent = st.queue.length;
       setTab('avail');
       rail(null, '', '', false);
+      drawer.reset();
       show('pdvRoom');
       renderBoard(-1);
       later(turn, 260);
     }
+    /* the list is a drawer. Dragging the rail or the tabs moves the board's height with the finger,
+       then it settles open or shut by where and how fast you let go; the handle also toggles on tap. */
+    const drawer = (() => {
+      const roomEl = q('pdvRoom'), board = q('pdBoard'), grab = q('pdGrab');
+      let up = false, drag = null, swallow = false;
+      const full = () => { const m = board.style.maxHeight; board.style.maxHeight = 'none'; const h = board.scrollHeight; board.style.maxHeight = m; return h; };
+      function set(o, instant) {
+        up = o; drag = null;
+        roomEl.classList.remove('pd-drag');
+        if (instant) roomEl.classList.add('pd-drag');
+        const h = full();
+        // from wherever the finger left it to the end, then let go of the inline height
+        if (!instant && board.style.maxHeight) { void board.offsetHeight; }
+        roomEl.classList.toggle('is-up', o);
+        board.style.maxHeight = o ? '0px' : h + 'px';
+        board.style.opacity = '';
+        grab.setAttribute('aria-expanded', String(o));
+        grab.setAttribute('aria-label', o ? 'Show the board' : 'Show more of the list');
+        const clear = () => { if (!up) board.style.maxHeight = ''; };
+        if (instant) { roomEl.classList.remove('pd-drag'); clear(); } else setTimeout(clear, 380);
+      }
+      function down(e) {
+        if (st.demo || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        drag = { y: e.clientY, h: up ? 0 : full(), max: full(), moved: false, v: 0, t: e.timeStamp, last: e.clientY, id: e.pointerId, el: e.currentTarget };
+        /* follow the pointer anywhere on the page: a quick mouse leaves the 38px tab strip between two moves */
+        document.addEventListener('pointermove', move, { passive: false });
+        document.addEventListener('pointerup', end);
+        document.addEventListener('pointercancel', end);
+      }
+      function move(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dy = e.clientY - drag.y;
+        if (!drag.moved) {
+          if (Math.abs(dy) < 6) return;
+          drag.moved = true; roomEl.classList.add('pd-drag');
+          try { drag.el.setPointerCapture(e.pointerId); } catch (_) { /* fine */ }
+        }
+        const dt = Math.max(1, e.timeStamp - drag.t);
+        drag.v = (e.clientY - drag.last) / dt; drag.last = e.clientY; drag.t = e.timeStamp;
+        const h = Math.max(0, Math.min(drag.max, drag.h + dy));
+        board.style.maxHeight = h + 'px';
+        board.style.opacity = String(Math.min(1, h / (drag.max * .6)));
+        board.style.marginTop = '';
+        e.preventDefault();
+      }
+      function end(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', end);
+        document.removeEventListener('pointercancel', end);
+        const d = drag; drag = null;
+        if (!d.moved) return;
+        swallow = true; setTimeout(() => { swallow = false; }, 0);
+        const h = parseFloat(board.style.maxHeight) || 0;
+        set(d.v < -.35 ? true : d.v > .35 ? false : h < d.max / 2);
+      }
+      [q('pdRail'), document.querySelector('#pdvRoom .pd-tabs')].forEach(el => {
+        el.addEventListener('pointerdown', down);
+        // a drag that started on a tab isn't a tap on it
+        el.addEventListener('click', e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+      });
+      grab.addEventListener('click', e => { if (swallow) return; set(!up); });
+      return { reset: () => set(false, true), open: () => up };
+    })();
     function renderBoard(landed) {
       const now = st.picks.length < TOTAL ? st.picks.length : -1, nowSeat = now >= 0 ? seatFor(now) : -1;
       let h = st.order.map((pl, s) => `<div class="pd-col-h${pl.me ? ' you' : ''}${s === nowSeat ? ' now' : ''}">${av(pl, { you: true })}<span>${pl.me ? 'You' : pl.name}</span></div>`).join('');
@@ -3435,16 +3512,24 @@ notify only if something changed.</pre>
       q('pdList').querySelectorAll('.pd-row[data-id]').forEach(r => r.setAttribute('aria-pressed', String(r.dataset.id === st.sel)));
       syncPick();
     }
+    /* touch: Safari doesn't send dblclick for a double tap, so a second tap on the same row within 400ms drafts it */
+    const COARSE = matchMedia('(pointer: coarse)');
+    let tapType = 'mouse', lastTap = { id: null, t: 0 };
+    q('pdList').addEventListener('pointerdown', e => { tapType = e.pointerType; });
     q('pdList').addEventListener('click', e => {
       const qb = e.target.closest('.pd-qbtn');
       if (qb) { toggleQueue(qb.dataset.q); renderList(); return; }
-      const r = e.target.closest('.pd-row[data-id]'); if (r) choose(r.dataset.id);
+      const r = e.target.closest('.pd-row[data-id]'); if (!r) return;
+      const id = r.dataset.id, now = e.timeStamp;
+      if (tapType !== 'mouse' && lastTap.id === id && now - lastTap.t < 400 && st.mine && !drafted().has(id)) { lastTap = { id: null, t: 0 }; st.sel = id; pickNow(); return; }
+      lastTap = { id, t: now };
+      choose(id);
     });
     function syncPick() {
       const b = q('pdPick');
       const it = st.sel && st.by.get(st.sel);
       if (st.mine && it) { b.disabled = false; b.textContent = `Pick ${it.name}`; }
-      else if (st.mine) { b.disabled = true; b.textContent = 'Double-click an item to draft'; }
+      else if (st.mine) { b.disabled = true; b.textContent = COARSE.matches ? 'Double-tap an item to draft' : 'Double-click an item to draft'; }
       else { b.disabled = true; b.textContent = st.picks.length >= TOTAL ? 'Draft complete' : 'Waiting for your turn'; }
     }
     function pickNow() { if (st.mine && st.sel && !st.flipping && !drafted().has(st.sel)) { const id = st.sel; st.mine = false; st.sel = null; syncPick(); q('pdRunOut').disabled = true; live(`You took ${st.by.get(id).name}`, 'Pick confirmed. The board passes to the next seat.'); land(id, 'you'); } }
@@ -3510,7 +3595,7 @@ notify only if something changed.</pre>
       if (!st.demo) return;
       stop(); st.demo = false; st.demoRun = false; root.classList.remove('is-demo');
       toPacks();
-      live('Your seat', 'Pick a pack to open the room. In the room, double-click an item to draft it.');
+      live('Your seat', `Pick a pack to open the room. In the room, ${matchMedia('(pointer: coarse)').matches ? 'double-tap' : 'double-click'} an item to draft it.`);
       const first = q('pdPacks').querySelector('.pd-tile__hit'); if (first) first.focus({ preventScroll: true });
     }
     q('pdEnter').addEventListener('click', enterLive);
@@ -4382,7 +4467,17 @@ window.IF = {
      means nothing until the frame itself is pinned to the reader's screen. */
   const phone = () => innerWidth <= 700;
   const frameEl = hostWin ? window.frameElement : null;
-  let fullA = null, hostY = 0, lastFocus = null;
+  let fullA = null, hostY = 0, lastFocus = null, walled = [];
+  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !fullA) return;
+    const fig = fullA.querySelector('.pg-board');
+    const list = [X, ...fig.querySelectorAll(FOCUSABLE)].filter(el => !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+    if (!list.length) return;
+    const i = list.indexOf(document.activeElement);
+    const next = e.shiftKey ? (i <= 0 ? list[list.length - 1] : list[i - 1]) : (i === -1 || i === list.length - 1 ? list[0] : list[i + 1]);
+    e.preventDefault(); next.focus();
+  });
   const X = document.createElement('button');
   X.type = 'button'; X.className = 'pg-x'; X.setAttribute('aria-label', 'Close the demo');
   X.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
@@ -4398,7 +4493,8 @@ window.IF = {
   function sizeFull() {
     if (!fullA || !pdx || fullA.id !== 'draft') return;
     const fig = fullA.querySelector('.pg-board');
-    pdx.style.setProperty('--pd-full', Math.round(innerHeight - parseFloat(getComputedStyle(fig).paddingTop)) + 'px');
+    /* a phone turned sideways is too short for the room; keep it phone-tall and let the overlay scroll */
+    pdx.style.setProperty('--pd-full', Math.round(Math.max(600, innerHeight - parseFloat(getComputedStyle(fig).paddingTop))) + 'px');
   }
   function full(a, y) {
     if (fullA === a) return;
@@ -4406,6 +4502,9 @@ window.IF = {
     if (frameEl) { hostY = y != null ? y : hostWin.scrollY; hostStyle(); hostWin.document.documentElement.classList.add('pg-host-lock'); frameEl.classList.add('pg-host-full'); }
     else hostY = y != null ? y : scrollY;
     document.documentElement.classList.add('pg-fullon'); a.classList.add('is-full');
+    /* only the open experiment and the X take focus while it fills the screen */
+    walled = [...arts.filter(x => x !== a), a.querySelector('.pg-s__text'), ...document.querySelectorAll('body > :not(main):not(.pg-x):not(script):not(style)')].filter(el => el && !el.inert);
+    walled.forEach(el => { el.inert = true; });
     a.querySelector('.pg-board').scrollTop = 0;
     requestAnimationFrame(() => { sizeFull(); X.focus({ preventScroll: true }); });
   }
@@ -4413,6 +4512,7 @@ window.IF = {
     const a = fullA; if (!a) return;
     fullA = null;
     a.classList.remove('is-full'); document.documentElement.classList.remove('pg-fullon');
+    walled.forEach(el => { el.inert = false; }); walled = [];
     if (frameEl) { frameEl.classList.remove('pg-host-full'); hostWin.document.documentElement.classList.remove('pg-host-lock'); }
     fit();
     const back = () => (hostWin || window).scrollTo({ top: hostY, behavior: 'instant' });
@@ -4421,7 +4521,7 @@ window.IF = {
     const to = a.querySelector('.pg-open') || document.getElementById('pdEnter');
     if (to) to.focus({ preventScroll: true }); else if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
-  [window, hostWin].filter(Boolean).forEach(w => w.addEventListener('keydown', e => { if (e.key === 'Escape' && fullA) close(fullA); }));
+  [window, hostWin].filter(Boolean).forEach(w => w.addEventListener('keydown', e => { if (e.key === 'Escape' && fullA && !e.defaultPrevented) close(fullA); }));
   arts.forEach(a => {
     const fig = a.querySelector('.pg-board'), text = a.querySelector('.pg-s__text');
     if (!fig || !text) return;
