@@ -1565,7 +1565,18 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
 @keyframes pd-breathe{0%,100%{transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}50%{transform:scale(1.012);animation-timing-function:cubic-bezier(.45,0,.55,1)}}
 .pd-cell.land{animation:pd-zoom .26s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pd-zoom{from{transform:scale(0)}}
-.pd-rail{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 16px;background:var(--c-surface);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);transition:background-color .24s var(--pd-decel)}
+.pd-rail{position:relative;touch-action:none;display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:16px 16px 10px;background:var(--c-surface);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);transition:background-color .24s var(--pd-decel)}
+/* the list is a drawer: drag the rail (or tap its handle) up and the board folds away; drag it down to bring it back */
+.pd-board{overflow:hidden;transition:max-height .36s var(--pd-decel),opacity .24s var(--pd-ease),margin-top .36s var(--pd-decel)}
+.pdv--room.is-up .pd-board{max-height:0;opacity:0;margin-top:0}
+.pdv--room.pd-drag .pd-board{transition:none}
+.pd-tabs{touch-action:none}
+.pd-grab{position:absolute;left:50%;top:0;width:72px;height:16px;margin-left:-36px;padding:0;border:0;background:none;cursor:grab;touch-action:none}
+.pd-grab i{position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--c-line2,rgba(232,236,242,.3));transition:background-color .16s,transform .24s var(--pd-decel)}
+.pd-grab:hover i,.pd-grab:focus-visible i,.pdv--room.pd-drag .pd-grab i{background:var(--c-t2)}
+.pd-grab:focus-visible{outline:2px solid var(--c-gold);outline-offset:-2px;border-radius:6px}
+.pdv--room.pd-drag,.pdv--room.pd-drag *{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){.pd-board{transition:none}}
 .pd-rail.mine{background:linear-gradient(0deg,var(--c-gold-soft),var(--c-gold-soft)),var(--c-surface)}
 .pd-rail .pd-av{--s:32px}
 .pd-rail__t{min-width:0}
@@ -1934,6 +1945,7 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
               <div class="pd-roombar"><img id="pdRoomIcon" src="" alt=""><b id="pdRoomPack"></b><span id="pdRoomPick"></span></div>
               <div class="pd-board" id="pdBoard" aria-label="Draft board"></div>
               <div class="pd-rail" id="pdRail">
+                <button type="button" class="pd-grab" id="pdGrab" aria-expanded="false" aria-controls="pdBoard" aria-label="Show more of the list"><i aria-hidden="true"></i></button>
                 <span class="pd-rail__who" id="pdRailWho"></span>
                 <div class="pd-rail__t"><div class="pd-rail__h" id="pdRailH" aria-live="polite"></div><div class="pd-rail__d" id="pdRailD"></div></div>
                 <div class="pd-clock" id="pdClock" aria-hidden="true"></div>
@@ -3256,10 +3268,71 @@ notify only if something changed.</pre>
       q('pdQN').textContent = st.queue.length;
       setTab('avail');
       rail(null, '', '', false);
+      drawer.reset();
       show('pdvRoom');
       renderBoard(-1);
       later(turn, 260);
     }
+    /* the list is a drawer. Dragging the rail or the tabs moves the board's height with the finger,
+       then it settles open or shut by where and how fast you let go; the handle also toggles on tap. */
+    const drawer = (() => {
+      const roomEl = q('pdvRoom'), board = q('pdBoard'), grab = q('pdGrab');
+      let up = false, drag = null, swallow = false;
+      const full = () => { const m = board.style.maxHeight; board.style.maxHeight = 'none'; const h = board.scrollHeight; board.style.maxHeight = m; return h; };
+      function set(o, instant) {
+        up = o; drag = null;
+        roomEl.classList.remove('pd-drag');
+        if (instant) roomEl.classList.add('pd-drag');
+        const h = full();
+        // from wherever the finger left it to the end, then let go of the inline height
+        if (!instant && board.style.maxHeight) { void board.offsetHeight; }
+        roomEl.classList.toggle('is-up', o);
+        board.style.maxHeight = o ? '0px' : h + 'px';
+        board.style.opacity = '';
+        grab.setAttribute('aria-expanded', String(o));
+        grab.setAttribute('aria-label', o ? 'Show the board' : 'Show more of the list');
+        const clear = () => { if (!up) board.style.maxHeight = ''; };
+        if (instant) { roomEl.classList.remove('pd-drag'); clear(); } else setTimeout(clear, 380);
+      }
+      function down(e) {
+        if (st.demo || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        drag = { y: e.clientY, h: up ? 0 : full(), max: full(), moved: false, v: 0, t: e.timeStamp, last: e.clientY, id: e.pointerId, el: e.currentTarget };
+      }
+      function move(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dy = e.clientY - drag.y;
+        if (!drag.moved) {
+          if (Math.abs(dy) < 6) return;
+          drag.moved = true; roomEl.classList.add('pd-drag');
+          try { drag.el.setPointerCapture(e.pointerId); } catch (_) { /* fine */ }
+        }
+        const dt = Math.max(1, e.timeStamp - drag.t);
+        drag.v = (e.clientY - drag.last) / dt; drag.last = e.clientY; drag.t = e.timeStamp;
+        const h = Math.max(0, Math.min(drag.max, drag.h + dy));
+        board.style.maxHeight = h + 'px';
+        board.style.opacity = String(Math.min(1, h / (drag.max * .6)));
+        board.style.marginTop = '';
+        e.preventDefault();
+      }
+      function end(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const d = drag; drag = null;
+        if (!d.moved) return;
+        swallow = true; setTimeout(() => { swallow = false; }, 0);
+        const h = parseFloat(board.style.maxHeight) || 0;
+        set(d.v < -.35 ? true : d.v > .35 ? false : h < d.max / 2);
+      }
+      [q('pdRail'), document.querySelector('#pdvRoom .pd-tabs')].forEach(el => {
+        el.addEventListener('pointerdown', down);
+        el.addEventListener('pointermove', move);
+        el.addEventListener('pointerup', end);
+        el.addEventListener('pointercancel', end);
+        // a drag that started on a tab isn't a tap on it
+        el.addEventListener('click', e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+      });
+      grab.addEventListener('click', e => { if (swallow) return; set(!up); });
+      return { reset: () => set(false, true), open: () => up };
+    })();
     function renderBoard(landed) {
       const now = st.picks.length < TOTAL ? st.picks.length : -1, nowSeat = now >= 0 ? seatFor(now) : -1;
       let h = st.order.map((pl, s) => `<div class="pd-col-h${pl.me ? ' you' : ''}${s === nowSeat ? ' now' : ''}">${av(pl, { you: true })}<span>${pl.me ? 'You' : pl.name}</span></div>`).join('');
