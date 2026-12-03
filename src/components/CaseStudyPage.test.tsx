@@ -64,7 +64,7 @@ test('locked case study keeps new artifacts, ownership detail, and comparison be
 
 test('PlayDraft keeps a silent walkthrough and carries its evidence in the overview', () => {
   const { container } = render(<MemoryRouter><CaseStudyPage slug="playdraft" /></MemoryRouter>);
-  expect(screen.getByRole('heading', { level: 1, name: 'PlayDraft' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'PlayDraft TestKitchen' })).toBeInTheDocument();
   expect(container.querySelectorAll('#project-walkthrough video')).toHaveLength(1);
   const video = container.querySelector('.project-overview__reel video');
   expect(video).not.toHaveAttribute('controls');

@@ -78,7 +78,7 @@ test('the section opens on All as cards, led by the featured studies, with the a
   expect(screen.getByRole('button', { name: 'Next case studies' })).toBeEnabled();
   expect(container.querySelector('.side-panel')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Featured' })).not.toBeInTheDocument();
-  expect(screen.getByRole('heading', { level: 3, name: 'PlayDraft: A social drafting game' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 3, name: 'PlayDraft TestKitchen: A social drafting game' })).toBeInTheDocument();
 });
 test('the view toggle is three icon buttons that still say what they do', () => {
   mount();
