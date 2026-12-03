@@ -1649,14 +1649,14 @@ button{font:inherit;color:inherit}
 /* demo on the parent page: the phone plays itself, cropped to its top 60%, and takes no input until you click in */
 .pdx__stage{position:relative;justify-self:center}
 .pdx.is-demo .pdx__stage{height:var(--pd-crop,521px);overflow:hidden;border-radius:62px 62px 0 0}
-.pdx__enter{position:absolute;inset:0;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 24px 26px;border:0;border-radius:inherit;background:linear-gradient(180deg,rgba(6,12,20,0) 42%,rgba(6,12,20,.94) 92%);color:var(--c-t1);cursor:pointer;font:inherit}
+.pdx__enter{position:absolute;inset:0;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 24px 26px;border:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 210px),var(--paper) calc(100% - 46px));color:var(--c-t1);cursor:pointer;font:inherit}
 .pdx.is-demo .pdx__enter{display:flex}
 .pdx__tag{position:absolute;top:66px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:rgba(6,12,20,.78);box-shadow:0 0 0 1px var(--c-line2) inset;font:700 11px/1 var(--pd-h);letter-spacing:.12em;text-transform:uppercase;color:var(--c-t2);white-space:nowrap}
 .pdx__tag::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#e05a4d;vertical-align:1px;animation:pd-rec 1.6s ease-in-out infinite}
 @keyframes pd-rec{50%{opacity:.25}}
 .pdx__pill{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:var(--c-gold);color:#1d2d47;font:700 18px/1 var(--pd-h);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px rgba(224,171,44,.4);transition:transform .24s var(--pd-spring),box-shadow .24s var(--pd-ease)}
 .pdx__pill svg{width:15px;height:15px;fill:currentColor}
-.pdx__enter small{font:500 13px/18px var(--pd-b);color:var(--c-t2)}
+.pdx__enter small{font:500 13px/18px var(--pd-b);color:var(--ink);opacity:.66}
 .pdx__enter:hover .pdx__pill,.pdx__enter:focus-visible .pdx__pill{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 36px rgba(224,171,44,.5)}
 .pdx__enter:focus-visible{outline:none}
 .pdx__enter:focus-visible .pdx__pill{outline:2px solid #fff;outline-offset:3px}
