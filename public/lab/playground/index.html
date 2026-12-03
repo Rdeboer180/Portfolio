@@ -1240,8 +1240,8 @@ button{font:inherit;color:inherit}
 .pg-s.is-preview .pg-s__text > p:not(.pg-solve),.pg-s.is-preview .pg-s__text > .pg-go{display:none}
 .pg-open,.pg-close{display:none}
 .pg-s.is-preview .pg-board{position:relative;max-height:var(--prev,460px);overflow:hidden;cursor:pointer;border-radius:14px}
-.pg-s.is-preview .pg-board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--paper) 82%);pointer-events:none;z-index:1}
-.pg-s.is-preview .pg-open{position:absolute;left:50%;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 14.5px/1 var(--font-h);white-space:nowrap;transform:translateX(-50%);box-shadow:0 10px 24px -10px rgba(27,27,27,.55);cursor:pointer;transition:transform .24s cubic-bezier(.2,.8,0,1)}
+.pg-s.is-preview .pg-board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--paper) 82%);pointer-events:none;z-index:98}
+.pg-s.is-preview .pg-open{position:absolute;left:50%;bottom:14px;z-index:99;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 14.5px/1 var(--font-h);white-space:nowrap;transform:translateX(-50%);box-shadow:0 10px 24px -10px rgba(27,27,27,.55);cursor:pointer;transition:transform .24s cubic-bezier(.2,.8,0,1)}
 .pg-s.is-preview .pg-open svg{width:12px;height:12px;fill:currentColor}
 .pg-s.is-preview .pg-board:hover .pg-open,.pg-s.is-preview .pg-open:focus-visible{transform:translateX(-50%) translateY(-3px)}
 .pg-s.is-preview .pg-open:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
@@ -4334,7 +4334,11 @@ window.IF = {
     const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, false);
     if (a.id === 'draft') { const b = document.getElementById('pdEnter'); if (b && document.getElementById('pdx').classList.contains('is-demo')) b.click(); }
     fit(); if (scroll) toTop(a);
+    /* experiments with an animation play it once as they open, so one click is enough */
+    const run = RUN[a.id] && document.getElementById(RUN[a.id]);
+    if (run) setTimeout(() => run.click(), scroll ? 420 : 60);
   }
+  const RUN = { icons: 'icPlay', sidewall: 'decRun', snow: 'roadRun', curtain: 'scRun', loopstack: 'lsRun' };
   function close(a) {
     a.classList.remove('is-open'); a.classList.add('is-preview');
     const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, true);
