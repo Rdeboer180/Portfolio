@@ -1258,6 +1258,36 @@ button{font:inherit;color:inherit}
   .pg-close{order:6}
   .pg-frame{margin-bottom:6px}
 }
+/* ── phones: an experiment opens full screen, with an X to back out (3 Dec 2026).
+   The site's frame is as tall as this page, so on open it pins itself to the reader's screen
+   and the experiment fills it; the X puts the frame back and returns to the same scroll. ── */
+.pg-open .i-max,.pdx__pill .i-max{display:none}
+@media (max-width:700px){
+  .pg-open .i-play,.pdx__pill .i-play{display:none}
+  .pg-open .i-max,.pdx__pill .i-max{display:block}
+}
+html.pg-fullon,html.pg-fullon body{overflow:hidden;overscroll-behavior:none}
+.pg-s.is-full .pg-board{position:fixed;inset:0;z-index:1000;max-height:none;margin:0;border-radius:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper);padding:calc(env(safe-area-inset-top,0px) + 68px) 16px calc(env(safe-area-inset-bottom,0px) + 28px);cursor:auto}
+.pg-s.is-full .pg-board::after,.pg-s.is-full .pg-open{display:none}
+/* short experiments sit in the middle of the screen; auto margins drop to 0 when one is taller, so nothing is cut off */
+.pg-s.is-full:not(#draft) .pg-board{display:flex;flex-direction:column}
+.pg-s.is-full:not(#draft) .pg-board > :first-child{margin-top:auto}
+.pg-s.is-full:not(#draft) .pg-board > :nth-last-child(2){margin-bottom:auto}
+.pg-x{display:none}
+html.pg-fullon .pg-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:1001;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(17,20,24,.82);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px -6px rgba(0,0,0,.45);animation:pg-x-in .24s cubic-bezier(.2,.8,.2,1) both}
+html.pg-fullon .pg-x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@keyframes pg-x-in{from{opacity:0;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){html.pg-fullon .pg-x{animation:none}}
+/* PlayDraft fills the screen edge to edge, under a dark bar that holds the X */
+#draft.is-full .pg-board{padding:calc(env(safe-area-inset-top,0px) + 68px) 0 0;background:#0d1626;overflow:hidden}
+#draft.is-full .pg-frame,#draft.is-full .pdx__rules{display:none}
+#draft.is-full .pdx{display:block}
+#draft.is-full .pdx__stage{width:100%;height:auto;overflow:visible;border-radius:0}
+#draft.is-full .pdx__device{width:100%;height:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+#draft.is-full .pdx__device::before,#draft.is-full .pdx__status,#draft.is-full .pdx__home{display:none}
+#draft.is-full .pdx__screen{width:100%;height:var(--pd-full,100vh);border-radius:0}
+#draft.is-full .pdv{padding-top:8px}
 </style>
 <style>
 /* About board: site tokens, scoped */
@@ -1940,7 +1970,7 @@ button{font:inherit;color:inherit}
             <div class="pdx__home" aria-hidden="true"></div>
           </div>
         </div>
-        <button type="button" class="pdx__enter" id="pdEnter"><span class="pdx__tag">Demo · playing itself</span><span class="pdx__pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z"/></svg>Click in to play</span><small>Take a seat and draft against three bots</small></button>
+        <button type="button" class="pdx__enter" id="pdEnter"><span class="pdx__tag">Demo · playing itself</span><span class="pdx__pill"><svg class="i-max" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z"/></svg>Click in to play</span><small>Take a seat and draft against three bots</small></button>
       </div>
       <aside class="pdx__rules" aria-label="The rules, as they run">
         <div><h4>Right now</h4><p class="pdx__live" id="pdLive">Pick a pack to open the room.</p></div>
@@ -4319,7 +4349,8 @@ window.IF = {
   const hostWin = (() => { try { return window.frameElement && window.parent.document ? window.parent : null; } catch (_) { return null; } })();
   const vh = () => (hostWin || window).innerHeight;
   const budget = () => vh() - (hostWin ? 76 : 20); /* the site's sticky nav sits above the frame */
-  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z"/></svg>';
+  const MAXI = '<svg class="i-max" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const PLAY = MAXI + '<svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z"/></svg>';
   const inner = a => { const cs = getComputedStyle(a); return a.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); };
   const arts = [...document.querySelectorAll('article.pg-s[data-verb]')];
   const lock = (fig, on) => [...fig.children].forEach(c => { if (!c.classList.contains('pg-open')) c.inert = on; });
@@ -4330,10 +4361,11 @@ window.IF = {
   }
   function open(a, scroll) {
     if (!a.classList.contains('is-preview')) return;
+    const y0 = (hostWin || window).scrollY; /* before the brief grows and the page shifts */
     a.classList.remove('is-preview'); a.classList.add('is-open');
     const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, false);
     if (a.id === 'draft') { const b = document.getElementById('pdEnter'); if (b && document.getElementById('pdx').classList.contains('is-demo')) b.click(); }
-    fit(); if (scroll) toTop(a);
+    if (phone()) full(a, y0); else { fit(); if (scroll) toTop(a); }
     /* experiments with an animation play it once as they open, so one click is enough */
     const run = RUN[a.id] && document.getElementById(RUN[a.id]);
     if (run) setTimeout(() => run.click(), scroll ? 420 : 60);
@@ -4343,8 +4375,53 @@ window.IF = {
     a.classList.remove('is-open'); a.classList.add('is-preview');
     const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, true);
     if (a.id === 'draft') { const b = document.getElementById('pdDemo'); if (b) b.click(); }
+    if (a.classList.contains('is-full')) { unfull(); return; }
     fit(); toTop(a);
   }
+  /* phones: open full screen. The site's frame grows to this page's height, so fixed inside it
+     means nothing until the frame itself is pinned to the reader's screen. */
+  const phone = () => innerWidth <= 700;
+  const frameEl = hostWin ? window.frameElement : null;
+  let fullA = null, hostY = 0, lastFocus = null;
+  const X = document.createElement('button');
+  X.type = 'button'; X.className = 'pg-x'; X.setAttribute('aria-label', 'Close the demo');
+  X.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
+  X.addEventListener('click', () => { if (fullA) close(fullA); });
+  document.body.appendChild(X);
+  function hostStyle() {
+    const d = hostWin.document;
+    if (d.getElementById('pg-host-full')) return;
+    const st = d.createElement('style'); st.id = 'pg-host-full';
+    st.textContent = 'iframe.pg-host-full{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;z-index:2147483000!important;border:0!important;margin:0!important;background:#fff}html.pg-host-lock,html.pg-host-lock body{overflow:hidden!important;overscroll-behavior:none}';
+    d.head.appendChild(st);
+  }
+  function sizeFull() {
+    if (!fullA || !pdx || fullA.id !== 'draft') return;
+    const fig = fullA.querySelector('.pg-board');
+    pdx.style.setProperty('--pd-full', Math.round(innerHeight - parseFloat(getComputedStyle(fig).paddingTop)) + 'px');
+  }
+  function full(a, y) {
+    if (fullA === a) return;
+    fullA = a; lastFocus = document.activeElement;
+    if (frameEl) { hostY = y != null ? y : hostWin.scrollY; hostStyle(); hostWin.document.documentElement.classList.add('pg-host-lock'); frameEl.classList.add('pg-host-full'); }
+    else hostY = y != null ? y : scrollY;
+    document.documentElement.classList.add('pg-fullon'); a.classList.add('is-full');
+    a.querySelector('.pg-board').scrollTop = 0;
+    requestAnimationFrame(() => { sizeFull(); X.focus({ preventScroll: true }); });
+  }
+  function unfull() {
+    const a = fullA; if (!a) return;
+    fullA = null;
+    a.classList.remove('is-full'); document.documentElement.classList.remove('pg-fullon');
+    if (frameEl) { frameEl.classList.remove('pg-host-full'); hostWin.document.documentElement.classList.remove('pg-host-lock'); }
+    fit();
+    const back = () => (hostWin || window).scrollTo({ top: hostY, behavior: 'instant' });
+    /* again once the site has re-measured the frame */
+    back(); requestAnimationFrame(back); setTimeout(back, 160); setTimeout(back, 450);
+    const to = a.querySelector('.pg-open') || document.getElementById('pdEnter');
+    if (to) to.focus({ preventScroll: true }); else if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  [window, hostWin].filter(Boolean).forEach(w => w.addEventListener('keydown', e => { if (e.key === 'Escape' && fullA) close(fullA); }));
   arts.forEach(a => {
     const fig = a.querySelector('.pg-board'), text = a.querySelector('.pg-s__text');
     if (!fig || !text) return;
@@ -4362,10 +4439,13 @@ window.IF = {
   });
   /* the PlayDraft phone opens and closes itself; keep the brief in step */
   const pdx = document.getElementById('pdx');
+  let pdY = null;
+  const pdEnterBtn = document.getElementById('pdEnter');
+  if (pdEnterBtn) pdEnterBtn.addEventListener('pointerdown', () => { pdY = (hostWin || window).scrollY; });
   if (pdx) new MutationObserver(() => {
     const a = document.getElementById('draft'), demo = pdx.classList.contains('is-demo');
-    if (!demo && a.classList.contains('is-preview')) { a.classList.remove('is-preview'); a.classList.add('is-open'); fit(); }
-    else if (demo && a.classList.contains('is-open')) { a.classList.remove('is-open'); a.classList.add('is-preview'); fit(); }
+    if (!demo && a.classList.contains('is-preview')) { a.classList.remove('is-preview'); a.classList.add('is-open'); if (phone()) full(a, pdY); else fit(); pdY = null; }
+    else if (demo && a.classList.contains('is-open')) { a.classList.remove('is-open'); a.classList.add('is-preview'); if (a.classList.contains('is-full')) unfull(); else fit(); }
   }).observe(pdx, { attributes: true, attributeFilter: ['class'] });
   function fitDraft() {
     if (!pdx) return;
@@ -4379,6 +4459,7 @@ window.IF = {
     pdx.style.setProperty('--pd-crop', Math.round(Math.max(300, Math.min(scr * .6, budget() - other))) + 'px');
   }
   function fit() {
+    if (fullA) { sizeFull(); return; }
     fitDraft();
     const mob = innerWidth <= 700;
     arts.forEach(a => {
