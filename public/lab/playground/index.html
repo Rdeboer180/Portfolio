@@ -1231,6 +1231,33 @@ button{font:inherit;color:inherit}
   .pg-road text.dist{font-size:20px}
   .pg-road text.gap{font-size:28px}
 }
+
+/* ── every experiment reads as: what I was looking to solve, then a preview (3 Dec 2026).
+   The preview is cropped, inert and still moving; clicking it opens the full experiment in place,
+   with the write-up and links. On phones, title + problem + preview fit one screen. ── */
+.pg-solve{margin:0 0 4px;font:600 18px/1.45 var(--font-h);color:var(--ink);max-width:36ch}
+.pg-solve span{display:block;margin-bottom:6px;font:500 11px/1.3 var(--mono);letter-spacing:.02em;color:var(--orange-deep)}
+.pg-s.is-preview .pg-s__text > p:not(.pg-solve),.pg-s.is-preview .pg-s__text > .pg-go{display:none}
+.pg-open,.pg-close{display:none}
+.pg-s.is-preview .pg-board{position:relative;max-height:var(--prev,460px);overflow:hidden;cursor:pointer;border-radius:14px}
+.pg-s.is-preview .pg-board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--paper) 82%);pointer-events:none;z-index:1}
+.pg-s.is-preview .pg-open{position:absolute;left:50%;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 14.5px/1 var(--font-h);white-space:nowrap;transform:translateX(-50%);box-shadow:0 10px 24px -10px rgba(27,27,27,.55);cursor:pointer;transition:transform .24s cubic-bezier(.2,.8,0,1)}
+.pg-s.is-preview .pg-open svg{width:12px;height:12px;fill:currentColor}
+.pg-s.is-preview .pg-board:hover .pg-open,.pg-s.is-preview .pg-open:focus-visible{transform:translateX(-50%) translateY(-3px)}
+.pg-s.is-preview .pg-open:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.pg-s.is-open .pg-close{display:inline-flex;margin-top:14px}
+#draft.is-preview .pg-board{max-height:none;overflow:visible;cursor:default;border-radius:0}
+#draft.is-preview .pg-board::after{display:none}
+@media (max-width:700px){
+  .pg-s{gap:12px;padding:32px 0}
+  .pg-s__text h2{font-size:24px;line-height:1.15}
+  .pg-solve{order:2;font-size:16.5px}
+  .pg-board{order:3}
+  .pg-s__text p:not(.pg-solve){order:4;font-size:15px;line-height:1.5}
+  .pg-s__text .pg-go{order:5}
+  .pg-close{order:6}
+  .pg-frame{margin-bottom:6px}
+}
 </style>
 <style>
 /* About board: site tokens, scoped */
@@ -1619,11 +1646,30 @@ button{font:inherit;color:inherit}
 .pdx__ctl{display:flex;flex-wrap:wrap;gap:8px}
 .pdx__src{font:500 12px/1.4 var(--mono);color:var(--graphite,#5b6170)}
 
+/* demo on the parent page: the phone plays itself, cropped to its top 60%, and takes no input until you click in */
+.pdx__stage{position:relative;justify-self:center}
+.pdx.is-demo .pdx__stage{height:var(--pd-crop,521px);overflow:hidden;border-radius:62px 62px 0 0}
+.pdx__enter{position:absolute;inset:0;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 24px 26px;border:0;border-radius:inherit;background:linear-gradient(180deg,rgba(6,12,20,0) 42%,rgba(6,12,20,.94) 92%);color:var(--c-t1);cursor:pointer;font:inherit}
+.pdx.is-demo .pdx__enter{display:flex}
+.pdx__tag{position:absolute;top:66px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:rgba(6,12,20,.78);box-shadow:0 0 0 1px var(--c-line2) inset;font:700 11px/1 var(--pd-h);letter-spacing:.12em;text-transform:uppercase;color:var(--c-t2);white-space:nowrap}
+.pdx__tag::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#e05a4d;vertical-align:1px;animation:pd-rec 1.6s ease-in-out infinite}
+@keyframes pd-rec{50%{opacity:.25}}
+.pdx__pill{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;background:var(--c-gold);color:#1d2d47;font:700 18px/1 var(--pd-h);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px rgba(224,171,44,.4);transition:transform .24s var(--pd-spring),box-shadow .24s var(--pd-ease)}
+.pdx__pill svg{width:15px;height:15px;fill:currentColor}
+.pdx__enter small{font:500 13px/18px var(--pd-b);color:var(--c-t2)}
+.pdx__enter:hover .pdx__pill,.pdx__enter:focus-visible .pdx__pill{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 36px rgba(224,171,44,.5)}
+.pdx__enter:focus-visible{outline:none}
+.pdx__enter:focus-visible .pdx__pill{outline:2px solid #fff;outline-offset:3px}
+.pdx.is-demo .pdx__live-only,.pdx:not(.is-demo) .pdx__demo-only{display:none}
+.pd-tile.pd-hover .pd-tile__hit{transform:scale(.97);opacity:.75}
+@media (max-width:1100px){.pdx.is-demo .pdx__rules{display:none}}
+@media (max-width:560px){.pdx__stage{justify-self:stretch}.pdx.is-demo .pdx__stage{border-radius:24px 24px 0 0}.pdx__tag{top:14px}}
+
 @media (max-width:1100px){.pdx{grid-template-columns:minmax(0,1fr)}.pdx__rules{padding-top:0;max-width:none;grid-template-columns:1fr 1fr;align-items:start}.pdx__live{grid-column:1/-1}}
 @media (max-width:560px){
   .pdx__device{width:100%;height:auto;padding:0;border-radius:0;background:none;box-shadow:none}
   .pdx__device::before,.pdx__status,.pdx__home{display:none}
-  .pdx__screen{width:100%;height:780px;border-radius:24px}
+  .pdx__screen{width:100%;height:var(--pd-scr,780px);border-radius:24px}
   .pdv{padding-top:20px}
   .pdv--room{padding-top:14px}
   .pdv#pdvLobby{overflow-y:auto}
@@ -1761,6 +1807,7 @@ button{font:inherit;color:inherit}
   <button type="button" class="pg-how-open" id="howOpen" aria-haspopup="dialog" aria-controls="howFly" aria-expanded="false">How I work, in detail <span aria-hidden="true">→</span></button>
   <ul class="pg-toc" aria-label="On this page">
     <li><a href="#binder">The binder</a></li>
+    <li><a href="#draft">PlayDraft TestKitchen</a></li>
     <li><a href="#discernment">Discernment as an agent</a></li>
     <li><a href="#icons">Icon rarity</a></li>
     <li><a href="#sidewall">The sidewall</a></li>
@@ -1768,7 +1815,6 @@ button{font:inherit;color:inherit}
     <li><a href="#motion">Code behind the motion</a></li>
     <li><a href="#review">Review notes</a></li>
     <li><a href="#curtain">The steel curtain</a></li>
-    <li><a href="#draft">Pick on the clock</a></li>
     <li><a href="#loopstack">LoopStack</a></li>
     <li><a href="#about">Easter eggs</a></li>
   </ul>
@@ -1778,9 +1824,10 @@ button{font:inherit;color:inherit}
 <section class="sec" id="directory" aria-label="Snippets"><div class="wrap">
 
 <!-- binder -->
-<article class="pg-s" id="binder" aria-labelledby="h-binder">
+<article class="pg-s" id="binder" data-verb="Fly through the binder" aria-labelledby="h-binder">
   <div class="pg-s__text">
     <h2 id="h-binder">My homepage became a binder</h2>
+    <p class="pg-solve"><span>Looking to solve</span>Case studies sat in a row of matching cards, and nothing made you want to open one.</p>
     <p>I rebuilt my case studies as a binder of cards with Claude agents, and the study shows the two calls I made against their advice.</p>
     <a class="pg-go" href="../binder/">Open the binder study →</a><a class="pg-go" href="https://www.rdeboerdesigns.com/#projects">The case studies, in the binder →</a>
   </div>
@@ -1795,261 +1842,12 @@ button{font:inherit;color:inherit}
   </figure>
 </article>
 
-<!-- discernment -->
-<article class="pg-s" id="discernment" aria-labelledby="h-disc">
-  <div class="pg-s__text">
-    <h2 id="h-disc">My discernment, deployed as an agent</h2>
-    <p>I ask for twenty concepts and keep three, so I wrote the picking down as a taste agent that logs what I keep and cut.</p>
-    <a class="pg-go" href="https://www.rdeboerdesigns.com/notes/my-discernment-deployed-as-an-agent/">Read the note →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>taste / <b>the agent</b></span></figcaption>
-    <div class="pg-art pg-dc">
-      <div class="pg-dc__tabs" role="group" aria-label="Show">
-        <button type="button" class="pg-btn" data-dc="say" aria-pressed="true">What I say</button>
-        <button type="button" class="pg-btn" data-dc="write" aria-pressed="false">Before and after</button>
-        <button type="button" class="pg-btn" data-dc="keep" aria-pressed="false">The agent</button>
-      </div>
-      <div class="pg-dc__p" data-panel="say">
-        <div class="pg-dc__vids">
-          <figure><video src="a/3.mp4" poster="a/4.jpg" controls playsinline preload="none"></video><figcaption>“Give me 20 concepts pitched on these ideas.” “I really like one, three, and seven. Let’s iterate on those and give me ten new ideas.”</figcaption></figure>
-          <figure><video src="a/5.mp4" poster="a/6.jpg" controls playsinline preload="none"></video><figcaption>“The real difference here, I think, is that design judgment.”</figcaption></figure>
-        </div>
-      </div>
-      <div class="pg-dc__p" data-panel="write" hidden>
-        <div class="pg-dc__pair">
-          <div class="pg-dc__seg" role="group" aria-label="Version"><button type="button" class="pg-btn" data-ver="before" aria-pressed="false">Before</button><button type="button" class="pg-btn" data-ver="after" aria-pressed="true">After</button></div>
-          <blockquote class="pg-dc__q" id="dcQ1" data-before="Agentic internal application development: a connected layer of plugins and web applications that streamlined repetitive design work, standardized project communication, and reduced manual review cycles." data-after="I built three internal tools that removed repeat setup and review work: a Figma metadata plugin, a production-accurate crop simulator, and a componentized presentation system.">I built three internal tools that removed repeat setup and review work: a Figma metadata plugin, a production-accurate crop simulator, and a componentized presentation system.</blockquote>
-          <blockquote class="pg-dc__q" id="dcQ2" data-before="I ask the right questions before a single pixel moves. I map business goals to user research, surface the real problem early, and align stakeholders across product, engineering, and brand so everyone’s building the same thing." data-after="Before I open Figma, I need to know what is actually stuck. I compare the business goal with user evidence, name the constraints, and get product, engineering, and brand working from the same problem.">Before I open Figma, I need to know what is actually stuck. I compare the business goal with user evidence, name the constraints, and get product, engineering, and brand working from the same problem.</blockquote>
-          <ul class="pg-dc__rules"><li>Name the artifact before the capability.</li><li>Replace “I am good at” with a decision, an action or a shipped result.</li><li>Say what the agent sped up, then what I chose.</li></ul>
-        </div>
-      </div>
-      <div class="pg-dc__p" data-panel="keep" hidden>
-<pre class="pg-dc__prompt" aria-label="The taste agent's instructions and its refresh routine, in Ryan's words"><span class="c"># .claude/agents/taste.md</span>
-You are Ryan's taste agent. Your job: make the
-first output better, not longer.
-<span class="k">Lead with the one-line read.</span> Append what Ryan
-picked or rejected to the taste log.
-
-<span class="c"># routines/weekly-refresh.md · now runs daily</span>
-Use the taste agent in refresh mode. Since the last
-dated heading in "Learned from shipped choices",
-collect: links and posts Ryan saved, options he
-picked in /design or /mentor, new Figma files, and
-new interview transcripts. Add dated lines to
-ryans-taste, append to memory/taste-log.md, and
-notify only if something changed.</pre>
-        <div class="pg-dc__learned">
-          <h4>Learned from shipped choices · Nov 9–12</h4>
-          <ul>
-            <li>Plain names beat invented ones. Rename it to what it is.</li>
-            <li>Quieter is the default. One loud element per page.</li>
-            <li>Prefer an object over a paragraph.</li>
-            <li>Show the prompts when AI did part of the work. Name what it did, then what Ryan decided.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </figure>
-</article>
-
-<!-- icon rarity -->
-<article class="pg-s" id="icons" aria-labelledby="h-icons">
-  <div class="pg-s__text">
-    <h2 id="h-icons">Five rarities, and the shine is earned</h2>
-    <p>PlayDraft’s icons have five rarities, the way cards do, and only one Legendary appears per flow.</p>
-    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/playdraft/">The PlayDraft case study →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>playdraft / <b>icon rarity</b></span></figcaption>
-    <div class="pg-art pg-art--dark pg-ic">
-      <div class="pg-ic__stage">
-        <div class="pg-ic__one" id="icOne" aria-hidden="true"></div>
-        <div>
-          <ol class="pg-ic__steps" id="icSteps"><li>Common</li><li>Uncommon</li><li>Rare</li><li>Epic</li><li>Legendary</li></ol>
-          <p class="pg-ic__what" id="icWhat" aria-live="polite"></p>
-          <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="icPlay">Promote it</button></div>
-        </div>
-      </div>
-      <div class="pg-ic__scroll"><table id="icTable" aria-label="Six PlayDraft icons at five rarities"></table></div>
-    </div>
-  </figure>
-</article>
-
-<!-- sidewall -->
-<article class="pg-s" id="sidewall" aria-labelledby="h-side">
-  <div class="pg-s__text">
-    <h2 id="h-side">The biggest hurdle for tire buyers: the size</h2>
-    <p>The fitment prototype reads a size like 225/65R17 102H off the sidewall, one part at a time, against the door placard.</p>
-    <a class="pg-go" href="../fitment-confidence/">Open the Tire Fitment Prototype →</a><a class="pg-go" href="https://www.rdeboerdesigns.com/work/tire-categories/">The tire category case study →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>fitment / <b>sidewall check</b></span></figcaption>
-    <div class="pg-art" style="background:#2a2d31">
-      <svg class="pg-tire" viewBox="0 0 640 252" role="img" aria-label="A tire sidewall printed with the size 225/65R17 102H">
-        <defs>
-          <radialGradient id="twall" cx="50%" cy="100%" r="100%"><stop offset=".62" stop-color="#26292d"/><stop offset=".86" stop-color="#1b1d20"/><stop offset="1" stop-color="#111214"/></radialGradient>
-          <path id="tarc" d="M -280 760 A 600 600 0 0 1 920 760"/>
-          <path id="tarc2" d="M -240 760 A 560 560 0 0 1 880 760"/>
-        </defs>
-        <rect width="640" height="252" fill="#2a2d31"/>
-        <circle cx="320" cy="760" r="680" fill="url(#twall)"/>
-        <circle cx="320" cy="760" r="520" fill="#3a3e44" stroke="#4b5058" stroke-width="3"/>
-        <circle cx="320" cy="760" r="680" fill="none" stroke="#0c0d0f" stroke-width="18"/>
-        <text font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#5b6068"><textPath href="#tarc" startOffset="16%">RADIAL TUBELESS</textPath></text>
-        <text class="sz" font-family="Hubot Sans, Inter, sans-serif" font-size="46" font-weight="800" letter-spacing="2"><textPath href="#tarc2" startOffset="50%" text-anchor="middle"><tspan data-p="0">225</tspan><tspan>/</tspan><tspan data-p="1">65</tspan><tspan data-p="2">R17</tspan><tspan> </tspan><tspan data-p="3">102</tspan><tspan data-p="4">H</tspan></textPath></text>
-      </svg>
-      <div class="pg-dec">
-        <table>
-          <thead><tr><th>Part</th><th>Tire</th><th>Placard</th><th>Check</th></tr></thead>
-          <tbody id="decRows"></tbody>
-        </table>
-        <p class="pg-dec__out" id="decOut" aria-live="polite"></p>
-      </div>
-    </div>
-    <div class="pg-ctl" role="group" aria-label="Door placard">
-      <button type="button" class="pg-btn" data-plac="102H" aria-pressed="true">Compact SUV · 102H</button>
-      <button type="button" class="pg-btn" data-plac="104T" aria-pressed="false">Heavier SUV · 104T</button>
-      <button type="button" class="pg-btn pg-btn--go" id="decRun">Read the sidewall</button>
-    </div>
-  </figure>
-</article>
-
-<!-- snow -->
-<article class="pg-s" id="snow" aria-labelledby="h-snow">
-  <div class="pg-s__text">
-    <h2 id="h-snow">25 feet, drawn to scale</h2>
-    <p>In Tire Rack’s public snow test, 81.1 ft against 56.1 ft is a row in a table, and drawn to scale the gap is more than a car length.</p>
-    <a class="pg-go" href="../side-by-side/">Open the side-by-side study →</a><a class="pg-go" href="#simplicity" data-goto="simple">A study in simplicity →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>test / <b>stopping on packed snow</b></span><span>1 ft = 5 px</span></figcaption>
-    <div class="pg-art pg-road-wrap" style="background:#eef3f8">
-      <svg class="pg-road" id="road" viewBox="0 0 640 220" role="img" aria-labelledby="roadT">
-        <title id="roadT">From 25 mph on packed snow, the all-season tire stops in 81.1 ft and the winter tire in 56.1 ft, 25 ft sooner.</title>
-        <rect x="0" y="28" width="640" height="64" fill="#fff"/><rect x="0" y="116" width="640" height="64" fill="#fff"/>
-        <rect class="gap" x="390.5" y="116" width="125" height="64" fill="rgba(46,133,69,.16)"/>
-        <line x1="110" y1="20" x2="110" y2="190" stroke="#1b1b1b" stroke-width="2"/>
-        <text class="brake" x="114" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1b1b1b">Brakes on · 25 mph</text>
-        <line class="gap" x1="515.5" y1="20" x2="515.5" y2="190" stroke="#2e8545" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <text x="8" y="22" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4a4a4a" class="lane">All-season</text>
-        <text x="8" y="110" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4a4a4a">Winter</text>
-        <g transform="translate(110 60)"><g class="car" id="carA"><rect x="-75" y="-17" width="75" height="34" rx="9" fill="#4a4a4a"/><rect x="-27" y="-13" width="14" height="26" rx="3" fill="#a9b5c4"/><rect x="-62" y="-13" width="12" height="26" rx="3" fill="#a9b5c4"/></g></g>
-        <g transform="translate(110 148)"><g class="car" id="carB"><rect x="-75" y="-17" width="75" height="34" rx="9" fill="#f03d01"/><rect x="-27" y="-13" width="14" height="26" rx="3" fill="#ffd2c2"/><rect x="-62" y="-13" width="12" height="26" rx="3" fill="#ffd2c2"/></g></g>
-        <text class="dist" x="520" y="64" font-family="Menlo, monospace" font-size="12" fill="#1b1b1b">81.1 ft</text>
-        <text class="dist" x="352" y="198" text-anchor="middle" font-family="Menlo, monospace" font-size="12" fill="#1b1b1b">56.1 ft</text>
-        <text class="gap" x="453" y="152" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="15" font-weight="800" fill="#2e8545">25.0 ft</text>
-      </svg>
-    </div>
-    <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="roadRun">Brake again</button></div>
-  </figure>
-</article>
-
-<!-- WheelRack motion -->
-<article class="pg-s" id="motion" aria-labelledby="h-motion">
-  <div class="pg-s__text">
-    <h2 id="h-motion">The code behind the motion</h2>
-    <p>WheelRack’s picker reads its motion from one table, reduced motion included.</p>
-    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/wheelrack/">The WheelRack case study →</a><a class="pg-go pg-go--lock" href="../wheelrack-handoff/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Full WheelRack handoff, password required →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>wheelrack / <b>WheelRackFitmentPrototype.tsx</b></span><span>public code · sample data</span></figcaption>
-    <div class="pg-art pg-wr">
-<pre class="pg-code" aria-label="Excerpt of the component's motion table and its closest-size rule"><span class="l"><span class="k">const</span> MOTION = [</span><span class="l" data-m="flash">  { change: <span class="s">'Changed row is marked'</span>, ms: <span class="n">900</span>,</span><span class="l" data-m="flash">    easing: <span class="s">'ease-out'</span>, reduced: <span class="s">'Static “Changed” tag'</span> },</span><span class="l" data-m="note">  { change: <span class="s">'Note appears'</span>, ms: <span class="n">220</span>,</span><span class="l" data-m="note">    easing: <span class="s">'cubic-bezier(.2,.8,.2,1)'</span>, reduced: <span class="s">'Appears at once'</span> },</span><span class="l" data-m="tween">  { change: <span class="s">'Totals update'</span>, ms: <span class="n">240</span>,</span><span class="l" data-m="tween">    easing: <span class="s">'ease-out'</span>, reduced: <span class="s">'Updates at once'</span> },</span><span class="l">];</span><span class="l"> </span><span class="l"><span class="c">/** Same diameter first, then the nearest</span></span><span class="l"><span class="c">    width, then the nearest offset. */</span></span><span class="l" data-m="rule"><span class="k">const</span> <span class="f">closestAlternative</span> = (from, options) =&gt;</span><span class="l" data-m="rule">  options.<span class="f">reduce</span>((best, s) =&gt; {</span><span class="l" data-m="rule">    <span class="k">const</span> <span class="f">score</span> = x =&gt; Math.<span class="f">abs</span>(x.dia - from.dia) * <span class="n">100</span></span><span class="l" data-m="rule">      + Math.<span class="f">abs</span>(x.width - from.width) * <span class="n">10</span>
-      + Math.<span class="f">abs</span>(x.offset - from.offset) / <span class="n">5</span>;</span><span class="l" data-m="rule">    <span class="k">return</span> <span class="f">score</span>(s) &lt; <span class="f">score</span>(best) ? s : best;</span><span class="l" data-m="rule">  });</span></pre>
-      <div class="pg-fp" id="fp">
-        <b style="font:700 13px/1 var(--font-h)">Finish</b>
-        <div class="pg-fp__fin" id="fpFin" role="group" aria-label="Finish"></div>
-        <div id="fpRows"></div>
-        <p class="pg-fp__note" id="fpNote" hidden></p>
-        <div class="pg-fp__total"><span>Set of 4</span><span id="fpTotal"></span></div>
-        <p class="sr-only" id="fpLive" aria-live="polite"></p>
-      </div>
-    </div>
-    <div class="pg-ctl">
-      <label class="pg-check"><input type="checkbox" id="fpReduced"> Reduced motion</label>
-      <label class="pg-check"><input type="checkbox" id="fpSlow"> Slow it down 4×</label>
-    </div>
-  </figure>
-</article>
-
-<!-- review notes -->
-<article class="pg-s" id="review" aria-labelledby="h-review">
-  <div class="pg-s__text">
-    <h2 id="h-review">Review notes written for whoever opens them</h2>
-    <p>A skill writes one AEM review entry per change from my rules, and design, engineering and QA all read the same one.</p>
-    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/aem-component-system/">The AEM component system case study →</a><a class="pg-go pg-go--lock" href="../aem/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>The AEM review, password required →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>aem / <b>review entry</b></span><span>from the real doc, cropped</span></figcaption>
-    <div class="pg-art pg-qa" id="qa" data-reader="design">
-      <div class="pg-entry">
-        <div class="pg-entry__hd"><b>Hero text lines up with the breadcrumb and page copy</b><small>07 of 24</small></div>
-        <div class="pg-entry__body">
-          <div class="pg-f" data-for="design eng"><h4>Rule</h4><p>The hero's pretitle, title and button start on the page copy's edge on desktop, 16px further left.</p></div>
-          <div class="pg-f" data-for="eng"><h4>Change</h4><p>One CSS rule in the branch: one section in one file, one line added.</p></div>
-          <div class="pg-f pg-f--wide" data-for="design qa"><h4>Live and branch</h4>
-            <div class="pg-ba" id="qaBA" data-show="before">
-              <img src="a/7.jpg" alt="Before, live: the breadcrumb sits on the red guide, but the hero title and the page copy start 16px to its right" width="866" height="628">
-              <img src="a/8.jpg" alt="After, in the branch: the breadcrumb, the hero title and the page copy all start on the red guide" width="866" height="628">
-            </div>
-            <div class="pg-dc__seg" role="group" aria-label="Capture" style="margin:8px 0 0"><button type="button" class="pg-btn" data-ba="before" aria-pressed="true">Before · live</button><button type="button" class="pg-btn" data-ba="after" aria-pressed="false">After · branch</button></div>
-          </div>
-          <div class="pg-f" data-for="qa"><h4>Where to check</h4><p>Four landing pages on desktop, linked from the entry.</p></div>
-          <div class="pg-f" data-for="qa eng"><h4>Sign-off</h4><label><input type="checkbox"> Cosmetic review</label></div>
-        </div>
-      </div>
-      <p class="pg-say" id="qaSay" aria-live="polite"></p>
-    </div>
-    <div class="pg-ctl" role="group" aria-label="Reader">
-      <button type="button" class="pg-btn" data-reader="design" aria-pressed="true">Design</button>
-      <button type="button" class="pg-btn" data-reader="eng" aria-pressed="false">Engineering</button>
-      <button type="button" class="pg-btn" data-reader="qa" aria-pressed="false">QA</button>
-    </div>
-  </figure>
-</article>
-
-<!-- steel curtain -->
-<article class="pg-s" id="curtain" aria-labelledby="h-curtain">
-  <div class="pg-s__text">
-    <h2 id="h-curtain">A design system that checks my pull requests</h2>
-    <p>My design system’s steel curtain stopped 46 colours on my redesign, I merged anyway, and the 13 it couldn’t match turned out to be things you can touch.</p>
-    <a class="pg-go" href="https://www.rdeboerdesigns.com/notes/the-gate-stopped-my-redesign/">The gate stopped my redesign →</a><a class="pg-go" href="https://www.rdeboerdesigns.com/notes/a-design-system-in-more-than-one-size/">A design system in more than one size →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>system / <b>canvas → PR → curtain</b></span><span>run 1: PR #20 · runs 2–3 illustrative</span></figcaption>
-    <div class="pg-art pg-sc" id="sc">
-      <div class="pg-sc__map"><svg viewBox="0 0 640 210" width="100%" role="img" aria-labelledby="scT" style="display:block">
-        <title id="scT">The loop: design on the canvas, open a pull request, the steel curtain checks it, rework when it fails, push again, merge when it passes.</title>
-        <defs><marker id="scA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f9daf"/></marker></defs>
-        <path id="scP1" d="M108 70H168" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)"/>
-        <path id="scP2" d="M268 70H338" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)"/>
-        <path id="scP3" d="M440 70H508" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)"/>
-        <path id="scP4" d="M390 102V150" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)" stroke-dasharray="5 4"/>
-        <path id="scP5" d="M338 176H218V104" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)" stroke-dasharray="5 4"/>
-        <g class="sc-n" id="scCanvas"><rect x="16" y="40" width="92" height="60" rx="10" fill="#fff" stroke="#d6dce4"/><text x="62" y="66" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Canvas</text><text x="62" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="10" fill="#707070">the design</text></g>
-        <g class="sc-n" id="scPR"><rect x="170" y="40" width="98" height="60" rx="10" fill="#fff" stroke="#d6dce4"/><text x="219" y="66" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Pull request</text><text id="scPush" x="219" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="10" fill="#707070">push 1</text></g>
-        <g class="sc-n" id="scCur"><rect id="scCurR" x="340" y="38" width="100" height="64" rx="10" fill="#8f9daf"/><text x="390" y="64" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">Steel curtain</text><text id="scVerdict" x="390" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="11" fill="#fff">waiting</text></g>
-        <g class="sc-n" id="scMerge"><rect id="scMergeR" x="510" y="40" width="112" height="60" rx="10" fill="#fff" stroke="#d6dce4"/><text x="566" y="66" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Merge to main</text><text id="scMergeT" x="566" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="10" fill="#707070">not yet</text></g>
-        <g class="sc-n" id="scRe"><rect x="340" y="152" width="100" height="48" rx="10" fill="#fff" stroke="#d6dce4"/><text x="390" y="181" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Rework</text></g>
-        <circle id="scDot" r="7" cx="62" cy="70" fill="#f03d01" opacity="0"/>
-      </svg></div>
-      <div class="pg-bins" style="margin-top:14px">
-        <div class="pg-bin pg-bin--tok"><h4>Matches a token</h4><p>Blocking. Swap in the token.</p><span class="n" id="scN1">–</span></div>
-        <div class="pg-bin pg-bin--close"><h4>Close to a token</h4><p>Blocking. Decide: the token, or a new one.</p><span class="n" id="scN2">–</span></div>
-        <div class="pg-bin pg-bin--mat"><h4>No token near it</h4><p>Reported. Here, a material the system lacked.</p><span class="n" id="scN3">–</span></div>
-      </div>
-      <p class="pg-sc__out" id="scOut" aria-live="polite"></p>
-    </div>
-    <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="scRun">Run the loop</button></div>
-  </figure>
-</article>
-
 <!-- PlayDraft -->
-<article class="pg-s" id="draft" aria-labelledby="h-draft">
+<article class="pg-s" id="draft" data-verb="Click in to play" aria-labelledby="h-draft">
   <div class="pg-s__text">
     <h2 id="h-draft">PlayDraft TestKitchen</h2>
-    <p>PlayDraft needs friends in the room, so here its draft runs against three bots, on the app’s own rules and pack data.</p>
+    <p class="pg-solve"><span>Looking to solve</span>PlayDraft needs four friends in a room, so nobody could try the draft on their own.</p>
+    <p>PlayDraft needs friends in the room, so here its draft runs against three bots, on the app’s own rules, packs and motion. Watch it play, then click in to take a seat.</p>
     <a class="pg-go" href="https://www.rdeboerdesigns.com/notes/playdraft-pick-on-the-clock/">The pick on the clock →</a><a class="pg-go" href="https://www.rdeboerdesigns.com/work/playdraft/">The PlayDraft case study →</a>
   </div>
   <figure class="pg-board">
@@ -2062,7 +1860,7 @@ notify only if something changed.</pre>
 
             <!-- 1 · packs -->
             <section class="pdv is-on" id="pdvPacks" tabindex="-1" aria-label="Packs">
-              <div class="pd-appbar"><span class="pd-word"><img src="a/9.svg" alt="" width="22" height="32"><b>Play<span>Draft</span></b></span><span class="pd-launch" id="pdLaunch"></span></div>
+              <div class="pd-appbar"><span class="pd-word"><img src="a/3.svg" alt="" width="22" height="32"><b>Play<span>Draft</span></b></span><span class="pd-launch" id="pdLaunch"></span></div>
               <h3 class="pd-title">Packs</h3>
               <p class="pd-sub">Draft against three bots: Kev, Maddie and Jay.</p>
               <div class="pd-grid" id="pdPacks" role="list"></div>
@@ -2142,6 +1940,7 @@ notify only if something changed.</pre>
             <div class="pdx__home" aria-hidden="true"></div>
           </div>
         </div>
+        <button type="button" class="pdx__enter" id="pdEnter"><span class="pdx__tag">Demo · playing itself</span><span class="pdx__pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z"/></svg>Click in to play</span><small>Take a seat and draft against three bots</small></button>
       </div>
       <aside class="pdx__rules" aria-label="The rules, as they run">
         <div><h4>Right now</h4><p class="pdx__live" id="pdLive">Pick a pack to open the room.</p></div>
@@ -2151,7 +1950,7 @@ notify only if something changed.</pre>
           <div><dt>Your clock</dt><dd>15 seconds here, 2 minutes in the app.</dd></div>
           <div><dt>Time’s up</dt><dd id="pdRuleAuto">Top of your queue, then the top of the list.</dd></div>
         </dl>
-        <div class="pdx__ctl"><button type="button" class="pg-btn" id="pdRunOut" disabled>Run my clock out</button><button type="button" class="pg-btn" id="pdReset">Start over</button></div>
+        <div class="pdx__ctl"><button type="button" class="pg-btn pdx__demo-only" id="pdPlay">Play it yourself</button><button type="button" class="pg-btn pdx__live-only" id="pdRunOut" disabled>Run my clock out</button><button type="button" class="pg-btn pdx__live-only" id="pdReset">Start over</button><button type="button" class="pg-btn pdx__live-only" id="pdDemo">Back to demo</button></div>
         <p class="pdx__src">Rules from snake-order.ts, auto-pick.ts and the room’s bot turn. Pack tiles, mascots, board colours and pick-card timing from the shipped app. The sealed pack and its tear come from the app’s pack opening. The snipe toast and the 15-second clock are this demo’s.</p>
       </aside>
     </div>
@@ -2159,12 +1958,272 @@ notify only if something changed.</pre>
 
 
 
+
+
+</article>
+
+<!-- discernment -->
+<article class="pg-s" id="discernment" data-verb="Meet the taste agent" aria-labelledby="h-disc">
+  <div class="pg-s__text">
+    <h2 id="h-disc">My discernment, deployed as an agent</h2>
+    <p class="pg-solve"><span>Looking to solve</span>I ask agents for twenty concepts and keep three. Could that picking be written down?</p>
+    <p>I ask for twenty concepts and keep three, so I wrote the picking down as a taste agent that logs what I keep and cut.</p>
+    <a class="pg-go" href="https://www.rdeboerdesigns.com/notes/my-discernment-deployed-as-an-agent/">Read the note →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>taste / <b>the agent</b></span></figcaption>
+    <div class="pg-art pg-dc">
+      <div class="pg-dc__tabs" role="group" aria-label="Show">
+        <button type="button" class="pg-btn" data-dc="say" aria-pressed="true">What I say</button>
+        <button type="button" class="pg-btn" data-dc="write" aria-pressed="false">Before and after</button>
+        <button type="button" class="pg-btn" data-dc="keep" aria-pressed="false">The agent</button>
+      </div>
+      <div class="pg-dc__p" data-panel="say">
+        <div class="pg-dc__vids">
+          <figure><video src="a/4.mp4" poster="a/5.jpg" controls playsinline preload="none"></video><figcaption>“Give me 20 concepts pitched on these ideas.” “I really like one, three, and seven. Let’s iterate on those and give me ten new ideas.”</figcaption></figure>
+          <figure><video src="a/6.mp4" poster="a/7.jpg" controls playsinline preload="none"></video><figcaption>“The real difference here, I think, is that design judgment.”</figcaption></figure>
+        </div>
+      </div>
+      <div class="pg-dc__p" data-panel="write" hidden>
+        <div class="pg-dc__pair">
+          <div class="pg-dc__seg" role="group" aria-label="Version"><button type="button" class="pg-btn" data-ver="before" aria-pressed="false">Before</button><button type="button" class="pg-btn" data-ver="after" aria-pressed="true">After</button></div>
+          <blockquote class="pg-dc__q" id="dcQ1" data-before="Agentic internal application development: a connected layer of plugins and web applications that streamlined repetitive design work, standardized project communication, and reduced manual review cycles." data-after="I built three internal tools that removed repeat setup and review work: a Figma metadata plugin, a production-accurate crop simulator, and a componentized presentation system.">I built three internal tools that removed repeat setup and review work: a Figma metadata plugin, a production-accurate crop simulator, and a componentized presentation system.</blockquote>
+          <blockquote class="pg-dc__q" id="dcQ2" data-before="I ask the right questions before a single pixel moves. I map business goals to user research, surface the real problem early, and align stakeholders across product, engineering, and brand so everyone’s building the same thing." data-after="Before I open Figma, I need to know what is actually stuck. I compare the business goal with user evidence, name the constraints, and get product, engineering, and brand working from the same problem.">Before I open Figma, I need to know what is actually stuck. I compare the business goal with user evidence, name the constraints, and get product, engineering, and brand working from the same problem.</blockquote>
+          <ul class="pg-dc__rules"><li>Name the artifact before the capability.</li><li>Replace “I am good at” with a decision, an action or a shipped result.</li><li>Say what the agent sped up, then what I chose.</li></ul>
+        </div>
+      </div>
+      <div class="pg-dc__p" data-panel="keep" hidden>
+<pre class="pg-dc__prompt" aria-label="The taste agent's instructions and its refresh routine, in Ryan's words"><span class="c"># .claude/agents/taste.md</span>
+You are Ryan's taste agent. Your job: make the
+first output better, not longer.
+<span class="k">Lead with the one-line read.</span> Append what Ryan
+picked or rejected to the taste log.
+
+<span class="c"># routines/weekly-refresh.md · now runs daily</span>
+Use the taste agent in refresh mode. Since the last
+dated heading in "Learned from shipped choices",
+collect: links and posts Ryan saved, options he
+picked in /design or /mentor, new Figma files, and
+new interview transcripts. Add dated lines to
+ryans-taste, append to memory/taste-log.md, and
+notify only if something changed.</pre>
+        <div class="pg-dc__learned">
+          <h4>Learned from shipped choices · Nov 9–12</h4>
+          <ul>
+            <li>Plain names beat invented ones. Rename it to what it is.</li>
+            <li>Quieter is the default. One loud element per page.</li>
+            <li>Prefer an object over a paragraph.</li>
+            <li>Show the prompts when AI did part of the work. Name what it did, then what Ryan decided.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </figure>
+</article>
+
+<!-- icon rarity -->
+<article class="pg-s" id="icons" data-verb="Promote an icon" aria-labelledby="h-icons">
+  <div class="pg-s__text">
+    <h2 id="h-icons">Five rarities, and the shine is earned</h2>
+    <p class="pg-solve"><span>Looking to solve</span>When every icon shines, none of them feel earned.</p>
+    <p>PlayDraft’s icons have five rarities, the way cards do, and only one Legendary appears per flow.</p>
+    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/playdraft/">The PlayDraft case study →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>playdraft / <b>icon rarity</b></span></figcaption>
+    <div class="pg-art pg-art--dark pg-ic">
+      <div class="pg-ic__stage">
+        <div class="pg-ic__one" id="icOne" aria-hidden="true"></div>
+        <div>
+          <ol class="pg-ic__steps" id="icSteps"><li>Common</li><li>Uncommon</li><li>Rare</li><li>Epic</li><li>Legendary</li></ol>
+          <p class="pg-ic__what" id="icWhat" aria-live="polite"></p>
+          <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="icPlay">Promote it</button></div>
+        </div>
+      </div>
+      <div class="pg-ic__scroll"><table id="icTable" aria-label="Six PlayDraft icons at five rarities"></table></div>
+    </div>
+  </figure>
+</article>
+
+<!-- sidewall -->
+<article class="pg-s" id="sidewall" data-verb="Read a sidewall" aria-labelledby="h-side">
+  <div class="pg-s__text">
+    <h2 id="h-side">The biggest hurdle for tire buyers: the size</h2>
+    <p class="pg-solve"><span>Looking to solve</span>Tire buyers can’t read the size on their own sidewall, and it’s the first thing we ask for.</p>
+    <p>The fitment prototype reads a size like 225/65R17 102H off the sidewall, one part at a time, against the door placard.</p>
+    <a class="pg-go" href="../fitment-confidence/">Open the Tire Fitment Prototype →</a><a class="pg-go" href="https://www.rdeboerdesigns.com/work/tire-categories/">The tire category case study →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>fitment / <b>sidewall check</b></span></figcaption>
+    <div class="pg-art" style="background:#2a2d31">
+      <svg class="pg-tire" viewBox="0 0 640 252" role="img" aria-label="A tire sidewall printed with the size 225/65R17 102H">
+        <defs>
+          <radialGradient id="twall" cx="50%" cy="100%" r="100%"><stop offset=".62" stop-color="#26292d"/><stop offset=".86" stop-color="#1b1d20"/><stop offset="1" stop-color="#111214"/></radialGradient>
+          <path id="tarc" d="M -280 760 A 600 600 0 0 1 920 760"/>
+          <path id="tarc2" d="M -240 760 A 560 560 0 0 1 880 760"/>
+        </defs>
+        <rect width="640" height="252" fill="#2a2d31"/>
+        <circle cx="320" cy="760" r="680" fill="url(#twall)"/>
+        <circle cx="320" cy="760" r="520" fill="#3a3e44" stroke="#4b5058" stroke-width="3"/>
+        <circle cx="320" cy="760" r="680" fill="none" stroke="#0c0d0f" stroke-width="18"/>
+        <text font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#5b6068"><textPath href="#tarc" startOffset="16%">RADIAL TUBELESS</textPath></text>
+        <text class="sz" font-family="Hubot Sans, Inter, sans-serif" font-size="46" font-weight="800" letter-spacing="2"><textPath href="#tarc2" startOffset="50%" text-anchor="middle"><tspan data-p="0">225</tspan><tspan>/</tspan><tspan data-p="1">65</tspan><tspan data-p="2">R17</tspan><tspan> </tspan><tspan data-p="3">102</tspan><tspan data-p="4">H</tspan></textPath></text>
+      </svg>
+      <div class="pg-dec">
+        <table>
+          <thead><tr><th>Part</th><th>Tire</th><th>Placard</th><th>Check</th></tr></thead>
+          <tbody id="decRows"></tbody>
+        </table>
+        <p class="pg-dec__out" id="decOut" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="pg-ctl" role="group" aria-label="Door placard">
+      <button type="button" class="pg-btn" data-plac="102H" aria-pressed="true">Compact SUV · 102H</button>
+      <button type="button" class="pg-btn" data-plac="104T" aria-pressed="false">Heavier SUV · 104T</button>
+      <button type="button" class="pg-btn pg-btn--go" id="decRun">Read the sidewall</button>
+    </div>
+  </figure>
+</article>
+
+<!-- snow -->
+<article class="pg-s" id="snow" data-verb="Brake on snow" aria-labelledby="h-snow">
+  <div class="pg-s__text">
+    <h2 id="h-snow">25 feet, drawn to scale</h2>
+    <p class="pg-solve"><span>Looking to solve</span>A stopping distance longer than a car hides inside a row of a test table.</p>
+    <p>In Tire Rack’s public snow test, 81.1 ft against 56.1 ft is a row in a table, and drawn to scale the gap is more than a car length.</p>
+    <a class="pg-go" href="../side-by-side/">Open the side-by-side study →</a><a class="pg-go" href="#simplicity" data-goto="simple">A study in simplicity →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>test / <b>stopping on packed snow</b></span><span>1 ft = 5 px</span></figcaption>
+    <div class="pg-art pg-road-wrap" style="background:#eef3f8">
+      <svg class="pg-road" id="road" viewBox="0 0 640 220" role="img" aria-labelledby="roadT">
+        <title id="roadT">From 25 mph on packed snow, the all-season tire stops in 81.1 ft and the winter tire in 56.1 ft, 25 ft sooner.</title>
+        <rect x="0" y="28" width="640" height="64" fill="#fff"/><rect x="0" y="116" width="640" height="64" fill="#fff"/>
+        <rect class="gap" x="390.5" y="116" width="125" height="64" fill="rgba(46,133,69,.16)"/>
+        <line x1="110" y1="20" x2="110" y2="190" stroke="#1b1b1b" stroke-width="2"/>
+        <text class="brake" x="114" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1b1b1b">Brakes on · 25 mph</text>
+        <line class="gap" x1="515.5" y1="20" x2="515.5" y2="190" stroke="#2e8545" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="8" y="22" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4a4a4a" class="lane">All-season</text>
+        <text x="8" y="110" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#4a4a4a">Winter</text>
+        <g transform="translate(110 60)"><g class="car" id="carA"><rect x="-75" y="-17" width="75" height="34" rx="9" fill="#4a4a4a"/><rect x="-27" y="-13" width="14" height="26" rx="3" fill="#a9b5c4"/><rect x="-62" y="-13" width="12" height="26" rx="3" fill="#a9b5c4"/></g></g>
+        <g transform="translate(110 148)"><g class="car" id="carB"><rect x="-75" y="-17" width="75" height="34" rx="9" fill="#f03d01"/><rect x="-27" y="-13" width="14" height="26" rx="3" fill="#ffd2c2"/><rect x="-62" y="-13" width="12" height="26" rx="3" fill="#ffd2c2"/></g></g>
+        <text class="dist" x="520" y="64" font-family="Menlo, monospace" font-size="12" fill="#1b1b1b">81.1 ft</text>
+        <text class="dist" x="352" y="198" text-anchor="middle" font-family="Menlo, monospace" font-size="12" fill="#1b1b1b">56.1 ft</text>
+        <text class="gap" x="453" y="152" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="15" font-weight="800" fill="#2e8545">25.0 ft</text>
+      </svg>
+    </div>
+    <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="roadRun">Brake again</button></div>
+  </figure>
+</article>
+
+<!-- WheelRack motion -->
+<article class="pg-s" id="motion" data-verb="Read the motion code" aria-labelledby="h-motion">
+  <div class="pg-s__text">
+    <h2 id="h-motion">The code behind the motion</h2>
+    <p class="pg-solve"><span>Looking to solve</span>Motion specs drift between design and code, and reduced motion is the first thing dropped.</p>
+    <p>WheelRack’s picker reads its motion from one table, reduced motion included.</p>
+    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/wheelrack/">The WheelRack case study →</a><a class="pg-go pg-go--lock" href="../wheelrack-handoff/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Full WheelRack handoff, password required →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>wheelrack / <b>WheelRackFitmentPrototype.tsx</b></span><span>public code · sample data</span></figcaption>
+    <div class="pg-art pg-wr">
+<pre class="pg-code" aria-label="Excerpt of the component's motion table and its closest-size rule"><span class="l"><span class="k">const</span> MOTION = [</span><span class="l" data-m="flash">  { change: <span class="s">'Changed row is marked'</span>, ms: <span class="n">900</span>,</span><span class="l" data-m="flash">    easing: <span class="s">'ease-out'</span>, reduced: <span class="s">'Static “Changed” tag'</span> },</span><span class="l" data-m="note">  { change: <span class="s">'Note appears'</span>, ms: <span class="n">220</span>,</span><span class="l" data-m="note">    easing: <span class="s">'cubic-bezier(.2,.8,.2,1)'</span>, reduced: <span class="s">'Appears at once'</span> },</span><span class="l" data-m="tween">  { change: <span class="s">'Totals update'</span>, ms: <span class="n">240</span>,</span><span class="l" data-m="tween">    easing: <span class="s">'ease-out'</span>, reduced: <span class="s">'Updates at once'</span> },</span><span class="l">];</span><span class="l"> </span><span class="l"><span class="c">/** Same diameter first, then the nearest</span></span><span class="l"><span class="c">    width, then the nearest offset. */</span></span><span class="l" data-m="rule"><span class="k">const</span> <span class="f">closestAlternative</span> = (from, options) =&gt;</span><span class="l" data-m="rule">  options.<span class="f">reduce</span>((best, s) =&gt; {</span><span class="l" data-m="rule">    <span class="k">const</span> <span class="f">score</span> = x =&gt; Math.<span class="f">abs</span>(x.dia - from.dia) * <span class="n">100</span></span><span class="l" data-m="rule">      + Math.<span class="f">abs</span>(x.width - from.width) * <span class="n">10</span>
+      + Math.<span class="f">abs</span>(x.offset - from.offset) / <span class="n">5</span>;</span><span class="l" data-m="rule">    <span class="k">return</span> <span class="f">score</span>(s) &lt; <span class="f">score</span>(best) ? s : best;</span><span class="l" data-m="rule">  });</span></pre>
+      <div class="pg-fp" id="fp">
+        <b style="font:700 13px/1 var(--font-h)">Finish</b>
+        <div class="pg-fp__fin" id="fpFin" role="group" aria-label="Finish"></div>
+        <div id="fpRows"></div>
+        <p class="pg-fp__note" id="fpNote" hidden></p>
+        <div class="pg-fp__total"><span>Set of 4</span><span id="fpTotal"></span></div>
+        <p class="sr-only" id="fpLive" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="pg-ctl">
+      <label class="pg-check"><input type="checkbox" id="fpReduced"> Reduced motion</label>
+      <label class="pg-check"><input type="checkbox" id="fpSlow"> Slow it down 4×</label>
+    </div>
+  </figure>
+</article>
+
+<!-- review notes -->
+<article class="pg-s" id="review" data-verb="Read the review note" aria-labelledby="h-review">
+  <div class="pg-s__text">
+    <h2 id="h-review">Review notes written for whoever opens them</h2>
+    <p class="pg-solve"><span>Looking to solve</span>Review notes got written for one discipline and skimmed by the other two.</p>
+    <p>A skill writes one AEM review entry per change from my rules, and design, engineering and QA all read the same one.</p>
+    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/aem-component-system/">The AEM component system case study →</a><a class="pg-go pg-go--lock" href="../aem/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>The AEM review, password required →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>aem / <b>review entry</b></span><span>from the real doc, cropped</span></figcaption>
+    <div class="pg-art pg-qa" id="qa" data-reader="design">
+      <div class="pg-entry">
+        <div class="pg-entry__hd"><b>Hero text lines up with the breadcrumb and page copy</b><small>07 of 24</small></div>
+        <div class="pg-entry__body">
+          <div class="pg-f" data-for="design eng"><h4>Rule</h4><p>The hero's pretitle, title and button start on the page copy's edge on desktop, 16px further left.</p></div>
+          <div class="pg-f" data-for="eng"><h4>Change</h4><p>One CSS rule in the branch: one section in one file, one line added.</p></div>
+          <div class="pg-f pg-f--wide" data-for="design qa"><h4>Live and branch</h4>
+            <div class="pg-ba" id="qaBA" data-show="before">
+              <img src="a/8.jpg" alt="Before, live: the breadcrumb sits on the red guide, but the hero title and the page copy start 16px to its right" width="866" height="628">
+              <img src="a/9.jpg" alt="After, in the branch: the breadcrumb, the hero title and the page copy all start on the red guide" width="866" height="628">
+            </div>
+            <div class="pg-dc__seg" role="group" aria-label="Capture" style="margin:8px 0 0"><button type="button" class="pg-btn" data-ba="before" aria-pressed="true">Before · live</button><button type="button" class="pg-btn" data-ba="after" aria-pressed="false">After · branch</button></div>
+          </div>
+          <div class="pg-f" data-for="qa"><h4>Where to check</h4><p>Four landing pages on desktop, linked from the entry.</p></div>
+          <div class="pg-f" data-for="qa eng"><h4>Sign-off</h4><label><input type="checkbox"> Cosmetic review</label></div>
+        </div>
+      </div>
+      <p class="pg-say" id="qaSay" aria-live="polite"></p>
+    </div>
+    <div class="pg-ctl" role="group" aria-label="Reader">
+      <button type="button" class="pg-btn" data-reader="design" aria-pressed="true">Design</button>
+      <button type="button" class="pg-btn" data-reader="eng" aria-pressed="false">Engineering</button>
+      <button type="button" class="pg-btn" data-reader="qa" aria-pressed="false">QA</button>
+    </div>
+  </figure>
+</article>
+
+<!-- steel curtain -->
+<article class="pg-s" id="curtain" data-verb="Run the curtain" aria-labelledby="h-curtain">
+  <div class="pg-s__text">
+    <h2 id="h-curtain">A design system that checks my pull requests</h2>
+    <p class="pg-solve"><span>Looking to solve</span>My own design system couldn’t stop me from shipping colours it didn’t know.</p>
+    <p>My design system’s steel curtain stopped 46 colours on my redesign, I merged anyway, and the 13 it couldn’t match turned out to be things you can touch.</p>
+    <a class="pg-go" href="https://www.rdeboerdesigns.com/notes/the-gate-stopped-my-redesign/">The gate stopped my redesign →</a><a class="pg-go" href="https://www.rdeboerdesigns.com/notes/a-design-system-in-more-than-one-size/">A design system in more than one size →</a>
+  </div>
+  <figure class="pg-board">
+    <figcaption class="pg-frame"><span>system / <b>canvas → PR → curtain</b></span><span>run 1: PR #20 · runs 2–3 illustrative</span></figcaption>
+    <div class="pg-art pg-sc" id="sc">
+      <div class="pg-sc__map"><svg viewBox="0 0 640 210" width="100%" role="img" aria-labelledby="scT" style="display:block">
+        <title id="scT">The loop: design on the canvas, open a pull request, the steel curtain checks it, rework when it fails, push again, merge when it passes.</title>
+        <defs><marker id="scA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f9daf"/></marker></defs>
+        <path id="scP1" d="M108 70H168" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)"/>
+        <path id="scP2" d="M268 70H338" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)"/>
+        <path id="scP3" d="M440 70H508" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)"/>
+        <path id="scP4" d="M390 102V150" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)" stroke-dasharray="5 4"/>
+        <path id="scP5" d="M338 176H218V104" stroke="#8f9daf" stroke-width="2" fill="none" marker-end="url(#scA)" stroke-dasharray="5 4"/>
+        <g class="sc-n" id="scCanvas"><rect x="16" y="40" width="92" height="60" rx="10" fill="#fff" stroke="#d6dce4"/><text x="62" y="66" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Canvas</text><text x="62" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="10" fill="#707070">the design</text></g>
+        <g class="sc-n" id="scPR"><rect x="170" y="40" width="98" height="60" rx="10" fill="#fff" stroke="#d6dce4"/><text x="219" y="66" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Pull request</text><text id="scPush" x="219" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="10" fill="#707070">push 1</text></g>
+        <g class="sc-n" id="scCur"><rect id="scCurR" x="340" y="38" width="100" height="64" rx="10" fill="#8f9daf"/><text x="390" y="64" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#fff">Steel curtain</text><text id="scVerdict" x="390" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="11" fill="#fff">waiting</text></g>
+        <g class="sc-n" id="scMerge"><rect id="scMergeR" x="510" y="40" width="112" height="60" rx="10" fill="#fff" stroke="#d6dce4"/><text x="566" y="66" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Merge to main</text><text id="scMergeT" x="566" y="84" text-anchor="middle" font-family="Menlo, monospace" font-size="10" fill="#707070">not yet</text></g>
+        <g class="sc-n" id="scRe"><rect x="340" y="152" width="100" height="48" rx="10" fill="#fff" stroke="#d6dce4"/><text x="390" y="181" text-anchor="middle" font-family="Hubot Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#1b1b1b">Rework</text></g>
+        <circle id="scDot" r="7" cx="62" cy="70" fill="#f03d01" opacity="0"/>
+      </svg></div>
+      <div class="pg-bins" style="margin-top:14px">
+        <div class="pg-bin pg-bin--tok"><h4>Matches a token</h4><p>Blocking. Swap in the token.</p><span class="n" id="scN1">–</span></div>
+        <div class="pg-bin pg-bin--close"><h4>Close to a token</h4><p>Blocking. Decide: the token, or a new one.</p><span class="n" id="scN2">–</span></div>
+        <div class="pg-bin pg-bin--mat"><h4>No token near it</h4><p>Reported. Here, a material the system lacked.</p><span class="n" id="scN3">–</span></div>
+      </div>
+      <p class="pg-sc__out" id="scOut" aria-live="polite"></p>
+    </div>
+    <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="scRun">Run the loop</button></div>
+  </figure>
 </article>
 
 <!-- LoopStack -->
-<article class="pg-s" id="loopstack" aria-labelledby="h-loop">
+<article class="pg-s" id="loopstack" data-verb="Open the dashboard" aria-labelledby="h-loop">
   <div class="pg-s__text">
     <h2 id="h-loop">A health tool I built for myself, then opened up</h2>
+    <p class="pg-solve"><span>Looking to solve</span>Loop users sit on years of their own data with no calm way to read it.</p>
     <p>After eight years on Loop for my Type 1 diabetes, I built LoopStack, open-source SaaS for the Loop community that never gives dosing advice.</p>
     <a class="pg-go" href="https://www.rdeboerdesigns.com/work/loopstack/">The LoopStack case study →</a>
   </div>
@@ -2209,9 +2268,10 @@ notify only if something changed.</pre>
 </article>
 
 <!-- about -->
-<article class="pg-s" id="about" aria-labelledby="h-about">
+<article class="pg-s" id="about" data-verb="Open the desk" aria-labelledby="h-about">
   <div class="pg-s__text">
     <h2 id="h-about">My about page is where the easter eggs live</h2>
+    <p class="pg-solve"><span>Looking to solve</span>About pages list facts that nobody remembers a minute later.</p>
     <p>Every object on my about page moves by its own weight and hides one of my top tens, drawn in PlayDraft’s draft-room UI.</p>
     <a class="pg-go" href="https://www.rdeboerdesigns.com/about/">Go to the about page for the rest →</a>
   </div>
@@ -2993,7 +3053,7 @@ notify only if something changed.</pre>
     const seatFor = p => { const r = Math.floor(p / N), i = p % N; return r % 2 ? N - 1 - i : i; };
     const label = p => `${Math.floor(p / N) + 1}.${String(p % N + 1).padStart(2, '0')}`;
     const av = (pl, o = {}) => `<span class="pd-av${o.you && pl.me ? ' you' : ''}${o.legend && pl.me ? ' legend' : ''}" style="--ring:${pl.ring}"><img src="${pl.img}" alt="">${o.legend && pl.me ? '<i></i>' : ''}</span>`;
-    const buzz = pattern => { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* no haptics */ } };
+    const buzz = pattern => { if (st.demo) return; try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* no haptics */ } };
     const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
     const CLOCKI = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6.6" r="4.4"/><path d="M6 4.4v2.4l1.4 1M4.6 1h2.8"/></svg>';
 
@@ -3006,7 +3066,7 @@ notify only if something changed.</pre>
     const VIEWS = ['pdvPacks', 'pdvLobby', 'pdvRoom', 'pdvRecap'];
     function show(id) {
       const hadFocus = root.contains(document.activeElement);
-      VIEWS.forEach(v => { const el = q(v); const on = v === id; el.classList.toggle('is-on', on); el.inert = !on; });
+      VIEWS.forEach(v => { const el = q(v); const on = v === id; el.classList.toggle('is-on', on); el.inert = !on || st.demo; });
       if (hadFocus) q(id).focus({ preventScroll: true });
     }
     const live = (h, sub) => { q('pdLive').innerHTML = esc(h) + (sub ? `<small>${sub}</small>` : ''); };
@@ -3038,7 +3098,7 @@ notify only if something changed.</pre>
     function sealed(p, streak) {
       const [pri, sec] = ACCENT[p.acc], [fb, fh, ff] = FOIL[WARM.includes(p.acc) ? 'warm' : 'cool'];
       const glint = (pos, a) => `<i class="glint" style="${pos};background:radial-gradient(circle,color-mix(in srgb,${fh} ${a}%,transparent),transparent 70%)"></i>`;
-      return `<div class="pd-pk" style="--pri:${pri};--sec:${sec};--fb:${fb};--fh:${fh};--ff:${ff}">${crimp()}<div class="pd-pk__film"><i class="grain"></i><i class="banner"></i><i class="sheen"></i>${STARS.map(([l, t, z, o]) => `<i class="star" style="left:${l}%;top:${t}%;--z:${z}px;--o:${o}"></i>`).join('')}<i class="streak" style="${streak}"></i><i class="frame"></i>${glint('left:-13.3px;top:-13.3px', 60)}${glint('right:-13.3px;top:-13.3px', 50)}${glint('right:-13.3px;bottom:-13.3px', 40)}<div class="pd-pk__c"><span class="pd-pk__mk"><img src="a/9.svg" alt="">PlayDraft</span><span class="pd-pk__mid"><img src="${p.glyph}" alt=""><b>${esc(p.name)}</b><small>Draft pack</small></span><span class="pd-pk__pill">${p.total} items</span></div></div>${crimp(true)}</div>`;
+      return `<div class="pd-pk" style="--pri:${pri};--sec:${sec};--fb:${fb};--fh:${fh};--ff:${ff}">${crimp()}<div class="pd-pk__film"><i class="grain"></i><i class="banner"></i><i class="sheen"></i>${STARS.map(([l, t, z, o]) => `<i class="star" style="left:${l}%;top:${t}%;--z:${z}px;--o:${o}"></i>`).join('')}<i class="streak" style="${streak}"></i><i class="frame"></i>${glint('left:-13.3px;top:-13.3px', 60)}${glint('right:-13.3px;top:-13.3px', 50)}${glint('right:-13.3px;bottom:-13.3px', 40)}<div class="pd-pk__c"><span class="pd-pk__mk"><img src="a/3.svg" alt="">PlayDraft</span><span class="pd-pk__mid"><img src="${p.glyph}" alt=""><b>${esc(p.name)}</b><small>Draft pack</small></span><span class="pd-pk__pill">${p.total} items</span></div></div>${crimp(true)}</div>`;
     }
     function openSheet(i) {
       usePack(i);
@@ -3051,7 +3111,7 @@ notify only if something changed.</pre>
       q('pdSheetH').textContent = p.name;
       q('pdSheetP').textContent = p.about;
       q('pdSheet').classList.add('is-on'); q('pdSheet').setAttribute('aria-hidden', 'false');
-      q('pdGo').focus({ preventScroll: true });
+      if (!st.demo) q('pdGo').focus({ preventScroll: true });
       live(`${p.name}: ${p.total} items`, `The bots draft on these values. ${esc(st.items[0].name)} and ${esc(st.items[1].name)} lead the pack.`);
     }
     function closeSheet() { q('pdSheet').classList.remove('is-on'); q('pdSheet').setAttribute('aria-hidden', 'true'); }
@@ -3060,7 +3120,7 @@ notify only if something changed.</pre>
       if (!st.pack || tear.classList.contains('torn')) return;
       tear.classList.add('torn'); buzz(14);
       live(`Opening ${st.pack.name}`, 'The tear from the app’s pack opening: the strip flies off, the body drops, 360 ms.');
-      setTimeout(() => { lobby(); setTimeout(closeSheet, 260); }, still() ? 0 : 380);
+      later(() => { lobby(); later(closeSheet, 260); }, still() ? 0 : 380);
     }
     q('pdSheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) { closeSheet(); live('Pick a pack to open the room.'); } });
     q('pdSheet').addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
@@ -3087,6 +3147,7 @@ notify only if something changed.</pre>
       q('pdLobbyStatus').textContent = 'Waiting for 3 more players.';
       renderQChips();
       show('pdvLobby');
+      if (st.demo) [0, 1].forEach((k, n) => later(() => { toggleQueue(st.items[k].id); renderQChips(); }, 900 + n * 450));
       live('Waiting room', 'The order isn’t drawn until every seat is taken.');
       [1, 2, 3].forEach((k, n) => later(() => {
         joined.push(PLAYERS[k]); seats();
@@ -3125,14 +3186,15 @@ notify only if something changed.</pre>
     /* PreDraftCountdown card: one linear drain over the time left, red near the end, a 110/340 ms heartbeat per second */
     function lockClock() {
       const c = q('pdCount'), ring = q('pdRing'), n = q('pdCountN'), C = 260.75;
-      let left = LOCK;
+      const lock = st.demo ? 5 : LOCK;
+      let left = lock;
       c.classList.remove('red'); c.classList.add('is-on');
       ring.style.strokeDashoffset = '0';
-      if (!still() && ring.animate) st.ringAnim = ring.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: C }], { duration: LOCK * 1000, easing: 'linear', fill: 'forwards' });
+      if (!still() && ring.animate) st.ringAnim = ring.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: C }], { duration: lock * 1000, easing: 'linear', fill: 'forwards' });
       const say = () => {
         n.textContent = left;
         q('pdLobbyStatus').textContent = `Order locked — drafting starts in 0:${String(left).padStart(2, '0')}.`;
-        if (still()) ring.style.strokeDashoffset = String(C * (1 - left / LOCK));
+        if (still()) ring.style.strokeDashoffset = String(C * (1 - left / lock));
         if (left <= URGENT) { c.classList.add('red'); n.classList.remove('beat'); void n.offsetWidth; n.classList.add('beat'); if (left <= 3) buzz(12); }
       };
       say();
@@ -3206,6 +3268,7 @@ notify only if something changed.</pre>
         live(`Pick ${label(p)} · you`, `${CLOCK} seconds.${turnNote} Out of time: ${st.queue.some(id => !drafted().has(id)) ? 'the top of your queue' : 'the top of your list'} goes in.`);
         if (turnNote) hot('pdRuleOrder');
         startClock();
+        if (st.demo) demoTurn();
         return;
       }
       st.mine = false; syncPick(); q('pdRunOut').disabled = true;
@@ -3351,10 +3414,16 @@ notify only if something changed.</pre>
       const b = q('pdPick');
       const it = st.sel && st.by.get(st.sel);
       if (st.mine && it) { b.disabled = false; b.textContent = `Pick ${it.name}`; }
-      else if (st.mine) { b.disabled = true; b.textContent = 'Select an item'; }
+      else if (st.mine) { b.disabled = true; b.textContent = 'Double-click an item to draft'; }
       else { b.disabled = true; b.textContent = st.picks.length >= TOTAL ? 'Draft complete' : 'Waiting for your turn'; }
     }
-    q('pdPick').addEventListener('click', () => { if (st.mine && st.sel && !st.flipping) { const id = st.sel; st.mine = false; st.sel = null; syncPick(); q('pdRunOut').disabled = true; live(`You took ${st.by.get(id).name}`, 'Pick confirmed. The board passes to the next seat.'); land(id, 'you'); } });
+    function pickNow() { if (st.mine && st.sel && !st.flipping && !drafted().has(st.sel)) { const id = st.sel; st.mine = false; st.sel = null; syncPick(); q('pdRunOut').disabled = true; live(`You took ${st.by.get(id).name}`, 'Pick confirmed. The board passes to the next seat.'); land(id, 'you'); } }
+    q('pdPick').addEventListener('click', pickNow);
+    /* double-click an item to draft it straight away */
+    q('pdList').addEventListener('dblclick', e => {
+      const r = e.target.closest('.pd-row[data-id]'); if (!r || !st.mine || drafted().has(r.dataset.id)) return;
+      st.sel = r.dataset.id; pickNow();
+    });
 
     /* 4 · recap: no winner, as in the app */
     function recap() {
@@ -3362,6 +3431,7 @@ notify only if something changed.</pre>
       setSeg('lineups');
       show('pdvRecap');
       const auto = st.picks.filter(p => p.how === 'auto' && p.seat === st.me).length;
+      if (st.demo) later(demoStart, 5200);
       live('Draft complete', `16 picks in snake order${auto ? `, ${auto} of yours by auto-pick` : ''}. The recap names no winner, as in the app: the lineups are there to argue about.`);
     }
     function setSeg(s) {
@@ -3383,11 +3453,48 @@ notify only if something changed.</pre>
       q('pdRunOut').disabled = true;
       closeSheet();
       show('pdvPacks');
-      live('Pick a pack to open the room.', '');
+      live(st.demo ? 'Demo, playing itself' : 'Pick a pack to open the room.', st.demo ? 'A full draft against the bots, on a loop. Click the phone to take your seat.' : '');
     }
     q('pdNewPack').addEventListener('click', toPacks);
     q('pdReset').addEventListener('click', toPacks);
-    VIEWS.forEach(v => { q(v).inert = v !== 'pdvPacks'; });
+    /* demo: on the playground page the phone plays a draft by itself and takes no input.
+       Click in (the phone or "Play it yourself") to take the seat; "Back to demo" returns. */
+    let demoN = 0;
+    const DEMO_PACKS = [3, 0, 2, 5, 1, 4];
+    function demoStart() {
+      st.demo = true; st.demoRun = true; root.classList.add('is-demo');
+      toPacks();
+      if (still()) return;
+      const i = DEMO_PACKS[demoN++ % DEMO_PACKS.length], tile = q('pdPacks').children[i];
+      later(() => tile.classList.add('pd-hover'), 1100);
+      later(() => { tile.classList.remove('pd-hover'); openSheet(i); }, 1500);
+      later(tearOpen, 3900);
+    }
+    function demoTurn() {
+      const n = st.picks.filter(p => p.seat === st.me).length;
+      if (n === 1) { st.t0 = performance.now() - (CLOCK - 3.2) * 1000; return; } /* let one clock run out: auto-pick */
+      later(() => { const vis = visible(); const it = vis[Math.min(vis.length - 1, Math.floor(Math.random() * 3))]; if (it) choose(it.id); }, 1100);
+      later(pickNow, 2000);
+    }
+    function enterLive() {
+      if (!st.demo) return;
+      stop(); st.demo = false; st.demoRun = false; root.classList.remove('is-demo');
+      toPacks();
+      live('Your seat', 'Pick a pack to open the room. In the room, double-click an item to draft it.');
+      const first = q('pdPacks').querySelector('.pd-tile__hit'); if (first) first.focus({ preventScroll: true });
+    }
+    q('pdEnter').addEventListener('click', enterLive);
+    q('pdPlay').addEventListener('click', enterLive);
+    q('pdDemo').addEventListener('click', () => { stop(); demoStart(); });
+    /* only run the loop while it's on screen */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        if (!st.demo) return;
+        if (e.isIntersecting && !st.demoRun) demoStart();
+        else if (!e.isIntersecting && st.demoRun) { stop(); st.demoRun = false; }
+      }), { threshold: .2 }).observe(root);
+      st.demo = true; root.classList.add('is-demo'); VIEWS.forEach(v => { q(v).inert = true; });
+    } else demoStart();
   })();
 
   /* ── LoopStack desktop: loading, then a favorite food opens into its history ── */
@@ -4203,6 +4310,94 @@ window.IF = {
     (id === 'simple' ? P.simple : document.getElementById('directory')).scrollIntoView({ behavior: smooth() });
     if (id === 'simple') P.simple.querySelector('.study__back').focus({ preventScroll: true });
   }));
+})();
+</script>
+<script>
+/* Every experiment opens from a preview. The frame on rdeboerdesigns.com grows to the page's full
+   height, so vh inside it means nothing: measure the reader's window and fit to that. */
+(function () {
+  const hostWin = (() => { try { return window.frameElement && window.parent.document ? window.parent : null; } catch (_) { return null; } })();
+  const vh = () => (hostWin || window).innerHeight;
+  const budget = () => vh() - (hostWin ? 76 : 20); /* the site's sticky nav sits above the frame */
+  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z"/></svg>';
+  const inner = a => { const cs = getComputedStyle(a); return a.scrollHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); };
+  const arts = [...document.querySelectorAll('article.pg-s[data-verb]')];
+  const lock = (fig, on) => [...fig.children].forEach(c => { if (!c.classList.contains('pg-open')) c.inert = on; });
+  function toTop(a) {
+    const r = a.getBoundingClientRect();
+    if (hostWin) { const f = window.frameElement.getBoundingClientRect(); hostWin.scrollTo({ top: hostWin.scrollY + f.top + r.top - 72, behavior: 'smooth' }); }
+    else scrollTo({ top: scrollY + r.top - 16, behavior: 'smooth' });
+  }
+  function open(a, scroll) {
+    if (!a.classList.contains('is-preview')) return;
+    a.classList.remove('is-preview'); a.classList.add('is-open');
+    const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, false);
+    if (a.id === 'draft') { const b = document.getElementById('pdEnter'); if (b && document.getElementById('pdx').classList.contains('is-demo')) b.click(); }
+    fit(); if (scroll) toTop(a);
+  }
+  function close(a) {
+    a.classList.remove('is-open'); a.classList.add('is-preview');
+    const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, true);
+    if (a.id === 'draft') { const b = document.getElementById('pdDemo'); if (b) b.click(); }
+    fit(); toTop(a);
+  }
+  arts.forEach(a => {
+    const fig = a.querySelector('.pg-board'), text = a.querySelector('.pg-s__text');
+    if (!fig || !text) return;
+    a.classList.add('is-preview');
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'pg-btn pg-close'; c.textContent = 'Back to the preview';
+    c.addEventListener('click', () => close(a));
+    text.appendChild(c);
+    if (a.id === 'draft') return; /* the phone has its own "Click in to play" */
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pg-open'; b.innerHTML = PLAY + a.dataset.verb;
+    fig.appendChild(b);
+    lock(fig, true);
+    fig.addEventListener('click', e => { if (!a.classList.contains('is-preview')) return; e.preventDefault(); e.stopPropagation(); open(a, true); }, true);
+  });
+  /* the PlayDraft phone opens and closes itself; keep the brief in step */
+  const pdx = document.getElementById('pdx');
+  if (pdx) new MutationObserver(() => {
+    const a = document.getElementById('draft'), demo = pdx.classList.contains('is-demo');
+    if (!demo && a.classList.contains('is-preview')) { a.classList.remove('is-preview'); a.classList.add('is-open'); fit(); }
+    else if (demo && a.classList.contains('is-open')) { a.classList.remove('is-open'); a.classList.add('is-preview'); fit(); }
+  }).observe(pdx, { attributes: true, attributeFilter: ['class'] });
+  function fitDraft() {
+    if (!pdx) return;
+    const mob = innerWidth <= 560;
+    if (!mob) { pdx.style.setProperty('--pd-crop', '521px'); pdx.style.removeProperty('--pd-scr'); return; }
+    const scr = Math.round(Math.max(560, Math.min(780, budget())));
+    pdx.style.setProperty('--pd-scr', scr + 'px');
+    pdx.style.setProperty('--pd-crop', Math.round(scr * .6) + 'px');
+    const a = pdx.closest('.pg-s'), stage = pdx.querySelector('.pdx__stage');
+    const other = inner(a) - stage.offsetHeight;
+    pdx.style.setProperty('--pd-crop', Math.round(Math.max(300, Math.min(scr * .6, budget() - other))) + 'px');
+  }
+  function fit() {
+    fitDraft();
+    const mob = innerWidth <= 700;
+    arts.forEach(a => {
+      const fig = a.querySelector('.pg-board');
+      if (!fig || a.id === 'draft') return;
+      fig.style.removeProperty('--prev');
+      if (!a.classList.contains('is-preview')) return;
+      if (!mob) return; /* desktop: the 460px preview */
+      fig.style.setProperty('--prev', '9999px');
+      const over = inner(a) - (budget() - 16);
+      const h = Math.min(fig.offsetHeight - Math.max(0, over), fig.offsetHeight);
+      fig.style.setProperty('--prev', Math.max(220, Math.round(h)) + 'px');
+    });
+  }
+  /* a link straight to an experiment (#motion from a case study) opens it */
+  const fromHash = () => { const a = arts.find(x => '#' + x.id === location.hash); if (a) open(a, false); };
+  let t = 0;
+  const soon = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  [window, hostWin].filter(Boolean).forEach(w => w.addEventListener('resize', soon));
+  addEventListener('hashchange', fromHash);
+  addEventListener('load', () => { fit(); setTimeout(fit, 1200); });
+  if (document.fonts) document.fonts.ready.then(fit);
+  fit(); fromHash();
 })();
 </script>
 </body>
