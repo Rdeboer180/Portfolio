@@ -938,33 +938,6 @@ button{font:inherit;color:inherit}
 @media (max-width:700px){.pg-jr__view{aspect-ratio:4/3}.pg-jr__cap{position:static;max-width:none;border-radius:0}}
 @media (prefers-reduced-motion:reduce){.pg-jr__cap{transition:none}}
 
-/* icon rarity: five tiers, each adds one material (Ryan's 8.3 ladder), in PlayDraft navy and gold */
-.pg-ic{color:#e8eef6;padding:18px}
-.pg-ic__stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid rgba(122,150,182,.16)}
-.pg-ic__one{position:relative;width:150px;height:120px;display:grid;place-items:center}
-.pg-ic__one svg{display:block;overflow:visible;transition:width .4s var(--ease-out),height .4s var(--ease-out)}
-.pg-ic__steps{list-style:none;margin:0 0 10px;padding:0;display:flex;gap:6px;flex-wrap:wrap}
-.pg-ic__steps li{font:600 11.5px/1 var(--font-b);padding:6px 8px;border-radius:999px;border:1px solid #2d3d59;color:#7a96b6;transition:all .2s var(--ease-out)}
-.pg-ic__steps li.on{border-color:#f0c853;color:#1d2d47;background:#f0c853}
-.pg-ic__what{margin:0;font-size:13.5px;line-height:1.5;color:#a9bbd0;min-height:6em}
-.pg-ic__what b{color:#fff}
-.pg-ic__scroll{overflow-x:auto}
-.pg-ic table{width:100%;min-width:430px;border-collapse:collapse}
-.pg-ic th{font:500 11px/1 var(--mono);color:#7a96b6;text-align:center;padding:10px 0 6px}
-.pg-ic th:first-child{text-align:left}
-.pg-ic td{padding:6px 0;border-top:1px solid rgba(122,150,182,.14);text-align:center;vertical-align:middle;height:70px}
-.pg-ic td:first-child{text-align:left;padding-right:8px}
-.pg-ic td:first-child b{display:block;font:700 14.5px/1.25 var(--font-h);color:#fff}
-.pg-ic td:first-child small{font:500 11.5px/1.4 var(--mono);color:#7a96b6}
-.pg-ic svg.i{display:inline-block;vertical-align:middle;overflow:visible}
-.pg-ic .sw{opacity:0}
-.pg-ic .glare{opacity:0;transition:opacity .3s var(--ease-out)}
-.pg-ic.is-lit .glare{opacity:1}
-.pg-ic .arrive .sw{animation:pg-sweep 600ms var(--ease-out) both}
-.pg-ic .pg-ctl .pg-btn{background:#16223a;border-color:#2d3d59;color:#fff}
-.pg-ic .pg-ctl .pg-btn--go{background:#f0c853;border-color:#f0c853;color:#1d2d47}
-@keyframes pg-sweep{0%{opacity:0;transform:translateX(-56px)}25%{opacity:.9}100%{opacity:0;transform:translateX(56px)}}
-
 /* sidewall: the size read one part at a time beside the door placard */
 .pg-tire{display:block;width:100%;height:auto}
 .pg-tire .sz tspan{fill:#cfd5dc;transition:fill .3s var(--ease-out)}
@@ -1193,16 +1166,14 @@ button{font:inherit;color:inherit}
 @media (max-width:700px){
   .pg-wr{grid-template-columns:minmax(0,1fr)}.pg-code{border-right:0;border-bottom:1px solid #2a2f37}
   .pg-pd__grid{grid-template-columns:minmax(0,1fr)}
-  .pg-ic__stage{grid-template-columns:minmax(0,1fr)}.pg-ic__one{width:100%;height:96px}.pg-ic__steps{gap:4px}.pg-ic__steps li{padding:6px 7px}
   .pg-hist{font-size:11.5px}.pg-pill{padding:3px 6px;font-size:10.5px}
-  .pg-sc__map{overflow-x:auto}.pg-sc__map>svg{min-width:560px}.pg-ic td:first-child small{display:none}
+  .pg-sc__map{overflow-x:auto}.pg-sc__map>svg{min-width:560px}
   .pg-ls{height:520px}.pg-ls__grid{grid-template-columns:1fr 1fr;grid-template-rows:120px 120px 200px}.pg-tile--ff{grid-row:3;grid-column:1/3}
   .pg-entry__body{grid-template-columns:minmax(0,1fr)}.pg-f{border-right:0!important;border-top:1px solid var(--hair)!important}.pg-f:first-child{border-top:0!important}
   .pg-strip figure{flex-basis:88%}
   .pg-ab{height:420px}.pg-card{left:6%;top:40px}.pg-ball{left:58%;top:40px}.pg-stubs{left:14%;right:auto;top:230px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pg-ic .arrive .sw{animation:none}.pg-ic__one svg{transition:none}
   .pg-ls.loading .pg-tile::after{animation:none}
   .pg-prop .rot,.pg-stub{transition:none}
   .pg-fp__row.flash,.pg-fp__note.in,.pg-cell.filled.in{animation:none}
@@ -1850,7 +1821,6 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
     <li><a href="#binder">The binder</a></li>
     <li><a href="#draft">PlayDraft TestKitchen</a></li>
     <li><a href="#discernment">Discernment as an agent</a></li>
-    <li><a href="#icons">Icon rarity</a></li>
     <li><a href="#sidewall">The sidewall</a></li>
     <li><a href="#snow">25 feet</a></li>
     <li><a href="#motion">Code behind the motion</a></li>
@@ -2059,30 +2029,6 @@ notify only if something changed.</pre>
           </ul>
         </div>
       </div>
-    </div>
-  </figure>
-</article>
-
-<!-- icon rarity -->
-<article class="pg-s" id="icons" data-verb="Promote an icon" aria-labelledby="h-icons">
-  <div class="pg-s__text">
-    <h2 id="h-icons">Five rarities, and the shine is earned</h2>
-    <p class="pg-solve"><span>Looking to solve</span>When every icon shines, none of them feel earned.</p>
-    <p>PlayDraft’s icons have five rarities, the way cards do, and only one Legendary appears per flow.</p>
-    <a class="pg-go" href="https://www.rdeboerdesigns.com/work/playdraft/">The PlayDraft case study →</a>
-  </div>
-  <figure class="pg-board">
-    <figcaption class="pg-frame"><span>playdraft / <b>icon rarity</b></span></figcaption>
-    <div class="pg-art pg-art--dark pg-ic">
-      <div class="pg-ic__stage">
-        <div class="pg-ic__one" id="icOne" aria-hidden="true"></div>
-        <div>
-          <ol class="pg-ic__steps" id="icSteps"><li>Common</li><li>Uncommon</li><li>Rare</li><li>Epic</li><li>Legendary</li></ol>
-          <p class="pg-ic__what" id="icWhat" aria-live="polite"></p>
-          <div class="pg-ctl"><button type="button" class="pg-btn pg-btn--go" id="icPlay">Promote it</button></div>
-        </div>
-      </div>
-      <div class="pg-ic__scroll"><table id="icTable" aria-label="Six PlayDraft icons at five rarities"></table></div>
     </div>
   </figure>
 </article>
@@ -2733,128 +2679,6 @@ notify only if something changed.</pre>
     press(verBtns, b);
     ['dcQ1', 'dcQ2'].forEach(id => { const q = $(id); q.textContent = q.dataset[b.dataset.ver]; q.classList.toggle('before', b.dataset.ver === 'before'); });
   }));
-
-  /* ── icon rarity, PlayDraft navy and gold ── */
-  const SH = {
-    shield: 'M32 5C39 9.5 46 10.5 54 10.5V30C54 45.5 44.5 55 32 60C19.5 55 10 45.5 10 30V10.5C18 10.5 25 9.5 32 5Z',
-    coin: 'M32 6a26 26 0 1 1 0 52a26 26 0 1 1 0-52Z',
-    tile: 'M23 8H41C49.3 8 56 14.7 56 23V41C56 49.3 49.3 56 41 56H23C14.7 56 8 49.3 8 41V23C8 14.7 14.7 8 23 8Z',
-  };
-  const GL = {
-    check: '<path d="M6 12.5l4 4L18.5 8"/>',
-    clock: '<path d="M5 16.5a7 7 0 1 1 14 0"/><path d="M12 14l3.4-3.8"/>',
-    pack: '<rect x="5" y="7.5" width="10" height="13" rx="2"/><path d="M9 4.5h8a2 2 0 0 1 2 2V17"/>',
-    bolt: '<path d="M13 3.5 5.5 13.5H11l-1 7 8.5-10.5H13l1-6.5z"/>',
-    star: '<path d="M12 3.8l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.6-5 2.6.9-5.6-4-4 5.6-.8z"/>',
-    list: '<path d="M10 7.5h9.5M10 12h9.5M10 16.5h9.5M5 7.5h.01M5 12h.01M5 16.5h.01"/>',
-  };
-  const ramp = (id, stops, dir = 'x1="0" y1="0" x2="1" y2="1"') =>
-    `<linearGradient id="${id}" ${dir}>${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a != null ? ` stop-opacity="${a}"` : ''}/>`).join('')}</linearGradient>`;
-  const GOLD = [[0, '#fffbeb'], [.25, '#fde68a'], [.5, '#f0c853'], [.72, '#b27f15'], [1, '#fbbf24']];
-  const SILVER = [[0, '#ffffff'], [.25, '#eef2f7'], [.5, '#cfd8e3'], [.72, '#7a8699'], [1, '#e8edf4']];
-  let uid = 0;
-  function icon(shape, glyph, tier, size, style = '') {
-    const id = 'pgi' + (++uid), P = SH[shape], cy = shape === 'shield' ? 33 : 32;
-    const gT = shape === 'shield' ? 'translate(20 19)' : 'translate(20 20)';
-    const face = fill => `<path d="${P}" transform="translate(32 ${cy}) scale(.8) translate(-32 -${cy})" fill="${fill}"/>`;
-    const g = (stroke, w) => `<g transform="${gT}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${GL[glyph]}</g>`;
-    let defs = '', body = '';
-    if (tier === 'common') {
-      body = `<g transform="translate(8 8) scale(2)" fill="none" stroke="#e8eef6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${GL[glyph]}</g>`;
-    } else if (tier === 'uncommon') {
-      body = `<path d="${P}" fill="#16223a" stroke="#5f7f9f" stroke-width="2"/>${g('#e8eef6', 2)}`;
-    } else if (tier === 'rare') {
-      defs = ramp(id + 'r', [[0, '#fbdb7a'], [.45, '#f0c853'], [.75, '#7de3ff'], [1, '#ff9df3']]);
-      body = `<path d="${P}" fill="#1d2d47" stroke="url(#${id}r)" stroke-width="3.5"/>${g('#fff', 2.2)}`;
-    } else if (tier === 'epic') {
-      defs = ramp(id + 'e', SILVER) + ramp(id + 'c', [[0, '#ffffff'], [.55, '#cfd8e3'], [1, '#7a96b6']], 'x1="0" y1="0" x2="0" y2="1"') + `<clipPath id="${id}k"><path d="${P}"/></clipPath>`;
-      body = `<path d="${P}" fill="url(#${id}e)"/>${face('#060c14')}<ellipse cx="24" cy="17" rx="17" ry="8" fill="#fff" opacity=".2" clip-path="url(#${id}k)"/>${g(`url(#${id}c)`, 2.6)}`;
-    } else {
-      defs = ramp(id + 'g', GOLD) + ramp(id + 'h', [[0, '#7de3ff'], [.35, '#ff9df3'], [.65, '#ffe38f'], [1, '#7de3ff']], 'x1="0" y1="1" x2="1" y2="0"') +
-        ramp(id + 'l', [[0, '#fffbeb'], [1, '#f0c853']], 'x1="0" y1="0" x2="0" y2="1"') +
-        ramp(id + 's', [[0, '#fff', 0], [.5, '#fff', .9], [1, '#fff', 0]], 'x1="0" y1="0" x2="1" y2="0"') +
-        `<clipPath id="${id}k"><path d="${P}"/></clipPath><clipPath id="${id}L"><rect x="0" y="0" width="32" height="64"/></clipPath>`;
-      body = `<path d="${P}" fill="url(#${id}g)"/><path d="${P}" fill="url(#${id}h)" opacity=".5" style="mix-blend-mode:screen"/>` +
-        `<g clip-path="url(#${id}k)" stroke="#fff" stroke-opacity=".38" stroke-width=".8"><path d="M32 ${cy}L4 4M32 ${cy}L60 4M32 ${cy}L4 62M32 ${cy}L60 62M32 ${cy}L32 0M32 ${cy}L0 ${cy}M32 ${cy}L64 ${cy}"/></g>` +
-        face('#1d2d47') + `<g clip-path="url(#${id}L)">${face('#2d3d59')}</g>` +
-        `<ellipse cx="24" cy="16" rx="17" ry="8" fill="#fff" opacity=".22" clip-path="url(#${id}k)"/>` +
-        g(`url(#${id}l)`, 2.9) + g('rgba(255,255,255,.7)', .7) +
-        `<g clip-path="url(#${id}k)"><g transform="skewX(-18)"><rect class="sw" x="14" y="-6" width="16" height="76" fill="url(#${id}s)"/></g></g>`;
-      style += 'filter:drop-shadow(0 0 9px rgba(240,200,83,.45));';
-    }
-    // the foil light: a glare that follows the pointer across the board, as on the binder's cards,
-    // clipped to the shape and stronger at each tier up (none on Common and Uncommon, which have no finish)
-    const GLARE = { rare: [.32, '#ffe38f'], epic: [.5, '#eef2f7'], legendary: [.7, '#fffbeb'] }[tier];
-    if (GLARE) {
-      if (!defs.includes(`id="${id}k"`)) defs += `<clipPath id="${id}k"><path d="${P}"/></clipPath>`;
-      defs += `<radialGradient id="${id}G" class="pg-glare" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="30"><stop offset="0" stop-color="#fff" stop-opacity="${GLARE[0]}"/><stop offset=".35" stop-color="${GLARE[1]}" stop-opacity="${GLARE[0] * .45}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
-      body += `<g class="glare" clip-path="url(#${id}k)" style="mix-blend-mode:screen"><rect width="64" height="64" fill="url(#${id}G)"/></g>`;
-    }
-    return `<svg class="i" data-tier="${tier}" data-id="${id}" viewBox="0 0 64 64" width="${size}" height="${size}" style="${style}" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
-  }
-  const TIERS = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
-  const NAMES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
-  const TABLE_SIZE = [24, 36, 44, 56, 56]; // Epic and Legendary never below 56
-  const ROWS = [
-    ['Pick locked in', 'pick · shield', 'shield', 'check'], ['On the clock', 'clock · shield', 'shield', 'clock'], ['Pack', 'pack · shield', 'shield', 'pack'],
-    ['XP Boost', 'boost · coin', 'coin', 'bolt'], ['Prestige', 'prestige · coin', 'coin', 'star'], ['Draft board', 'board · tile', 'tile', 'list'],
-  ];
-  $('icTable').innerHTML = `<thead><tr><th scope="col"><span class="sr-only">Icon</span></th>${NAMES.map(n => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>` +
-    ROWS.map(([name, key, shape, glyph]) => `<tr><th scope="row" style="text-align:left;padding:0"><b style="display:block;font:700 14.5px/1.25 var(--font-h);color:#fff">${name}</b><small style="font:500 11.5px/1.4 var(--mono);color:#7a96b6">${key}</small></th>${TIERS.map((t, i) => `<td>${icon(shape, glyph, t, TABLE_SIZE[i])}</td>`).join('')}</tr>`).join('') + '</tbody>';
-  const PROMOTE = [22, 34, 44, 62, 84];
-  const WHAT = [
-    '<b>Common.</b> The line glyph, for the tab bar, buttons and inline text.',
-    '<b>Uncommon.</b> A flat shell with a hairline, for list rows and settings.',
-    '<b>Rare.</b> The brand shell and an iridescent rim. A few per screen.',
-    '<b>Epic.</b> A glass rim, a near-black face and a chrome glyph. One per screen.',
-    '<b>Legendary.</b> Holo facets, a split face, a glass glyph. One per flow, for the moment it marks: the draft you won.',
-  ];
-  let icRaf = 0, icAt = null, shine = () => {};
-  const one = $('icOne'), steps = [...$('icSteps').children];
-  function showTier(i, arrive) {
-    one.innerHTML = icon('shield', 'check', TIERS[i], 84, `transform:scale(${PROMOTE[i] / 84});transform-origin:center;transition:transform ${reduced() ? 0 : 400}ms var(--ease-out)`);
-    one.classList.toggle('arrive', !!arrive && !reduced());
-    if (icAt) requestAnimationFrame(shine);
-    steps.forEach((s, k) => s.classList.toggle('on', k === i));
-    $('icWhat').innerHTML = WHAT[i];
-  }
-  let icTimer = 0;
-  function promote() {
-    clearTimeout(icTimer);
-    let i = 0;
-    const next = () => {
-      showTier(i, i === 4);
-      // grow the same object: render at the old scale, then let it ease to the new one
-      if (i > 0 && !reduced()) {
-        const svg = one.querySelector('svg');
-        svg.style.transform = `scale(${PROMOTE[i - 1] / 84})`;
-        requestAnimationFrame(() => requestAnimationFrame(() => { svg.style.transform = `scale(${PROMOTE[i] / 84})`; }));
-      }
-      if (++i < 5) icTimer = setTimeout(next, reduced() ? 700 : 620);
-    };
-    next();
-  }
-  showTier(4, false);
-  // pointer over the board: every finished icon catches the light from where the pointer is,
-  // so it moves across the set like the light across the binder page; Legendary's holo turns with it
-  const icBoard = document.querySelector('.pg-ic');
-  shine = () => {
-    icRaf = 0;
-    if (!icAt) return;
-    icBoard.querySelectorAll('svg.i[data-tier="rare"], svg.i[data-tier="epic"], svg.i[data-tier="legendary"]').forEach(svg => {
-      const r = svg.getBoundingClientRect();
-      if (!r.width) return;
-      const x = (icAt.x - r.left) / r.width * 64, y = (icAt.y - r.top) / r.height * 64;
-      const g = svg.querySelector('.pg-glare');
-      if (g) { g.setAttribute('cx', x.toFixed(1)); g.setAttribute('cy', y.toFixed(1)); }
-      const h = svg.querySelector(`#${svg.dataset.id}h`);
-      if (h) h.setAttribute('gradientTransform', `rotate(${((icAt.x - r.left) / r.width * 90 - 45).toFixed(1)} .5 .5)`);
-    });
-  };
-  icBoard.addEventListener('pointermove', e => { icAt = { x: e.clientX, y: e.clientY }; icBoard.classList.add('is-lit'); if (!icRaf) icRaf = requestAnimationFrame(shine); });
-  icBoard.addEventListener('pointerleave', () => { icAt = null; icBoard.classList.remove('is-lit'); });
-  $('icPlay').addEventListener('click', promote);
-  onView($('icons'), promote);
 
   /* ── sidewall check (the Tire Fitment Prototype's decode, cut down) ── */
   const LB = { 102: 1874, 104: 1984 }, MPH = { H: 130, T: 118 };
@@ -4455,7 +4279,7 @@ window.IF = {
     const run = RUN[a.id] && document.getElementById(RUN[a.id]);
     if (run) setTimeout(() => run.click(), scroll ? 420 : 60);
   }
-  const RUN = { icons: 'icPlay', sidewall: 'decRun', snow: 'roadRun', curtain: 'scRun', loopstack: 'lsRun' };
+  const RUN = { sidewall: 'decRun', snow: 'roadRun', curtain: 'scRun', loopstack: 'lsRun' };
   function close(a) {
     a.classList.remove('is-open'); a.classList.add('is-preview');
     const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, true);
