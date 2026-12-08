@@ -510,7 +510,7 @@ window.BINDER_CARDS = [
     "slug": "aem-component-system",
     "index": "03",
     "title": "AEM Design System",
-    "subtitle": "Systematized in Figma over MCP",
+    "subtitle": "Figma in the code’s own names",
     "titleSize": "m",
     "locked": true,
     "group": "aem",
@@ -544,8 +544,8 @@ window.BINDER_CARDS = [
       {
         "value": "3 wks",
         "size": "l",
-        "primary": "Systematized over MCP",
-        "secondary": "Four months by hand in 2021"
+        "primary": "Over MCP",
+        "secondary": "The same job took four months in 2021"
       }
     ],
     "year": "2026",
@@ -555,7 +555,7 @@ window.BINDER_CARDS = [
         "src": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.mp4",
         "poster": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel-poster.jpg",
         "captions": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.vtt",
-        "caption": "75 seconds, redrawn from the real session: my prompts, verbatim, and what Claude Code built over the Figma MCP connection.",
+        "caption": "76 seconds, redrawn from the real session: my prompts, verbatim, what Claude Code built over the Figma MCP connection, and the whole library on one board.",
         "alt": "Three weeks of systematizing the AEM components in Figma, with my Claude Code prompts beside the canvas they changed",
         "frame": "reel",
         "focus": 0.5,
@@ -589,13 +589,13 @@ window.BINDER_CARDS = [
         "The branch had the real rules: core component Sass for the layout container, navigation, teaser and title, plus template and policy updates. The Figma file had the author-guidance frames and a single Teaser page.",
         "Nothing in Figma named a CSS token, resized like the live page, or pointed back to the code. Anyone building a page from that file, designer or agent, was guessing."
       ],
-      "deck": "Three weeks systematizing the AEM components in Figma through Claude Code and the Figma MCP connection. It started as a CSS branch and a handful of author frames. It ended as 44 component sets, 129 variables tied to CSS names, a spec on all 30 pages, and 23 sets linked to code.",
-      "ownership": "Claude Code built the components, variables and templates over the Figma MCP connection and ran the checks. I set the rules, reviewed every change and made the calls. No commits on my behalf, and my own frames stayed untouched.",
+      "deck": "Figma now uses the code’s own names: 129 variables match the Sass one to one, across 44 component sets, a spec on all 30 pages and 23 sets on Code Connect. Three weeks over the Figma MCP connection, from a CSS branch and a handful of author frames.",
+      "ownership": "Claude Code built and checked. I set the rules it worked to: the local build over the live site, Sass names on every variable, raw HTML left raw, and one approved list per slot. No commits on my behalf, and my own frames stayed untouched.",
       "evidence": [],
       "decisions": [
         {
           "title": "Code is the source of truth",
-          "body": "Measure the CSS before drawing; where the local author and the live site differ, the local author wins. 129 variables, named to match the retail CSS tokens and limited to the right pickers. Their Sass names, such as $color-red, show in Dev Mode, so a developer reads the same name in Figma that they write in the branch. Component properties went the same way: the Header now has one treatment, and its panel only offers the choices that apply.",
+          "body": "Every variable carries its Sass name, measured from the local build, not the live site.",
           "link": null,
           "image": {
             "src": "../../../public/images/work/aem-design-system/03-properties.jpg",
@@ -617,7 +617,7 @@ window.BINDER_CARDS = [
         },
         {
           "title": "A skill first, then specs that lead with facts",
-          "body": "Before any Figma call, Claude Code loads /figma-expert, a skill that checks itself against Figma’s releases every day at 4:30pm. Every page has a spec with the facts first and the rules below, each backed by a guidelines file; rules are never cut to fit. Specs, board headers, “How to use” strips and 18 numbered anatomy boards carry the explanation, so the file has no native annotations. Three more skills keep every session consistent: /systems-expert, /aem-breakpoint-check and /aem-assistant.",
+          "body": "/figma-expert loads first and updates daily; every spec puts facts before rules.",
           "link": null,
           "image": {
             "src": "../../../public/images/work/aem-design-system/01-skill-and-specs.jpg",
@@ -627,7 +627,7 @@ window.BINDER_CARDS = [
             "frame": null,
             "crop": null,
             "alt": "The /figma-expert skill and a spec that leads with facts, beside the prompts that asked for them",
-            "caption": "A skill first, then specs that lead with facts. Redrawn from the session.",
+            "caption": "A skill first, then specs that lead with facts.",
             "width": 1280,
             "height": 720
           },
@@ -639,7 +639,7 @@ window.BINDER_CARDS = [
         },
         {
           "title": "One variable, four breakpoints, and a check for when it breaks",
-          "body": "One Breakpoint property, driven by a variable mode, covers Wide, Desktop, Tablet and Mobile. Switch a frame’s mode and it resizes and swaps every component inside it; the Starter and family templates build on that. Then it broke: a 375px template grew to 8,312px because its hero and five teasers fell back to Desktop. The fix became a reusable breakpoint check in the skill, so the next break is caught before anyone sees it.",
+          "body": "One variable mode, four breakpoints. A 375px template grew to 8,312px; that break is now a check.",
           "link": null,
           "image": null,
           "images": [
@@ -674,8 +674,8 @@ window.BINDER_CARDS = [
           "quote": null
         },
         {
-          "title": "Easy to use, impossible to abuse",
-          "body": "Every Container takes components through a slot: drag, paste or Add instances. All eight slots accept only their listed components, with 0 violations across the file. Raw HTML stays raw: Featured Products and the tire size tables are HTML Markup copied from the live page, with FPO placeholders, rather than redrawn components that would drift.",
+          "title": "Slots accept only what the code accepts",
+          "body": "Eight slots take only their listed parts: 0 violations. Raw HTML stays raw.",
           "link": null,
           "image": null,
           "images": [
@@ -699,7 +699,7 @@ window.BINDER_CARDS = [
               "frame": null,
               "crop": null,
               "alt": "A slot refusing a Search bar that is not on its list, with 0 violations across eight slots",
-              "caption": "Easy to use, impossible to abuse: 0 violations.",
+              "caption": "Slots accept only their listed parts: 0 violations.",
               "width": 1280,
               "height": 720
             }
@@ -711,7 +711,7 @@ window.BINDER_CARDS = [
         },
         {
           "title": "Publish first, then link each set to its code",
-          "body": "The library was published first. Then each set was linked to its AEM component folder on main: 23 sets on Code Connect by 8 December. Swappable picture components refresh from the DAM through one manifest, and the Examples and Templates pages show the parts assembled.",
+          "body": "Published, then 23 sets linked to their AEM folders on main.",
           "link": null,
           "image": {
             "src": "../../../public/images/work/aem-design-system/07-code-connect.jpg",
@@ -732,8 +732,8 @@ window.BINDER_CARDS = [
           "quote": null
         },
         {
-          "title": "The prompts, verbatim",
-          "body": "Claude Code built the components, variables and templates and ran the checks over the Figma MCP connection. I wrote the direction and made the calls. These are my prompts from the sessions, beside what came of each.",
+          "title": "My prompts, beside what each produced",
+          "body": "Claude Code built the components, variables and templates and ran the checks over the Figma MCP connection. These are my prompts from the sessions, verbatim, beside what came of each.",
           "link": null,
           "image": null,
           "images": [],
@@ -744,8 +744,20 @@ window.BINDER_CARDS = [
         }
       ],
       "outcomeMetric": null,
-      "outcome": "Three weeks, 17 November to 8 December 2026; the 2021 library took four months by hand. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid, each in every state and breakpoint. 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code. Four skills keep every session consistent: /figma-expert, /systems-expert, /aem-breakpoint-check and /aem-assistant.",
+      "outcome": "Figma and the branch now share one vocabulary: 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid. Three weeks, 17 November to 8 December 2026; in 2021 the same job took me four months by hand. Four skills keep every session consistent: /figma-expert, /systems-expert, /aem-breakpoint-check and /aem-assistant.",
       "outcomeImages": [
+        {
+          "src": "../../../public/images/work/aem-design-system/09-the-board.jpg",
+          "display": null,
+          "poster": null,
+          "video": false,
+          "frame": null,
+          "crop": null,
+          "alt": "Every page of the library on one Figma board: templates at four breakpoints, the Teaser pages, Code Connect and the cover",
+          "caption": "The whole library on one board.",
+          "width": 1280,
+          "height": 720
+        },
         {
           "src": "../../../public/images/work/aem-design-system/08-three-weeks.jpg",
           "display": null,
@@ -753,7 +765,7 @@ window.BINDER_CARDS = [
           "video": false,
           "frame": null,
           "crop": null,
-          "alt": "Three weeks in 2026 against four months by hand in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect",
+          "alt": "Three weeks in 2026 against four months by hand for the same job in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect",
           "caption": "Three weeks, 17 November to 8 December 2026.",
           "width": 1280,
           "height": 720

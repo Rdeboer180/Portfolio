@@ -124,7 +124,7 @@ const CARD_ROWS = {
   'aem-component-system': [
     { value: '44', label: 'Component sets · 129 variables tied to CSS names' },
     { value: '23', label: 'Sets linked to code via Code Connect' },
-    { value: '3 wks', label: 'Systematized over MCP · Four months by hand in 2021' },
+    { value: '3 wks', label: 'Over MCP · The same job took four months in 2021' },
   ],
   heatherwood: [{ value: '4+', label: 'Weekly hours saved' }, { value: '+600%', label: 'Service inquiry lift' }, null],
 };

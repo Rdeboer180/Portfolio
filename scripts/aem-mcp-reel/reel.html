@@ -204,11 +204,9 @@
 #end .bar span{position:absolute;top:11px;font:400 13px/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
 #end .stats{position:absolute;left:64px;right:64px;top:352px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 #end .stats div{border-top:1px solid #3d4046;padding-top:16px}
-#end .stats b{font:800 52px/1 var(--head);letter-spacing:-.03em}
+#end .stats b{font:700 52px/1 var(--body);letter-spacing:-.04em}   /* Inter: Hubot's zero is barred, so 30/30 read as 38/38 */
 #end .stats span{display:block;margin-top:10px;font:400 15px/1.4 var(--body);color:#c9ced6}
-#end .start{position:absolute;left:64px;right:64px;top:540px;font:400 15px/1.45 var(--body);color:#c9ced6}
-#end .start b{color:#fff;font-weight:600}
-#end .credit{position:absolute;left:64px;right:64px;top:668px;font:400 13.5px/1 var(--body);color:#9aa1ab}
+#end .credit{position:absolute;left:64px;right:64px;top:548px;font:400 13.5px/1 var(--body);color:#9aa1ab}
 #end .credit b{color:#fff;font-weight:600}
 </style></head><body><div id="stage">
 <div id="endbg"></div>
@@ -261,10 +259,9 @@
 <div id="bdim"></div>
 
 <div id="end"><div class="e">AEM design system</div><div class="big">3 wks</div>
-  <div class="bars"><div class="bar"><i style="width:746px;background:#3d4046"></i><span style="left:14px;color:#c9ced6">2021 · four months, by hand</span></div>
+  <div class="bars"><div class="bar"><i style="width:746px;background:#3d4046"></i><span style="left:14px;color:#c9ced6">2021 · the same job, four months by hand</span></div>
     <div class="bar"><i style="width:130px;background:var(--orange)"></i><span style="left:144px;color:#fff">2026 · 17 Nov to 8 Dec</span></div></div>
   <div class="stats"><div><b>44</b><span>component sets</span></div><div><b>129</b><span>variables tied to CSS names</span></div><div><b>30/30</b><span>pages with a spec, facts first, then rules</span></div><div><b>23</b><span>sets linked to code through Code Connect</span></div></div>
-  <div class="start"><b>Code is the source of truth.</b> Measure the CSS before drawing, and every variable matches a CSS name one to one.</div>
   <div class="credit">Built with Claude Code over the Figma MCP connection. <b>Ryan made the calls.</b></div></div>
 <div id="open"><div class="e">2026 update</div><h1>AEM Design System</h1><p>Systematized in Figma over MCP, in <em>3 weeks</em>.</p><div class="s">It started as a CSS branch and a handful of author frames.</div></div>
 </div>
@@ -558,7 +555,7 @@ window.seek = (t) => {
   const en = (a) => E(ramp(t, T.end + a, T.end + a + .9));
   $$('#end .bar').forEach((b, i) => { $('i', b).style.transform = `scaleX(${en(.1 + i * .4)})`; $('span', b).style.opacity = en(.4 + i * .4); });
   $$('#end .stats div').forEach((d, i) => set(d, { opacity: en(.9 + i * .2), transform: `translateY(${mix(14, 0, en(.9 + i * .2))}px)` }));
-  set($('#end .start'), { opacity: en(1.6) }); set($('#end .credit'), { opacity: en(2.0) });
+  set($('#end .credit'), { opacity: en(1.8) });
 };
 
 window.__ready = document.fonts.load('800 30px "Hubot Sans"').then(() => document.fonts.load('400 13px Inter')).then(() => document.fonts.ready)

@@ -415,7 +415,7 @@ const DS = {
   guardrails: dsStill('06-guardrails', 'A slot refusing a Search bar that is not on its list, with 0 violations across eight slots', 'Slots accept only their listed parts: 0 violations.'),
   codeConnect: dsStill('07-code-connect', 'Twenty-three component sets marked as linked to code through Code Connect', '23 component sets linked to code.'),
   board: dsStill('09-the-board', 'Every page of the library on one Figma board: templates at four breakpoints, the Teaser pages, Code Connect and the cover', 'The whole library on one board.'),
-  end: dsStill('08-three-weeks', 'Three weeks in 2026 against four months by hand in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect', 'Three weeks, 17 November to 8 December 2026.'),
+  end: dsStill('08-three-weeks', 'Three weeks in 2026 against four months by hand for the same job in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect', 'Three weeks, 17 November to 8 December 2026.'),
 };
 // Ryan's prompts from those sessions, verbatim, beside what came of each.
 const PROMPT_ROWS: { prompt: string; outcome: string }[] = [
@@ -1560,7 +1560,7 @@ const projects: Project[] = [
     clientLabel: 'Tire Rack',
     client: 'Tire Rack',
     title: 'AEM Design System',
-    cardTitle: 'AEM Design System: Systematized in Figma over MCP',
+    cardTitle: 'AEM Design System: Figma in the code’s own names',
     seoTitle: 'AEM Design System: Systematized in Figma over the MCP Connection',
     summary: 'Figma now uses the code’s own names: 129 variables match the Sass one to one, across 44 component sets, a spec on all 30 pages and 23 sets on Code Connect. It started as a CSS branch and a handful of author frames, and took three weeks with Claude Code over the Figma MCP connection.',
     cardHook: 'Figma now uses the code’s own names: 129 variables match the Sass one to one, across 44 component sets and 23 sets on Code Connect. Three weeks over the Figma MCP connection.',
@@ -1568,7 +1568,7 @@ const projects: Project[] = [
     tags: ['AEM Design System', 'Design Systems', 'Figma MCP', 'Code Connect', 'Claude Code', 'Variables', 'Component Governance', 'AEM', 'Figma'],
     role: 'Senior Web/Product Designer / UX Engineer',
     tools: ['Figma', 'Figma MCP', 'Claude Code', 'Code Connect', 'AEM', 'Sass'],
-    timeline: 'Three weeks · 17 Nov to 8 Dec 2026 · The 2021 library took four months by hand',
+    timeline: 'Three weeks · 17 Nov to 8 Dec 2026 · The same job took four months by hand in 2021',
     timeToLive: 'Published in Figma on 8 December 2026, with 23 sets linked to their AEM component folders on main.',
     featured: '/images/work/aem-design-system/08-three-weeks.jpg',
     // redrawn from the real session, for everyone (render-aem-mcp-reel.mjs)
@@ -1651,7 +1651,7 @@ const projects: Project[] = [
     ],
 
     // ── 05 Outcome ──
-    outcomeNote: 'Figma and the branch now share one vocabulary: 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid. Three weeks, 17 November to 8 December 2026; the 2021 library took four months by hand.',
+    outcomeNote: 'Figma and the branch now share one vocabulary: 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid. Three weeks, 17 November to 8 December 2026; in 2021 the same job took me four months by hand.',
     takeaways: [
       'Code is the source of truth: the CSS is measured before anything is drawn.',
       'Variables carry the Sass names, so Figma and the branch use one vocabulary.',
