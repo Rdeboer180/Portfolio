@@ -64,7 +64,7 @@ const placeHero = (src, slug) => {
 // The manifest's alt text still describes the older AEM and Seasonal images.
 const CURRENT_ALT = {
   loopstack: 'LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.',
-  'aem-component-system': 'An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.',
+  'aem-component-system': 'An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.',
   'seasonal-content-system': 'Standard and winter phone homepages beside the AEM folder of winter hero fragments.',
   'design-enablement': 'A laptop open on a published Tire Rack tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.',
 };
@@ -117,6 +117,12 @@ const CARD_ROWS = {
     { value: 'Up to +400%', label: 'Initial growth vs. month prior' },
     { value: '36', label: 'Icons scaled into a governed sitewide sprite library' },
   ],
+  // the 2026 Figma rebuild over MCP first, then the production proof it builds on (Ryan, 8 Dec 2026)
+  'aem-component-system': [
+    { value: '22', label: 'Components connected via Code Connect' },
+    { value: '3 wks', label: 'Figma rebuild over MCP · Four months in 2021' },
+    { value: '60%', label: 'Faster loads across 120+ pages · WebPageTest' },
+  ],
   heatherwood: [{ value: '4+', label: 'Weekly hours saved' }, { value: '+600%', label: 'Service inquiry lift' }, null],
 };
 const rowsFor = (project) => {
@@ -152,7 +158,7 @@ const BACK_FOCUS = {
   heatherwood: 0.08,          // the WordPress sidebar beside the page list
   // the protected studies, shown once unlocked
   wheelrack: 0.75,            // the wheel visualizer and the car
-  'aem-component-system': 0.5, // the Shop by Vehicle sheet
+  'aem-component-system': 0.5, // the MCP reel's hero art, centred
   'tire-categories': 0.5,     // the reel's poster: the Performance modal, centred
   'design-enablement': 0.55,  // the crop simulator's previews
   'figma-template-governance': 0.5, // the Tools panel
@@ -177,6 +183,7 @@ const POSTER_AT = {
   'tire-categories': 3.6,    // the reel's Performance modal with its chart built (keyframe there)
   'design-enablement': 6.9,    // the tools reel's held QA state (6.3–7.2s), with a keyframe there
   'landing-pages': 2.0,      // held from 0.8s; at 0.5s only one frame matched the poster, mid-fade
+  'aem-component-system': 2.8, // the MCP reel's opening title over the hero art, held 1.2–3.6s
 };
 
 /** The video the study's fly-out opens on: its reel, or the cover loop ProjectPreview plays;

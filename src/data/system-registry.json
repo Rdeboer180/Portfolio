@@ -226,6 +226,24 @@
         "ArchiveCard",
         "ScrollReveal"
       ]
+    },
+    "SealedReel": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/SealedReel.tsx",
+      "blocks": [
+        "sealed-reel",
+        "cs",
+        "project-overview"
+      ],
+      "relatives": [
+        "LoopVideo",
+        "BrandIntro",
+        "ProjectOverview",
+        "CaseStudyPage"
+      ]
     }
   },
   "patterns": {

@@ -23,7 +23,7 @@ describe('work order', () => {
   });
 
   it('opens on WheelRack, the design enablement tools and PlayDraft', () => {
-    expect(slugsOf(orderedProjects()).slice(0, 3)).toEqual(['wheelrack', 'design-enablement', 'playdraft']);
+    expect(slugsOf(orderedProjects()).slice(0, 3)).toEqual(['wheelrack', 'aem-component-system', 'playdraft']);
   });
 });
 

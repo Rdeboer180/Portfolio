@@ -208,751 +208,11 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "design-enablement",
-    "index": "02",
-    "title": "Tools that optimize and automate tasks",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "systems",
-    "groupLabel": "System design",
-    "type": "tools",
-    "typeLabel": "Internal tools",
-    "groups": [
-      "systems"
-    ],
-    "theme": {
-      "h": 205,
-      "s": 0.8
-    },
-    "hero": "heroes/design-enablement.webp",
-    "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
-    "heroSource": "supplied file",
-    "stats": [
-      {
-        "value": "~12 h → 1.5⁠–⁠3.5 h",
-        "size": "s",
-        "primary": "Hands-on per tire test",
-        "secondary": "Estimate from the plan"
-      },
-      {
-        "value": "0 High",
-        "size": "m",
-        "primary": "QA findings on the test 363 pilot",
-        "secondary": ""
-      },
-      {
-        "value": "3 → 1",
-        "size": "l",
-        "primary": "Steps in the photography crop check",
-        "secondary": ""
-      }
-    ],
-    "year": "2025–2026",
-    "category": "Internal tools",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
-        "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
-        "captions": null,
-        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
-        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
-        "frame": "reel",
-        "focus": 0.55,
-        "posterAt": 6.9,
-        "width": 1600,
-        "height": 900
-      }
-    },
-    "panel": {
-      "eyebrow": "Internal tools · 2025–2026",
-      "title": "Tools that optimize and automate tasks",
-      "status": "Plugin piloted on stage · Simulator in daily use",
-      "role": "Product design · AI-assisted build",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Figma",
-        "Claude",
-        "TypeScript",
-        "React",
-        "VS Code"
-      ],
-      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
-      "problemPunch": "People were retyping documents that already had the answers.",
-      "problem": [
-        "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
-        "Hero imagery had the same shape of problem. Checking a crop in AEM pushed breakpoint and safe-zone problems late, after other people had already committed time to the asset.",
-        "I had been using AI-assisted builds to remove repetition from my own work. My manager noticed, and the requests started coming from other teams."
-      ],
-      "deck": "tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.",
-      "ownership": "I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Never guess",
-          "body": "The plugin builds a prep report first: every field, the file it came from, and whether it will be filled or left for a person. A blank in the documents stays blank and goes on the to-do list. Nothing is written until someone confirms the tire names and types a single-use approval code.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/design-enablement/tire-test-1-pull-in-docs.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "The four Workfront documents checked off beside an empty stage admin form for test 363, with counts of 13 test fields, 5 tires, 115 ratings and 13 charts",
-            "caption": "Four documents in, a sealed plan: 12 saves listed and 8 fields left alone.",
-            "width": 2400,
-            "height": 1350
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Read every save back, then check it independently",
-          "body": "Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/design-enablement/tire-test-3-qa-done.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings",
-            "caption": "A separate checker rebuilt the page from the documents: 0 High findings.",
-            "width": 2400,
-            "height": 1350
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Use the production rules in the preview",
-          "body": "The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.",
-          "link": null,
-          "image": {
-            "src": "../../../public/assets/portfolio-safe/web-apps/cover-loop.mp4",
-            "display": null,
-            "poster": "../../../public/assets/portfolio-safe/web-apps/cover-poster.jpg",
-            "video": true,
-            "frame": null,
-            "crop": null,
-            "alt": "Hero Crop Simulator previewing responsive hero crops across breakpoints",
-            "caption": "Production-accurate hero previews across breakpoints, checked before anything touches AEM.",
-            "width": 1280,
-            "height": 646
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
-    }
-  },
-  {
-    "slug": "playdraft",
-    "index": "03",
-    "title": "PlayDraft",
-    "subtitle": "A social drafting game",
-    "titleSize": "l",
-    "locked": false,
-    "group": "product",
-    "groupLabel": "Product design",
-    "type": "mobile",
-    "typeLabel": "Mobile app",
-    "groups": [
-      "product"
-    ],
-    "theme": {
-      "h": 310,
-      "s": 0.8
-    },
-    "hero": "heroes/playdraft.jpg",
-    "heroAlt": "Three PlayDraft mobile screens showing pack discovery, a live draft board and a champion result.",
-    "heroSource": "artwork v1",
-    "stats": [
-      {
-        "value": "Launched",
-        "size": "m",
-        "primary": "On the iOS App Store",
-        "secondary": "Solo design & build"
-      },
-      {
-        "value": "13",
-        "size": "l",
-        "primary": "Pre-built packs in the catalog",
-        "secondary": "Movies, GOAT Athletes, Sitcoms and more"
-      },
-      {
-        "value": "37",
-        "size": "l",
-        "primary": "Components in the design system",
-        "secondary": "React Native, reviewed in Paper"
-      }
-    ],
-    "year": "2026",
-    "category": "Personal product",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/playdraft/v2/playdraft-v2-walkthrough.mp4",
-        "poster": "../../../public/images/work/playdraft/v2/playdraft-v2-walkthrough-poster.jpg",
-        "captions": "../../../public/images/work/playdraft/v2/playdraft-v2-walkthrough.vtt",
-        "caption": "The v2 tutorial, in development. Native recordings show packs, Custom, draft settings, an invite, a pick on the clock and sharing the recap as an image or text. The draft room is the earlier prototype and the lineups use sample data.",
-        "alt": "PlayDraft v2 tutorial: picking a pack, writing a custom topic, setting the draft rules, inviting friends with one link, finding and making a pick on the clock, then sharing the recap as an image or as text",
-        "frame": "reel",
-        "focus": 0.93,
-        "posterAt": 1.4,
-        "width": 1920,
-        "height": 1080
-      }
-    },
-    "panel": {
-      "eyebrow": "Personal product · 2026",
-      "title": "PlayDraft",
-      "status": "Original release on iOS · v2 in development",
-      "role": "Product design · Design system · Agent-assisted build",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [
-        {
-          "label": "Get PlayDraft for iPhone",
-          "url": "https://apps.apple.com/us/app/playdraft/id6772778228"
-        }
-      ],
-      "tools": [
-        "Figma",
-        "Figma MCP",
-        "Claude Code",
-        "Expo / React Native",
-        "TypeScript",
-        "Expo Router",
-        "Supabase",
-        "RevenueCat",
-        "Maestro",
-        "Xcode / TestFlight"
-      ],
-      "context": "PlayDraft is my independently built social drafting game for iPhone. Friends take turns picking favorites from everyday topics and compare the boards. This case study covers the original release and the current simplification rebuild.",
-      "problemPunch": "I wanted draft day without waiting for football season.",
-      "problem": [
-        "In fantasy football, I look forward to the draft most. I love finding a sleeper, losing a pick to a friend and arguing about the board afterward.",
-        "I also kept seeing podcasts draft everyday topics for the fun of the debate. I wanted to put that format in friends' hands, from a Halloween candy draft to movies or a topic they write themselves."
-      ],
-      "deck": "I wanted fantasy-football draft day for snacks, movies and whatever else my friends wanted to argue about. I released PlayDraft, then started cutting the extra mechanics that got in the way of drafting.",
-      "ownership": "I designed the brand, game and design system, then built the Expo and Supabase app with agents on nights and weekends.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Simplify the mechanics, keep the game",
-          "body": "My first simplification pass went too far. The app started to feel like a list. I brought back the textured shields and character avatars, and gave Home a clearer job. It leads with creation when you are idle and your next pick when it is your turn.",
-          "link": {
-            "text": "first simplification pass",
-            "url": "https://www.rdeboerdesigns.com/notes/simplifying-playdraft-without-losing-the-game/"
-          },
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/playdraft/progression/screenshots/01-home.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": {
-                "x": 0,
-                "y": 0,
-                "width": 1206,
-                "height": 2622,
-                "sourceWidth": 1206,
-                "sourceHeight": 2622
-              },
-              "alt": "Home asks What are we drafting? beside a large initials avatar, with a Create a draft card and a recently finished Candy draft.",
-              "caption": "Idle Home leads with creation. Staging build on an iPhone 17 simulator, signed in as a test account.",
-              "width": 1206,
-              "height": 2622
-            },
-            {
-              "src": "../../../public/images/work/playdraft/progression/loops/room-fills-countdown.mp4",
-              "display": null,
-              "poster": "../../../public/images/work/playdraft/progression/loops/room-fills-countdown-poster.jpg",
-              "video": true,
-              "frame": null,
-              "crop": null,
-              "alt": "The host's waiting room fills with a third player, the PLAY, DRAFT, WIN intro plays, and the Everyone is here countdown starts with Start draft now.",
-              "caption": "When the last seat fills, PLAY, DRAFT, WIN plays before the countdown. The host's view in a three-account staging test.",
-              "width": 720,
-              "height": 1566
-            }
-          ],
-          "wide": {
-            "src": "../../../public/images/work/playdraft/playdraft-shipped-screens.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Six screens from the shipped PlayDraft build, captured on an iPhone 17: Home with the week’s three competitive rooms and a join button, the full Packs grid with the write-your-own band above it, Collection with per-pack progress and the binder door, the coins-only Store of tickets and card packs, the live draft board with the “The pick is in” card revealing over it, and the winner podium with final standings",
-            "caption": "Six screens from the original release, including a pick arriving on the board and the final podium.",
-            "width": 2280,
-            "height": 2978
-          },
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Save an idea before hosting a draft",
-          "body": "Making a custom pack used to lead straight into a draft room. I separated writing from hosting so you can save an unfinished idea and come back later. Custom now has its own tab beside the pre-built Packs catalog.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/playdraft/progression/screenshots/02-packs.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": {
-                "x": 0,
-                "y": 0,
-                "width": 1206,
-                "height": 2622,
-                "sourceWidth": 1206,
-                "sourceHeight": 2622
-              },
-              "alt": "Packs catalog with search, All packs, Recent and Favorites filters, and textured Candy, Fast Food, GOAT Athletes and Horror Movies shields.",
-              "caption": "Pack shields, search and favorites. Staging build on an iPhone 17 simulator.",
-              "width": 1206,
-              "height": 2622
-            },
-            {
-              "src": "../../../public/images/work/playdraft/v2/playdraft-v2-custom-saved.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": {
-                "x": 0,
-                "y": 0,
-                "width": 1206,
-                "height": 2622,
-                "sourceWidth": 1206,
-                "sourceHeight": 2622
-              },
-              "alt": "Custom library confirms a Road trip snacks pack saved with zero choices and shows what is needed before hosting.",
-              "caption": "Save a pack before adding its choices or starting a draft. This simulator view uses sample data; account saving was tested separately.",
-              "width": 1206,
-              "height": 2622
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Show the choices before committing",
-          "body": "Setup lets the host choose how many people play, how many picks they get and how long each turn lasts. Join shows open seats and the ticket cost before asking you to commit. If you already have a seat, you can return without spending another ticket.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/playdraft/progression/screenshots/04-new-draft-setup.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": {
-                "x": 0,
-                "y": 0,
-                "width": 1206,
-                "height": 2622,
-                "sourceWidth": 1206,
-                "sourceHeight": 2622
-              },
-              "alt": "New draft setup for Candy with an optional name, four players, five picks each and two-minute or eight-hour clock choices.",
-              "caption": "Players, picks and turn length in one setup. Staging build on an iPhone 17 simulator.",
-              "width": 1206,
-              "height": 2622
-            },
-            {
-              "src": "../../../public/images/work/playdraft/progression/screenshots/06-join-invite.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": {
-                "x": 0,
-                "y": 0,
-                "width": 1170,
-                "height": 2532,
-                "sourceWidth": 1170,
-                "sourceHeight": 2532
-              },
-              "alt": "A friend's invite to The Candy Showdown shows two of three seats open, the one-ticket hold and the date it comes back, then Join draft · 1 ticket.",
-              "caption": "The invite shows open seats and the ticket hold before you commit. A second test account on an iPhone 17e simulator.",
-              "width": 1170,
-              "height": 2532
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Make the design repeatable",
-          "body": "I turned the pitch into components I could reuse and compare on an iPhone. Big Shoulders gives the headings their character. Initials and character avatars share a size scale, and a YOU label identifies the current player in a group.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/playdraft/v2/playdraft-v2-identity-system.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": {
-              "x": 0,
-              "y": 0,
-              "width": 1206,
-              "height": 2622,
-              "sourceWidth": 1206,
-              "sourceHeight": 2622
-            },
-            "alt": "Native v2 identity specimen showing initials, The Sleeper and Bracket avatars at 24, 32, 40, 56 and 96 points, plus player nameplates and a YOU badge.",
-            "caption": "Initials and character avatars at five sizes, followed by player nameplates. Captured from the native component preview with sample players.",
-            "width": 1206,
-            "height": 2622
-          },
-          "images": [],
-          "wide": {
-            "src": "../../../public/images/work/playdraft/playdraft-design-system-governance.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "PlayDraft design-system governance board: the rule that components must not inline hex codes, font sizes or spacing numbers; four locked micro-rules including white-on-gold forbidden and the variant owning casing; a primitive to semantic to recipe token flow; Figma provenance with three accepted sources of truth; the five-step path for adding a token; and the three mechanisms that catch drift",
-            "caption": "The rules for adding a token, using it in a component and checking its rendered result.",
-            "width": 2400,
-            "height": 1500
-          },
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "The original app is on iOS. The rebuilt screens run on iPhone, and saving packs to an account has passed its first checks. V2 is still in development. On a staging server, three test accounts on three iPhone simulators have created, joined and finished drafts through the shared draft and ticket system. Production release and real-device testing are next. I have no usage results for this version yet.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/playdraft/"
-    }
-  },
-  {
-    "slug": "loopstack",
-    "index": "04",
-    "title": "LoopStack",
-    "subtitle": "Patterns worth reviewing",
-    "titleSize": "l",
-    "locked": false,
-    "group": "product",
-    "groupLabel": "Product design",
-    "type": "mobile",
-    "typeLabel": "Mobile app",
-    "groups": [
-      "product"
-    ],
-    "theme": {
-      "h": 128,
-      "s": 0.85
-    },
-    "hero": "heroes/loopstack.webp",
-    "heroAlt": "LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.",
-    "heroSource": "supplied file",
-    "stats": [
-      {
-        "value": "90 days",
-        "size": "m",
-        "primary": "Real HealthKit CGM history",
-        "secondary": "Time in range, GMI, variability"
-      },
-      {
-        "value": "460 tests",
-        "size": "m",
-        "primary": "Vitest suite across 28 files",
-        "secondary": "Guarding what the app may claim"
-      },
-      {
-        "value": "0 directives",
-        "size": "s",
-        "primary": "Every output is evidence or a point to discuss",
-        "secondary": ""
-      }
-    ],
-    "year": "2026",
-    "category": "Open-source SaaS",
-    "back": {
-      "intro": {
-        "src": "../../../public/assets/portfolio-safe/loopstack/cover-loop.mp4",
-        "poster": "../../../public/assets/portfolio-safe/loopstack/cover-loop-poster.jpg",
-        "captions": null,
-        "caption": "",
-        "alt": "LoopStack: Pattern Review for Meals and Glucose, on the Phone and the Desktop preview",
-        "frame": "preview",
-        "focus": 0.5,
-        "posterAt": 1.1,
-        "width": 1280,
-        "height": 720
-      }
-    },
-    "panel": {
-      "eyebrow": "Open-source SaaS · 2026",
-      "title": "LoopStack",
-      "status": "Phone app on TestFlight · Desktop app v1",
-      "role": "Product Design · UX · Agent-Assisted Build",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [
-        {
-          "label": "Download LoopStack for Mac (free, open source)",
-          "url": "https://github.com/Rdeboer180/LoopStack/releases/latest"
-        },
-        {
-          "label": "Try the phone app demo (real app, sample data)",
-          "url": "https://www.rdeboerdesigns.com/loopstack-demo/"
-        }
-      ],
-      "tools": [
-        "Figma",
-        "Claude",
-        "ChatGPT",
-        "Cursor",
-        "HealthKit",
-        "Electron",
-        "Vitest",
-        "TestFlight"
-      ],
-      "context": "LoopStack is an open-source SaaS project for the Loop community, built around my own meal and glucose history. It is for people who want tighter control of their glucose and the confidence to refine their settings with their care team.",
-      "problemPunch": "Most T1D tools treat meals as one-time entries. Real meals behave like curves.",
-      "problem": [
-        "I wanted to follow a repeat meal through its full glucose-response window, including what happened hours after I finished eating.",
-        "A single entry was not enough. I needed to compare similar meals and see whether the same response kept appearing across timing, activity and my current Loop settings."
-      ],
-      "deck": "An open-source SaaS for the Loop community. It follows a repeat meal through its whole glucose response and shows recurring patterns with the evidence beside them, to review on your own or with a care team. The phone is the glance; the desktop is a dashboard you arrange, with a care-team review in the same app.",
-      "ownership": "I designed and built both surfaces with AI assistance. The phone app is tested against my own Loop data; the desktop app runs on a synthetic patient. It supports pattern review and care-team discussion, not dosing advice.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Follow the response beyond the meal",
-          "body": "I wanted to see what a repeat meal did over its full absorption window. Ingredients, timing and activity stay beside the glucose curve, so I can compare the response with earlier meals.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/loopstack/02_memory_pattern.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Build your meal: guided meal builder ordering grains, proteins and legumes, and nuts or seeds by their effect on absorption timing and insulin disruption",
-            "caption": "Input, structured. The builder orders ingredients by how much they move the curve.",
-            "width": 1206,
-            "height": 2622
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Say where each number comes from",
-          "body": "Real data sources replace repeated manual entry, while sample data is labeled. Observations stay alongside settings rather than replacing them.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/loopstack/06_profile_calibration.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Health connections: Apple Health, Dexcom, and Loop connected, with a current fitness trend applying a ×0.92 sensitivity multiplier explained in plain language",
-            "caption": "Apple Health, Dexcom and Loop connected. Fitness load shows up as a visible multiplier on sensitivity.",
-            "width": 1206,
-            "height": 2622
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Require repetition before confidence",
-          "body": "Repeat meals and time-of-day patterns help me review questions about sensitivity, meal boluses and background insulin alongside my Loop settings. Confidence reflects the supporting history. The app shows them for review and never recommends a change.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/loopstack/05_meal_builder.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Loop calibration: uploading current therapy settings, absorption model, and favorite meals, with full 6–8h outcome slots; screenshots stay on-device",
-              "caption": "Calibration mirrors what Loop is actually running. Screenshots stay on-device, and favorite meals accumulate toward report cards.",
-              "width": 1206,
-              "height": 2622
-            },
-            {
-              "src": "../../../public/images/work/loopstack/04_fix_log.png",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Targets and sensitivity: observed ISF of 54 mg/dL per 1U at 72% actionable across 18 meals, shown alongside the base ISF from Loop therapy settings",
-              "caption": "Observed sensitivity beside the setting Loop is running: 54 mg/dL per unit across 18 meals, as evidence to bring to a care team.",
-              "width": 1206,
-              "height": 2622
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Give review its own surface",
-          "body": "The phone is for the moment: glucose now, a heads-up before a stretch that usually runs low, the day tracker. Review is different work. Comparing fourteen days hour by hour, or a lunch before and after a settings change, needs width and the detail beside the chart rather than under it. I first drew that review surface at phone width and it kept collapsing into sheets and tabs. So LoopStack has a second surface: a desktop app you download, with the same data, the same rules and the same name.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": {
-            "src": "../../../public/images/work/loopstack/desktop/dashboard.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "LoopStack desktop app: a sidebar with My dashboard and Care-team review, and a grid of tracker tiles for glucose now, trend heads-ups, the day tracker, what Loop did, time in range and device life",
-            "caption": "My dashboard on the desktop, on a synthetic patient. The same trackers as the phone, with room to compare.",
-            "width": 2400,
-            "height": 1500
-          },
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Let the person arrange the dashboard",
-          "body": "Everyone who loops watches something different, so the dashboard is a twelve-column grid of trackers the person arranges. Drag a tile to move it, resize it, add trackers from the library, or start from a preset such as Everyday, Before a visit, or Overnight. Every move also works from the keyboard. Two tiles always stay on the dashboard: the daily trend heads-ups and the day tracker. They can move and resize but not leave, because they catch routine lows and highs.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/loopstack/desktop/dashboard-edit.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "The dashboard in edit mode: drag handles and resize controls on each tile, and the tracker library open on the side",
-              "caption": "Edit layout: drag, resize, and add from the library. The heads-ups and day tracker can move but not be removed.",
-              "width": 2400,
-              "height": 1500
-            },
-            {
-              "src": "../../../public/images/work/loopstack/desktop/what-loop-did-detail.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "What Loop did on the desktop: a 14-day by 24-hour grid of delivered insulin against the schedule, with 7am selected and its detail beside the grid",
-              "caption": "What Loop did, hour by hour. The morning dip is 6 to 8am, seen on 11 of 13 usable days at 6am.",
-              "width": 2400,
-              "height": 1500
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [
-            "Each tile has a glance face and a detail face one click in. Detail opens beside the tile, not over it.",
-            "What Loop did shows fourteen days by twenty-four hours against the scheduled basal, with the selected hour explained beside the grid.",
-            "Glass is only on the controls: the toolbar, the tracker library and popovers. Tiles and charts stay solid."
-          ],
-          "quote": null
-        },
-        {
-          "title": "Read it the way clinicians read",
-          "body": "The second view in the same app is for the clinician. The person who loops chooses what to share as a review packet; it isn't a live feed. The review has a fixed layout, the same for every patient, so a clinician can read it in one or two minutes in the order they already use: enough data, then lows, then time in range, then the glucose curve. What Loop did follows in clinician terms, then the settings changes with who proposed and who agreed, then the patient's open question with Agree, Modify or Discuss. LoopStack never changes Loop or the pump. The person applies any change themselves.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/loopstack/desktop/review.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "The care-team review: a synthetic patient packet read in AGP order, with sensor wear, lows, time in range, time in automation and the glucose curve, then the patient question with Agree, Modify and Discuss",
-              "caption": "The care-team review, in the order clinicians already read. Synthetic patient.",
-              "width": 2400,
-              "height": 1500
-            },
-            {
-              "src": "../../../public/images/work/loopstack/desktop/review-loop.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "The care-team review page for what Loop did: algorithm-modulated against user-initiated insulin, time in automation, and the settings-change timeline",
-              "caption": "What Loop did, in clinician terms, with the settings changes and who agreed to them.",
-              "width": 2400,
-              "height": 1500
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "The phone app runs on TestFlight as my own pattern-review tool. The desktop app v1 runs on a synthetic patient: a dashboard you arrange yourself and a care-team review in the same download. Observed values stay beside the pump settings rather than replacing them, and a clinician review of the safety language comes before any real patient data reaches the desktop.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/loopstack/"
-    }
-  },
-  {
     "slug": "aem-component-system",
-    "index": "05",
+    "index": "02",
     "title": "AEM Component System",
-    "subtitle": "",
-    "titleSize": "w",
+    "subtitle": "Rebuilt in Figma over MCP",
+    "titleSize": "n",
     "locked": true,
     "group": "aem",
     "groupLabel": "AEM",
@@ -966,43 +226,43 @@ window.BINDER_CARDS = [
       "h": 4,
       "s": 0.9
     },
-    "hero": "heroes/aem-component-system.jpg",
-    "heroAlt": "An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.",
-    "heroSource": "artwork v2",
+    "hero": "heroes/aem-component-system.webp",
+    "heroAlt": "An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.",
+    "heroSource": "supplied file",
     "stats": [
+      {
+        "value": "22",
+        "size": "l",
+        "primary": "Components connected via Code Connect",
+        "secondary": ""
+      },
+      {
+        "value": "3 wks",
+        "size": "l",
+        "primary": "Figma rebuild over MCP",
+        "secondary": "Four months in 2021"
+      },
       {
         "value": "60%",
         "size": "l",
         "primary": "Faster loads across 120+ pages",
         "secondary": "WebPageTest"
-      },
-      {
-        "value": "7",
-        "size": "l",
-        "primary": "Component pages in the Figma guide",
-        "secondary": ""
-      },
-      {
-        "value": "10+",
-        "size": "l",
-        "primary": "Reusable components shipped to production",
-        "secondary": ""
       }
     ],
     "year": "2024–2026",
     "category": "Professional work",
     "back": {
       "intro": {
-        "src": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop.mp4",
-        "poster": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop-poster.jpg",
-        "captions": null,
-        "caption": "",
-        "alt": "AEM Component System preview",
-        "frame": "preview",
+        "src": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.mp4",
+        "poster": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel-poster.jpg",
+        "captions": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.vtt",
+        "caption": "75 seconds, redrawn from the real session: my prompts, verbatim, and what Claude Code built over the Figma MCP connection.",
+        "alt": "Three weeks of rebuilding the AEM system in Figma, with my Claude Code prompts beside the canvas they changed",
+        "frame": "reel",
         "focus": 0.5,
-        "posterAt": 0,
+        "posterAt": 2.8,
         "width": 1280,
-        "height": 960
+        "height": 720
       }
     },
     "panel": {
@@ -1306,6 +566,746 @@ window.BINDER_CARDS = [
       "outcome": "The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/aem-component-system/"
+    }
+  },
+  {
+    "slug": "playdraft",
+    "index": "03",
+    "title": "PlayDraft TestKitchen",
+    "subtitle": "A social drafting game",
+    "titleSize": "n",
+    "locked": false,
+    "group": "product",
+    "groupLabel": "Product design",
+    "type": "mobile",
+    "typeLabel": "Mobile app",
+    "groups": [
+      "product"
+    ],
+    "theme": {
+      "h": 310,
+      "s": 0.8
+    },
+    "hero": "heroes/playdraft.jpg",
+    "heroAlt": "Three PlayDraft mobile screens showing pack discovery, a live draft board and a champion result.",
+    "heroSource": "artwork v1",
+    "stats": [
+      {
+        "value": "Launched",
+        "size": "m",
+        "primary": "On the iOS App Store",
+        "secondary": "Solo design & build"
+      },
+      {
+        "value": "13",
+        "size": "l",
+        "primary": "Pre-built packs in the catalog",
+        "secondary": "Movies, GOAT Athletes, Sitcoms and more"
+      },
+      {
+        "value": "37",
+        "size": "l",
+        "primary": "Components in the design system",
+        "secondary": "React Native, reviewed in Paper"
+      }
+    ],
+    "year": "2026",
+    "category": "Personal product",
+    "back": {
+      "intro": {
+        "src": "../../../public/images/work/playdraft/v2/playdraft-v2-walkthrough.mp4",
+        "poster": "../../../public/images/work/playdraft/v2/playdraft-v2-walkthrough-poster.jpg",
+        "captions": "../../../public/images/work/playdraft/v2/playdraft-v2-walkthrough.vtt",
+        "caption": "The v2 tutorial, in development. Native recordings show packs, Custom, draft settings, an invite, a pick on the clock and sharing the recap as an image or text. The draft room is the earlier prototype and the lineups use sample data.",
+        "alt": "PlayDraft v2 tutorial: picking a pack, writing a custom topic, setting the draft rules, inviting friends with one link, finding and making a pick on the clock, then sharing the recap as an image or as text",
+        "frame": "reel",
+        "focus": 0.93,
+        "posterAt": 1.4,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    "panel": {
+      "eyebrow": "Personal product · 2026",
+      "title": "PlayDraft TestKitchen",
+      "status": "Original release on iOS · v2 in development",
+      "role": "Product design · Design system · Agent-assisted build",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [
+        {
+          "label": "Get PlayDraft for iPhone",
+          "url": "https://apps.apple.com/us/app/playdraft/id6772778228"
+        }
+      ],
+      "tools": [
+        "Figma",
+        "Figma MCP",
+        "Claude Code",
+        "Expo / React Native",
+        "TypeScript",
+        "Expo Router",
+        "Supabase",
+        "RevenueCat",
+        "Maestro",
+        "Xcode / TestFlight"
+      ],
+      "context": "PlayDraft is my independently built social drafting game for iPhone. Friends take turns picking favorites from everyday topics and compare the boards. This case study covers the original release and the current simplification rebuild.",
+      "problemPunch": "I wanted draft day without waiting for football season.",
+      "problem": [
+        "In fantasy football, I look forward to the draft most. I love finding a sleeper, losing a pick to a friend and arguing about the board afterward.",
+        "I also kept seeing podcasts draft everyday topics for the fun of the debate. I wanted to put that format in friends' hands, from a Halloween candy draft to movies or a topic they write themselves."
+      ],
+      "deck": "I wanted fantasy-football draft day for snacks, movies and whatever else my friends wanted to argue about. I released PlayDraft, then started cutting the extra mechanics that got in the way of drafting.",
+      "ownership": "I designed the brand, game and design system, then built the Expo and Supabase app with agents on nights and weekends.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Simplify the mechanics, keep the game",
+          "body": "My first simplification pass went too far. The app started to feel like a list. I brought back the textured shields and character avatars, and gave Home a clearer job. It leads with creation when you are idle and your next pick when it is your turn.",
+          "link": {
+            "text": "first simplification pass",
+            "url": "https://www.rdeboerdesigns.com/notes/simplifying-playdraft-without-losing-the-game/"
+          },
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/playdraft/progression/screenshots/01-home.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": {
+                "x": 0,
+                "y": 0,
+                "width": 1206,
+                "height": 2622,
+                "sourceWidth": 1206,
+                "sourceHeight": 2622
+              },
+              "alt": "Home asks What are we drafting? beside a large initials avatar, with a Create a draft card and a recently finished Candy draft.",
+              "caption": "Idle Home leads with creation. Staging build on an iPhone 17 simulator, signed in as a test account.",
+              "width": 1206,
+              "height": 2622
+            },
+            {
+              "src": "../../../public/images/work/playdraft/progression/loops/room-fills-countdown.mp4",
+              "display": null,
+              "poster": "../../../public/images/work/playdraft/progression/loops/room-fills-countdown-poster.jpg",
+              "video": true,
+              "frame": null,
+              "crop": null,
+              "alt": "The host's waiting room fills with a third player, the PLAY, DRAFT, WIN intro plays, and the Everyone is here countdown starts with Start draft now.",
+              "caption": "When the last seat fills, PLAY, DRAFT, WIN plays before the countdown. The host's view in a three-account staging test.",
+              "width": 720,
+              "height": 1566
+            }
+          ],
+          "wide": {
+            "src": "../../../public/images/work/playdraft/playdraft-shipped-screens.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Six screens from the shipped PlayDraft build, captured on an iPhone 17: Home with the week’s three competitive rooms and a join button, the full Packs grid with the write-your-own band above it, Collection with per-pack progress and the binder door, the coins-only Store of tickets and card packs, the live draft board with the “The pick is in” card revealing over it, and the winner podium with final standings",
+            "caption": "Six screens from the original release, including a pick arriving on the board and the final podium.",
+            "width": 2280,
+            "height": 2978
+          },
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Save an idea before hosting a draft",
+          "body": "Making a custom pack used to lead straight into a draft room. I separated writing from hosting so you can save an unfinished idea and come back later. Custom now has its own tab beside the pre-built Packs catalog.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/playdraft/progression/screenshots/02-packs.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": {
+                "x": 0,
+                "y": 0,
+                "width": 1206,
+                "height": 2622,
+                "sourceWidth": 1206,
+                "sourceHeight": 2622
+              },
+              "alt": "Packs catalog with search, All packs, Recent and Favorites filters, and textured Candy, Fast Food, GOAT Athletes and Horror Movies shields.",
+              "caption": "Pack shields, search and favorites. Staging build on an iPhone 17 simulator.",
+              "width": 1206,
+              "height": 2622
+            },
+            {
+              "src": "../../../public/images/work/playdraft/v2/playdraft-v2-custom-saved.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": {
+                "x": 0,
+                "y": 0,
+                "width": 1206,
+                "height": 2622,
+                "sourceWidth": 1206,
+                "sourceHeight": 2622
+              },
+              "alt": "Custom library confirms a Road trip snacks pack saved with zero choices and shows what is needed before hosting.",
+              "caption": "Save a pack before adding its choices or starting a draft. This simulator view uses sample data; account saving was tested separately.",
+              "width": 1206,
+              "height": 2622
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Show the choices before committing",
+          "body": "Setup lets the host choose how many people play, how many picks they get and how long each turn lasts. Join shows open seats and the ticket cost before asking you to commit. If you already have a seat, you can return without spending another ticket.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/playdraft/progression/screenshots/04-new-draft-setup.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": {
+                "x": 0,
+                "y": 0,
+                "width": 1206,
+                "height": 2622,
+                "sourceWidth": 1206,
+                "sourceHeight": 2622
+              },
+              "alt": "New draft setup for Candy with an optional name, four players, five picks each and two-minute or eight-hour clock choices.",
+              "caption": "Players, picks and turn length in one setup. Staging build on an iPhone 17 simulator.",
+              "width": 1206,
+              "height": 2622
+            },
+            {
+              "src": "../../../public/images/work/playdraft/progression/screenshots/06-join-invite.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": {
+                "x": 0,
+                "y": 0,
+                "width": 1170,
+                "height": 2532,
+                "sourceWidth": 1170,
+                "sourceHeight": 2532
+              },
+              "alt": "A friend's invite to The Candy Showdown shows two of three seats open, the one-ticket hold and the date it comes back, then Join draft · 1 ticket.",
+              "caption": "The invite shows open seats and the ticket hold before you commit. A second test account on an iPhone 17e simulator.",
+              "width": 1170,
+              "height": 2532
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Make the design repeatable",
+          "body": "I turned the pitch into components I could reuse and compare on an iPhone. Big Shoulders gives the headings their character. Initials and character avatars share a size scale, and a YOU label identifies the current player in a group.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/playdraft/v2/playdraft-v2-identity-system.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1206,
+              "height": 2622,
+              "sourceWidth": 1206,
+              "sourceHeight": 2622
+            },
+            "alt": "Native v2 identity specimen showing initials, The Sleeper and Bracket avatars at 24, 32, 40, 56 and 96 points, plus player nameplates and a YOU badge.",
+            "caption": "Initials and character avatars at five sizes, followed by player nameplates. Captured from the native component preview with sample players.",
+            "width": 1206,
+            "height": 2622
+          },
+          "images": [],
+          "wide": {
+            "src": "../../../public/images/work/playdraft/playdraft-design-system-governance.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "PlayDraft design-system governance board: the rule that components must not inline hex codes, font sizes or spacing numbers; four locked micro-rules including white-on-gold forbidden and the variant owning casing; a primitive to semantic to recipe token flow; Figma provenance with three accepted sources of truth; the five-step path for adding a token; and the three mechanisms that catch drift",
+            "caption": "The rules for adding a token, using it in a component and checking its rendered result.",
+            "width": 2400,
+            "height": 1500
+          },
+          "artboards": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "The original app is on iOS. The rebuilt screens run on iPhone, and saving packs to an account has passed its first checks. V2 is still in development. On a staging server, three test accounts on three iPhone simulators have created, joined and finished drafts through the shared draft and ticket system. Production release and real-device testing are next. I have no usage results for this version yet.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/playdraft/"
+    }
+  },
+  {
+    "slug": "loopstack",
+    "index": "04",
+    "title": "LoopStack",
+    "subtitle": "Patterns worth reviewing",
+    "titleSize": "l",
+    "locked": false,
+    "group": "product",
+    "groupLabel": "Product design",
+    "type": "mobile",
+    "typeLabel": "Mobile app",
+    "groups": [
+      "product"
+    ],
+    "theme": {
+      "h": 128,
+      "s": 0.85
+    },
+    "hero": "heroes/loopstack.jpg",
+    "heroAlt": "LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "90 days",
+        "size": "m",
+        "primary": "Real HealthKit CGM history",
+        "secondary": "Time in range, GMI, variability"
+      },
+      {
+        "value": "460 tests",
+        "size": "m",
+        "primary": "Vitest suite across 28 files",
+        "secondary": "Guarding what the app may claim"
+      },
+      {
+        "value": "0 directives",
+        "size": "s",
+        "primary": "Every output is evidence or a point to discuss",
+        "secondary": ""
+      }
+    ],
+    "year": "2026",
+    "category": "Open-source SaaS",
+    "back": {
+      "intro": {
+        "src": "../../../public/assets/portfolio-safe/loopstack/cover-loop.mp4",
+        "poster": "../../../public/assets/portfolio-safe/loopstack/cover-loop-poster.jpg",
+        "captions": null,
+        "caption": "",
+        "alt": "LoopStack: Pattern Review for Meals and Glucose, on the Phone and the Desktop preview",
+        "frame": "preview",
+        "focus": 0.5,
+        "posterAt": 1.1,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "panel": {
+      "eyebrow": "Open-source SaaS · 2026",
+      "title": "LoopStack",
+      "status": "Phone app on TestFlight · Desktop app v1",
+      "role": "Product Design · UX · Agent-Assisted Build",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [
+        {
+          "label": "Download LoopStack for Mac (free, open source)",
+          "url": "https://github.com/Rdeboer180/LoopStack/releases/latest"
+        },
+        {
+          "label": "Try the phone app demo (real app, sample data)",
+          "url": "https://www.rdeboerdesigns.com/loopstack-demo/"
+        }
+      ],
+      "tools": [
+        "Figma",
+        "Claude",
+        "ChatGPT",
+        "Cursor",
+        "HealthKit",
+        "Electron",
+        "Vitest",
+        "TestFlight"
+      ],
+      "context": "LoopStack is an open-source SaaS project for the Loop community, built around my own meal and glucose history. It is for people who want tighter control of their glucose and the confidence to refine their settings with their care team.",
+      "problemPunch": "Most T1D tools treat meals as one-time entries. Real meals behave like curves.",
+      "problem": [
+        "I wanted to follow a repeat meal through its full glucose-response window, including what happened hours after I finished eating.",
+        "A single entry was not enough. I needed to compare similar meals and see whether the same response kept appearing across timing, activity and my current Loop settings."
+      ],
+      "deck": "An open-source SaaS for the Loop community. It follows a repeat meal through its whole glucose response and shows recurring patterns with the evidence beside them, to review on your own or with a care team. The phone is the glance; the desktop is a dashboard you arrange, with a care-team review in the same app.",
+      "ownership": "I designed and built both surfaces with AI assistance. The phone app is tested against my own Loop data; the desktop app runs on a synthetic patient. It supports pattern review and care-team discussion, not dosing advice.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Follow the response beyond the meal",
+          "body": "I wanted to see what a repeat meal did over its full absorption window. Ingredients, timing and activity stay beside the glucose curve, so I can compare the response with earlier meals.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/loopstack/02_memory_pattern.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Build your meal: guided meal builder ordering grains, proteins and legumes, and nuts or seeds by their effect on absorption timing and insulin disruption",
+            "caption": "Input, structured. The builder orders ingredients by how much they move the curve.",
+            "width": 1206,
+            "height": 2622
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Say where each number comes from",
+          "body": "Real data sources replace repeated manual entry, while sample data is labeled. Observations stay alongside settings rather than replacing them.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/loopstack/06_profile_calibration.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Health connections: Apple Health, Dexcom, and Loop connected, with a current fitness trend applying a ×0.92 sensitivity multiplier explained in plain language",
+            "caption": "Apple Health, Dexcom and Loop connected. Fitness load shows up as a visible multiplier on sensitivity.",
+            "width": 1206,
+            "height": 2622
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Require repetition before confidence",
+          "body": "Repeat meals and time-of-day patterns help me review questions about sensitivity, meal boluses and background insulin alongside my Loop settings. Confidence reflects the supporting history. The app shows them for review and never recommends a change.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/loopstack/05_meal_builder.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Loop calibration: uploading current therapy settings, absorption model, and favorite meals, with full 6–8h outcome slots; screenshots stay on-device",
+              "caption": "Calibration mirrors what Loop is actually running. Screenshots stay on-device, and favorite meals accumulate toward report cards.",
+              "width": 1206,
+              "height": 2622
+            },
+            {
+              "src": "../../../public/images/work/loopstack/04_fix_log.png",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Targets and sensitivity: observed ISF of 54 mg/dL per 1U at 72% actionable across 18 meals, shown alongside the base ISF from Loop therapy settings",
+              "caption": "Observed sensitivity beside the setting Loop is running: 54 mg/dL per unit across 18 meals, as evidence to bring to a care team.",
+              "width": 1206,
+              "height": 2622
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Give review its own surface",
+          "body": "The phone is for the moment: glucose now, a heads-up before a stretch that usually runs low, the day tracker. Review is different work. Comparing fourteen days hour by hour, or a lunch before and after a settings change, needs width and the detail beside the chart rather than under it. I first drew that review surface at phone width and it kept collapsing into sheets and tabs. So LoopStack has a second surface: a desktop app you download, with the same data, the same rules and the same name.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": {
+            "src": "../../../public/images/work/loopstack/desktop/dashboard.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "LoopStack desktop app: a sidebar with My dashboard and Care-team review, and a grid of tracker tiles for glucose now, trend heads-ups, the day tracker, what Loop did, time in range and device life",
+            "caption": "My dashboard on the desktop, on a synthetic patient. The same trackers as the phone, with room to compare.",
+            "width": 2400,
+            "height": 1500
+          },
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Let the person arrange the dashboard",
+          "body": "Everyone who loops watches something different, so the dashboard is a twelve-column grid of trackers the person arranges. Drag a tile to move it, resize it, add trackers from the library, or start from a preset such as Everyday, Before a visit, or Overnight. Every move also works from the keyboard. Two tiles always stay on the dashboard: the daily trend heads-ups and the day tracker. They can move and resize but not leave, because they catch routine lows and highs.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/loopstack/desktop/dashboard-edit.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The dashboard in edit mode: drag handles and resize controls on each tile, and the tracker library open on the side",
+              "caption": "Edit layout: drag, resize, and add from the library. The heads-ups and day tracker can move but not be removed.",
+              "width": 2400,
+              "height": 1500
+            },
+            {
+              "src": "../../../public/images/work/loopstack/desktop/what-loop-did-detail.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "What Loop did on the desktop: a 14-day by 24-hour grid of delivered insulin against the schedule, with 7am selected and its detail beside the grid",
+              "caption": "What Loop did, hour by hour. The morning dip is 6 to 8am, seen on 11 of 13 usable days at 6am.",
+              "width": 2400,
+              "height": 1500
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [
+            "Each tile has a glance face and a detail face one click in. Detail opens beside the tile, not over it.",
+            "What Loop did shows fourteen days by twenty-four hours against the scheduled basal, with the selected hour explained beside the grid.",
+            "Glass is only on the controls: the toolbar, the tracker library and popovers. Tiles and charts stay solid."
+          ],
+          "quote": null
+        },
+        {
+          "title": "Read it the way clinicians read",
+          "body": "The second view in the same app is for the clinician. The person who loops chooses what to share as a review packet; it isn't a live feed. The review has a fixed layout, the same for every patient, so a clinician can read it in one or two minutes in the order they already use: enough data, then lows, then time in range, then the glucose curve. What Loop did follows in clinician terms, then the settings changes with who proposed and who agreed, then the patient's open question with Agree, Modify or Discuss. LoopStack never changes Loop or the pump. The person applies any change themselves.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/loopstack/desktop/review.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The care-team review: a synthetic patient packet read in AGP order, with sensor wear, lows, time in range, time in automation and the glucose curve, then the patient question with Agree, Modify and Discuss",
+              "caption": "The care-team review, in the order clinicians already read. Synthetic patient.",
+              "width": 2400,
+              "height": 1500
+            },
+            {
+              "src": "../../../public/images/work/loopstack/desktop/review-loop.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The care-team review page for what Loop did: algorithm-modulated against user-initiated insulin, time in automation, and the settings-change timeline",
+              "caption": "What Loop did, in clinician terms, with the settings changes and who agreed to them.",
+              "width": 2400,
+              "height": 1500
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "The phone app runs on TestFlight as my own pattern-review tool. The desktop app v1 runs on a synthetic patient: a dashboard you arrange yourself and a care-team review in the same download. Observed values stay beside the pump settings rather than replacing them, and a clinician review of the safety language comes before any real patient data reaches the desktop.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/loopstack/"
+    }
+  },
+  {
+    "slug": "design-enablement",
+    "index": "05",
+    "title": "Tools that optimize and automate tasks",
+    "subtitle": "",
+    "titleSize": "w",
+    "locked": true,
+    "group": "systems",
+    "groupLabel": "System design",
+    "type": "tools",
+    "typeLabel": "Internal tools",
+    "groups": [
+      "systems"
+    ],
+    "theme": {
+      "h": 205,
+      "s": 0.8
+    },
+    "hero": "heroes/design-enablement.webp",
+    "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "~12 h → 1.5⁠–⁠3.5 h",
+        "size": "s",
+        "primary": "Hands-on per tire test",
+        "secondary": "Estimate from the plan"
+      },
+      {
+        "value": "0 High",
+        "size": "m",
+        "primary": "QA findings on the test 363 pilot",
+        "secondary": ""
+      },
+      {
+        "value": "3 → 1",
+        "size": "l",
+        "primary": "Steps in the photography crop check",
+        "secondary": ""
+      }
+    ],
+    "year": "2025–2026",
+    "category": "Internal tools",
+    "back": {
+      "intro": {
+        "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
+        "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
+        "captions": null,
+        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
+        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
+        "frame": "reel",
+        "focus": 0.55,
+        "posterAt": 6.9,
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "panel": {
+      "eyebrow": "Internal tools · 2025–2026",
+      "title": "Tools that optimize and automate tasks",
+      "status": "Plugin piloted on stage · Simulator in daily use",
+      "role": "Product design · AI-assisted build",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [],
+      "tools": [
+        "Figma",
+        "Claude",
+        "TypeScript",
+        "React",
+        "VS Code"
+      ],
+      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
+      "problemPunch": "People were retyping documents that already had the answers.",
+      "problem": [
+        "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
+        "Hero imagery had the same shape of problem. Checking a crop in AEM pushed breakpoint and safe-zone problems late, after other people had already committed time to the asset.",
+        "I had been using AI-assisted builds to remove repetition from my own work. My manager noticed, and the requests started coming from other teams."
+      ],
+      "deck": "tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.",
+      "ownership": "I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Never guess",
+          "body": "The plugin builds a prep report first: every field, the file it came from, and whether it will be filled or left for a person. A blank in the documents stays blank and goes on the to-do list. Nothing is written until someone confirms the tire names and types a single-use approval code.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/design-enablement/tire-test-1-pull-in-docs.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The four Workfront documents checked off beside an empty stage admin form for test 363, with counts of 13 test fields, 5 tires, 115 ratings and 13 charts",
+            "caption": "Four documents in, a sealed plan: 12 saves listed and 8 fields left alone.",
+            "width": 2400,
+            "height": 1350
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Read every save back, then check it independently",
+          "body": "Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/design-enablement/tire-test-3-qa-done.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings",
+            "caption": "A separate checker rebuilt the page from the documents: 0 High findings.",
+            "width": 2400,
+            "height": 1350
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Use the production rules in the preview",
+          "body": "The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.",
+          "link": null,
+          "image": {
+            "src": "../../../public/assets/portfolio-safe/web-apps/cover-loop.mp4",
+            "display": null,
+            "poster": "../../../public/assets/portfolio-safe/web-apps/cover-poster.jpg",
+            "video": true,
+            "frame": null,
+            "crop": null,
+            "alt": "Hero Crop Simulator previewing responsive hero crops across breakpoints",
+            "caption": "Production-accurate hero previews across breakpoints, checked before anything touches AEM.",
+            "width": 1280,
+            "height": 646
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
     }
   },
   {

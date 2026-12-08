@@ -1,0 +1,482 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/* AEM Component System, 2026 update reel (render-aem-mcp-reel.mjs).
+   A session split: Ryan's prompts type into a Claude Code terminal on the left
+   (verbatim, typos included, from the exported conversation of 17 Nov to
+   8 Dec 2026), a stylised Figma canvas answers on the right, and the clock in
+   the top bar carries each message's real date and time. Every interface here
+   is a redraw; nothing is a screenshot of an internal tool. Driven by seek(t);
+   no CSS animation, so every frame is exact.
+
+   Fonts are the site's own files in public/fonts (the seasonal reel pulls the
+   same families from Google Fonts; local files keep the render offline).
+   Mono is Menlo, per DESIGN.md. */
+@font-face{font-family:'Hubot Sans';font-style:normal;font-weight:400 800;font-stretch:100%;src:url(../../public/fonts/hubot-sans-latin.887b9396.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;src:url(../../public/fonts/inter-latin.c9407645.woff2) format('woff2')}
+:root{--orange:#f03d01;--orange-deep:#c23001;--orange-tint:#fdede9;--ink:#1b1b1b;--slate:#4a4a4a;--graphite:#707070;--hair:#e5e5e5;--mist:#f5f5f5;--cool:#f4f6f7;--steel:#8f9daf;--steel-light:#d6dce4;--steel-dark:#5b6676;
+  --tr-red:#d70000;--fig:#9747ff;
+  --head:'Hubot Sans',Inter,-apple-system,sans-serif;--body:Inter,-apple-system,sans-serif;--mono:Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--cool)}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--cool);-webkit-font-smoothing:antialiased;font-family:var(--body);color:var(--ink)}
+.abs{position:absolute}
+#endbg{position:absolute;inset:0;background:var(--ink);opacity:0}
+
+/* top bar */
+#brand{position:absolute;left:104px;top:15px}
+#brand b{display:block;font:700 17px/1.15 var(--head);letter-spacing:-.01em}
+#brand span{display:block;margin-top:5px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel-dark)}
+#clock{position:absolute;right:32px;top:14px;width:430px;height:44px}
+#clock .date{position:absolute;right:274px;top:0;white-space:nowrap;font:400 15px/1 var(--mono);letter-spacing:.02em}
+#clock .date b{font-weight:700}
+#clock .date i{font-style:normal;opacity:.55;margin-left:8px}
+#clock .days{position:absolute;right:274px;top:25px;white-space:nowrap;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+#track{position:absolute;right:0;top:12px;width:252px;height:2px;background:currentColor;opacity:1}
+#track:before{content:"";position:absolute;inset:0;background:var(--cool);opacity:.72}
+#clock.dark #track:before{background:var(--ink)}
+#fill{position:absolute;right:0;top:12px;width:252px;height:2px}
+#fill i{position:absolute;left:0;top:0;height:2px;background:var(--orange)}
+#fill u{position:absolute;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px var(--cool)}
+#clock.dark #fill u{box-shadow:0 0 0 3px var(--ink)}
+.wk{position:absolute;top:8px;width:1px;height:10px;background:currentColor;opacity:.45}
+.wkl{position:absolute;top:27px;font:400 9.5px/1 var(--mono);letter-spacing:.1em;opacity:.6;transform:translateX(-50%);white-space:nowrap}
+
+/* hero art: the card front. It opens the reel, rides the top bar as a thumbnail, and returns for the end card. */
+#art{position:absolute;overflow:hidden;background:#222 url(hero.jpg) center/cover no-repeat}
+#open{position:absolute;inset:0}
+#open .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,27,0) 50%,rgba(27,27,27,.9) 68%,rgba(27,27,27,.97) 78%)}
+#open .e{position:absolute;left:64px;top:520px;font:400 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
+#open h1{position:absolute;left:62px;top:542px;margin:0;font:800 54px/1.05 var(--head);letter-spacing:-.025em;color:#fff}
+#open p{position:absolute;left:64px;top:612px;margin:0;font:700 26px/1.2 var(--head);letter-spacing:-.01em;color:#fff}
+#open p em{font-style:normal;color:#ff7a45}
+#open .s{position:absolute;left:64px;top:660px;font:400 15px/1.4 var(--body);color:#e6e8eb}
+
+/* terminal */
+#term{position:absolute;left:32px;top:76px;width:420px;height:620px;border-radius:12px;background:var(--ink);overflow:hidden;color:#fff}
+#term .bar{position:absolute;left:0;right:0;top:0;height:34px;border-bottom:1px solid #303236;display:flex;align-items:center;gap:6px;padding:0 14px}
+#term .bar i{width:9px;height:9px;border-radius:50%;background:#44474c}
+#term .bar span{margin-left:8px;font:400 11px/1 var(--mono);letter-spacing:.04em;color:#9aa1ab}
+#term .bar em{margin-left:auto;font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+#body{position:absolute;left:0;right:0;top:34px;bottom:0;overflow:hidden}
+#body:after{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(180deg,var(--ink),rgba(27,27,27,0))}
+#log{position:absolute;left:18px;right:18px;top:0}
+.blk{position:relative;padding:14px 0 0}
+.blk .who{font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8b929c}
+.blk.p .who b{color:var(--orange);font-weight:400}
+.blk.p .tx{position:relative;margin-top:8px;padding-left:18px;font:400 13px/1.55 var(--mono);color:#fff;white-space:pre-wrap;word-break:normal}
+.blk.p .tx:before{content:">";position:absolute;left:0;top:0;color:var(--orange);font-weight:700}
+.blk.p .tx .hl{color:#ff8a57}
+.blk.p .tx .dim{color:#8b929c}
+.caret{position:absolute;width:8px;height:17px;background:var(--orange)}
+.blk.r .tx{margin-top:7px;padding:9px 12px;border-left:2px solid #3d4046;background:#232427;border-radius:0 6px 6px 0;font:400 12.5px/1.5 var(--body);color:#c9ced6}
+.blk.r .tx code{font:400 11.5px/1 var(--mono);color:#e9ebee}
+
+/* canvas */
+#canvas{position:absolute;left:468px;top:76px;width:780px;height:536px;border-radius:12px;overflow:hidden;background:#e9ecef;box-shadow:inset 0 0 0 1px var(--steel-light)}
+#canvas .grid{position:absolute;inset:0;background-image:radial-gradient(circle,#c9cfd6 1px,transparent 1.2px);background-size:20px 20px;background-position:10px 10px;opacity:.7}
+.pill{position:absolute;top:12px;height:26px;padding:0 10px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--steel-light);display:flex;align-items:center;gap:7px;font:400 11px/1 var(--mono);white-space:nowrap;color:var(--ink)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.pill small{font-size:10px;color:var(--steel-dark)}
+/* setup cards */
+.card{position:absolute;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--steel-light),0 14px 30px -18px rgba(27,27,27,.35);transform-origin:0 0}
+.card h4{margin:0;font:700 19px/1.2 var(--head);letter-spacing:-.01em}
+.card .m{font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel-dark)}
+#skill{left:28px;top:64px;width:300px;height:206px;padding:20px}
+#skill .row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:7px;background:var(--mist);font:400 12px/1 var(--mono)}
+#skill .row i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+#spec{left:356px;top:64px;width:396px;height:432px;padding:22px 24px}
+#spec h5{margin:18px 0 10px;font:700 15px/1 var(--head)}
+#spec .ln{height:8px;margin:9px 0;border-radius:4px;background:var(--steel-light);transform-origin:0 50%}
+#spec hr{border:0;height:2px;margin:20px 0 0;background:var(--orange);transform-origin:0 50%}
+#spec .rule{display:flex;align-items:center;gap:10px;margin:9px 0;font:400 11px/1 var(--mono);color:var(--steel-dark)}
+#spec .rule .ln{flex:1;margin:0}
+/* breakpoint switch */
+#bp{position:absolute;right:12px;top:12px;height:30px;display:flex;align-items:center;gap:10px}
+#bp .lab{font:400 11px/1 var(--mono);color:var(--steel-dark)}
+#bp .seg{position:relative;display:flex;height:30px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--steel-light)}
+#bp .seg span{position:relative;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 11px/1 var(--head)}
+#bp .seg span small{margin-top:3px;font:400 9px/1 var(--mono);opacity:.7}
+#bp .seg u{position:absolute;left:0;top:0;width:76px;height:30px;border-radius:8px;background:var(--ink)}
+/* the template frame (design px, scaled by the camera) */
+#flabel{position:absolute;font:400 11px/1 var(--mono);color:var(--steel-dark);white-space:nowrap}
+#flabel b{font-weight:400;color:var(--ink);margin-left:8px}
+#frame{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 0 0 3px #cfd5dc}
+#frame>div{position:absolute;overflow:hidden}
+.b-header{background:#fff;border-bottom:4px solid #111;display:flex;align-items:center;padding:0 5%;gap:4%}
+.b-header .logo{width:clamp(70px,13%,190px);height:34%;background:var(--tr-red);transform:skewX(-14deg);flex:none}
+.b-header .nav{flex:1;display:flex;gap:5%;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.b-header .nav i{position:relative;width:11%;height:12px;border-radius:6px;background:#9aa1ab}
+.b-header .nav i.on:after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:8px;background:var(--tr-red);opacity:var(--mm,0)}
+.b-header .field{position:absolute;left:30%;top:22%;width:38%;height:56%;border-radius:8px;border:4px solid #111;background:#fff}
+.b-header .field:after{content:"";position:absolute;left:5%;top:36%;width:30%;height:28%;border-radius:6px;background:#c9cfd6}
+.b-hero{background:linear-gradient(100deg,#17181a 0%,#26292d 46%,#5a626c 100%)}
+.b-hero:before{content:"";position:absolute;right:-6%;top:-30%;height:170%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0f1011 0 9%,#2b2e32 9% 12%)}
+.b-hero .t{position:absolute;left:6%;top:30%;width:40%;height:9%;min-height:14px;border-radius:99px;background:#fff}
+.b-hero .t2{position:absolute;left:6%;top:47%;width:30%;height:5%;min-height:9px;border-radius:99px;background:#b9c0c9}
+.b-hero .cta{position:absolute;left:6%;top:64%;width:clamp(90px,17%,250px);height:13%;min-height:26px;background:var(--tr-red);border-radius:3px}
+.b-fimg{background:#cdd3da;display:flex;align-items:center;justify-content:center}
+.b-fimg i{flex:none;height:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#17181a 0 26%,#3a3f46 26% 30%,#17181a 30% 62%,#4a4f57 62% 66%)}
+.b-ftxt{background:#fff;box-shadow:inset 0 0 0 3px #e3e6ea}
+.b-ftxt i,.b-card i{position:absolute;left:8%;border-radius:99px;background:#c9cfd6;height:12px}
+.b-ftxt i:nth-child(1){top:20%;width:58%;height:18px;background:#26292d}
+.b-ftxt i:nth-child(2){top:42%;width:80%}.b-ftxt i:nth-child(3){top:55%;width:66%}
+.b-ftxt i:nth-child(4){top:74%;width:26%;background:var(--tr-red)}
+.b-card{background:#fff;box-shadow:inset 0 0 0 3px #e3e6ea}
+.b-card:before{content:"";position:absolute;left:0;right:0;top:0;height:54%;background:#cdd3da}
+.b-card i:nth-child(1){top:64%;width:62%;height:16px;background:#26292d}
+.b-card i:nth-child(2){top:80%;width:40%}
+.b-slot{background:#eef0f2}
+.b-slot .dash{position:absolute;inset:8px;border:5px dashed var(--fig);border-radius:8px}
+.b-slot .tag{position:absolute;right:26px;bottom:20px;font:400 26px/1 var(--mono);color:var(--fig)}
+.b-footer{background:#26292d}
+.b-footer i{position:absolute;top:26%;width:14%;height:12px;border-radius:99px;background:#6b727c}
+.b-footer i:nth-child(1){left:6%}.b-footer i:nth-child(2){left:28%}.b-footer i:nth-child(3){left:50%}.b-footer i:nth-child(4){left:72%}
+#frame>.mega{background:#fff;box-shadow:0 30px 60px -20px rgba(27,27,27,.45);border-bottom:4px solid #111;transform-origin:50% 0}
+.mega i{position:absolute;height:12px;border-radius:99px;background:#c9cfd6;width:14%}
+#frame>.sugg{background:#fff;border-radius:0 0 8px 8px;box-shadow:0 0 0 4px #111,0 30px 60px -20px rgba(27,27,27,.45);transform-origin:50% 0}
+.sugg i{position:absolute;left:6%;height:12px;border-radius:99px;background:#c9cfd6}
+#frame>.sel{overflow:visible;box-shadow:0 0 0 6px var(--fig);pointer-events:none}
+.sel span{position:absolute;left:-6px;top:-46px;height:40px;padding:0 14px;display:flex;align-items:center;background:var(--fig);color:#fff;font:400 24px/1 var(--mono);border-radius:4px 4px 0 0;white-space:nowrap}
+/* properties panel */
+#props{position:absolute;left:556px;top:52px;width:212px;padding:14px 14px 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--steel-light),0 14px 30px -18px rgba(27,27,27,.35)}
+#props .hd{display:flex;align-items:center;gap:8px;font:700 14px/1 var(--head)}
+#props .hd i{width:10px;height:10px;background:var(--fig);transform:rotate(45deg);border-radius:2px}
+#props .sub{margin:7px 0 10px;font:400 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel-dark)}
+.prow{position:relative;overflow:hidden;height:52px}
+.prow label{position:absolute;left:0;top:6px;font:400 10.5px/1 var(--body);color:var(--graphite)}
+.prow .val{position:absolute;left:0;right:0;top:21px;height:26px;border-radius:6px;background:var(--mist);overflow:hidden}
+.prow .val span{position:absolute;left:9px;top:0;height:26px;display:flex;align-items:center;font:500 12px/1 var(--body);white-space:nowrap}
+.prow .val:after{content:"";position:absolute;right:10px;top:10px;width:5px;height:5px;border-right:1.5px solid var(--graphite);border-bottom:1.5px solid var(--graphite);transform:rotate(45deg)}
+.prow .tog{position:absolute;right:0;top:22px;width:34px;height:20px;border-radius:10px;background:var(--orange)}
+.prow .tog:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.prow.t label{top:27px;font-size:12px;color:var(--ink);font-weight:500}
+/* slot tray and instances */
+#tray{position:absolute;left:604px;top:120px;width:164px;height:236px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--steel-light),0 14px 30px -18px rgba(27,27,27,.35)}
+#tray .hd{position:absolute;left:14px;top:14px;font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel-dark)}
+#tray .ft{position:absolute;left:14px;right:12px;bottom:12px;font:400 10.5px/1.35 var(--body);color:var(--graphite)}
+.inst{position:absolute;left:0;top:0;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font:400 11px/1 var(--mono);color:var(--fig);background:#fff;box-shadow:0 0 0 1.5px var(--fig);overflow:hidden}
+.inst i{flex:none;width:7px;height:7px;background:currentColor;transform:rotate(45deg);border-radius:1px}
+#stray{color:var(--steel-dark);box-shadow:0 0 0 1.5px var(--steel);font-size:10px}
+#no{position:absolute;white-space:nowrap;font:700 12px/1 var(--head);color:var(--orange-deep)}
+#slotflash{position:absolute;border-radius:5px;box-shadow:0 0 0 3px var(--orange),0 0 0 9px rgba(240,61,1,.18)}
+#viol{position:absolute;left:604px;top:372px;width:164px;padding:12px 14px;border-radius:10px;background:var(--ink);color:#fff}
+#viol b{display:block;font:800 21px/1 var(--head);letter-spacing:-.02em}
+#viol span{display:block;margin-top:5px;font:400 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b9c0c9}
+/* breakpoint check */
+#check{position:absolute;left:300px;top:96px;width:440px;padding:20px 22px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--steel-light),0 14px 30px -18px rgba(27,27,27,.35)}
+#check .hd{display:flex;align-items:center;justify-content:space-between;height:24px}
+#check .saved{height:24px;padding:0 9px;border-radius:12px;background:var(--orange-tint);box-shadow:0 0 0 1px rgba(240,61,1,.45);display:flex;align-items:center;font:400 10.5px/1 var(--mono);color:var(--orange-deep)}
+.crow{position:relative;height:58px;margin-top:12px;border-radius:8px;background:var(--mist)}
+.crow .n{position:absolute;left:14px;top:13px;font:700 14px/1 var(--head)}
+.crow .d{position:absolute;left:14px;top:35px;font:400 11px/1 var(--mono);color:var(--steel-dark)}
+.crow .sz{position:absolute;right:54px;top:22px;font:400 14px/1 var(--mono)}
+.crow .st{position:absolute;right:14px;top:16px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--body);color:#fff}
+#clean{margin-top:14px;font:400 13px/1 var(--mono)}
+#clean b{color:var(--orange-deep);font-weight:400}
+/* code connect */
+.tile{position:absolute;width:96px;height:64px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--steel-light);overflow:hidden}
+.tile i{position:absolute;border-radius:3px;background:var(--steel-light)}
+.tile u{position:absolute;right:6px;top:6px;width:20px;height:14px;border-radius:7px;background:var(--orange);display:flex;align-items:center;justify-content:center;text-decoration:none;font:700 7.5px/1 var(--mono);color:#fff;letter-spacing:-.04em}
+#cc{position:absolute;left:62px;top:426px;display:flex;align-items:baseline;gap:14px}
+#cc b{font:800 64px/1 var(--head);letter-spacing:-.03em;min-width:84px}
+#cc span{font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel-dark)}
+/* caption strip */
+#cap{position:absolute;left:468px;top:626px;width:780px;height:70px}
+#cap .k{position:absolute;left:2px;top:4px;font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);white-space:nowrap}
+#cap .h{position:absolute;left:0;top:26px;font:800 30px/1.15 var(--head);letter-spacing:-.02em;white-space:nowrap}
+/* end card */
+#end{position:absolute;inset:0;color:#fff}
+#end .e{position:absolute;left:712px;top:136px;font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff7a45}
+#end .big{position:absolute;left:706px;top:160px;font:800 128px/1 var(--head);letter-spacing:-.04em}
+#end .bars{position:absolute;left:712px;top:318px;width:504px}
+#end .bar{position:relative;height:38px;margin-bottom:12px}
+#end .bar i{position:absolute;left:0;top:0;height:38px;border-radius:4px;transform-origin:0 50%}
+#end .bar span{position:absolute;top:11px;font:400 13px/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
+#end .stats{position:absolute;left:64px;right:64px;top:546px;display:flex;gap:40px}
+#end .stats div{flex:1;border-top:1px solid #3d4046;padding-top:14px}
+#end .stats b{font:800 34px/1 var(--head);letter-spacing:-.02em}
+#end .stats span{display:block;margin-top:8px;font:400 13.5px/1.4 var(--body);color:#c9ced6}
+#end .credit{position:absolute;left:64px;right:64px;top:668px;font:400 13.5px/1 var(--body);color:#9aa1ab}
+#end .credit b{color:#fff;font-weight:600}
+</style></head><body><div id="stage">
+<div id="endbg"></div>
+<div id="brand"><b>AEM Component System</b><span>Rebuilt in Figma over MCP · 2026</span></div>
+<div id="clock"><div class="date"><b id="cd"></b><i id="ct"></i></div><div class="days" id="cn"></div><div id="track"></div><div id="fill"><i></i><u></u></div><div id="wks"></div></div>
+
+<div id="term"><div class="bar"><i></i><i></i><i></i><span>claude code</span><em>figma mcp · connected</em></div><div id="body"><div id="log"></div></div></div>
+
+<div id="canvas"><div class="grid"></div>
+  <div class="pill" id="pskill" style="left:12px"><i></i>/figma-expert<small>daily 4:30pm</small></div>
+  <div class="pill" id="pspec" style="left:216px">Specs</div>
+  <div class="card" id="skill"><div class="m">Claude Code skill</div><h4 style="margin-top:10px">/figma-expert</h4>
+    <div class="row"><i></i>SKILL.md</div><div class="row"><i></i>Release watch · daily 4:30pm</div></div>
+  <div class="card" id="spec"><div class="m">Figma Spec · Markdown</div>
+    <h5>Facts about the design</h5><div class="ln f" style="width:92%"></div><div class="ln f" style="width:78%"></div><div class="ln f" style="width:85%"></div><div class="ln f" style="width:60%"></div>
+    <hr><h5 class="ra">Rules for agents</h5>
+    <div class="rule"><span>TS-01</span><div class="ln"></div></div><div class="rule"><span>TS-02</span><div class="ln"></div></div><div class="rule"><span>TS-03</span><div class="ln"></div></div><div class="rule"><span>TS-04</span><div class="ln"></div></div></div>
+  <div id="bp"><span class="lab">breakpoint-mode</span><div class="seg"><u></u><span>Mobile<small>375</small></span><span>Tablet<small>768</small></span><span>Desktop<small>1440</small></span><span>Wide<small>1920</small></span></div></div>
+  <div id="flabel"></div>
+  <div id="frame">
+    <div class="b-header" data-b="header"><div class="logo"></div><div class="nav"><i class="on"></i><i></i><i></i><i></i></div><div class="field"></div></div>
+    <div class="b-hero" data-b="hero"><div class="t"></div><div class="t2"></div><div class="cta"></div></div>
+    <div class="b-fimg" data-b="fimg"><i></i></div>
+    <div class="b-ftxt" data-b="ftxt"><i></i><i></i><i></i><i></i></div>
+    <div class="b-card" data-b="c1"><i></i><i></i></div><div class="b-card" data-b="c2"><i></i><i></i></div><div class="b-card" data-b="c3"><i></i><i></i></div>
+    <div class="b-slot" data-b="slot"><div class="dash"></div><div class="tag">Content slot</div></div>
+    <div class="b-footer" data-b="footer"><i></i><i></i><i></i><i></i></div>
+    <div class="mega"></div><div class="sugg"><i style="top:16%;width:70%"></i><i style="top:38%;width:54%"></i><i style="top:60%;width:62%"></i><i style="top:82%;width:40%"></i></div>
+    <div class="sel"></div>
+  </div>
+  <div id="props"><div class="hd"><i></i>Header</div><div class="sub">16 variants</div>
+    <div class="prow" id="r-bp"><label>Breakpoint</label><div class="val"><span>Desktop</span></div></div>
+    <div class="prow" id="r-nav"><label>Nav selection</label><div class="val"><span>None</span><span>Mega menu</span><span>Search</span></div></div>
+    <div class="prow" id="r-menu"><label>Menu</label><div class="val"><span>Shop Products</span></div></div>
+    <div class="prow t" id="r-sug"><label>Suggestions</label><div class="tog"></div></div></div>
+  <div id="tray"><div class="hd" id="trayhd">Add instances</div><div class="ft" id="trayft"></div></div>
+  <div id="slotflash"></div>
+  <div class="inst" data-i="s1"><i></i>Teaser</div><div class="inst" data-i="s2"><i></i>Video</div><div class="inst" data-i="s3"><i></i>Button</div>
+  <div class="inst" id="stray"><i></i>Search bar</div><div id="no">Not on the slot's list</div>
+  <div id="viol"><b>0 violations</b><span>8 slots · listed parts only</span></div>
+  <div id="check"><div class="hd"><span class="m" style="font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel-dark)">Breakpoint check</span><span class="saved">Check 6 · /figma-expert</span></div>
+    <div class="crow"><span class="n">Homepage · Mobile</span><span class="d" id="cdrawn"></span><span class="sz" id="csz"></span><span class="st" id="cst"></span></div>
+    <div id="clean">clean: <b>true</b></div></div>
+  <div id="tiles"></div>
+  <div id="cc"><b>0</b><span>components connected<br>via Code Connect</span></div>
+</div>
+<div id="cap"><div class="k"></div><div class="h"></div></div>
+
+<div id="end"><div class="e">AEM marketing design system</div><div class="big">3 wks</div>
+  <div class="bars"><div class="bar"><i style="width:504px;background:#3d4046"></i><span style="left:14px;color:#c9ced6">2021 · four months, by hand</span></div>
+    <div class="bar"><i style="width:88px;background:var(--orange)"></i><span style="left:102px;color:#fff">2026 · 17 Nov to 8 Dec</span></div></div>
+  <div class="stats"><div><b>22</b><span>components connected via Code Connect</span></div><div><b>103</b><span>variables with code names. The retail library had 0 of 98.</span></div><div><b>1 → 4</b><span>one template, four breakpoints, one variable</span></div></div>
+  <div class="credit">Built with Claude Code over the Figma MCP connection. <b>Ryan made the calls.</b></div></div>
+<div id="art"><div id="open"><div class="shade"></div><div class="e">2026 update</div><h1>AEM Component System</h1><p>Rebuilt in Figma over MCP, in <em>3 weeks</em>.</p><div class="s">The same job took four months in 2021.</div></div></div>
+</div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (a, b, p) => a + (b - a) * p;
+// the house curve, cubic-bezier(0.2, 0.8, 0, 1), solved by bisection
+const E = (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, u = .5;
+  for (let i = 0; i < 22; i++) { u = (lo + hi) / 2; const bx = 3 * (1 - u) * (1 - u) * u * .2 + 3 * (1 - u) * u * u * 0 + u * u * u; if (bx < x) lo = u; else hi = u; }
+  return 3 * (1 - u) * (1 - u) * u * .8 + 3 * (1 - u) * u * u * 1 + u * u * u; };
+const tw = (t, v, ks) => { for (const [at, to, d = .8] of ks) v = mix(v, to, E(ramp(t, at, at + d))); return v; };
+const on = (t, a, b, d = .4) => Math.min(E(ramp(t, a, a + d)), 1 - E(ramp(t, b, b + d)));   // in at a, out at b
+
+/* ---- the session: Ryan's messages, verbatim. `src` is the line in the exported conversation. ---- */
+const LOG = [
+  { k: 'p', at: 5.0, when: '17 Nov 13:02', src: 33, text: '…start building a /figma-expert skill to use that stays up to date with figma releases, make it run at 4:30pm every day…' },
+  { k: 'r', at: 8.0, src: 37, html: 'The <code>/figma-expert</code> skill is built, and a daily task to keep it current is scheduled.' },
+  { k: 'p', at: 9.6, when: '17 Nov 13:31', src: 68, text: 'lets make sure we lead with Facts about design within all spec docs and clearly dillineate the rules for agents below it with a clear HR and title…' },
+  { k: 'r', at: 13.2, src: 72, html: 'The six spec docs now lead with facts and put the agent rules below a divider.' },
+  { k: 'p', at: 15.6, when: '20 Nov 15:37', src: 727, text: 'is there any way to toggle the breakpoint selection when auto resizing within figma? /figma-expert' },
+  { k: 'p', at: 18.3, when: '20 Nov 15:39', src: 739, text: 'do it' },
+  { k: 'r', at: 19.3, src: 743, html: 'Breakpoint switching by variable mode is set up and tested.' },
+  { k: 'p', at: 26.2, when: '23 Nov 21:07', src: 914, text: '…run a pass on simplifying the options within this component, nav selection should have options of megamenu, seach, or account…' },
+  { k: 'r', at: 29.4, src: 928, html: 'The Header now has Treatment B only, and its panel is much lighter.' },
+  { k: 'p', at: 35.2, when: '25 Nov 19:41', src: 1442, text: 'i want the containers to have slot components within them where i can paste or drag and drop a into a container slot' },
+  { k: 'r', at: 38.2, src: 1464, html: '…you can drag, paste or use Add instances to put components straight into any Container’s slot.' },
+  { k: 'p', at: 43.2, when: '3 Dec 17:05', src: 2155, text: 'something broke here' },
+  { k: 'r', at: 44.8, src: 2161, html: 'It was 8,312px tall because its hero and five teasers had fallen back to their Desktop layout.' },
+  { k: 'p', at: 48.0, when: '4 Dec 12:52', src: 2190, text: 'save this to our /figma-expert skill memory to quickly test this break and prevent it in the future' },
+  { k: 'r', at: 50.6, src: 2194, html: 'I saved a reusable Breakpoint check to /figma-expert.' },
+  { k: 'p', at: 53.6, when: '7 Dec 12:39', src: 2300, text: '…I want this to be easy to use and impossible to abuse.' },
+  { k: 'r', at: 57.4, src: 2325, html: '…all 8 slots now only accept their listed components, with 0 violations across the file.' },
+  { k: 'p', at: 61.0, when: '7 Dec 18:16', src: 2379, text: '- [x] Code Connect\n  Notes: map if we can give me a report either way on if this is mapped' },
+];
+const CPS = 46, TYPE_LAG = .4;
+const logEl = $('#log');
+LOG.forEach((b) => {
+  const el = document.createElement('div'); el.className = 'blk ' + b.k; b.el = el;
+  if (b.k === 'p') {
+    const marks = []; b.text.replace(/\/figma-expert/g, (m, i) => { for (let k = 0; k < m.length; k++) marks[i + k] = 'hl'; });
+    b.text.replace(/…/g, (m, i) => { marks[i] = 'dim'; });
+    el.innerHTML = `<div class="who"><b>Ryan</b> · ${b.when}</div><div class="tx">${[...b.text].map((c, i) => `<span${marks[i] ? ` class="${marks[i]}"` : ''}>${c === '<' ? '&lt;' : c}</span>`).join('')}<div class="caret"></div></div>`;
+    b.chars = $$('.tx span', el); b.caret = $('.caret', el); b.dur = b.text.length / CPS;
+  } else el.innerHTML = `<div class="who">Claude · over the Figma MCP</div><div class="tx">${b.html}</div>`;
+  logEl.appendChild(el);
+});
+
+/* ---- the clock: each beat sits on the real date of its message; days are counted from 17 Nov ---- */
+const DAYS = [[0, 0, '13:02'], [9.6, 0, '13:31'], [15.3, 3, '15:37'], [18.3, 3, '15:39'], [26.0, 6, '21:07'], [35.0, 8, '19:41'], [43.0, 16, '17:05'], [47.8, 17, '12:52'], [53.4, 20, '12:39'], [60.8, 20, '18:16'], [67.0, 21, '']];
+const dateOf = (d) => { const n = 17 + d; return n <= 30 ? `${n} NOV` : `${String(n - 30).padStart(2, '0')} DEC`; };
+$('#wks').innerHTML = [0, 7, 14, 21].map((d, i) => `<div class="wk" style="right:${252 - d * 12}px"></div>`).join('') + ['WK 1', 'WK 2', 'WK 3'].map((w, i) => `<div class="wkl" style="right:${252 - (i * 7 + 3.5) * 12}px;transform:translateX(50%)">${w}</div>`).join('');
+
+/* ---- the template frame: one set of blocks, laid out per breakpoint (design px) ---- */
+const BP = { m: { W: 375, g: 16, hd: 56, hero: 220, G: 16, ft: 160 }, t: { W: 768, g: 38, hd: 80, hero: 300, G: 28, ft: 180 }, d: { W: 1440, g: 72, hd: 104, hero: 440, G: 40, ft: 200 }, w: { W: 1920, g: 96, hd: 104, hero: 520, G: 44, ft: 200 } };
+function lay(bp, slot, broken) {
+  const B = BP[bp], { W, g, G } = B, col = W - 2 * g, r = {}; let y = 0;
+  r.header = { x: 0, y, w: W, h: B.hd }; y += B.hd;
+  r.hero = { x: 0, y, w: W, h: B.hero }; y += B.hero + G;
+  if (bp === 'm') { const ih = broken ? 1250 : 150; r.fimg = { x: g, y, w: col, h: ih }; r.ftxt = { x: g, y: y + ih, w: col, h: 130 }; y += ih + 130 + G; }
+  else { const h = { t: 230, d: 280, w: 300 }[bp]; r.fimg = { x: g, y, w: col * .4, h }; r.ftxt = { x: g + col * .4, y, w: col * .6, h }; y += h + G; }
+  if (bp === 'm') { [1, 2, 3].forEach((i) => { r['c' + i] = { x: g, y, w: col, h: 150 }; y += 162; }); y += G - 12; }
+  else if (bp === 't') { const cw = (col - 28) / 2; r.c1 = { x: g, y, w: cw, h: 220 }; r.c2 = { x: g + cw + 28, y, w: cw, h: 220 }; r.c3 = { x: g + (col - cw) / 2, y: y + 248, w: cw, h: 220 }; y += 468 + G; }
+  else { const cw = (col - 56) / 3, h = bp === 'd' ? 260 : 300; [1, 2, 3].forEach((i) => { r['c' + i] = { x: g + (i - 1) * (cw + 28), y, w: cw, h }; }); y += h + G; }
+  const p = 16, inner = col - 2 * p;
+  if (!slot) { r.slot = { x: g, y: y - G / 2, w: col, h: 0 }; ['s1', 's2', 's3'].forEach((k) => { r[k] = { x: g + col / 2, y: y - G / 2, w: 0, h: 0 }; }); }
+  else if (bp === 'm') { r.slot = { x: g, y, w: col, h: 401 }; r.s1 = { x: g + p, y: y + p, w: inner, h: 120 }; r.s2 = { x: g + p, y: y + p + 132, w: inner, h: 175 }; r.s3 = { x: g + p, y: y + p + 319, w: 250, h: 50 }; y += 401 + G; }
+  else { r.slot = { x: g, y, w: col, h: 272 }; r.s1 = { x: g + p, y: y + p, w: inner * .42, h: 240 }; r.s2 = { x: g + p + inner * .42 + 24, y: y + p, w: inner * .31, h: 240 }; r.s3 = { x: g + p + inner * .73 + 48, y: y + p + 95, w: 250, h: 50 }; y += 272 + G; }
+  r.footer = { x: 0, y, w: W, h: B.ft }; y += B.ft;
+  return { W, H: y, r };
+}
+const L = { m0: lay('m'), t0: lay('t'), d0: lay('d'), w0: lay('w'), d1: lay('d', 1), m1: lay('m', 1), mX: lay('m', 1, 1) };
+const LK = [[20.2, 't0', .9], [22.0, 'd0', .9], [23.8, 'w0', .9], [26.0, 'd0', 1.1], [36.0, 'd1', .9], [43.0, 'mX', 1.2], [46.6, 'm1', 1.0], [53.4, 'd1', 1.2]];
+function layoutAt(t) {
+  let W = L.m0.W, H = L.m0.H; const r = {}; for (const k in L.m0.r) r[k] = { ...L.m0.r[k] };
+  for (const [at, name, d] of LK) { const p = E(ramp(t, at, at + d)); if (!p) continue; const to = L[name];
+    W = mix(W, to.W, p); H = mix(H, to.H, p); for (const k in r) for (const f of 'xywh') r[k][f] = mix(r[k][f], to.r[k][f], p); }
+  return { W, H, r };
+}
+const CAM = { cx: [[26.0, 271, 1.1], [35.0, 300, 1.1], [43.0, 150, 1.2], [53.4, 300, 1.2], [60.8, 110, 1.2]], fy: [[26.0, 58, 1.1], [35.0, -236, 1.1], [43.0, 60, 1.2], [53.4, -236, 1.2], [60.8, 96.3, 1.2]], s: [[26.0, .36, 1.1], [35.0, .40, 1.1], [43.0, .28, 1.2], [53.4, .40, 1.2], [60.8, .037, 1.2]] };
+
+/* ---- code connect: 22 tiles; the template frame becomes the first ---- */
+const TX = 62, TY = 96, tilesEl = $('#tiles'); let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+tilesEl.innerHTML = Array.from({ length: 22 }, (_, i) => { const x = TX + (i % 6) * 112, y = TY + Math.floor(i / 6) * 80; let inner = '';
+  if (i) { const kind = Math.floor(rnd() * 4);
+    if (kind === 0) inner = `<i style="left:12px;top:14px;width:${30 + rnd() * 30}px;height:8px"></i><i style="left:12px;top:30px;width:${40 + rnd() * 30}px;height:6px"></i><i style="left:12px;top:44px;width:28px;height:10px;background:#d70000"></i>`;
+    else if (kind === 1) inner = `<i style="left:10px;top:10px;width:34px;height:44px"></i><i style="left:52px;top:16px;width:32px;height:7px"></i><i style="left:52px;top:30px;width:24px;height:6px"></i>`;
+    else if (kind === 2) inner = `<i style="left:10px;top:12px;width:22px;height:40px"></i><i style="left:37px;top:12px;width:22px;height:40px"></i><i style="left:64px;top:12px;width:22px;height:40px"></i>`;
+    else inner = `<i style="left:10px;top:12px;width:76px;height:14px;background:#26292d"></i><i style="left:10px;top:34px;width:50px;height:6px"></i><i style="left:10px;top:46px;width:62px;height:6px"></i>`; }
+  return `<div class="tile" style="left:${x}px;top:${y}px">${inner}<u>&lt;/&gt;</u></div>`; }).join('');
+const tiles = $$('.tile');
+
+const CAPS = [[4.8, '01 · /figma-expert', 'A skill first. Then specs that lead with facts.'], [15.3, '02 · Responsive breakpoints', 'One variable. Four breakpoints.'], [26.0, '03 · Component properties', 'Fewer properties. Only the ones that apply.'], [35.0, '04 · Slot components', 'Containers take the core parts.'], [43.0, '05 · Stress test', 'It broke. Now a check catches it.'], [53.4, '06 · Guardrails', 'Easy to use. Impossible to abuse.'], [60.8, '07 · Code Connect', '22 components connected to code.']];
+const T = { artOut: 3.6, panes: 3.9, end: 67.0, stop: 75.0 };
+window.T_END = T.stop;
+window.CUES = { LOG: LOG.map(({ k, at, when, src, text, html }) => ({ k, at, when, src, text: text || html })), CAPS, T };
+
+const blocks = Object.fromEntries($$('#frame>[data-b]').map((el) => [el.dataset.b, el]));
+const megaEl = $('#frame>.mega'); megaEl.innerHTML = [0, 1, 2, 3].map((c) => [0, 1, 2, 3].map((rw) => `<i style="left:${8 + c * 22}%;top:${18 + rw * 18}%;${rw ? '' : 'background:#26292d;height:16px'}"></i>`).join('')).join('');
+const insts = $$('.inst[data-i]'); let H_LOG = [];
+const set = (el, o) => Object.assign(el.style, o);
+const px = (n) => `${n}px`;
+
+window.seek = (t) => {
+  const endP = E(ramp(t, T.end, T.end + 1.1));
+  /* hero art: full bleed, then the top-bar thumbnail, then the end card */
+  const a1 = E(ramp(t, T.artOut, T.artOut + 1.1));
+  const ar = { x: mix(mix(0, 32, a1), 64, endP), y: mix(mix(-40, 14, a1), 140, endP), w: mix(mix(1280, 60, a1), 592, endP), h: mix(mix(800, 38, a1), 370, endP), rad: mix(mix(0, 6, a1), 14, endP) };
+  set($('#art'), { left: px(ar.x), top: px(ar.y), width: px(ar.w), height: px(ar.h), borderRadius: px(ar.rad) });
+  $('#open').style.opacity = 1 - ramp(t, T.artOut - .1, T.artOut + .35);
+  const openIn = (a) => E(ramp(t, a, a + .9));
+  set($('#open h1'), { opacity: openIn(.25), transform: `translateY(${mix(18, 0, openIn(.25))}px)` });
+  set($('#open .e'), { opacity: .85 * openIn(.15) });
+  set($('#open p'), { opacity: openIn(.6), transform: `translateY(${mix(14, 0, openIn(.6))}px)` });
+  set($('#open .s'), { opacity: openIn(.95), transform: `translateY(${mix(10, 0, openIn(.95))}px)` });
+
+  /* chrome in and out */
+  const pin = E(ramp(t, T.panes, T.panes + .9));
+  set($('#brand'), { opacity: Math.min(pin, 1 - endP) });
+  set($('#term'), { opacity: pin, transform: `translate(${mix(0, -480, endP)}px,${mix(40, 0, pin)}px)` });
+  set($('#canvas'), { opacity: pin * (1 - ramp(t, T.end + .2, T.end + .9)), transform: `translateY(${mix(40, 0, E(ramp(t, T.panes + .1, T.panes + 1))) + mix(0, 60, endP)}px)` });
+  $('#endbg').style.opacity = endP;
+
+  /* clock */
+  let day = 0, time = DAYS[0][2]; for (const [at, d, tm] of DAYS) { day = mix(day, d, E(ramp(t, at, at + .9))); if (t >= at + .35) time = tm; }
+  const clk = $('#clock'); clk.style.opacity = pin; clk.style.color = endP > .5 ? '#fff' : 'var(--ink)'; clk.classList.toggle('dark', endP > .5);
+  $('#cd').textContent = dateOf(Math.round(day)) + ' 2026'; $('#ct').textContent = time; $('#cn').textContent = `${Math.round(day)} / 21 days`;
+  $('#fill i').style.width = px(day * 12); $('#fill u').style.left = px(day * 12);
+
+  /* terminal: blocks rise in; prompts type at a steady rate */
+  let shown = 0, caretSet = false;
+  LOG.forEach((b, i) => { const p = E(ramp(t, b.at, b.at + .45)); shown += H_LOG[i] * p; set(b.el, { opacity: p });
+    if (b.k === 'p') { const n = Math.floor(clamp((t - b.at - TYPE_LAG) * CPS, 0, b.text.length)); b.chars.forEach((c, k) => { c.style.visibility = k < n ? 'visible' : 'hidden'; });
+      const live = t >= b.at && t < b.at + TYPE_LAG + b.dur + .5 && !(LOG[i + 1] && t >= LOG[i + 1].at) ; b.caret.style.display = live ? 'block' : 'none';
+      if (live) { const tx = b.caret.parentNode, c = b.chars[Math.min(n, b.chars.length - 1)], after = n >= b.chars.length;
+        set(b.caret, { left: px(c.offsetLeft + (after ? c.offsetWidth : 0)), top: px(c.offsetTop + 2) }); } } });
+  logEl.style.top = px(Math.min(0, 586 - 22 - shown));
+
+  /* captions */
+  let ci = -1; CAPS.forEach((c, i) => { if (t >= c[0]) ci = i; });
+  const cap = $('#cap'); if (ci >= 0) { const c = CAPS[ci], p = E(ramp(t, c[0] + .15, c[0] + .85)), out = ci < CAPS.length - 1 ? ramp(t, CAPS[ci + 1][0] - .05, CAPS[ci + 1][0] + .15) : ramp(t, T.end, T.end + .4);
+    $('.k', cap).textContent = c[1]; $('.h', cap).textContent = c[2];
+    set($('.k', cap), { opacity: p * (1 - out) }); set($('.h', cap), { opacity: p * (1 - out), transform: `translateY(${mix(14, 0, p)}px)` }); }
+  else { $('.k', cap).style.opacity = 0; $('.h', cap).style.opacity = 0; }
+
+  /* beat 1: the skill, then a spec. Both dock as pills when the template arrives. */
+  const dock = E(ramp(t, 15.3, 16.3));
+  const sk = E(ramp(t, 7.4, 8.2)), skill = $('#skill');
+  set(skill, { opacity: sk * (1 - ramp(dock, .55, .95)), transform: `translate(${mix(0, -16, dock)}px,${mix(mix(24, 0, sk), -52, dock)}px) scale(${mix(1, .42, dock)})` });
+  $$('#skill .row').forEach((r, i) => set(r, { opacity: E(ramp(t, 8.0 + i * .5, 8.5 + i * .5)) }));
+  const sp = E(ramp(t, 10.6, 11.4)), spec = $('#spec');
+  set(spec, { opacity: sp * (1 - ramp(dock, .55, .95)), transform: `translate(${mix(0, -140, dock)}px,${mix(mix(24, 0, sp), -52, dock)}px) scale(${mix(1, .22, dock)})` });
+  $$('#spec .ln.f').forEach((l, i) => { l.style.transform = `scaleX(${E(ramp(t, 11.4 + i * .22, 12.0 + i * .22))})`; });
+  set($('#spec h5'), { opacity: ramp(t, 11.2, 11.5) });
+  $('#spec hr').style.transform = `scaleX(${E(ramp(t, 12.6, 13.4))})`;
+  set($('#spec .ra'), { opacity: ramp(t, 13.3, 13.6) });
+  $$('#spec .rule').forEach((r, i) => { r.style.opacity = ramp(t, 13.5 + i * .2, 13.8 + i * .2); $('.ln', r).style.transform = `scaleX(${E(ramp(t, 13.5 + i * .2, 14.2 + i * .2))})`; });
+  const pulse = (a) => 1 + .09 * Math.sin(Math.PI * ramp(t, a, a + .7));
+  set($('#pskill'), { opacity: ramp(dock, .6, 1), transform: `scale(${pulse(17.2) * pulse(49.6)})` });
+  set($('#pspec'), { opacity: ramp(dock, .6, 1) });
+
+  /* the frame */
+  const lo = layoutAt(t), s = tw(t, .30, CAM.s), cx = tw(t, 390, CAM.cx), fy = tw(t, 60, CAM.fy), fx = cx - lo.W * s / 2;
+  const fin = E(ramp(t, 16.2, 17.1));
+  set($('#frame'), { width: px(lo.W), height: px(lo.H), opacity: fin, transform: `translate(${fx}px,${fy + mix(30, 0, fin)}px) scale(${s})` });
+  for (const k in blocks) { const r = lo.r[k]; set(blocks[k], { left: px(r.x), top: px(r.y), width: px(r.w), height: px(r.h) }); }
+  blocks.slot.style.opacity = clamp(lo.r.slot.h / 60);
+  const bpName = lo.W < 571 ? 'Mobile' : lo.W < 1104 ? 'Tablet' : lo.W < 1680 ? 'Desktop' : 'Wide';
+  const lab = $('#flabel'); set(lab, { left: px(fx), top: px(fy - 17), opacity: fin * (1 - ramp(t, 60.8, 61.2)) });
+  lab.innerHTML = (t >= 43.3 && t < 53.9 ? 'Homepage · Mobile' : `Template · ${bpName}`) + `<b>${Math.round(lo.W)}</b>`;
+  /* beat 2: the breakpoint switch */
+  const bpOn = on(t, 18.9, 26.0, .5); set($('#bp'), { opacity: bpOn, transform: `translateY(${mix(-10, 0, bpOn)}px)` });
+  const segX = tw(t, 0, [[20.2, 76, .7], [22.0, 152, .7], [23.8, 228, .7]]); $('#bp u').style.transform = `translateX(${segX}px)`;
+  $$('#bp .seg span').forEach((sEl, i) => { sEl.style.color = Math.abs(segX - i * 76) < 38 ? '#fff' : 'var(--ink)'; });
+  /* beat 3: properties */
+  const pr = on(t, 27.2, 35.0, .7); set($('#props'), { opacity: pr, transform: `translateX(${mix(40, 0, pr)}px)` });
+  const selOn = on(t, 27.0, 35.0, .3); const hr = lo.r.header; set($('#frame>.sel'), { left: 0, top: 0, width: px(hr.w), height: px(hr.h), opacity: selOn });
+  const nav = tw(t, 0, [[30.2, 1, .5], [32.4, 2, .5]]);
+  $$('#r-nav .val span').forEach((sp2, i) => set(sp2, { opacity: clamp(1 - Math.abs(nav - i) * 2), transform: `translateY(${(i - nav) * 14}px)` }));
+  const mm = Math.min(E(ramp(t, 30.3, 31.0)), 1 - E(ramp(t, 32.4, 32.9))), sg = Math.min(E(ramp(t, 32.6, 33.3)), 1 - E(ramp(t, 35.0, 35.5)));
+  $('#r-menu').style.height = px(52 * mm); $('#r-menu').style.opacity = mm; $('#r-sug').style.height = px(52 * sg); $('#r-sug').style.opacity = sg;
+  set(megaEl, { left: 0, top: px(hr.h), width: px(lo.W), height: px(300), opacity: clamp(mm * 3), transform: `scaleY(${mm})` });
+  blocks.header.style.setProperty('--mm', mm);
+  $('.b-header .field').style.opacity = sg; $('.b-header .nav').style.opacity = 1 - .85 * sg;
+  set($('#frame>.sugg'), { left: px(lo.W * .05 + lo.W * .9 * .30 ), top: px(hr.h * .78), width: px(lo.W * .9 * .38), height: px(220), opacity: clamp(sg * 3), transform: `scaleY(${sg})` });
+  /* beats 4 and 6: the slot */
+  const trayOn = Math.max(on(t, 36.2, 43.0, .6), on(t, 54.4, 60.8, .6)), tray = $('#tray'); set(tray, { opacity: trayOn, transform: `translateX(${mix(40, 0, trayOn)}px)` });
+  const b6 = t >= 50; $('#trayhd').textContent = b6 ? 'Content slot' : 'Add instances'; $('#trayft').textContent = 'The slot lists the 16 core components.';
+  const DROP = [38.6, 39.7, 40.8];
+  insts.forEach((el, i) => { const r = lo.r['s' + (i + 1)], p = E(ramp(t, DROP[i], DROP[i] + .9)), hx = 616, hy = 150 + i * 48, hw = 140, hh = 36;
+    const x = mix(hx, fx + r.x * s, p), y = mix(hy, fy + r.y * s, p), w = mix(hw, r.w * s, p), h = mix(hh, r.h * s, p);
+    const vis = p > 0 ? clamp((s - .05) / .1) * (1 - ramp(t, 60.8, 61.6)) : trayOn * (b6 ? 0 : 1);
+    set(el, { transform: `translate(${x}px,${y}px)`, width: px(w), height: px(h), opacity: vis, fontSize: px(clamp(w / 7, 0, 11)) });
+    if (i === 2) { el.style.background = p > .6 ? 'var(--tr-red)' : '#fff'; el.style.color = p > .6 ? '#fff' : 'var(--fig)'; el.style.boxShadow = p > .6 ? 'none' : '0 0 0 1.5px var(--fig)'; } });
+  // the part that does not belong: it flies at the slot, the slot refuses it, it goes back
+  const go = E(ramp(t, 55.4, 56.1)), back = E(ramp(t, 56.15, 57.0)), sr = lo.r.slot, st = $('#stray');
+  const tx2 = fx + (sr.x + sr.w * .5) * s - 76, ty2 = fy + (sr.y + sr.h * .5) * s - 18, hx2 = 616, hy2 = 160;
+  const shake = Math.sin(ramp(t, 56.1, 56.5) * Math.PI * 5) * 5 * (1 - ramp(t, 56.1, 56.5));
+  set(st, { width: px(152), height: px(36), opacity: b6 ? trayOn * mix(1, .55, back) : 0, transform: `translate(${mix(mix(hx2 - 6, tx2, go * .93), hx2 - 6, back) + shake}px,${mix(mix(hy2, ty2, go * .93), hy2, back)}px) rotate(${mix(0, -3, go) * (1 - back)}deg)` });
+  const fl = Math.min(ramp(t, 55.95, 56.1), 1 - ramp(t, 56.5, 57.2));
+  set($('#slotflash'), { left: px(fx + sr.x * s + 3), top: px(fy + sr.y * s + 3), width: px(sr.w * s - 6), height: px(sr.h * s - 6), opacity: b6 ? fl : 0 });
+  const noP = on(t, 56.5, 60.8, .5); set($('#no'), { left: px(616), top: px(206), opacity: noP * trayOn, transform: `translateY(${mix(-6, 0, noP)}px)` });
+  const vi = on(t, 57.8, 60.8, .6); set($('#viol'), { opacity: vi, transform: `translateY(${mix(14, 0, vi)}px)` });
+  /* beat 5: the check */
+  const ck = on(t, 44.0, 53.4, .7); set($('#check'), { opacity: ck, transform: `translateX(${mix(40, 0, ck)}px)` });
+  const fix = E(ramp(t, 46.6, 47.6)), fixed = t >= 47.3;
+  $('#cdrawn').textContent = fixed ? 'drawn: Mobile' : 'drawn: Desktop'; $('#csz').textContent = `375 × ${Math.round(mix(8312, 4983, fix)).toLocaleString('en-US')}`;
+  const stEl = $('#cst'); stEl.textContent = fixed ? '✓' : '✕'; stEl.style.background = fixed ? 'var(--ink)' : 'var(--orange)'; $('#csz').style.color = fixed ? 'var(--ink)' : 'var(--orange-deep)';
+  $('#check .saved').style.opacity = E(ramp(t, 50.9, 51.5)); set($('#clean'), { opacity: E(ramp(t, 51.6, 52.2)), height: px(16) });
+  /* beat 7: code connect */
+  const g = E(ramp(t, 61.2, 62.2));
+  tiles.forEach((el, i) => { const p = i ? E(ramp(t, 61.9 + i * .05, 62.5 + i * .05)) : g, link = E(ramp(t, 63.3 + i * .085, 63.7 + i * .085));
+    set(el, { opacity: p, transform: `scale(${mix(.8, 1, p)})`, boxShadow: `0 0 0 ${mix(1, 1.5, link)}px ${link > .5 ? 'var(--orange)' : 'var(--steel-light)'}`, background: i ? '#fff' : 'transparent' });
+    set($('u', el), { opacity: link, transform: `scale(${mix(.4, 1, link)})` }); });
+  const cnt = clamp(Math.floor((t - 63.45) / .085) + 1, 0, 22); $('#cc b').textContent = cnt;
+  set($('#cc'), { opacity: E(ramp(t, 62.8, 63.4)) }); $('#cc b').style.color = cnt === 22 ? 'var(--orange)' : 'var(--ink)';
+
+  /* end card */
+  const en = (a) => E(ramp(t, T.end + a, T.end + a + .9));
+  $('#end').style.visibility = t >= T.end ? 'visible' : 'hidden';
+  set($('#end .e'), { opacity: en(.5) }); set($('#end .big'), { opacity: en(.6), transform: `translateY(${mix(20, 0, en(.6))}px)` });
+  $$('#end .bar').forEach((b, i) => { $('i', b).style.transform = `scaleX(${en(1.1 + i * .5)})`; $('span', b).style.opacity = en(1.5 + i * .5); });
+  $$('#end .stats div').forEach((d, i) => set(d, { opacity: en(2.3 + i * .25), transform: `translateY(${mix(14, 0, en(2.3 + i * .25))}px)` }));
+  set($('#end .credit'), { opacity: en(3.3) });
+};
+
+window.__ready = document.fonts.load('800 30px "Hubot Sans"').then(() => document.fonts.load('400 13px Inter')).then(() => document.fonts.ready)
+  .then(() => new Promise((res) => { const im = new Image(); im.onload = im.onerror = res; im.src = 'hero.jpg'; }))
+  .then(() => { H_LOG = LOG.map((b) => b.el.offsetHeight); window.seek(0); });
+window.__ready.then(() => { if (!window.__record) { const q = new URLSearchParams(location.search).get('t'); if (q !== null) return window.seek(Number(q)); const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % T.stop); requestAnimationFrame(loop); }; loop(); } });
+</script></body></html>

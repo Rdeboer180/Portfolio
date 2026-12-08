@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import ToolBucket from './ToolBucket';
 import ProjectPreview from './ProjectPreview';
 import LoopVideo from './LoopVideo';
+import SealedReel from './SealedReel';
 import { Project, ProjectImage, ProjectOverview as ProjectOverviewData } from '../data/projects';
 import { getHomeHref, getProjectsHref, HOME_TOP_STATE } from '../utils/homeSession';
 import { PlayDraftStoreLink } from './PlayDraftRelease';
@@ -157,7 +158,8 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
       <div className="project-overview__body">
         <section id={fromBinder ? undefined : 'project-walkthrough'} aria-label={project.featuredVideo || reel || overview.opening?.isVideo ? 'Product walkthrough' : 'Project evidence'}>
           {!fromBinder && !reel && <ProjectPreview project={project} />}
-          {!fromBinder && reel && <figure className="project-overview__reel">
+          {!fromBinder && reel && project.sealedReel && <SealedReel reel={reel} sealed={project.sealedReel} locked={false} variant="overview" />}
+          {!fromBinder && reel && !project.sealedReel && <figure className="project-overview__reel">
             {/* A brand intro draws in over the reel's poster and holds the
                 loop until its plate lifts (Bolus Binder opens on T1D Hub). */}
             <div className="project-overview__reel-frame">
@@ -187,12 +189,16 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
               <p><DecisionCopy decision={decision} /></p>
             </div>
             {decision.images?.length ? <ComparisonRow title={decision.title} images={decision.images} /> : decision.image && <OverviewMedia image={decision.image} cap={cappedWidth(decision.image)} />}
-            {(decision.wide || decision.artboards?.length || decision.gallery?.length || decision.sheet || decision.points?.length || decision.code || decision.quote) && <div className="project-overview__proof">
+            {(decision.wide || decision.artboards?.length || decision.gallery?.length || decision.sheet || decision.points?.length || decision.prompts || decision.code || decision.quote) && <div className="project-overview__proof">
               {decision.wide && <OverviewMedia image={decision.wide} />}
               {decision.artboards?.length ? <div className="project-overview__artboards">{decision.artboards.map(image => <OverviewMedia key={image.src} image={image} />)}</div> : null}
               {decision.gallery?.length ? <div className="project-overview__gallery">{decision.gallery.map(image => <OverviewMedia key={image.src} image={image} />)}</div> : null}
               {decision.sheet && <div className="project-overview__sheet"><OverviewMedia image={decision.sheet} /></div>}
               {decision.points?.length ? <ul className="project-overview__points">{decision.points.map(point => <li key={point}>{point}</li>)}</ul> : null}
+              {decision.prompts && <figure className="project-overview__prompts">
+                <dl>{decision.prompts.rows.map(row => <div key={row.prompt}><dt>{row.prompt}</dt><dd>{row.outcome}</dd></div>)}</dl>
+                {decision.prompts.caption && <figcaption>{decision.prompts.caption}</figcaption>}
+              </figure>}
               {decision.code && <figure className="project-overview__code">
                 {decision.code.filename && <div className="project-overview__code-file">{decision.code.filename}</div>}
                 <pre><code>{decision.code.code}</code></pre>
