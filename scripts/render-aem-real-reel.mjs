@@ -2,7 +2,10 @@
  *
  *  The reel shows real components from the AEM Components Figma file, so its page
  *  and stills live in assets-raw/aem-real-reel/ (gitignored) and nothing readable
- *  ships: this script records assets-raw/aem-real-reel/reel/reel.html to an mp4,
+ *  ships. The page is the locked reel's session replayed on the real file
+ *  (scripts/aem-real-reel/prep-session.py, then build-session.py), so it keeps
+ *  the locked reel's timing and its captions. This script records
+ *  assets-raw/aem-real-reel/session/reel.html to an mp4,
  *  poster and captions under assets-raw/aem-real-reel/out/, then encrypts the three
  *  into one file, public/assets/portfolio-safe/aem-component-system/real-reel.bin.
  *  The site decrypts it in the browser after the password (src/utils/sealedMedia.ts).
@@ -16,7 +19,7 @@
 import path from 'node:path'; import fs from 'node:fs'; import crypto from 'node:crypto';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = path.join(root, 'assets-raw/aem-real-reel/reel/reel.html');
+const src = path.join(root, 'assets-raw/aem-real-reel/session/reel.html');
 const outDir = path.join(root, 'assets-raw/aem-real-reel/out');
 const sealed = path.join(root, 'public/assets/portfolio-safe/aem-component-system/real-reel.bin');
 const FPS = 30, POSTER_AT = Number(process.env.POSTER_AT || 2.2), CRF = process.env.CRF || '22';
@@ -40,9 +43,8 @@ if (!process.env.SEAL_ONLY) {
     }
     await browser.close(); process.exit(0);
   }
-  const ts = (s) => { const ms = Math.round(s * 1000), p = (n, l = 2) => String(n).padStart(l, '0'); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}.${p(ms % 1000, 3)}`; };
-  const cues = await page.evaluate(() => window.CUES);
-  fs.writeFileSync(vtt, 'WEBVTT\n\n' + cues.map(([a, b, text], i) => `${i + 1}\n${ts(a)} --> ${ts(b)}\n${text}\n`).join('\n'));
+  // same session, same timing: the locked reel's captions fit this one exactly
+  fs.copyFileSync(path.join(root, 'public/assets/portfolio-safe/aem-component-system/mcp-reel.vtt'), vtt);
   const ff = spawn('/opt/homebrew/bin/ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', CRF, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4]);
   const frames = Math.round(FPS * T);
   for (let i = 0; i < frames; i++) {
@@ -55,7 +57,7 @@ if (!process.env.SEAL_ONLY) {
   await page.evaluate((t) => window.seek(t), POSTER_AT);
   await page.screenshot({ type: 'jpeg', quality: 86, path: poster });
   await browser.close();
-  console.log(`recorded ${frames} frames (${T}s) + poster + ${cues.length} cues`);
+  console.log(`recorded ${frames} frames (${T}s) + poster + captions`);
 }
 
 // seal: one random content key for the payload, wrapped once per accepted password

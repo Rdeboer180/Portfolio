@@ -1536,8 +1536,8 @@ const projects: Project[] = [
     // (scripts/render-aem-real-reel.mjs). Locked visitors keep the redrawn reel above.
     sealedReel: {
       src: '/assets/portfolio-safe/aem-component-system/real-reel.bin',
-      alt: 'The real AEM Components Figma file: a teaser drawn layer by layer, its link slot, and the starter template placed and resized across four breakpoints',
-      caption: '62 seconds of the real file: a teaser drawn layer by layer, its link slot, and the template placed and resized across four breakpoints.',
+      alt: 'The same three weeks on the real AEM Components file, with my Claude Code prompts beside the components they changed',
+      caption: '75 seconds of the same session on the real file: my prompts, verbatim, and the components Claude Code changed over the Figma MCP connection.',
     },
     relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'The line between Figma and the AEM codebase is getting thinner', lead: 'Where this is going' },
     beat: {
