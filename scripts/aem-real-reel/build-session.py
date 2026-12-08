@@ -13,8 +13,8 @@ def sub(old, new, count=1):
     s = s.replace(old, new, count)
 
 sub("../../public/fonts", "../../../public/fonts", 2)
-sub("""/* AEM Component System, 2026 update reel (render-aem-mcp-reel.mjs).""",
-    """/* AEM Component System, password-only reel (render-aem-real-reel.mjs).
+sub("""/* AEM Design System, 2026 reel (render-aem-mcp-reel.mjs).""",
+    """/* AEM Design System, password-only reel (render-aem-real-reel.mjs).
    The locked reel, same session and timing, on the real file: every component
    on the canvas is a render of the AEM Components Figma file (Figma's own PDF
    export, rasterised; the staff photo in the header is painted over). The

@@ -1,4 +1,4 @@
-/** Record the AEM Component System 2026 reel (scripts/aem-mcp-reel/reel.html) to
+/** Record the AEM Design System 2026 reel (scripts/aem-mcp-reel/reel.html) to
  *  public/assets/portfolio-safe/aem-component-system/mcp-reel.mp4, frame by frame through
  *  seek(t), with its poster and captions. The poster is the opening frame at
  *  2.8s: the title set on the canvas colour. The homepage card has just slotted in
@@ -34,7 +34,7 @@ if (process.env.STILLS) {
 const { LOG, CAPS, T: marks } = await page.evaluate(() => window.CUES);
 const ts = (s) => { const ms = Math.round(s * 1000), p = (n, l = 2) => String(n).padStart(l, '0'); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}.${p(ms % 1000, 3)}`; };
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s*\n\s*/g, ' ');
-const cues = [[0.3, marks.artOut, 'AEM Component System. Rebuilt in Figma over MCP, in 3 weeks. It started as a CSS branch and a handful of author frames.']];
+const cues = [[0.3, marks.artOut, 'AEM Design System. Systematized in Figma over MCP, in 3 weeks. It started as a CSS branch and a handful of author frames.']];
 // a beat's heading rides on the first message of that beat, so no cue flashes by
 const events = LOG.map((b) => ({ at: b.at, text: b.k === 'p' ? `Ryan, ${b.when}: “${plain(b.text)}”` : `Claude: “${plain(b.text)}”` }));
 CAPS.forEach(([at, k, h]) => { const e = events.find((ev) => ev.at >= at); e.at = at; e.text = `${k.replace(/^\d+ · /, '')}. ${h}\n${e.text}`; });

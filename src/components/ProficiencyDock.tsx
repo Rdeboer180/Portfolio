@@ -100,7 +100,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I validate interface decisions in code because the browser exposes things a static frame
         cannot: wrapping, state, performance, accessibility, and real content.{' '}
-        <InlineCTA href="/work/aem-component-system" label="AEM Core" />{' '}
+        <InlineCTA href="/work/aem-retail-redesign" label="AEM Retail Redesign" />{' '}
         <InlineCTA href="/work/tire-categories" label="Tire Categories" />
       </>
     ),
@@ -114,7 +114,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I helped build the AEM patterns behind more than 80% of Tire Rack landing pages, including
         the component rules and documentation authors use to make the next page.{' '}
-        <InlineCTA href="/work/aem-component-system" label="View AEM Core rebuild" />
+        <InlineCTA href="/work/aem-component-system" label="View the AEM design system" />
       </>
     ),
     icon: <img src="/images/proficiencies/experience-manager.svg" alt="" />,
@@ -139,9 +139,9 @@ const proficienciesByIdRaw: Proficiency[] = [
     headline: 'Read what people actually did',
     copy: () => (
       <>
-        Analytics gives the assumption something to answer to. On Tire Rack&rsquo;s winterization work,
-        seasonal behavior helped shape which regional experiences were worth serving.{' '}
-        <InlineCTA href="/work/seasonal-content-system" label="View the winterization case study" />
+        Analytics gives the assumption something to answer to. In the AEM retail redesign, each
+        homepage concept names the data to request before its test runs.{' '}
+        <InlineCTA href="/work/aem-retail-redesign" label="View the retail redesign" />
       </>
     ),
     icon: <img src="/images/proficiencies/adobe-analytics.svg" alt="" />,
@@ -154,7 +154,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I work in shared repositories, review the implementation, and contribute directly when
         that is the clearest way to keep a design decision intact.{' '}
-        <InlineCTA href="/work/aem-component-system" label="Explore implementation" />
+        <InlineCTA href="/work/aem-retail-redesign" label="Explore implementation" />
       </>
     ),
     icon: <img src="/images/proficiencies/github.svg" alt="" />,

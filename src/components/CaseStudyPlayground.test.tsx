@@ -27,7 +27,7 @@ jest.mock('framer-motion', () => {
 });
 
 const AUTHOR_KEY = 'rdeboer:author-mode';
-const AEM = ['aem-component-system', 'tire-categories', 'landing-pages', 'seasonal-content-system'];
+const AEM = ['aem-component-system', 'tire-categories', 'aem-retail-redesign', 'landing-pages'];
 // All opens on the featured studies, then continues in WORK_ORDER.
 const ALL = [...FEATURED, ...WORK_ORDER.filter((slug) => !FEATURED.includes(slug))];
 

@@ -104,7 +104,7 @@ const CandidateSnapshot: React.FC<CandidateSnapshotProps> = ({ variant = 'full' 
           UX/UI experience.
         </p>
         <ul className="candidate-snapshot__evidence" aria-label="Selected project evidence">
-          <li><Link to="/work/aem-component-system/">AEM component system</Link>: core-component variants, production Sass, and authoring defaults.</li>
+          <li><Link to="/work/aem-component-system/">AEM design system</Link>: 44 component sets, 129 variables tied to CSS names, and 23 sets linked to code.</li>
           <li><Link to="/work/landing-pages/">Landing page system</Link>: reusable templates and governance for content authors.</li>
           <li><Link to="/work/wheelrack/">WheelRack</Link>: enterprise design systems, tokens, and Storybook components.</li>
           <li><Link to="/notes/aem-meeting-authors-where-they-work/">Agentic AEM authoring</Link>: evaluating Claude and MCP for content updates within our component rules.</li>

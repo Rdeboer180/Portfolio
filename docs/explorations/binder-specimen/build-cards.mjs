@@ -65,6 +65,7 @@ const placeHero = (src, slug) => {
 const CURRENT_ALT = {
   loopstack: 'LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.',
   'aem-component-system': 'An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.',
+  'aem-retail-redesign': 'An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.',
   'seasonal-content-system': 'Standard and winter phone homepages beside the AEM folder of winter hero fragments.',
   'design-enablement': 'A laptop open on a published Tire Rack tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.',
 };
@@ -117,12 +118,13 @@ const CARD_ROWS = {
     { value: 'Up to +400%', label: 'Initial growth vs. month prior' },
     { value: '36', label: 'Icons scaled into a governed sitewide sprite library' },
   ],
-  // the 2026 Figma rebuild over MCP first, then the production proof it builds on (Ryan, 8 Dec 2026;
-  // 23 sets per the AEM design system overview of that day)
+  // only the system work: what three weeks over the MCP connection added (Ryan, 8 Dec 2026;
+  // the figures are the AEM design system overview's of that day). The 60% load
+  // figure went back to the redesign, aem-retail-redesign, with its metrics.
   'aem-component-system': [
-    { value: '23', label: 'Component sets linked to code via Code Connect' },
-    { value: '3 wks', label: 'Figma rebuild over MCP · Four months in 2021' },
-    { value: '60%', label: 'Faster loads across 120+ pages · WebPageTest' },
+    { value: '44', label: 'Component sets · 129 variables tied to CSS names' },
+    { value: '23', label: 'Sets linked to code via Code Connect' },
+    { value: '3 wks', label: 'Systematized over MCP · Four months by hand in 2021' },
   ],
   heatherwood: [{ value: '4+', label: 'Weekly hours saved' }, { value: '+600%', label: 'Service inquiry lift' }, null],
 };
@@ -159,7 +161,8 @@ const BACK_FOCUS = {
   heatherwood: 0.08,          // the WordPress sidebar beside the page list
   // the protected studies, shown once unlocked
   wheelrack: 0.75,            // the wheel visualizer and the car
-  'aem-component-system': 0.5, // the MCP reel's hero art, centred
+  'aem-component-system': 0.5, // the MCP clamp art, centred
+  'aem-retail-redesign': 0.5,  // the Shop by Vehicle sheet
   'tire-categories': 0.5,     // the reel's poster: the Performance modal, centred
   'design-enablement': 0.55,  // the crop simulator's previews
   'figma-template-governance': 0.5, // the Tools panel
@@ -184,7 +187,7 @@ const POSTER_AT = {
   'tire-categories': 3.6,    // the reel's Performance modal with its chart built (keyframe there)
   'design-enablement': 6.9,    // the tools reel's held QA state (6.3–7.2s), with a keyframe there
   'landing-pages': 2.0,      // held from 0.8s; at 0.5s only one frame matched the poster, mid-fade
-  'aem-component-system': 2.8, // the MCP reel's opening title over the hero art, held 1.2–3.6s
+  'aem-component-system': 2.8, // the MCP reel's opening title, set on the canvas, held 1.2–3.6s
 };
 
 /** The video the study's fly-out opens on: its reel, or the cover loop ProjectPreview plays;
@@ -300,7 +303,7 @@ const GROUP_LABEL = { product: 'Product design', systems: 'System design', aem: 
 // its discipline (the spine's tabs file by discipline). Ryan's four types,
 // 21 October 2026; every card must have one.
 const TYPE = {
-  wheelrack: 'web', playdraft: 'mobile', 'aem-component-system': 'aem', 'tire-categories': 'aem',
+  wheelrack: 'web', playdraft: 'mobile', 'aem-component-system': 'aem', 'aem-retail-redesign': 'aem', 'tire-categories': 'aem',
   loopstack: 'mobile', 'design-enablement': 'tools', 'figma-template-governance': 'tools',
   'landing-pages': 'aem', 'seasonal-content-system': 'aem', 'bolus-binder': 'mobile',
   'overscroll-tactics': 'web', heatherwood: 'web',
@@ -314,6 +317,7 @@ const THEME = {
   wheelrack: { h: 35, s: 0.8 },                   // the amber and orange palette rows
   playdraft: { h: 310, s: 0.8 },                  // Psychic, after the Espeon card: pink to lilac (Ryan, 23 Oct)
   'aem-component-system': { h: 4, s: 0.9 },       // the header red
+  'aem-retail-redesign': { h: 215, s: 0.3 },      // second hue, the editor's steel; red stays the system's
   'tire-categories': { h: 350, s: 0.9 },          // the category page's red
   loopstack: { h: 128, s: 0.85 },                 // the chart green
   'design-enablement': { h: 205, s: 0.8 },        // second hue; amber would repeat WheelRack
@@ -325,13 +329,17 @@ const THEME = {
   heatherwood: { h: 85, s: 0.6 },                 // second hue, the sage ground
 };
 
+// A study split from another keeps that study's manifest entry (its own art
+// comes from hero-overrides/): the AEM redesign was the AEM entry until 8 Dec 2026.
+const HERO_FROM = { 'aem-retail-redesign': 'aem-component-system' };
+
 // heroes/ is generated; clear it so a renamed or retired file never lingers.
 rmSync(join(here, 'heroes'), { recursive: true, force: true });
 mkdirSync(join(here, 'heroes'), { recursive: true });
 
 const cards = P.orderedProjects().map((project, i) => {
   const locked = project.stream === 'professional';
-  const hero = heroBySlug.get(project.slug);
+  const hero = heroBySlug.get(HERO_FROM[project.slug] ?? project.slug);
   if (!hero) throw new Error(`No hero in the manifest for ${project.slug}`);
   const override = overrideFor(project.slug);
   const artwork = override ? null : artworkFor(project.slug);

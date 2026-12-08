@@ -398,6 +398,45 @@ const REFINED = {
   phone: board('refined-phone', 'Refined homepage at phone width', 'At phone width: the selector collapses to its input, tabs keep their labels, and rows stack.', 'half', 'phone'),
 };
 
+// The AEM design system study's figures: stills from the redrawn reel
+// (scripts/aem-mcp-reel/reel.html), one per beat. Portfolio-owned and public.
+const dsStill = (file: string, alt: string, caption: string): ProjectImage => ({
+  src: `/images/work/aem-design-system/${file}.jpg`, alt, caption, layout: 'full',
+});
+const DS = {
+  skill: dsStill('01-skill-and-specs', 'The /figma-expert skill and a spec that leads with facts, beside the prompts that asked for them', 'A skill first, then specs that lead with facts. Redrawn from the session.'),
+  breakpoints: dsStill('02-breakpoints', 'One template at Wide, with the breakpoint-mode switch for Mobile, Tablet, Desktop and Wide', 'One variable mode, four breakpoints.'),
+  properties: dsStill('03-properties', 'The Header with its properties panel cut to the choices that apply', 'Fewer properties: only the ones that apply.'),
+  slots: dsStill('04-slots', 'A Container slot taking Teaser and Video instances through Add instances', 'Containers take the core parts through slots.'),
+  stress: dsStill('05-stress-test', 'The homepage at Mobile, checked by the breakpoint check at 375 pixels wide', 'It broke at 8,312px. Now a check catches it.'),
+  guardrails: dsStill('06-guardrails', 'A slot refusing a Search bar that is not on its list, with 0 violations across eight slots', 'Easy to use, impossible to abuse: 0 violations.'),
+  codeConnect: dsStill('07-code-connect', 'Twenty-three component sets marked as linked to code through Code Connect', '23 component sets linked to code.'),
+  end: dsStill('08-three-weeks', 'Three weeks in 2026 against four months by hand in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect', 'Three weeks, 17 November to 8 December 2026.'),
+};
+// Ryan's prompts from those sessions, verbatim, beside what came of each.
+const PROMPT_ROWS: { prompt: string; outcome: string }[] = [
+  {
+    prompt: '…start building a /figma-expert skill to use that stays up to date with figma releases, make it run at 4:30pm every day…',
+    outcome: 'The /figma-expert skill, with a daily task that keeps it current with Figma releases.',
+  },
+  {
+    prompt: 'is there any way to toggle the breakpoint selection when auto resizing within figma? /figma-expert',
+    outcome: 'Breakpoints switch by variable mode, so one template resolves to Wide, Desktop, Tablet and Mobile.',
+  },
+  {
+    prompt: 'i want the containers to have slot components within them where i can paste or drag and drop a into a container slot',
+    outcome: 'Every Container takes components through a slot: drag, paste or Add instances.',
+  },
+  {
+    prompt: 'save this to our /figma-expert skill memory to quickly test this break and prevent it in the future',
+    outcome: 'A 375px template had grown to 8,312px because its hero and five teasers fell back to Desktop. The fix became a reusable breakpoint check in the skill.',
+  },
+  {
+    prompt: '…I want this to be easy to use and impossible to abuse.',
+    outcome: 'All eight slots accept only their listed components, with 0 violations across the file.',
+  },
+        ];
+
 const projects: Project[] = [
   {
     slug: 'figma-template-governance',
@@ -1056,6 +1095,8 @@ const projects: Project[] = [
   // =============================================
   {
     slug: 'seasonal-content-system',
+    // dropped from the site on 8 Dec 2026 (Ryan): rendered and noindexed, linked from nowhere
+    hidden: true,
     coverGround: '#f4f4f5',
     context: TIRE_RACK_CONTEXT,
     publicContext: PUBLIC_RETAILER_CONTEXT,
@@ -1495,41 +1536,43 @@ const projects: Project[] = [
   // 5. AEM Component System  [image RIGHT]
   // =============================================
   {
+    // The design-system half of the AEM work (split from the redesign, 8 Dec 2026):
+    // the library systematized in Figma through Claude Code over the Figma MCP
+    // connection. The redesign it grew beside is aem-retail-redesign.
     slug: 'aem-component-system',
-    coverGround: '#fbfbfb',
+    coverGround: '#f4f5f7',
     context: TIRE_RACK_CONTEXT,
     publicContext: PUBLIC_RETAILER_CONTEXT,
-    thesis: 'One component crosses Figma, the AEM editor, and the Sass branch, and the rule holds on all three.',
+    thesis: 'Code is the source of truth, and the Figma library proves it: every variable, spec and component points back to the CSS.',
     annotations: {
-      problem: 'Three surfaces, three descriptions of one component.',
-      gaps: 'Option names are not results.',
-      constraints: 'Two release paths, and AEM’s own Style System.',
-      approach: 'Drawn in Figma, measured in AEM, fixed in Sass, tested on the page.',
-      outcome: 'In branch, with the next options drawn and their tests written.',
+      problem: 'A CSS branch and a handful of author frames.',
+      gaps: 'No library a designer or an agent could build from.',
+      constraints: 'Code wins. Retail and Wholesale stay linked. No copy changes.',
+      approach: 'Claude Code over the Figma MCP connection. I made the calls.',
+      outcome: '44 sets, 129 variables, 30 of 30 specs, 23 sets on Code Connect.',
     },
     stream: 'professional',
     groups: ['aem', 'systems'],
     clientLabel: 'Tire Rack',
     client: 'Tire Rack',
-    title: 'AEM Component System',
-    // the subtitle carries the 2026 update: the Figma rebuild over the MCP connection
-    cardTitle: 'AEM Component System: Rebuilt in Figma over MCP',
-    seoTitle: 'AEM Component System: Figma Exploration, Author Rules, and Production Sass',
-    summary: 'I carry one component across three surfaces: the Figma file where an idea is drawn and given a test, the AEM editor where an author selects it, and the Sass branch where its rule ships. A seven-page Figma guide keeps the rules, the classes, and the edge cases together, and a homepage exploration file holds the next options with a test plan behind each one.',
-    cardHook: 'Authors could pick style options with no defined result. One component now moves from Figma through the AEM editor to the Sass branch, with its rule, its class, and a picture of what to select kept together.',
-    year: '2024–2026',
-    tags: ['AEM Design System', 'MCP Connection', 'Design Systems', 'AEM', 'Component Governance', 'UX Engineering', 'Sass', 'Figma', 'Figma MCP', 'Code Connect', 'Claude Code'],
+    title: 'AEM Design System',
+    cardTitle: 'AEM Design System: Systematized in Figma over MCP',
+    seoTitle: 'AEM Design System: Systematized in Figma over the MCP Connection',
+    summary: 'In three weeks I systematized the AEM components in Figma through Claude Code and the Figma MCP connection. It started as a CSS branch and a handful of author frames. It ended as 44 component sets, 129 variables tied to CSS names, a spec on all 30 pages, and 23 sets linked to code through Code Connect. Claude Code built and checked; I made the calls.',
+    cardHook: 'The system was a CSS branch and a handful of author frames. Three weeks over the Figma MCP connection made it 44 component sets, 129 variables tied to CSS names, a spec on every page, and 23 sets linked to code.',
+    year: '2026',
+    tags: ['AEM Design System', 'Design Systems', 'Figma MCP', 'Code Connect', 'Claude Code', 'Variables', 'Component Governance', 'AEM', 'Figma'],
     role: 'Senior Web/Product Designer / UX Engineer',
-    tools: ['AEM', 'Figma', 'Figma MCP', 'Sass', 'HTML/CSS', 'Git'],
-    timeline: 'Rebuild ~12 months · CSS overhaul ongoing · Homepage exploration ongoing',
-    featured: '/images/work/aem-component-system/CS_thumbnail_AEM_componentSystemRebuild_safe.jpg',
-    featuredVideo: '/assets/portfolio-safe/aem-component-system/cover-loop.mp4',
-    // the 2026 update, built with Claude Code over the Figma MCP connection (8 Dec 2026)
+    tools: ['Figma', 'Figma MCP', 'Claude Code', 'Code Connect', 'AEM', 'Sass'],
+    timeline: 'Three weeks · 17 Nov to 8 Dec 2026 · The 2021 library took four months by hand',
+    timeToLive: 'Published in Figma on 8 December 2026, with 23 sets linked to their AEM component folders on main.',
+    featured: '/images/work/aem-design-system/08-three-weeks.jpg',
+    // redrawn from the real session, for everyone (render-aem-mcp-reel.mjs)
     featuredReel: {
       src: '/assets/portfolio-safe/aem-component-system/mcp-reel.mp4',
       poster: '/assets/portfolio-safe/aem-component-system/mcp-reel-poster.jpg',
       captions: '/assets/portfolio-safe/aem-component-system/mcp-reel.vtt',
-      alt: 'Three weeks of rebuilding the AEM system in Figma, with my Claude Code prompts beside the canvas they changed',
+      alt: 'Three weeks of systematizing the AEM components in Figma, with my Claude Code prompts beside the canvas they changed',
       caption: '75 seconds, redrawn from the real session: my prompts, verbatim, and what Claude Code built over the Figma MCP connection.',
     },
     // once unlocked: the real AEM Components file, sealed with the site password
@@ -1539,6 +1582,116 @@ const projects: Project[] = [
       alt: 'The same three weeks on the real AEM Components file, with my Claude Code prompts beside the components they changed',
       caption: '75 seconds of the same session on the real file: my prompts, verbatim, and the components Claude Code changed over the Figma MCP connection.',
     },
+    relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'The line between Figma and the AEM codebase is getting thinner', lead: 'Where this is going' },
+
+    // ── 01 Problem ──
+    problemPunch: 'The components lived in a CSS branch. Figma held a handful of author frames and one Teaser page.',
+    problem: [
+      'The branch had the real rules: core component Sass for the layout container, navigation, teaser and title, plus template and policy updates. The Figma file had the author-guidance frames and a single Teaser page.',
+      'Nothing in Figma named a CSS token, resized like the live page, or pointed back to the code. Anyone building a page from that file, designer or agent, was guessing.',
+    ],
+    // ── 03 Constraints ──
+    constraintsPunch: 'Code wins, and the linked libraries cannot break.',
+    constraints: [
+      'Code is the source of truth. Measure the CSS before drawing; where the local author and the live site differ, the local author wins.',
+      'Retail and Wholesale stay linked: never swap or detach their instances. Other design systems are layout ideas only.',
+      'No copy changes, no commits on my behalf, no @mentions in Figma, and my own frames stay untouched.',
+    ],
+    insightCallout: 'An agent follows the file it is given. So the file has to say what the code says, in the code’s own names, and refuse what the code would refuse.',
+
+    // ── 04 Approach (subsections) ──
+    approachSubsections: [
+      {
+        key: 'skills',
+        label: 'A skill first, then specs that lead with facts',
+        systemMarker: 'Agent workflows',
+        description: 'Before any Figma call, Claude Code loads /figma-expert, a skill that checks itself against Figma’s releases every day at 4:30pm. Every page has a spec with the facts first and the rules below, each backed by a guidelines file; rules are never cut to fit. Specs, board headers, “How to use” strips and 18 numbered anatomy boards carry the explanation, so the file has no native annotations. Three more skills keep every session consistent: /systems-expert, /aem-breakpoint-check and /aem-assistant.',
+        images: [DS.skill],
+      },
+      {
+        key: 'variables',
+        label: 'Variables match the CSS, one to one',
+        systemMarker: 'Codebase',
+        description: '129 variables, named to match the retail CSS tokens and limited to the right pickers. Their Sass names, such as $color-red, show in Dev Mode, so a developer reads the same name in Figma that they write in the branch. Component properties went the same way: the Header now has one treatment, and its panel only offers the choices that apply.',
+        images: [DS.properties],
+      },
+      {
+        key: 'breakpoints',
+        label: 'One variable, four breakpoints, and a check for when it breaks',
+        systemMarker: 'Figma',
+        description: 'One Breakpoint property, driven by a variable mode, covers Wide, Desktop, Tablet and Mobile. Switch a frame’s mode and it resizes and swaps every component inside it; the Starter and family templates build on that. Then it broke: a 375px template grew to 8,312px because its hero and five teasers fell back to Desktop. The fix became a reusable breakpoint check in the skill, so the next break is caught before anyone sees it.',
+        images: [{ ...DS.breakpoints, layout: 'half' }, { ...DS.stress, layout: 'half' }],
+      },
+      {
+        key: 'slots',
+        label: 'Easy to use, impossible to abuse',
+        description: 'Every Container takes components through a slot: drag, paste or Add instances. All eight slots accept only their listed components, with 0 violations across the file. Raw HTML stays raw: Featured Products and the tire size tables are HTML Markup copied from the live page, with FPO placeholders, rather than redrawn components that would drift.',
+        images: [{ ...DS.slots, layout: 'half' }, { ...DS.guardrails, layout: 'half' }],
+      },
+      {
+        key: 'code-connect',
+        label: 'Publish first, then link each set to its code',
+        systemMarker: 'Codebase',
+        description: 'The library was published first. Then each set was linked to its AEM component folder on main: 23 sets on Code Connect by 8 December. Swappable picture components refresh from the DAM through one manifest, and the Examples and Templates pages show the parts assembled.',
+        images: [DS.codeConnect],
+      },
+      {
+        key: 'prompts',
+        label: 'The prompts, verbatim',
+        systemMarker: 'Agent workflows',
+        description: 'Claude Code built the components, variables and templates and ran the checks over the Figma MCP connection. I wrote the direction and made the calls. These are my prompts from the sessions, beside what came of each.',
+        promptRows: PROMPT_ROWS,
+        promptRowsCaption: 'Prompts from the 17 November to 8 December 2026 sessions, with the original spelling and casing.',
+      },
+    ],
+
+    // ── 05 Outcome ──
+    outcomeNote: 'Three weeks, 17 November to 8 December 2026; the 2021 library took four months by hand. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid, each in every state and breakpoint. 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code.',
+    takeaways: [
+      'Code is the source of truth: the CSS is measured before anything is drawn.',
+      'Variables carry the Sass names, so Figma and the branch use one vocabulary.',
+      'A spec leads with facts, then the rules an agent follows, and no rule is cut to fit.',
+      'A break became a check: the 8,312px template is now caught by a reusable breakpoint test.',
+      'Claude Code did the building and the checking. I made the calls.',
+    ],
+    metrics: [
+      { value: '44', label: 'Component sets, every state and breakpoint' },
+      { value: '129', label: 'Variables tied to CSS names' },
+      { value: '23', label: 'Sets linked to code through Code Connect' },
+    ],
+  },
+  {
+    // The redesign half of the AEM work (split from the design system, 8 Dec 2026):
+    // data-led homepage concepts, the author rules and the Sass branch. The library
+    // systematized over MCP is aem-component-system.
+    slug: 'aem-retail-redesign',
+    coverGround: '#fbfbfb',
+    context: TIRE_RACK_CONTEXT,
+    publicContext: PUBLIC_RETAILER_CONTEXT,
+    thesis: 'Each redesign idea carries its data and its test before it carries engineering time.',
+    annotations: {
+      problem: 'More redesign ideas than tests to choose between them.',
+      gaps: 'Option names are not results.',
+      constraints: 'A full test calendar, two release paths, and AEM’s own Style System.',
+      approach: 'A concept per section, each with its hypothesis, data and test.',
+      outcome: 'In branch, with the next options drawn and their tests written.',
+    },
+    stream: 'professional',
+    groups: ['aem', 'product'],
+    clientLabel: 'Tire Rack',
+    client: 'Tire Rack',
+    title: 'AEM Retail Redesign',
+    cardTitle: 'AEM Retail Redesign',
+    seoTitle: 'AEM Retail Redesign: Data-Led Homepage Concepts, Author Rules, and Production Sass',
+    summary: 'I explored the retail homepage redesign one section at a time, with the data behind each idea: three concept pages, six focus boards, a written hypothesis and the data to request for each concept, a fifteen-topic customer survey, and the order the tests can run. The research came back to the components: a seven-page Figma guide and the Sass branch carry the rules the redesign adds.',
+    cardHook: 'The homepage had more redesign ideas than tests. Each concept now carries its hypothesis, its data and its place in the test calendar, and the research comes back to the components in Figma and the Sass branch.',
+    year: '2024–2026',
+    tags: ['Redesign', 'Homepage Exploration', 'Data-Led Design', 'UX Research', 'AEM', 'UX Engineering', 'Sass', 'Figma'],
+    role: 'Senior Web/Product Designer / UX Engineer',
+    tools: ['AEM', 'Figma', 'Figma MCP', 'Sass', 'HTML/CSS', 'Git'],
+    timeline: 'Rebuild ~12 months · CSS overhaul ongoing · Homepage exploration ongoing',
+    featured: '/images/work/aem-component-system/CS_thumbnail_AEM_componentSystemRebuild_safe.jpg',
+    featuredVideo: '/assets/portfolio-safe/aem-component-system/cover-loop.mp4',
     relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'The line between Figma and the AEM codebase is getting thinner', lead: 'Where this is going' },
     beat: {
       kind: 'image',
@@ -1691,35 +1844,6 @@ $mobile-max-width: 768px;
         description: 'High-fidelity references rebuild the live Homepage and Tire & Wheel Packages heroes, and a featured teaser from the 33-inch tires page, with real images, copy, and branch values. Numbered steps follow the AEM editor from selecting the component to the classes that result, and they record heading levels: the hero pretitle and title render as one H1, the teaser pair as one H2. Neither hero had a saved style, so each reference records the recommended selection. The read-me page keeps five open items in view until they close, starting with the template settings that still need to move into ui.content. The research then came back to the components: the refined homepage is one page at desktop and phone widths, built from the components the guide defines, with the vehicle selector as the one new component.',
         images: [GUIDE.heroAuthor, GUIDE.heroPreview, REFINED.desktop, REFINED.phone],
       },
-      {
-        key: 'rebuild-2026',
-        label: 'Rebuild the library over MCP: three weeks in 2026, four months by hand in 2021',
-        systemMarker: 'Agent workflows',
-        description: 'In November 2026 I rebuilt this library in Figma through Claude Code and the Figma MCP connection. Claude Code built the components, variables and templates and ran the checks; I made the calls. The guide’s rules moved into the file: each spec leads with facts, then the rules an agent follows. It started as a CSS branch and a handful of author frames. It now holds 44 component sets and 129 variables tied to CSS names, with a spec on all 30 pages. One Starter template resolves to four breakpoints through a breakpoint-mode variable, Containers take components through slots, and 23 sets link to code through Code Connect. The reel at the top of this study is the real file.',
-        promptRows: [
-          {
-            prompt: '…start building a /figma-expert skill to use that stays up to date with figma releases, make it run at 4:30pm every day…',
-            outcome: 'The /figma-expert skill, with a daily task that keeps it current with Figma releases.',
-          },
-          {
-            prompt: 'is there any way to toggle the breakpoint selection when auto resizing within figma? /figma-expert',
-            outcome: 'Breakpoints switch by variable mode, so one template resolves to Wide, Desktop, Tablet and Mobile.',
-          },
-          {
-            prompt: 'i want the containers to have slot components within them where i can paste or drag and drop a into a container slot',
-            outcome: 'Every Container takes components through a slot: drag, paste or Add instances.',
-          },
-          {
-            prompt: 'save this to our /figma-expert skill memory to quickly test this break and prevent it in the future',
-            outcome: 'A 375px template had grown to 8,312px because its hero and five teasers fell back to Desktop. The fix became a reusable breakpoint check in the skill.',
-          },
-          {
-            prompt: '…I want this to be easy to use and impossible to abuse.',
-            outcome: 'All eight slots accept only their listed components, with 0 violations across the file.',
-          },
-        ],
-        promptRowsCaption: 'Prompts from the 17 November to 8 December 2026 sessions, with the original spelling and casing.',
-      },
     ],
 
     // ── 05 Outcome ──
@@ -1765,7 +1889,7 @@ $mobile-max-width: 768px;
     context: 'Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.',
     publicContext: 'The client is a national US online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.',
     title: 'Internal tools that optimize and automate production work',
-    cardTitle: 'Tools that optimize and automate tasks',
+    cardTitle: 'Internal Tools Shipped', // renamed from 'Tools that optimize and automate tasks' (Ryan, 8 Dec 2026)
     seoTitle: 'Design Enablement: a Claude Code plugin for tire test pages and a responsive crop simulator',
     summary:
       'Both internal tools automate repetitive work and leave the judgment with a person. tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin straight from its Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.',
@@ -2690,7 +2814,7 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
     outcome: 'The journey is live from vehicle selection through checkout. Partners grew from six to ten during the build, and the framework later extended into Wholesale.',
   }),
   'design-enablement': p => ({
-    title: 'Tools that optimize and automate tasks', category: 'Internal tools', role: 'Product design · AI-assisted build',
+    title: 'Internal Tools Shipped', category: 'Internal tools', role: 'Product design · AI-assisted build',
     status: 'Plugin piloted on stage · Simulator in daily use',
     deck: 'tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.',
     ownership: 'I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.',
@@ -2753,8 +2877,24 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
     outcomeImages: [findImage(p, 'landing-pages-full-page-layouts')!, findImage(p, 'landing-pages-product-mobile')!],
   }),
   'aem-component-system': p => ({
-    title: 'AEM Components', category: 'Professional work', status: 'Live components · CSS overhaul in branch · Homepage concepts in Figma',
-    deck: 'One component crosses three surfaces: drawn and given a test in Figma, selected by an author in the AEM editor, shipped as a rule in the Sass branch. A seven-page guide keeps the rules, classes, and edge cases together, and a homepage exploration file holds the next options with a test plan behind each one.',
+    title: 'AEM Design System', category: 'Professional work', status: 'Library published · 23 sets on Code Connect · 8 Dec 2026',
+    deck: 'Three weeks systematizing the AEM components in Figma through Claude Code and the Figma MCP connection. It started as a CSS branch and a handful of author frames. It ended as 44 component sets, 129 variables tied to CSS names, a spec on all 30 pages, and 23 sets linked to code.',
+    ownership: 'Claude Code built the components, variables and templates over the Figma MCP connection and ran the checks. I set the rules, reviewed every change and made the calls. No commits on my behalf, and my own frames stayed untouched.',
+    decisions: [
+      { title: 'Code is the source of truth', body: 'Measure the CSS before drawing; where the local author and the live site differ, the local author wins. ' + subsection(p, 'variables')!.description, image: DS.properties },
+      { title: 'A skill first, then specs that lead with facts', body: subsection(p, 'skills')!.description, image: DS.skill },
+      { title: 'One variable, four breakpoints, and a check for when it breaks', body: subsection(p, 'breakpoints')!.description, images: [DS.breakpoints, DS.stress] },
+      { title: 'Easy to use, impossible to abuse', body: subsection(p, 'slots')!.description, images: [DS.slots, DS.guardrails] },
+      { title: 'Publish first, then link each set to its code', body: subsection(p, 'code-connect')!.description, image: DS.codeConnect },
+      { title: 'The prompts, verbatim', body: subsection(p, 'prompts')!.description, prompts: { rows: subsection(p, 'prompts')!.promptRows!, caption: subsection(p, 'prompts')!.promptRowsCaption } },
+    ],
+    outcome: p.outcomeNote! + ' Four skills keep every session consistent: /figma-expert, /systems-expert, /aem-breakpoint-check and /aem-assistant.',
+    outcomeImages: [DS.end],
+    relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'Read why the line between Figma and the codebase is getting thinner' },
+  }),
+  'aem-retail-redesign': p => ({
+    title: 'AEM Retail Redesign', category: 'Professional work', status: 'Homepage concepts in Figma · CSS overhaul in branch · Live components',
+    deck: 'A retail homepage redesign explored one section at a time, with the data behind each idea: a written hypothesis, the data to request, a customer survey, and the order the tests can run. The research came back to the components, the author references and the Sass branch.',
     ownership: 'I measured the components, defined the rules and edge cases in Figma, wrote the Sass, and built the author references. I also own the homepage exploration and its test plan. The components came from the 2024–2025 rebuild I led.',
     opening: evidence(p, 'explore'),
     decisions: [
@@ -2764,7 +2904,6 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
       { title: 'Reuse first, then a variant, then a named gap', body: 'A full-bleed color band is two existing containers nested together, not a new component. Copy Width and the Flex Container extend the existing layout container. The tire size table was a real gap, so I documented it as rendered today and recommended moving its pasted CSS into the branch.', images: [GUIDE.flex, GUIDE.table] },
       { title: 'Define the edge case, then fix it in Sass', body: 'Each change in the branch is listed beside the behavior it replaced: hero buttons that overflowed 375px phones, featured images pinned to the top of a tall row, and a red text-link arrow that could wrap onto a line by itself.', images: [GUIDE.heroUpdates, GUIDE.teaserBeforeAfter], points: subsection(p, 'build')?.bullets, code: subsection(p, 'build')?.codeBlock },
       { title: 'Show authors what to select, and keep the target in view', body: 'High-fidelity references recreate the AEM editor around live heroes, with numbered steps from selecting the component to the classes that result. The exploration ends in one target homepage at desktop and phone widths, built from the same components.', images: [GUIDE.heroAuthor, GUIDE.heroPreview], artboards: [REFINED.desktop, REFINED.phone] },
-      { title: 'Rebuild the library over MCP, and make it hard to misuse', body: subsection(p, 'rebuild-2026')!.description, prompts: { rows: subsection(p, 'rebuild-2026')!.promptRows!, caption: subsection(p, 'rebuild-2026')!.promptRowsCaption } },
     ],
     outcome: 'The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.',
     relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'Read why the line between Figma and the codebase is getting thinner' },
@@ -2833,22 +2972,22 @@ for (const project of projects) {
  * prev/next links on a study and the site index. It used to live in
  * toolCoins.ts as the card list, so the index and the study pager disagreed
  * with the home. Page 1 of the home is the first three: WheelRack, PlayDraft,
- * AEM. A visible study missing from this list is appended, never dropped.
+ * AEM Design System. A visible study missing from this list is appended, never dropped.
  */
 // Ordered for design-engineering reviews (23 Oct 2026, the ContinuED Senior
 // Design Engineer review): Figma-to-code systems, code prototypes, Figma
 // plugins and a multi-surface system lead; commerce outcomes follow.
 export const WORK_ORDER = [
-  'wheelrack',
-  'aem-component-system', // second since 8 Dec 2026: the Figma rebuild over MCP, swapped with Tools
+  'wheelrack', // first: still the best example of product design (Ryan, 8 Dec 2026)
   'playdraft',
+  'aem-component-system', // third since 8 Dec 2026: the design system, systematized over MCP
   'loopstack',
-  'design-enablement',
+  'design-enablement', // Internal Tools Shipped
   'tire-categories',
+  'aem-retail-redesign', // the redesign, split from the design system on 8 Dec 2026
   'bolus-binder',
   'figma-template-governance',
   'landing-pages',
-  'seasonal-content-system',
   'overscroll-tactics',
   'heatherwood',
 ];
@@ -2859,7 +2998,7 @@ export const WORK_ORDER = [
  * WORK_ORDER so the pick can change without reordering anything else; every
  * slug here must also be in WORK_ORDER.
  */
-export const FEATURED: readonly string[] = ['wheelrack', 'aem-component-system', 'playdraft'];
+export const FEATURED: readonly string[] = ['wheelrack', 'playdraft', 'aem-component-system'];
 
 /** Visible studies in WORK_ORDER, with any unlisted study after them in file order. */
 export const orderedProjects = (): Project[] => {

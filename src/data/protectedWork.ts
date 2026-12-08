@@ -10,8 +10,9 @@ export const PROTECTED_WORK_NAMES: Readonly<Record<string, string>> = {
   'tire-categories': 'Tire Category Redesign',
   'seasonal-content-system': 'Seasonal Content System',
   'landing-pages': 'AEM Landing Governance',
-  'aem-component-system': 'AEM Component System',
-  'design-enablement': 'Tools that optimize and automate tasks',
+  'aem-component-system': 'AEM Design System',
+  'aem-retail-redesign': 'AEM Retail Redesign',
+  'design-enablement': 'Internal Tools Shipped',
   'photography-workflow-agent': 'Photography Workflow Agent',
 };
 
