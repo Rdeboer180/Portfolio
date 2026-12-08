@@ -71,7 +71,7 @@ Claude: “I saved a reusable Breakpoint check to /figma-expert.”
 
 17
 00:00:53.400 --> 00:00:57.400
-Guardrails. Easy to use. Impossible to abuse.
+Guardrails. Slots accept only what the code accepts.
 Ryan, 7 Dec 12:39: “…I want this to be easy to use and impossible to abuse.”
 
 18
@@ -84,13 +84,13 @@ Code Connect. 23 component sets linked to code.
 Ryan, 7 Dec 18:16: “- [x] Code Connect Notes: map if we can give me a report either way on if this is mapped”
 
 20
-00:01:06.300 --> 00:01:13.400
+00:01:06.300 --> 00:01:10.700
 The camera pulls back from Code Connect to the whole library on one board: every template at four breakpoints, the Teaser pages, Code Connect and the cover.
 
 21
-00:01:13.400 --> 00:01:16.800
+00:01:10.700 --> 00:01:12.900
 The cover lifts off the board and fills the frame. 3 weeks, 17 November to 8 December 2026. Four months by hand in 2021.
 
 22
-00:01:16.800 --> 00:01:21.000
+00:01:12.900 --> 00:01:16.500
 44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.

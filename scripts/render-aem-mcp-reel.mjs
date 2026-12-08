@@ -48,9 +48,9 @@ const cues = [[0.3, marks.artOut, 'AEM Design System. Systematized in Figma over
 const events = LOG.map((b) => ({ at: b.at, text: b.k === 'p' ? `Ryan, ${b.when}: “${plain(b.text)}”` : `Claude: “${plain(b.text)}”` }));
 CAPS.forEach(([at, k, h]) => { const e = events.find((ev) => ev.at >= at); e.at = at; e.text = `${k.replace(/^\d+ · /, '')}. ${h}\n${e.text}`; });
 events.forEach((e, i) => cues.push([e.at, Math.min(i + 1 < events.length ? events[i + 1].at : marks.board, e.at + 7), e.text]));
-cues.push([marks.board + .3, marks.fly + .4, 'The camera pulls back from Code Connect to the whole library on one board: every template at four breakpoints, the Teaser pages, Code Connect and the cover.']);
-cues.push([marks.fly + .4, marks.end + 2.4, 'The cover lifts off the board and fills the frame. 3 weeks, 17 November to 8 December 2026. Four months by hand in 2021.']);
-cues.push([marks.end + 2.4, marks.stop, '44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.']);
+cues.push([marks.board + .3, marks.fly + .2, 'The camera pulls back from Code Connect to the whole library on one board: every template at four breakpoints, the Teaser pages, Code Connect and the cover.']);
+cues.push([marks.fly + .2, marks.end + 1.4, 'The cover lifts off the board and fills the frame. 3 weeks, 17 November to 8 December 2026. Four months by hand in 2021.']);
+cues.push([marks.end + 1.4, marks.stop, '44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.']);
 fs.writeFileSync(out.replace(/\.mp4$/, '.vtt'), 'WEBVTT\n\n' + cues.map(([a, b, text], i) => `${i + 1}\n${ts(a)} --> ${ts(b)}\n${text}\n`).join('\n'));
 if (process.env.VTT_ONLY) { await browser.close(); console.log(`wrote ${cues.length} cues`); process.exit(0); }
 

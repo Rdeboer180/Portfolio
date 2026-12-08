@@ -183,7 +183,7 @@
 #cap{position:absolute;left:468px;top:626px;width:780px;height:70px}
 #cap .k{position:absolute;left:2px;top:4px;font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);white-space:nowrap}
 #cap .h{position:absolute;left:0;top:26px;font:800 30px/1.15 var(--head);letter-spacing:-.02em;white-space:nowrap}
-/* the board: the last 15 seconds pull back from the Code Connect pane to the whole
+/* the board: the last 10 seconds pull back from the Code Connect pane to the whole
    library on one canvas, then the cover artboard flies up to fill the frame and
    carries the facts. Board units: Figma px / 5, so a 5,103px page is 1,021 wide. */
 #board{position:absolute;inset:0;background:#dce0e5;visibility:hidden}
@@ -418,8 +418,8 @@ const zoomView = (a, b, p) => { if (p <= 0) return a; if (p >= 1) return b;
   const fx = mix((640 - a.ox) / a.s, (640 - b.ox) / b.s, w), fy = mix((360 - a.oy) / a.s, (360 - b.oy) / b.s, w);
   return { s, ox: 640 - s * fx, oy: 360 - s * fy }; };
 
-const CAPS = [[4.8, '01 · /figma-expert', 'A skill first. Then specs that lead with facts.'], [15.3, '02 · Responsive breakpoints', 'One variable. Four breakpoints.'], [26.0, '03 · Component properties', 'Fewer properties. Only the ones that apply.'], [35.0, '04 · Slot components', 'Containers take the core parts.'], [43.0, '05 · Stress test', 'It broke. Now a check catches it.'], [53.4, '06 · Guardrails', 'Easy to use. Impossible to abuse.'], [60.8, '07 · Code Connect', '23 component sets linked to code.']];
-const T = { artOut: 3.6, panes: 3.9, board: 66.0, fly: 73.0, end: 74.4, stop: 81.0 };
+const CAPS = [[4.8, '01 · /figma-expert', 'A skill first. Then specs that lead with facts.'], [15.3, '02 · Responsive breakpoints', 'One variable. Four breakpoints.'], [26.0, '03 · Component properties', 'Fewer properties. Only the ones that apply.'], [35.0, '04 · Slot components', 'Containers take the core parts.'], [43.0, '05 · Stress test', 'It broke. Now a check catches it.'], [53.4, '06 · Guardrails', 'Slots accept only what the code accepts.'], [60.8, '07 · Code Connect', '23 component sets linked to code.']];
+const T = { artOut: 3.6, panes: 3.9, board: 66.0, fly: 70.5, end: 71.5, stop: 76.5 };
 window.T_END = T.stop;
 window.CUES = { LOG: LOG.map(({ k, at, when, src, text, html }) => ({ k, at, when, src, text: text || html })), CAPS, T };
 
@@ -446,7 +446,7 @@ window.seek = (t) => {
   set($('#term'), { opacity: pin, transform: `translate(${mix(0, -480, boardP)}px,${mix(40, 0, pin)}px)` });
 
   /* the board: the pane opens to the full frame, then the camera pulls back */
-  const onBoard = t >= T.board, V = zoomView(V0, V1, EIO(ramp(t, T.board + .2, T.fly - 1.0)));
+  const onBoard = t >= T.board, V = zoomView(V0, V1, EIO(ramp(t, T.board + .2, T.fly - .8)));   // 3.5s out, 0.8s hold
   $('#board').style.visibility = onBoard ? 'visible' : 'hidden';
   $('#board').style.clipPath = `inset(${mix(76, 0, boardP)}px ${mix(32, 0, boardP)}px ${mix(108, 0, boardP)}px ${mix(468, 0, boardP)}px round ${mix(12, 0, boardP)}px)`;
   $('#world').style.transform = `translate(${V.ox}px,${V.oy}px) scale(${V.s})`;
@@ -456,7 +456,7 @@ window.seek = (t) => {
   const labOn = E(ramp(t, T.board + .6, T.board + 1.6)) * (1 - E(ramp(t, T.fly, T.fly + .4)));
   LABELED.forEach((it, i) => set(blabs[i], { left: px(V.ox + V.s * it.x), top: px(V.oy + V.s * it.y - 15), maxWidth: px(Math.max(0, it.w * V.s)), opacity: onBoard ? labOn : 0 }));
   /* the cover lifts off the board and flies up to fill the frame */
-  const fp = EIO(ramp(t, T.fly, T.end)), C = zoomView({ s: V.s, ox: V.ox + V.s * BOARD.cover.x, oy: V.oy + V.s * BOARD.cover.y }, { s: 1, ox: 0, oy: 0 }, fp), lift = Math.sin(Math.PI * fp);
+  const fp = E(ramp(t, T.fly, T.end)), C = zoomView({ s: V.s, ox: V.ox + V.s * BOARD.cover.x, oy: V.oy + V.s * BOARD.cover.y }, { s: 1, ox: 0, oy: 0 }, fp), lift = Math.sin(Math.PI * fp);
   set($('#end'), { visibility: onBoard ? 'visible' : 'hidden', transform: `translate(${C.ox}px,${C.oy}px) scale(${C.s})`, boxShadow: lift > .01 ? `0 ${24 * lift / C.s}px ${70 * lift / C.s}px rgba(0,0,0,${.45 * lift})` : 'none' });
   $('#bdim').style.opacity = .45 * fp;
 
@@ -556,9 +556,9 @@ window.seek = (t) => {
 
   /* end card */
   const en = (a) => E(ramp(t, T.end + a, T.end + a + .9));
-  $$('#end .bar').forEach((b, i) => { $('i', b).style.transform = `scaleX(${en(.1 + i * .5)})`; $('span', b).style.opacity = en(.5 + i * .5); });
-  $$('#end .stats div').forEach((d, i) => set(d, { opacity: en(1.2 + i * .25), transform: `translateY(${mix(14, 0, en(1.2 + i * .25))}px)` }));
-  set($('#end .start'), { opacity: en(2.0) }); set($('#end .credit'), { opacity: en(2.4) });
+  $$('#end .bar').forEach((b, i) => { $('i', b).style.transform = `scaleX(${en(.1 + i * .4)})`; $('span', b).style.opacity = en(.4 + i * .4); });
+  $$('#end .stats div').forEach((d, i) => set(d, { opacity: en(.9 + i * .2), transform: `translateY(${mix(14, 0, en(.9 + i * .2))}px)` }));
+  set($('#end .start'), { opacity: en(1.6) }); set($('#end .credit'), { opacity: en(2.0) });
 };
 
 window.__ready = document.fonts.load('800 30px "Hubot Sans"').then(() => document.fonts.load('400 13px Inter')).then(() => document.fonts.ready)
