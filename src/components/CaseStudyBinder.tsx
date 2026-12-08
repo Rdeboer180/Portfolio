@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { rememberSealKeyFor } from '../utils/sealedMedia';
 import { BINDER_VERSION } from '../data/binderVersion';
 import { useNavigate } from 'react-router-dom';
 import { useUnlock } from '../context/UnlockContext';
@@ -19,7 +20,7 @@ declare global {
     __binderCss?: string;
     __binderNavigate?: (slug: string) => void;
     __binderOverview?: (slug: string) => void;
-    __binderUnlocked?: () => void;
+    __binderUnlocked?: (password?: string) => void;
     /** Where a visitor without the password can write: a mailto href. */
     __binderEmail?: string;
     binder?: { unlock?: (on?: boolean) => void };
@@ -153,8 +154,13 @@ const CaseStudyBinder: React.FC = () => {
     return () => { routerNavigate = null; };
   }, [navigate]);
   useEffect(() => {
-    window.__binderUnlocked = unlock;
-    return () => { if (window.__binderUnlocked === unlock) delete window.__binderUnlocked; };
+    // the password comes along so sealed media (the real-file reels) can open
+    const onUnlock = (password?: string) => {
+      if (password) rememberSealKeyFor(password);
+      unlock();
+    };
+    window.__binderUnlocked = onUnlock;
+    return () => { if (window.__binderUnlocked === onUnlock) delete window.__binderUnlocked; };
   }, [unlock]);
   // and the other way: the site's own prompt unlocking tells the binder, which
   // only hears another tab's unlock (storage events skip the page that wrote),

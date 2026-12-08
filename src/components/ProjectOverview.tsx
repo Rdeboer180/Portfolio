@@ -132,7 +132,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
   return (
     <SealedStillsProvider src={project.sealedStills}>
     <article className={`project-overview${fromBinder ? ' project-overview--binder' : ''}`}>
-      {fromBinder && <BinderTop slug={project.slug} id="project-walkthrough" />}
+      {fromBinder && <BinderTop slug={project.slug} id="project-walkthrough" sealed={project.sealedReel} />}
       <aside className="project-overview__rail">
         <Link to={getHomeHref()} state={HOME_TOP_STATE} className="project-overview__home">Ryan DeBoer</Link>
         <Link to={getProjectsHref()}>← All work</Link>

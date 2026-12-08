@@ -13,12 +13,12 @@
 // the repo, so this keeps the media off a public URL, out of crawlers and out of
 // anyone's casual reach. It does not hide it from someone who reads the source.
 
-import { passwordCore } from './unlock';
+import { passwordCore, SEAL_KEY_STORE } from './unlock';
 
 /** Public, and fixed: every sealed file wraps its key under this salt. */
 export const SEAL_SALT = 'pKTPA4rG8+4fOM4ZoLM9hg==';
 const ITERATIONS = 250000;
-const STORE_KEY = 'rd-seal-key';
+const STORE_KEY = SEAL_KEY_STORE;
 /** Fired on window when a key is stored, so a sealed player already on screen can open. */
 export const SEAL_KEY_EVENT = 'rd-seal-key';
 

@@ -1,37 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import LoopVideo from './LoopVideo';
-import '../styles/components/_sealed-reel.scss';
-import { deriveSealKey, openSealed, rememberSealKey, SEAL_KEY_EVENT, SealError, storedSealKey, type SealedAssets } from '../utils/sealedMedia';
+import { openSealed, SEAL_KEY_EVENT, storedSealKey, type SealedAssets } from '../utils/sealedMedia';
 
 type Reel = { src: string; poster: string; alt: string; caption?: string; captions?: string };
 
 /**
- * Two versions of one reel. Locked visitors get the public one, redrawn so it
- * shows no internal file. Unlocked visitors get the sealed one, the real
- * components, opened in the browser with the key their password left on this
- * device (utils/sealedMedia.ts). Unlocked somewhere the key wasn't kept (the
- * homepage binder, an earlier visit, another device), the public reel plays
- * with one field under it that opens the real one.
+ * A reel cut from the real file, sealed. Like every protected study's media it
+ * is not shown while locked. Unlocked, it opens in the browser with the key the
+ * password left on this device (utils/sealedMedia.ts); where it can't (no
+ * WebCrypto, the file didn't load) the public cut plays instead.
  *
  * `overview` frames it the way ProjectOverview frames a reel (a silent loop),
  * `study` the way CaseStudyPage does (a player with controls).
  */
 const SealedReel: React.FC<{ reel: Reel; sealed: { src: string; alt: string; caption?: string }; locked: boolean; variant?: 'study' | 'overview' }> = ({ reel, sealed, locked, variant = 'study' }) => {
   const [assets, setAssets] = useState<SealedAssets | null>(null);
-  const [state, setState] = useState<'idle' | 'opening' | 'ask' | 'public'>('idle');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
 
   useEffect(() => {
     if (locked) return undefined;
     let live = true;
     const tryStored = () => {
       const key = storedSealKey();
-      if (!key) { setState((s) => (s === 'idle' ? 'ask' : s)); return; }
-      setState('opening');
+      if (!key) return;
       openSealed(sealed.src, key)
         .then((a) => { if (live) setAssets(a); })
-        .catch((e) => { if (live) setState(e instanceof SealError && e.reason === 'key' ? 'ask' : 'public'); });
+        .catch(() => { /* the public cut keeps playing */ });
     };
     tryStored();
     window.addEventListener(SEAL_KEY_EVENT, tryStored);
@@ -40,19 +33,6 @@ const SealedReel: React.FC<{ reel: Reel; sealed: { src: string; alt: string; cap
 
   useEffect(() => () => { if (assets) Object.values(assets).forEach((u) => URL.revokeObjectURL(u)); }, [assets]);
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    try {
-      const key = await deriveSealKey(password);
-      const a = await openSealed(sealed.src, key);
-      rememberSealKey(key);
-      setAssets(a);
-    } catch (err) {
-      setError(err instanceof SealError && err.reason === 'missing' ? "The reel didn't load. Try again in a moment." : "That password didn't open it.");
-    }
-  };
-
   const opened = !locked && assets ? assets : null;
   const src = opened ? opened.video : reel.src;
   const poster = opened ? opened.poster : reel.poster;
@@ -60,16 +40,7 @@ const SealedReel: React.FC<{ reel: Reel; sealed: { src: string; alt: string; cap
   const alt = opened ? sealed.alt : reel.alt;
   const caption = opened ? sealed.caption : reel.caption;
 
-  const form = !locked && !opened && state === 'ask' && (
-    <form className="sealed-reel" onSubmit={submit}>
-      <label htmlFor="sealed-reel-password">There's a version with the real components. Enter the password to play it.</label>
-      <div className="sealed-reel__row">
-        <input id="sealed-reel-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        <button type="submit" className="sealed-reel__go">Play it</button>
-      </div>
-      <p className="sealed-reel__error" role="alert">{error}</p>
-    </form>
-  );
+  if (locked) return null;
 
   if (variant === 'overview') {
     return (
@@ -78,7 +49,6 @@ const SealedReel: React.FC<{ reel: Reel; sealed: { src: string; alt: string; cap
           <LoopVideo key={src} src={src} poster={poster} label={alt} captions={captions} />
         </div>
         {caption && <figcaption>{caption}</figcaption>}
-        {form}
       </figure>
     );
   }
@@ -91,7 +61,6 @@ const SealedReel: React.FC<{ reel: Reel; sealed: { src: string; alt: string; cap
         </video>
       </div>
       {caption && <figcaption className="cs__caption">{caption}</figcaption>}
-      {form}
     </figure>
   );
 };

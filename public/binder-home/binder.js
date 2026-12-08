@@ -2362,9 +2362,10 @@ void main(){
     if (!UNLOCK.hash || (await sha256(lock.input.value)) !== UNLOCK.hash) { wrong(true); return; }
     if (!dlg.open) return;
     unlockedFromDialog = true;
+    const typed = lock.input.value;
     lock.input.value = '';
     setUnlocked(true, true);
-    window.__binderUnlocked?.();   // on the homepage, the site unlocks with it
+    window.__binderUnlocked?.(typed);   // on the homepage, the site unlocks with it, and keeps the key for sealed media
     dlg.close();
     live.textContent = 'Unlocked: every study opens now.';
     openStudy();
