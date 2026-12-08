@@ -6,6 +6,7 @@ import ToolBucket from './ToolBucket';
 import ProjectPreview from './ProjectPreview';
 import LoopVideo from './LoopVideo';
 import SealedReel from './SealedReel';
+import { SealedStillsProvider, useSealedStill } from '../utils/sealedStills';
 import { Project, ProjectImage, ProjectOverview as ProjectOverviewData } from '../data/projects';
 import { getHomeHref, getProjectsHref, HOME_TOP_STATE } from '../utils/homeSession';
 import { PlayDraftStoreLink } from './PlayDraftRelease';
@@ -66,7 +67,10 @@ const rowCaps = (images: ProjectImage[]) => {
 /** Original project artifacts retain their captions and crops. `cap` is the
  *  figure's widest useful size in px; the stylesheet applies it only where a
  *  column could exceed it. */
-const OverviewMedia: React.FC<{ image: ProjectImage; opening?: boolean; cap?: number }> = ({ image, opening, cap }) => {
+const OverviewMedia: React.FC<{ image: ProjectImage; opening?: boolean; cap?: number }> = ({ image: shown, opening, cap }) => {
+  // unlocked with the key on this device: the figure's real-file version (utils/sealedStills.tsx)
+  const real = useSealedStill(shown.isVideo || shown.frame ? undefined : shown.src);
+  const image = real ? { ...shown, src: real, displaySrc: undefined } : shown;
   if (!image.src || image.isOverlay) return null;
   const crop = image.crop;
   if (image.frame) return <figure className={`project-overview__framed project-overview__framed--${image.frame}`}>
@@ -126,6 +130,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
   // the article so a phone shows it before the rail.
   const fromBinder = location.state?.fromBinder === project.slug && typeof window !== 'undefined' && Boolean(window.binderHome);
   return (
+    <SealedStillsProvider src={project.sealedStills}>
     <article className={`project-overview${fromBinder ? ' project-overview--binder' : ''}`}>
       {fromBinder && <BinderTop slug={project.slug} id="project-walkthrough" />}
       <aside className="project-overview__rail">
@@ -236,6 +241,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
         </nav>
       </div>
     </article>
+    </SealedStillsProvider>
   );
 };
 

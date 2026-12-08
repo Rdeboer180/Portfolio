@@ -208,6 +208,9 @@ export interface Project {
   /** The reel's real-file version, sealed with the site password (utils/sealedMedia.ts).
    *  With it, the study shows featuredReel to locked visitors too, and this once unlocked. */
   sealedReel?: { src: string; alt: string; caption?: string };
+  /** The study's figures on the real file, sealed the same way: one asset per figure,
+   *  named after its public file, swapped in once unlocked (utils/sealedStills.tsx). */
+  sealedStills?: string;
   /** A brand drawn in over the reel before it plays (BrandIntro). */
   reelIntro?: 't1d-hub';
   // Two-stream taxonomy: employer/client shipped work vs self-initiated builds.
@@ -404,13 +407,14 @@ const dsStill = (file: string, alt: string, caption: string): ProjectImage => ({
   src: `/images/work/aem-design-system/${file}.jpg`, alt, caption, layout: 'full',
 });
 const DS = {
-  skill: dsStill('01-skill-and-specs', 'The /figma-expert skill and a spec that leads with facts, beside the prompts that asked for them', 'A skill first, then specs that lead with facts. Redrawn from the session.'),
+  skill: dsStill('01-skill-and-specs', 'The /figma-expert skill and a spec that leads with facts, beside the prompts that asked for them', 'A skill first, then specs that lead with facts.'),
   breakpoints: dsStill('02-breakpoints', 'One template at Wide, with the breakpoint-mode switch for Mobile, Tablet, Desktop and Wide', 'One variable mode, four breakpoints.'),
   properties: dsStill('03-properties', 'The Header with its properties panel cut to the choices that apply', 'Fewer properties: only the ones that apply.'),
   slots: dsStill('04-slots', 'A Container slot taking Teaser and Video instances through Add instances', 'Containers take the core parts through slots.'),
   stress: dsStill('05-stress-test', 'The homepage at Mobile, checked by the breakpoint check at 375 pixels wide', 'It broke at 8,312px. Now a check catches it.'),
   guardrails: dsStill('06-guardrails', 'A slot refusing a Search bar that is not on its list, with 0 violations across eight slots', 'Easy to use, impossible to abuse: 0 violations.'),
   codeConnect: dsStill('07-code-connect', 'Twenty-three component sets marked as linked to code through Code Connect', '23 component sets linked to code.'),
+  board: dsStill('09-the-board', 'Every page of the library on one Figma board: templates at four breakpoints, the Teaser pages, Code Connect and the cover', 'The whole library on one board.'),
   end: dsStill('08-three-weeks', 'Three weeks in 2026 against four months by hand in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect', 'Three weeks, 17 November to 8 December 2026.'),
 };
 // Ryan's prompts from those sessions, verbatim, beside what came of each.
@@ -1573,15 +1577,16 @@ const projects: Project[] = [
       poster: '/assets/portfolio-safe/aem-component-system/mcp-reel-poster.jpg',
       captions: '/assets/portfolio-safe/aem-component-system/mcp-reel.vtt',
       alt: 'Three weeks of systematizing the AEM components in Figma, with my Claude Code prompts beside the canvas they changed',
-      caption: '75 seconds, redrawn from the real session: my prompts, verbatim, and what Claude Code built over the Figma MCP connection.',
+      caption: '81 seconds, redrawn from the real session: my prompts, verbatim, what Claude Code built over the Figma MCP connection, and the whole library on one board.',
     },
     // once unlocked: the real AEM Components file, sealed with the site password
     // (scripts/render-aem-real-reel.mjs). Locked visitors keep the redrawn reel above.
     sealedReel: {
       src: '/assets/portfolio-safe/aem-component-system/real-reel.bin',
       alt: 'The same three weeks on the real AEM Components file, with my Claude Code prompts beside the components they changed',
-      caption: '75 seconds of the same session on the real file: my prompts, verbatim, and the components Claude Code changed over the Figma MCP connection.',
+      caption: '81 seconds of the same session on the real file: my prompts, verbatim, the components Claude Code changed over the Figma MCP connection, and every page of the library on one board.',
     },
+    sealedStills: '/assets/portfolio-safe/aem-component-system/real-stills.bin',
     relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'The line between Figma and the AEM codebase is getting thinner', lead: 'Where this is going' },
 
     // ── 01 Problem ──
@@ -2889,7 +2894,7 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
       { title: 'The prompts, verbatim', body: subsection(p, 'prompts')!.description, prompts: { rows: subsection(p, 'prompts')!.promptRows!, caption: subsection(p, 'prompts')!.promptRowsCaption } },
     ],
     outcome: p.outcomeNote! + ' Four skills keep every session consistent: /figma-expert, /systems-expert, /aem-breakpoint-check and /aem-assistant.',
-    outcomeImages: [DS.end],
+    outcomeImages: [DS.board, DS.end],
     relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'Read why the line between Figma and the codebase is getting thinner' },
   }),
   'aem-retail-redesign': p => ({

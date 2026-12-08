@@ -6,7 +6,10 @@
  *  (window.CUES), so they cannot drift from what is on screen.
  *
  *  STILLS=/some/dir STILL_AT=2.8,22.6,57,72 writes review stills and skips the video.
- *  VTT_ONLY=1 rewrites the captions alone. */
+ *  VTT_ONLY=1 rewrites the captions alone.
+ *  STILL_SET=1 writes the study's figures (scripts/aem-mcp-reel/stills.json) to
+ *  public/images/work/aem-design-system/ and stops; the real-file versions are
+ *  shot at the same moments by render-aem-real-reel.mjs. */
 import path from 'node:path'; import fs from 'node:fs'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +23,12 @@ await page.goto('file://' + src, { waitUntil: 'networkidle' });
 await page.evaluate(() => window.__ready);
 const T = await page.evaluate(() => window.T_END);
 
+if (process.env.STILL_SET) {
+  const dir = path.join(root, 'public/images/work/aem-design-system');
+  for (const { k, at } of JSON.parse(fs.readFileSync(path.join(root, 'scripts/aem-mcp-reel/stills.json'), 'utf8'))) {
+    await page.evaluate(t => window.seek(t), at); await page.screenshot({ type: 'jpeg', quality: 85, path: path.join(dir, `${k}.jpg`) }); }
+  await browser.close(); process.exit(0);
+}
 if (process.env.STILLS) {
   fs.mkdirSync(process.env.STILLS, { recursive: true });
   for (const at of (process.env.STILL_AT || '2.8').split(',').map(Number)) {
@@ -38,9 +47,10 @@ const cues = [[0.3, marks.artOut, 'AEM Design System. Systematized in Figma over
 // a beat's heading rides on the first message of that beat, so no cue flashes by
 const events = LOG.map((b) => ({ at: b.at, text: b.k === 'p' ? `Ryan, ${b.when}: “${plain(b.text)}”` : `Claude: “${plain(b.text)}”` }));
 CAPS.forEach(([at, k, h]) => { const e = events.find((ev) => ev.at >= at); e.at = at; e.text = `${k.replace(/^\d+ · /, '')}. ${h}\n${e.text}`; });
-events.forEach((e, i) => cues.push([e.at, Math.min(i + 1 < events.length ? events[i + 1].at : marks.end, e.at + 7), e.text]));
-cues.push([marks.end + .6, marks.end + 3.2, '3 weeks, 17 November to 8 December 2026. Four months by hand in 2021.']);
-cues.push([marks.end + 3.2, marks.stop, '44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.']);
+events.forEach((e, i) => cues.push([e.at, Math.min(i + 1 < events.length ? events[i + 1].at : marks.board, e.at + 7), e.text]));
+cues.push([marks.board + .3, marks.fly + .4, 'The camera pulls back from Code Connect to the whole library on one board: every template at four breakpoints, the Teaser pages, Code Connect and the cover.']);
+cues.push([marks.fly + .4, marks.end + 2.4, 'The cover lifts off the board and fills the frame. 3 weeks, 17 November to 8 December 2026. Four months by hand in 2021.']);
+cues.push([marks.end + 2.4, marks.stop, '44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.']);
 fs.writeFileSync(out.replace(/\.mp4$/, '.vtt'), 'WEBVTT\n\n' + cues.map(([a, b, text], i) => `${i + 1}\n${ts(a)} --> ${ts(b)}\n${text}\n`).join('\n'));
 if (process.env.VTT_ONLY) { await browser.close(); console.log(`wrote ${cues.length} cues`); process.exit(0); }
 

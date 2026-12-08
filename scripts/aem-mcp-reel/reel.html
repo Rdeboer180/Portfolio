@@ -71,7 +71,7 @@
 .blk.r .tx code{font:400 11.5px/1 var(--mono);color:#e9ebee}
 
 /* canvas */
-#canvas{position:absolute;left:468px;top:76px;width:780px;height:536px;border-radius:12px;overflow:hidden;background:#e9ecef;box-shadow:inset 0 0 0 1px var(--steel-light)}
+#canvas{position:absolute;left:468px;top:76px;width:780px;height:536px;border-radius:12px;overflow:hidden;background:#e9ecef;box-shadow:inset 0 0 0 1px var(--steel-light);transform-origin:0 0}
 #canvas .grid{position:absolute;inset:0;background-image:radial-gradient(circle,#c9cfd6 1px,transparent 1.2px);background-size:20px 20px;background-position:10px 10px;opacity:.7}
 .pill{position:absolute;top:12px;height:26px;padding:0 10px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--steel-light);display:flex;align-items:center;gap:7px;font:400 11px/1 var(--mono);white-space:nowrap;color:var(--ink)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
@@ -183,8 +183,19 @@
 #cap{position:absolute;left:468px;top:626px;width:780px;height:70px}
 #cap .k{position:absolute;left:2px;top:4px;font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);white-space:nowrap}
 #cap .h{position:absolute;left:0;top:26px;font:800 30px/1.15 var(--head);letter-spacing:-.02em;white-space:nowrap}
-/* end card */
-#end{position:absolute;inset:0;color:#fff}
+/* the board: the last 15 seconds pull back from the Code Connect pane to the whole
+   library on one canvas, then the cover artboard flies up to fill the frame and
+   carries the facts. Board units: Figma px / 5, so a 5,103px page is 1,021 wide. */
+#board{position:absolute;inset:0;background:#dce0e5;visibility:hidden}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.ab{position:absolute;background:#fff;overflow:hidden}
+.ab i{position:absolute;display:block}
+.ab img{position:absolute;inset:0;width:100%;height:100%}
+#blabels{position:absolute;inset:0;pointer-events:none}
+.blab{position:absolute;font:400 10.5px/1 var(--body);color:#5b6676;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bdim{position:absolute;inset:0;background:var(--ink);opacity:0}
+/* end card: the cover artboard */
+#end{position:absolute;left:0;top:0;width:1280px;height:720px;color:#fff;background:var(--ink);overflow:hidden;transform-origin:0 0}
 #end .e{position:absolute;left:64px;top:112px;font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff7a45}
 #end .big{position:absolute;left:58px;top:136px;font:800 128px/1 var(--head);letter-spacing:-.04em}
 #end .bars{position:absolute;left:470px;top:150px;width:746px}
@@ -206,6 +217,7 @@
 
 <div id="term"><div class="bar"><i></i><i></i><i></i><span>claude code</span><em>figma mcp · connected</em></div><div id="body"><div id="log"></div></div></div>
 
+<div id="board"><div id="world"></div></div>
 <div id="canvas"><div class="grid"></div>
   <div class="pill" id="pskill" style="left:12px"><i></i>/figma-expert<small>daily 4:30pm</small></div>
   <div class="pill" id="pspec" style="left:216px">Specs</div>
@@ -244,7 +256,9 @@
   <div id="tiles"></div>
   <div id="cc"><b>0</b><span>component sets linked<br>to code via Code Connect</span></div>
 </div>
+<div id="blabels"></div>
 <div id="cap"><div class="k"></div><div class="h"></div></div>
+<div id="bdim"></div>
 
 <div id="end"><div class="e">AEM design system</div><div class="big">3 wks</div>
   <div class="bars"><div class="bar"><i style="width:746px;background:#3d4046"></i><span style="left:14px;color:#c9ced6">2021 · four months, by hand</span></div>
@@ -301,7 +315,7 @@ LOG.forEach((b) => {
 });
 
 /* ---- the clock: each beat sits on the real date of its message; days are counted from 17 Nov ---- */
-const DAYS = [[0, 0, '13:02'], [9.6, 0, '13:31'], [15.3, 3, '15:37'], [18.3, 3, '15:39'], [26.0, 6, '21:07'], [35.0, 8, '19:41'], [43.0, 16, '17:05'], [47.8, 17, '12:52'], [53.4, 20, '12:39'], [60.8, 20, '18:16'], [67.0, 21, '']];
+const DAYS = [[0, 0, '13:02'], [9.6, 0, '13:31'], [15.3, 3, '15:37'], [18.3, 3, '15:39'], [26.0, 6, '21:07'], [35.0, 8, '19:41'], [43.0, 16, '17:05'], [47.8, 17, '12:52'], [53.4, 20, '12:39'], [60.8, 20, '18:16'], [66.0, 21, '']];
 const dateOf = (d) => { const n = 17 + d; return n <= 30 ? `${n} NOV` : `${String(n - 30).padStart(2, '0')} DEC`; };
 $('#wks').innerHTML = [0, 7, 14, 21].map((d, i) => `<div class="wk" style="right:${252 - d * 12}px"></div>`).join('') + ['WK 1', 'WK 2', 'WK 3'].map((w, i) => `<div class="wkl" style="right:${252 - (i * 7 + 3.5) * 12}px;transform:translateX(50%)">${w}</div>`).join('');
 
@@ -344,8 +358,68 @@ tilesEl.innerHTML = Array.from({ length: 23 }, (_, i) => { const x = TX + (i % 6
   return `<div class="tile" style="left:${x}px;top:${y}px">${inner}<u>&lt;/&gt;</u></div>`; }).join('');
 const tiles = $$('.tile');
 
+/* ---- the board ---- */
+/* BOARD:DATA */
+const BOARD = { bounds: [0, 0, 7226, 4568], cc: { x: 2522, y: 200, label: 'Code Connect' }, cover: { x: 4844, y: 200, label: 'Cover' }, items: [
+  ['tpl1', 200, 200, 985, 2568, 'page', 'Starter template'], ['tpl9', 200, 2908, 1021, 776, 'page', 'Page family 06'],
+  ['tpl4', 1361, 200, 1021, 2067, 'page', 'Page family 01'], ['tpl2', 1361, 2407, 1021, 1065, 'page', 'Template frames'], ['tpl10', 1361, 3612, 1021, 756, 'page', 'Page family 07'],
+  ['tpl5', 2522, 876, 1021, 2406, 'page', 'Page family 02'], ['tpl3', 2522, 3422, 457, 245, 'widths', 'Width map'], ['tsr6', 3079, 3422, 395, 142, 'anatomy', 'Teaser anatomy'],
+  ['tpl6', 3683, 200, 1021, 2552, 'page', 'Page family 03'], ['tpl7', 3683, 2892, 1021, 824, 'page', 'Page family 04'],
+  ['tsr2', 4844, 1060, 1020, 965, 'matrix', 'Teaser'], ['tpl8', 4844, 2165, 1021, 698, 'page', 'Page family 05'],
+  ['tsr3', 6005, 1060, 152, 3153, 'stack', 'Teaser in containers'], ['tsr4', 6297, 1060, 328, 1450, 'rules', 'Flex column rules'],
+  ['tsr5', 6297, 2650, 180, 343, 'doc', 'Teaser gaps'], ['tsr1', 6765, 1060, 175, 114, 'cta', 'Teaser / CTA']] };
+/* /BOARD:DATA */
+/* BOARD:DRAW */
+const drawItem = ([id, x, y, w, h, kind]) => {
+  const out = [], b = (l, t, bw, bh, c) => out.push(`<i style="left:${l.toFixed(1)}px;top:${t.toFixed(1)}px;width:${bw.toFixed(1)}px;height:${bh.toFixed(1)}px;background:${c}"></i>`);
+  const G = '#d9dee4', D = '#3b3a39', P = '#b9c7d4', R = '#d70000';
+  b(w * .03, 14, Math.min(w * .3, 180), 10, '#26292d'); b(w * .03, 30, Math.min(w * .45, 260), 5, G);
+  const card = (l, t, cw, ch) => { b(l, t, cw, ch * .55, P); b(l + cw * .2, t + ch * .62, cw * .6, ch * .07, '#4a4a4a'); b(l + cw * .1, t + ch * .74, cw * .8, ch * .05, G); b(l + cw * .32, t + ch * .86, cw * .36, ch * .09, R); };
+  if (kind === 'page') {
+    const top = 56, bot = h - 24, unit = (w - w * .06 - 3 * 16) / 4503; let fx = w * .03;
+    [1440, 1920, 768, 375].forEach((fwp) => { const fw = fwp * unit, n = fwp > 1000 ? 3 : fwp > 500 ? 2 : 1, k = fwp > 1000 ? 1 : fwp > 500 ? 1.4 : 2.6;
+      let yy = top; b(fx, yy, fw, fw * .02 * k, D); yy += fw * .02 * k; b(fx + fw * .04, yy + fw * .012 * k, fw * .1, fw * .025 * k, R); yy += fw * .05 * k;
+      b(fx, yy, fw, fw * .3 * k, '#2c2c2c'); b(fx + fw * .06, yy + fw * .12 * k, fw * .3, fw * .03 * k, '#fff'); b(fx + fw * .06, yy + fw * .2 * k, fw * .12, fw * .03 * k, R); yy += fw * .33 * k;
+      const foot = fw * .22 * k; let r = 0;
+      while (true) { const kindR = r % 4, rh = (kindR === 1 ? .26 * n / (n === 1 ? 1 : n) * (n === 1 ? 2.4 : 1) : kindR === 2 ? .28 : .16) * fw * k;
+        if (yy + rh + foot > bot) break;
+        if (kindR === 0 || kindR === 3) { b(fx + fw * .04, yy, fw * .34, rh * .9, kindR ? G : P); b(fx + fw * .42, yy + rh * .2, fw * .3, rh * .1, '#4a4a4a'); b(fx + fw * .42, yy + rh * .38, fw * .44, rh * .07, G); b(fx + fw * .42, yy + rh * .52, fw * .38, rh * .07, G); }
+        else if (kindR === 1) { const cw = (fw * .92 - (n - 1) * fw * .03) / n; for (let c = 0; c < n; c++) card(fx + fw * .04 + c * (cw + fw * .03), yy, cw, rh * .92); }
+        else { b(fx, yy, fw, rh * .92, '#2a2a2a'); b(fx + fw * .55, yy + rh * .3, fw * .36, rh * .45, '#55595f'); b(fx + fw * .06, yy + rh * .4, fw * .3, rh * .08, '#fff'); }
+        yy += rh + fw * .03 * k; r++; }
+      b(fx, bot - foot, fw, foot, D); for (let c = 0; c < 4; c++) b(fx + fw * (.06 + c * .22), bot - foot + foot * .2, fw * .12, foot * .06, '#8b929c');
+      fx += fw + 16; });
+  } else if (kind === 'matrix') { const cols = 5, rows = 4, cw = (w * .94 - (cols - 1) * 14) / cols, ch = (h - 70 - (rows - 1) * 16) / rows;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) card(w * .03 + c * (cw + 14), 56 + r * (ch + 16), cw, ch);
+  } else if (kind === 'stack') { for (let yy = 50; yy + 120 < h; yy += 136) card(w * .1, yy, w * .8, 120);
+  } else if (kind === 'rules') { let yy = 50; for (let r = 0; yy + 70 < h; r++) { const n = 1 + (r % 4), cw = (w * .8 - (n - 1) * 6) / n; b(w * .06, yy - 4, w * .88, 64, '#f1f3f5'); for (let c = 0; c < n; c++) card(w * .1 + c * (cw + 6), yy, cw, 54); yy += 76; }
+  } else if (kind === 'widths') { [1, .78, .55, .3].forEach((k, i) => { b(w * .04, 52 + i * 44, w * .92 * k, 30, i ? G : P); });
+  } else if (kind === 'anatomy') { card(w * .45, 46, w * .5, h - 60); for (let i = 0; i < 5; i++) { b(w * .04, 50 + i * 16, 8, 8, 'var(--orange)'); b(w * .04 + 12, 52 + i * 16, w * .25, 4, G); }
+  } else if (kind === 'cta') { ['transparent', R, R, '#26292d'].forEach((c, i) => b(w * .05 + i * w * .23, h * .6, w * .2, 12, c === 'transparent' ? G : c));
+  } else { for (let i = 0; i < 16; i++) b(w * .06, 50 + i * 17, w * (.5 + ((i * 37) % 40) / 100), 5, i % 5 ? G : '#4a4a4a'); }
+  return out.join('');
+};
+/* /BOARD:DRAW */
+const ITEMS = BOARD.items.map((it) => ({ id: it[0], x: it[1], y: it[2], w: it[3], h: it[4], label: it[6] }));
+$('#world').innerHTML = BOARD.items.map((it) => `<div class="ab" style="left:${it[1]}px;top:${it[2]}px;width:${it[3]}px;height:${it[4]}px">${drawItem(it)}</div>`).join('');
+const LABELED = [...ITEMS, { ...BOARD.cc, w: 780 }, { ...BOARD.cover, w: 1280 }];
+$('#blabels').innerHTML = LABELED.map((it) => `<div class="blab">${it.label}</div>`).join('');
+const blabs = $$('.blab');
+/* camera: a view maps board units to the stage, X = ox + s * x. V0 puts the Code
+   Connect artboard exactly on the pane; V1 fits the whole board. Between them the
+   scale moves in log space and the focus moves with 1/s, so it is one pure zoom
+   about a fixed point: nothing slides sideways while it pulls back. */
+const V0 = { s: 1, ox: 468 - BOARD.cc.x, oy: 76 - BOARD.cc.y };
+const [bx0, by0, bx1, by1] = BOARD.bounds, sW = Math.min(1280 / (bx1 - bx0), 720 / (by1 - by0)) * .94;
+const V1 = { s: sW, ox: 640 - sW * (bx0 + bx1) / 2, oy: 360 - sW * (by0 + by1) / 2 };
+const EIO = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // camera moves start and stop gently
+const zoomView = (a, b, p) => { if (p <= 0) return a; if (p >= 1) return b;
+  const s = Math.exp(mix(Math.log(a.s), Math.log(b.s), p)), w = (1 / s - 1 / a.s) / (1 / b.s - 1 / a.s);
+  const fx = mix((640 - a.ox) / a.s, (640 - b.ox) / b.s, w), fy = mix((360 - a.oy) / a.s, (360 - b.oy) / b.s, w);
+  return { s, ox: 640 - s * fx, oy: 360 - s * fy }; };
+
 const CAPS = [[4.8, '01 · /figma-expert', 'A skill first. Then specs that lead with facts.'], [15.3, '02 · Responsive breakpoints', 'One variable. Four breakpoints.'], [26.0, '03 · Component properties', 'Fewer properties. Only the ones that apply.'], [35.0, '04 · Slot components', 'Containers take the core parts.'], [43.0, '05 · Stress test', 'It broke. Now a check catches it.'], [53.4, '06 · Guardrails', 'Easy to use. Impossible to abuse.'], [60.8, '07 · Code Connect', '23 component sets linked to code.']];
-const T = { artOut: 3.6, panes: 3.9, end: 67.0, stop: 75.0 };
+const T = { artOut: 3.6, panes: 3.9, board: 66.0, fly: 73.0, end: 74.4, stop: 81.0 };
 window.T_END = T.stop;
 window.CUES = { LOG: LOG.map(({ k, at, when, src, text, html }) => ({ k, at, when, src, text: text || html })), CAPS, T };
 
@@ -357,10 +431,10 @@ const px = (n) => `${n}px`;
 
 window.seek = (t) => {
   /* opener: the title sets in, then shrinks into the top bar and stays there */
-  const endP = E(ramp(t, T.end, T.end + 1.1));
+  const boardP = E(ramp(t, T.board, T.board + 1.0));
   const openIn = (a) => E(ramp(t, a, a + .9)), settle = E(ramp(t, T.artOut, T.artOut + 1.1));
   set($('#open .e'), { opacity: openIn(.15) * (1 - ramp(t, T.artOut - .1, T.artOut + .3)) });
-  set($('#open h1'), { opacity: openIn(.25) * (1 - endP), transform: `translate(${mix(0, -28, settle)}px,${mix(mix(18, 0, openIn(.25)), -280, settle)}px) scale(${mix(1, 17 / 72, settle)})` });
+  set($('#open h1'), { opacity: openIn(.25) * (1 - boardP), transform: `translate(${mix(0, -28, settle)}px,${mix(mix(18, 0, openIn(.25)), -280, settle)}px) scale(${mix(1, 17 / 72, settle)})` });
   set($('#open p'), { opacity: openIn(.6) * (1 - ramp(t, T.artOut - .1, T.artOut + .3)), transform: `translateY(${mix(14, 0, openIn(.6))}px)` });
   set($('#open .s'), { opacity: openIn(.95) * (1 - ramp(t, T.artOut - .1, T.artOut + .3)), transform: `translateY(${mix(10, 0, openIn(.95))}px)` });
 
@@ -368,14 +442,27 @@ window.seek = (t) => {
   const pin = E(ramp(t, T.panes, T.panes + .9));
   // the opener's title is the top bar's title from here on, so #brand carries only its line
   set($('#brand b'), { visibility: 'hidden' }); set($('#brand span'), { opacity: E(ramp(t, T.artOut + .9, T.artOut + 1.5)) });
-  set($('#brand'), { opacity: 1 - endP });
-  set($('#term'), { opacity: pin, transform: `translate(${mix(0, -480, endP)}px,${mix(40, 0, pin)}px)` });
-  set($('#canvas'), { opacity: pin * (1 - ramp(t, T.end + .2, T.end + .9)), transform: `translateY(${mix(40, 0, E(ramp(t, T.panes + .1, T.panes + 1))) + mix(0, 60, endP)}px)` });
-  $('#endbg').style.opacity = endP;
+  set($('#brand'), { opacity: 1 - boardP });
+  set($('#term'), { opacity: pin, transform: `translate(${mix(0, -480, boardP)}px,${mix(40, 0, pin)}px)` });
+
+  /* the board: the pane opens to the full frame, then the camera pulls back */
+  const onBoard = t >= T.board, V = zoomView(V0, V1, EIO(ramp(t, T.board + .2, T.fly - 1.0)));
+  $('#board').style.visibility = onBoard ? 'visible' : 'hidden';
+  $('#board').style.clipPath = `inset(${mix(76, 0, boardP)}px ${mix(32, 0, boardP)}px ${mix(108, 0, boardP)}px ${mix(468, 0, boardP)}px round ${mix(12, 0, boardP)}px)`;
+  $('#world').style.transform = `translate(${V.ox}px,${V.oy}px) scale(${V.s})`;
+  set($('#canvas'), { opacity: pin, borderRadius: px(mix(12, 0, boardP)), boxShadow: boardP > .5 ? 'none' : 'inset 0 0 0 1px var(--steel-light)',
+    transform: onBoard ? `translate(${V.ox + V.s * BOARD.cc.x - 468}px,${V.oy + V.s * BOARD.cc.y - 76}px) scale(${V.s})` : `translateY(${mix(40, 0, E(ramp(t, T.panes + .1, T.panes + 1)))}px)` });
+  $('#canvas .grid').style.opacity = .7 * (1 - E(ramp(t, T.board + .3, T.board + 1.3)));
+  const labOn = E(ramp(t, T.board + .6, T.board + 1.6)) * (1 - E(ramp(t, T.fly, T.fly + .4)));
+  LABELED.forEach((it, i) => set(blabs[i], { left: px(V.ox + V.s * it.x), top: px(V.oy + V.s * it.y - 15), maxWidth: px(Math.max(0, it.w * V.s)), opacity: onBoard ? labOn : 0 }));
+  /* the cover lifts off the board and flies up to fill the frame */
+  const fp = EIO(ramp(t, T.fly, T.end)), C = zoomView({ s: V.s, ox: V.ox + V.s * BOARD.cover.x, oy: V.oy + V.s * BOARD.cover.y }, { s: 1, ox: 0, oy: 0 }, fp), lift = Math.sin(Math.PI * fp);
+  set($('#end'), { visibility: onBoard ? 'visible' : 'hidden', transform: `translate(${C.ox}px,${C.oy}px) scale(${C.s})`, boxShadow: lift > .01 ? `0 ${24 * lift / C.s}px ${70 * lift / C.s}px rgba(0,0,0,${.45 * lift})` : 'none' });
+  $('#bdim').style.opacity = .45 * fp;
 
   /* clock */
   let day = 0, time = DAYS[0][2]; for (const [at, d, tm] of DAYS) { day = mix(day, d, E(ramp(t, at, at + .9))); if (t >= at + .35) time = tm; }
-  const clk = $('#clock'); clk.style.opacity = pin; clk.style.color = endP > .5 ? '#fff' : 'var(--ink)'; clk.classList.toggle('dark', endP > .5);
+  const clk = $('#clock'); clk.style.opacity = pin * (1 - boardP); clk.style.color = 'var(--ink)';
   $('#cd').textContent = dateOf(Math.round(day)) + ' 2026'; $('#ct').textContent = time; $('#cn').textContent = `${Math.round(day)} / 21 days`;
   $('#fill i').style.width = px(day * 12); $('#fill u').style.left = px(day * 12);
 
@@ -390,7 +477,7 @@ window.seek = (t) => {
 
   /* captions */
   let ci = -1; CAPS.forEach((c, i) => { if (t >= c[0]) ci = i; });
-  const cap = $('#cap'); if (ci >= 0) { const c = CAPS[ci], p = E(ramp(t, c[0] + .15, c[0] + .85)), out = ci < CAPS.length - 1 ? ramp(t, CAPS[ci + 1][0] - .05, CAPS[ci + 1][0] + .15) : ramp(t, T.end, T.end + .4);
+  const cap = $('#cap'); if (ci >= 0) { const c = CAPS[ci], p = E(ramp(t, c[0] + .15, c[0] + .85)), out = ci < CAPS.length - 1 ? ramp(t, CAPS[ci + 1][0] - .05, CAPS[ci + 1][0] + .15) : ramp(t, T.board, T.board + .4);
     $('.k', cap).textContent = c[1]; $('.h', cap).textContent = c[2];
     set($('.k', cap), { opacity: p * (1 - out) }); set($('.h', cap), { opacity: p * (1 - out), transform: `translateY(${mix(14, 0, p)}px)` }); }
   else { $('.k', cap).style.opacity = 0; $('.h', cap).style.opacity = 0; }
@@ -469,11 +556,9 @@ window.seek = (t) => {
 
   /* end card */
   const en = (a) => E(ramp(t, T.end + a, T.end + a + .9));
-  $('#end').style.visibility = t >= T.end ? 'visible' : 'hidden';
-  set($('#end .e'), { opacity: en(.5) }); set($('#end .big'), { opacity: en(.6), transform: `translateY(${mix(20, 0, en(.6))}px)` });
-  $$('#end .bar').forEach((b, i) => { $('i', b).style.transform = `scaleX(${en(1.1 + i * .5)})`; $('span', b).style.opacity = en(1.5 + i * .5); });
-  $$('#end .stats div').forEach((d, i) => set(d, { opacity: en(2.3 + i * .25), transform: `translateY(${mix(14, 0, en(2.3 + i * .25))}px)` }));
-  set($('#end .start'), { opacity: en(3.0) }); set($('#end .credit'), { opacity: en(3.4) });
+  $$('#end .bar').forEach((b, i) => { $('i', b).style.transform = `scaleX(${en(.1 + i * .5)})`; $('span', b).style.opacity = en(.5 + i * .5); });
+  $$('#end .stats div').forEach((d, i) => set(d, { opacity: en(1.2 + i * .25), transform: `translateY(${mix(14, 0, en(1.2 + i * .25))}px)` }));
+  set($('#end .start'), { opacity: en(2.0) }); set($('#end .credit'), { opacity: en(2.4) });
 };
 
 window.__ready = document.fonts.load('800 30px "Hubot Sans"').then(() => document.fonts.load('400 13px Inter')).then(() => document.fonts.ready)

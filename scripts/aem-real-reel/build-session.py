@@ -134,6 +134,21 @@ sub("  set($('#slotflash'), { left: px(fx + sr.x * s + 3), top: px(fy + sr.y * s
     "  set($('#slotflash'), { left: px(fx + sr.x * sd + 3), top: px(fy + sr.y * sd + 3), width: px(sr.w * sd - 6), height: px(sr.h * sd - 6), opacity: b6 ? fl : 0 });")
 sub("background: i ? '#fff' : 'transparent' });", "background: i ? '#fff' : 'transparent' });")
 
+# the board: the same places, the real pages (prep-board.py: staff photos and any
+# part number, branch or commit text painted out), under their real page names
+REAL = {'tpl1': 'Starter template', 'tpl2': 'Template frames', 'tpl3': 'Width map · Starter template', 'tpl4': 'SEO landing (by size + category)',
+        'tpl5': 'Hub (Tires, Wheels, Parts)', 'tpl6': 'Installers', 'tpl7': 'Deals (seasonal sale)', 'tpl8': 'Event detail (sponsorship)',
+        'tpl9': 'Events hub (sponsorships list)', 'tpl10': 'Store pick-up (distribution center)', 'tsr1': 'Teaser / CTA', 'tsr2': 'Teaser',
+        'tsr3': 'Teaser in containers', 'tsr4': 'Flex column rules', 'tsr5': 'Teaser — gaps (code → canvas)', 'tsr6': 'Teaser anatomy'}
+a = s.index('/* BOARD:DATA */'); b = s.index('/* /BOARD:DATA */')
+block = s[a:b]
+for k, name in REAL.items():
+    block, n = re.subn(r"(\['%s', [\d, ]+'[a-z]+', )'[^']*'" % k, lambda m: m.group(1) + repr(name).replace('"', "'"), block)
+    assert n == 1, k
+s = s[:a] + block + s[b:]
+a = s.index('/* BOARD:DRAW */'); b = s.index('/* /BOARD:DRAW */')
+s = s[:a] + "/* BOARD:DRAW */\nconst drawItem = ([id]) => `<img src=\"board/${id}.jpg\">`;\n" + s[b:]
+
 # wait for every real image before the first frame
 sub("  .then(() => { H_LOG = LOG.map((b) => b.el.offsetHeight); window.seek(0); });",
     "  .then(() => Promise.all([...document.images].map((im) => im.decode().catch(() => {}))))\n  .then(() => { H_LOG = LOG.map((b) => b.el.offsetHeight); window.seek(0); });")
