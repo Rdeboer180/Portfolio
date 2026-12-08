@@ -2,7 +2,7 @@ WEBVTT
 
 1
 00:00:00.300 --> 00:00:03.600
-AEM Component System. Rebuilt in Figma over MCP, in 3 weeks. The same job took four months in 2021.
+AEM Component System. Rebuilt in Figma over MCP, in 3 weeks. It started as a CSS branch and a handful of author frames.
 
 2
 00:00:04.800 --> 00:00:08.000
@@ -80,7 +80,7 @@ Claude: “…all 8 slots now only accept their listed components, with 0 violat
 
 19
 00:01:00.800 --> 00:01:07.000
-Code Connect. 22 components connected to code.
+Code Connect. 23 component sets linked to code.
 Ryan, 7 Dec 18:16: “- [x] Code Connect Notes: map if we can give me a report either way on if this is mapped”
 
 20
@@ -89,4 +89,4 @@ Ryan, 7 Dec 18:16: “- [x] Code Connect Notes: map if we can give me a report e
 
 21
 00:01:10.200 --> 00:01:15.000
-22 components connected via Code Connect. 103 variables with code names; the retail library had 0 of 98. One template, four breakpoints. Built with Claude Code over the Figma MCP connection. Ryan made the calls.
+44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.

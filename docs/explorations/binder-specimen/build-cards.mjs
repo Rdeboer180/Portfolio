@@ -117,9 +117,10 @@ const CARD_ROWS = {
     { value: 'Up to +400%', label: 'Initial growth vs. month prior' },
     { value: '36', label: 'Icons scaled into a governed sitewide sprite library' },
   ],
-  // the 2026 Figma rebuild over MCP first, then the production proof it builds on (Ryan, 8 Dec 2026)
+  // the 2026 Figma rebuild over MCP first, then the production proof it builds on (Ryan, 8 Dec 2026;
+  // 23 sets per the AEM design system overview of that day)
   'aem-component-system': [
-    { value: '22', label: 'Components connected via Code Connect' },
+    { value: '23', label: 'Component sets linked to code via Code Connect' },
     { value: '3 wks', label: 'Figma rebuild over MCP · Four months in 2021' },
     { value: '60%', label: 'Faster loads across 120+ pages · WebPageTest' },
   ],

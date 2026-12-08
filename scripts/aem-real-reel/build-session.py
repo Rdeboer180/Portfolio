@@ -85,8 +85,8 @@ sub("const CAM = { cx: [[26.0, 271, 1.1], [35.0, 300, 1.1], [43.0, 150, 1.2], [5
     "const CAM = { cx: [[26.0, 271, 1.1], [35.0, 300, 1.1], [43.0, 150, 1.2], [53.4, 300, 1.2], [60.8, 110, 1.2]], fy: [[26.0, 58, 1.1], [35.0, -340, 1.1], [43.0, 60, 1.2], [53.4, -340, 1.2], [60.8, 96, 1.2]], s: [[26.0, .36, 1.1], [35.0, .40, 1.1], [43.0, .42, 1.2], [53.4, .40, 1.2], [60.8, 96 / 1440, 1.2]] };")
 
 # code connect tiles: the real parts
-a = s.index("tilesEl.innerHTML = Array.from({ length: 22 }"); b = s.index("const tiles = $$('.tile');")
-s = s[:a] + """tilesEl.innerHTML = Array.from({ length: 22 }, (_, i) => { const x = TX + (i % 6) * 112, y = TY + Math.floor(i / 6) * 80;
+a = s.index("tilesEl.innerHTML = Array.from({ length: 23 }"); b = s.index("const tiles = $$('.tile');")
+s = s[:a] + """tilesEl.innerHTML = Array.from({ length: 23 }, (_, i) => { const x = TX + (i % 6) * 112, y = TY + Math.floor(i / 6) * 80;
   return `<div class="tile" style="left:${x}px;top:${y}px">${i ? `<img src="tiles/t${String(i).padStart(2, '0')}.jpg">` : ''}<u>&lt;/&gt;</u></div>`; }).join('');
 """ + s[b:]
 sub("let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);", "")
@@ -135,8 +135,8 @@ sub("  set($('#slotflash'), { left: px(fx + sr.x * s + 3), top: px(fy + sr.y * s
 sub("background: i ? '#fff' : 'transparent' });", "background: i ? '#fff' : 'transparent' });")
 
 # wait for every real image before the first frame
-sub(".then(() => new Promise((res) => { const im = new Image(); im.onload = im.onerror = res; im.src = 'hero.jpg'; }))",
-    ".then(() => Promise.all([...document.images].map((im) => im.decode().catch(() => {}))))\n  .then(() => new Promise((res) => { const im = new Image(); im.onload = im.onerror = res; im.src = 'hero.jpg'; }))")
+sub("  .then(() => { H_LOG = LOG.map((b) => b.el.offsetHeight); window.seek(0); });",
+    "  .then(() => Promise.all([...document.images].map((im) => im.decode().catch(() => {}))))\n  .then(() => { H_LOG = LOG.map((b) => b.el.offsetHeight); window.seek(0); });")
 for stale in ('megaEl', '.b-header', 'blocks.', "'.sugg'", '#frame>.sugg'):
     assert stale not in s.split('<script>')[1], stale
 open(OUT, 'w').write(s)

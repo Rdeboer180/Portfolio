@@ -1695,7 +1695,7 @@ $mobile-max-width: 768px;
         key: 'rebuild-2026',
         label: 'Rebuild the library over MCP: three weeks in 2026, four months by hand in 2021',
         systemMarker: 'Agent workflows',
-        description: 'In November 2026 I rebuilt this library in Figma through Claude Code and the Figma MCP connection. Claude Code built the components, variables and templates and ran the checks; I made the calls. The guide’s rules moved into the file: each spec leads with facts, then the rules an agent follows. One Starter template resolves to four breakpoints through a breakpoint-mode variable, Containers take components through slots, and 22 components connect to code through Code Connect. The reel at the top of this study is the real file.',
+        description: 'In November 2026 I rebuilt this library in Figma through Claude Code and the Figma MCP connection. Claude Code built the components, variables and templates and ran the checks; I made the calls. The guide’s rules moved into the file: each spec leads with facts, then the rules an agent follows. It started as a CSS branch and a handful of author frames. It now holds 44 component sets and 129 variables tied to CSS names, with a spec on all 30 pages. One Starter template resolves to four breakpoints through a breakpoint-mode variable, Containers take components through slots, and 23 sets link to code through Code Connect. The reel at the top of this study is the real file.',
         promptRows: [
           {
             prompt: '…start building a /figma-expert skill to use that stays up to date with figma releases, make it run at 4:30pm every day…',

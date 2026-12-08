@@ -4,7 +4,7 @@ Input: assets-raw/aem-real-reel/reel/ and hi/ (crop.py, from Figma's PDF export)
 Output: assets-raw/aem-real-reel/session/ (gitignored: these are the real
 components). The staff photo in the header's "Talk to an Expert" avatar is
 painted over in every frame. Run from the repo root."""
-import os, shutil
+import os
 from PIL import Image, ImageDraw
 Image.MAX_IMAGE_PIXELS = None
 R = 'assets-raw/aem-real-reel'
@@ -38,7 +38,6 @@ for k in ('mobile', 'tablet', 'wide'):
 for k in ('header', 'hero', 'featured', 'cards', 'tdg', 'footer'):
     im = Image.open(f'{R}/reel/sec-{k}.jpg')
     save(mask_avatar(im) if k == 'header' else im, f'sec-{k}.jpg')
-shutil.copy(f'{R}/reel/hero.jpg', f'{OUT}/hero.jpg')
 
 def bounds(im, axis, lo, hi, thr=235, gap=24):
     """Runs of non-white columns (axis 0) or rows (axis 1) inside the band lo..hi."""
@@ -64,7 +63,7 @@ cta = Image.open(f'{R}/reel/cta-slot.jpg'); bx = bounds(cta, 0, 20, 210, thr=200
 by = bounds(cta.crop((bx[2][0], 0, bx[2][1], cta.height)), 1, 0, bx[2][1] - bx[2][0], thr=200); print('cta y', by)
 save(cta.crop((bx[2][0], by[0][0], bx[2][1], by[-1][1])), 'inst-button.jpg')
 
-# Code Connect tiles: 21 real parts at 2x a 96 x 64 tile, contained on white
+# Code Connect tiles: 22 real parts (the 23rd is the template frame itself) at 2x a 96 x 64 tile, contained on white
 def tile(im, name):
     t = Image.new('RGB', (192, 128), 'white'); im = im.convert('RGB'); im.thumbnail((176, 112), Image.LANCZOS)
     t.paste(im, ((192 - im.width) // 2, (128 - im.height) // 2)); t.save(f'{OUT}/tiles/{name}.jpg', quality=86)
@@ -74,7 +73,7 @@ parts.append(Image.open(f'{OUT}/inst-card.jpg'))
 for a, b in bx: parts.append(cta.crop((a, 20, b, 210)))
 mx = Image.open(f'{R}/hi/matrix-2.png'); k = mx.width / 1400   # boxes measured on a 1400px preview
 for (x0, y0, x1, y1) in [(65, 122, 415, 200), (462, 122, 850, 200), (1022, 122, 1235, 210), (65, 318, 180, 440), (65, 525, 178, 658),
-                         (1022, 520, 1112, 652), (1266, 525, 1360, 658), (65, 725, 178, 840), (65, 922, 430, 1073), (1022, 922, 1235, 1073), (65, 1138, 178, 1293)]:
+                         (1022, 520, 1112, 652), (1266, 525, 1360, 658), (65, 725, 178, 840), (65, 922, 430, 1073), (1022, 922, 1235, 1073), (65, 1138, 178, 1293), (462, 922, 990, 1073)]:
     parts.append(mx.crop((round(x0 * k), round(y0 * k), round(x1 * k), round(y1 * k))))
-for i, p in enumerate(parts[:21]): tile(p, f't{i + 1:02d}')
-print('tiles', min(21, len(parts)))
+for i, p in enumerate(parts[:22]): tile(p, f't{i + 1:02d}')
+print('tiles', min(22, len(parts)))

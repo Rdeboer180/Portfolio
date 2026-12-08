@@ -1,8 +1,8 @@
 /** Record the AEM Component System 2026 reel (scripts/aem-mcp-reel/reel.html) to
  *  public/assets/portfolio-safe/aem-component-system/mcp-reel.mp4, frame by frame through
  *  seek(t), with its poster and captions. The poster is the opening frame at
- *  2.8s: the card's hero art with the title set, so the card front and its back
- *  read as one object. The captions come from the page's own cue list
+ *  2.8s: the title set on the canvas colour. The homepage card has just slotted in
+ *  showing its art, so the reel opens on type rather than repeating it. The captions come from the page's own cue list
  *  (window.CUES), so they cannot drift from what is on screen.
  *
  *  STILLS=/some/dir STILL_AT=2.8,22.6,57,72 writes review stills and skips the video.
@@ -34,13 +34,13 @@ if (process.env.STILLS) {
 const { LOG, CAPS, T: marks } = await page.evaluate(() => window.CUES);
 const ts = (s) => { const ms = Math.round(s * 1000), p = (n, l = 2) => String(n).padStart(l, '0'); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}.${p(ms % 1000, 3)}`; };
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s*\n\s*/g, ' ');
-const cues = [[0.3, marks.artOut, 'AEM Component System. Rebuilt in Figma over MCP, in 3 weeks. The same job took four months in 2021.']];
+const cues = [[0.3, marks.artOut, 'AEM Component System. Rebuilt in Figma over MCP, in 3 weeks. It started as a CSS branch and a handful of author frames.']];
 // a beat's heading rides on the first message of that beat, so no cue flashes by
 const events = LOG.map((b) => ({ at: b.at, text: b.k === 'p' ? `Ryan, ${b.when}: “${plain(b.text)}”` : `Claude: “${plain(b.text)}”` }));
 CAPS.forEach(([at, k, h]) => { const e = events.find((ev) => ev.at >= at); e.at = at; e.text = `${k.replace(/^\d+ · /, '')}. ${h}\n${e.text}`; });
 events.forEach((e, i) => cues.push([e.at, Math.min(i + 1 < events.length ? events[i + 1].at : marks.end, e.at + 7), e.text]));
 cues.push([marks.end + .6, marks.end + 3.2, '3 weeks, 17 November to 8 December 2026. Four months by hand in 2021.']);
-cues.push([marks.end + 3.2, marks.stop, '22 components connected via Code Connect. 103 variables with code names; the retail library had 0 of 98. One template, four breakpoints. Built with Claude Code over the Figma MCP connection. Ryan made the calls.']);
+cues.push([marks.end + 3.2, marks.stop, '44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Code is the source of truth: measure the CSS before drawing. Built with Claude Code over the Figma MCP connection. Ryan made the calls.']);
 fs.writeFileSync(out.replace(/\.mp4$/, '.vtt'), 'WEBVTT\n\n' + cues.map(([a, b, text], i) => `${i + 1}\n${ts(a)} --> ${ts(b)}\n${text}\n`).join('\n'));
 if (process.env.VTT_ONLY) { await browser.close(); console.log(`wrote ${cues.length} cues`); process.exit(0); }
 

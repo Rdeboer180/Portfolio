@@ -231,9 +231,9 @@ window.BINDER_CARDS = [
     "heroSource": "supplied file",
     "stats": [
       {
-        "value": "22",
+        "value": "23",
         "size": "l",
-        "primary": "Components connected via Code Connect",
+        "primary": "Component sets linked to code via Code Connect",
         "secondary": ""
       },
       {
@@ -558,6 +558,17 @@ window.BINDER_CARDS = [
               "height": 13490
             }
           ],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Rebuild the library over MCP, and make it hard to misuse",
+          "body": "In November 2026 I rebuilt this library in Figma through Claude Code and the Figma MCP connection. Claude Code built the components, variables and templates and ran the checks; I made the calls. The guide’s rules moved into the file: each spec leads with facts, then the rules an agent follows. It started as a CSS branch and a handful of author frames. It now holds 44 component sets and 129 variables tied to CSS names, with a spec on all 30 pages. One Starter template resolves to four breakpoints through a breakpoint-mode variable, Containers take components through slots, and 23 sets link to code through Code Connect. The reel at the top of this study is the real file.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": null,
+          "artboards": [],
           "points": [],
           "quote": null
         }
