@@ -177,6 +177,16 @@
 // Proof under a decision: the fixes as a list, the shipped code, an attributed quote.
 .project-overview__proof { grid-column: 1 / -1; display: grid; gap: $spacing-lg; margin-top: $spacing-md; min-width: 0; }
 .project-overview__points { margin: 0; padding-left: 1.1em; display: grid; gap: $spacing-xs; color: $color-text-secondary; font-size: $font-size-body-sm; line-height: 1.55; }
+// The prompts behind a decision, verbatim (mono), each beside what came of it.
+.project-overview__prompts {
+  margin: 0; min-width: 0;
+  dl { margin: 0; border-top: 1px solid $color-border-default; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: $spacing-lg; align-items: baseline; padding: $spacing-md 0; border-bottom: 1px solid $color-border-default;
+    @media (max-width: #{$breakpoint-md - 1}) { grid-template-columns: 1fr; gap: $spacing-xs; } }
+  dt { margin: 0; font: 12.5px/1.6 $font-family-mono; color: $color-neutral-dark; }
+  dd { margin: 0; font-size: $font-size-body-sm; line-height: 1.55; color: $color-text-secondary; }
+  figcaption { margin-top: $spacing-sm; font-size: $font-size-caption; color: $color-text-secondary; }
+}
 .project-overview__code {
   margin: 0; min-width: 0; border: 1px solid $color-border-default; border-radius: 8px; overflow: hidden; background: $color-neutral-lightest;
   pre { margin: 0; padding: $spacing-md $spacing-lg; max-height: 320px; overflow: auto; font: 12.5px/1.6 $font-family-mono; color: $color-neutral-dark; }

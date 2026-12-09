@@ -208,170 +208,11 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "design-enablement",
-    "index": "02",
-    "title": "Tools that optimize and automate tasks",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "systems",
-    "groupLabel": "System design",
-    "type": "tools",
-    "typeLabel": "Internal tools",
-    "groups": [
-      "systems"
-    ],
-    "theme": {
-      "h": 205,
-      "s": 0.8
-    },
-    "hero": "heroes/design-enablement.webp",
-    "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
-    "heroSource": "supplied file",
-    "stats": [
-      {
-        "value": "~12 h → 1.5⁠–⁠3.5 h",
-        "size": "s",
-        "primary": "Hands-on per tire test",
-        "secondary": "Estimate from the plan"
-      },
-      {
-        "value": "0 High",
-        "size": "m",
-        "primary": "QA findings on the test 363 pilot",
-        "secondary": ""
-      },
-      {
-        "value": "3 → 1",
-        "size": "l",
-        "primary": "Steps in the photography crop check",
-        "secondary": ""
-      }
-    ],
-    "year": "2025–2026",
-    "category": "Internal tools",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
-        "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
-        "captions": null,
-        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
-        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
-        "frame": "reel",
-        "focus": 0.55,
-        "posterAt": 6.9,
-        "width": 1600,
-        "height": 900
-      }
-    },
-    "panel": {
-      "eyebrow": "Internal tools · 2025–2026",
-      "title": "Tools that optimize and automate tasks",
-      "status": "Plugin piloted on stage · Simulator in daily use",
-      "role": "Product design · AI-assisted build",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Figma",
-        "Claude",
-        "TypeScript",
-        "React",
-        "VS Code"
-      ],
-      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
-      "problemPunch": "People were retyping documents that already had the answers.",
-      "problem": [
-        "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
-        "Hero imagery had the same shape of problem. Checking a crop in AEM pushed breakpoint and safe-zone problems late, after other people had already committed time to the asset.",
-        "I had been using AI-assisted builds to remove repetition from my own work. My manager noticed, and the requests started coming from other teams."
-      ],
-      "deck": "tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.",
-      "ownership": "I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Never guess",
-          "body": "The plugin builds a prep report first: every field, the file it came from, and whether it will be filled or left for a person. A blank in the documents stays blank and goes on the to-do list. Nothing is written until someone confirms the tire names and types a single-use approval code.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/design-enablement/tire-test-1-pull-in-docs.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "The four Workfront documents checked off beside an empty stage admin form for test 363, with counts of 13 test fields, 5 tires, 115 ratings and 13 charts",
-            "caption": "Four documents in, a sealed plan: 12 saves listed and 8 fields left alone.",
-            "width": 2400,
-            "height": 1350
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Read every save back, then check it independently",
-          "body": "Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/design-enablement/tire-test-3-qa-done.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings",
-            "caption": "A separate checker rebuilt the page from the documents: 0 High findings.",
-            "width": 2400,
-            "height": 1350
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Use the production rules in the preview",
-          "body": "The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.",
-          "link": null,
-          "image": {
-            "src": "../../../public/assets/portfolio-safe/web-apps/cover-loop.mp4",
-            "display": null,
-            "poster": "../../../public/assets/portfolio-safe/web-apps/cover-poster.jpg",
-            "video": true,
-            "frame": null,
-            "crop": null,
-            "alt": "Hero Crop Simulator previewing responsive hero crops across breakpoints",
-            "caption": "Production-accurate hero previews across breakpoints, checked before anything touches AEM.",
-            "width": 1280,
-            "height": 646
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
-    }
-  },
-  {
     "slug": "playdraft",
-    "index": "03",
-    "title": "PlayDraft",
+    "index": "02",
+    "title": "PlayDraft TestKitchen",
     "subtitle": "A social drafting game",
-    "titleSize": "l",
+    "titleSize": "n",
     "locked": false,
     "group": "product",
     "groupLabel": "Product design",
@@ -425,7 +266,7 @@ window.BINDER_CARDS = [
     },
     "panel": {
       "eyebrow": "Personal product · 2026",
-      "title": "PlayDraft",
+      "title": "PlayDraft TestKitchen",
       "status": "Original release on iOS · v2 in development",
       "role": "Product design · Design system · Agent-assisted build",
       "nav": [
@@ -666,6 +507,274 @@ window.BINDER_CARDS = [
     }
   },
   {
+    "slug": "aem-component-system",
+    "index": "03",
+    "title": "AEM Design System",
+    "subtitle": "Figma in the code’s own names",
+    "titleSize": "m",
+    "locked": true,
+    "group": "aem",
+    "groupLabel": "AEM",
+    "type": "aem",
+    "typeLabel": "AEM",
+    "groups": [
+      "aem",
+      "systems"
+    ],
+    "theme": {
+      "h": 4,
+      "s": 0.9
+    },
+    "hero": "heroes/aem-component-system.webp",
+    "heroAlt": "An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "44",
+        "size": "l",
+        "primary": "Component sets",
+        "secondary": "129 variables tied to CSS names"
+      },
+      {
+        "value": "23",
+        "size": "l",
+        "primary": "Sets linked to code via Code Connect",
+        "secondary": ""
+      },
+      {
+        "value": "3 wks",
+        "size": "l",
+        "primary": "Over MCP",
+        "secondary": "The same job took four months in 2021"
+      }
+    ],
+    "year": "2026",
+    "category": "Professional work",
+    "back": {
+      "intro": {
+        "src": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.mp4",
+        "poster": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel-poster.jpg",
+        "captions": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.vtt",
+        "caption": "76 seconds, redrawn from the real session: my prompts, verbatim, what Claude Code built over the Figma MCP connection, and the whole library on one board.",
+        "alt": "Three weeks of systematizing the AEM components in Figma, with my Claude Code prompts beside the canvas they changed",
+        "frame": "reel",
+        "focus": 0.5,
+        "posterAt": 2.8,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "panel": {
+      "eyebrow": "Professional work · 2026",
+      "title": "AEM Design System",
+      "status": "Library published · 23 sets on Code Connect · 8 Dec 2026",
+      "role": "Senior Web/Product Designer / UX Engineer",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [],
+      "tools": [
+        "Figma",
+        "Figma MCP",
+        "Claude Code",
+        "Code Connect",
+        "AEM",
+        "Sass"
+      ],
+      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "problemPunch": "The components lived in a CSS branch. Figma held a handful of author frames and one Teaser page.",
+      "problem": [
+        "The branch had the real rules: core component Sass for the layout container, navigation, teaser and title, plus template and policy updates. The Figma file had the author-guidance frames and a single Teaser page.",
+        "Nothing in Figma named a CSS token, resized like the live page, or pointed back to the code. Anyone building a page from that file, designer or agent, was guessing."
+      ],
+      "deck": "Figma now uses the code’s own names: 129 variables match the Sass one to one, across 44 component sets, a spec on all 30 pages and 23 sets on Code Connect. Three weeks over the Figma MCP connection, from a CSS branch and a handful of author frames.",
+      "ownership": "Claude Code built and checked. I set the rules it worked to: the local build over the live site, Sass names on every variable, raw HTML left raw, and one approved list per slot. No commits on my behalf, and my own frames stayed untouched.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Code is the source of truth",
+          "body": "Every variable carries its Sass name, measured from the local build, not the live site.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-design-system/03-properties.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The Header with its properties panel cut to the choices that apply",
+            "caption": "Fewer properties: only the ones that apply.",
+            "width": 1280,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "A skill first, then specs that lead with facts",
+          "body": "/figma-expert loads first and updates daily; every spec puts facts before rules.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-design-system/01-skill-and-specs.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The /figma-expert skill and a spec that leads with facts, beside the prompts that asked for them",
+            "caption": "A skill first, then specs that lead with facts.",
+            "width": 1280,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "One variable, four breakpoints, and a check for when it breaks",
+          "body": "One variable mode, four breakpoints. A 375px template grew to 8,312px; that break is now a check.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-design-system/02-breakpoints.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "One template at Wide, with the breakpoint-mode switch for Mobile, Tablet, Desktop and Wide",
+              "caption": "One variable mode, four breakpoints.",
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "src": "../../../public/images/work/aem-design-system/05-stress-test.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The homepage at Mobile, checked by the breakpoint check at 375 pixels wide",
+              "caption": "It broke at 8,312px. Now a check catches it.",
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Slots accept only what the code accepts",
+          "body": "Eight slots take only their listed parts: 0 violations. Raw HTML stays raw.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-design-system/04-slots.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "A Container slot taking Teaser and Video instances through Add instances",
+              "caption": "Containers take the core parts through slots.",
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "src": "../../../public/images/work/aem-design-system/06-guardrails.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "A slot refusing a Search bar that is not on its list, with 0 violations across eight slots",
+              "caption": "Slots accept only their listed parts: 0 violations.",
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Publish first, then link each set to its code",
+          "body": "Published, then 23 sets linked to their AEM folders on main.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-design-system/07-code-connect.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Twenty-three component sets marked as linked to code through Code Connect",
+            "caption": "23 component sets linked to code.",
+            "width": 1280,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "My prompts, beside what each produced",
+          "body": "Claude Code built the components, variables and templates and ran the checks over the Figma MCP connection. These are my prompts from the sessions, verbatim, beside what came of each.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "Figma and the branch now share one vocabulary: 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid. Three weeks, 17 November to 8 December 2026; in 2021 the same job took me four months by hand. Four skills keep every session consistent: /figma-expert, /systems-expert, /aem-breakpoint-check and /aem-assistant.",
+      "outcomeImages": [
+        {
+          "src": "../../../public/images/work/aem-design-system/09-the-board.jpg",
+          "display": null,
+          "poster": null,
+          "video": false,
+          "frame": null,
+          "crop": null,
+          "alt": "Every page of the library on one Figma board: templates at four breakpoints, the Teaser pages, Code Connect and the cover",
+          "caption": "The whole library on one board.",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "../../../public/images/work/aem-design-system/08-three-weeks.jpg",
+          "display": null,
+          "poster": null,
+          "video": false,
+          "frame": null,
+          "crop": null,
+          "alt": "Three weeks in 2026 against four months by hand for the same job in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect",
+          "caption": "Three weeks, 17 November to 8 December 2026.",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "href": "https://www.rdeboerdesigns.com/work/aem-component-system/"
+    }
+  },
+  {
     "slug": "loopstack",
     "index": "04",
     "title": "LoopStack",
@@ -683,7 +792,7 @@ window.BINDER_CARDS = [
       "h": 128,
       "s": 0.85
     },
-    "hero": "heroes/loopstack.webp",
+    "hero": "heroes/loopstack.jpg",
     "heroAlt": "LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.",
     "heroSource": "supplied file",
     "stats": [
@@ -948,9 +1057,346 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "aem-component-system",
+    "slug": "design-enablement",
     "index": "05",
-    "title": "AEM Component System",
+    "title": "Internal Tools Shipped",
+    "subtitle": "",
+    "titleSize": "w",
+    "locked": true,
+    "group": "systems",
+    "groupLabel": "System design",
+    "type": "tools",
+    "typeLabel": "Internal tools",
+    "groups": [
+      "systems"
+    ],
+    "theme": {
+      "h": 205,
+      "s": 0.8
+    },
+    "hero": "heroes/design-enablement.webp",
+    "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "~12 h → 1.5⁠–⁠3.5 h",
+        "size": "s",
+        "primary": "Hands-on per tire test",
+        "secondary": "Estimate from the plan"
+      },
+      {
+        "value": "0 High",
+        "size": "m",
+        "primary": "QA findings on the test 363 pilot",
+        "secondary": ""
+      },
+      {
+        "value": "3 → 1",
+        "size": "l",
+        "primary": "Steps in the photography crop check",
+        "secondary": ""
+      }
+    ],
+    "year": "2025–2026",
+    "category": "Internal tools",
+    "back": {
+      "intro": {
+        "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
+        "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
+        "captions": null,
+        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
+        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
+        "frame": "reel",
+        "focus": 0.55,
+        "posterAt": 6.9,
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "panel": {
+      "eyebrow": "Internal tools · 2025–2026",
+      "title": "Internal Tools Shipped",
+      "status": "Plugin piloted on stage · Simulator in daily use",
+      "role": "Product design · AI-assisted build",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [],
+      "tools": [
+        "Figma",
+        "Claude",
+        "TypeScript",
+        "React",
+        "VS Code"
+      ],
+      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
+      "problemPunch": "People were retyping documents that already had the answers.",
+      "problem": [
+        "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
+        "Hero imagery had the same shape of problem. Checking a crop in AEM pushed breakpoint and safe-zone problems late, after other people had already committed time to the asset.",
+        "I had been using AI-assisted builds to remove repetition from my own work. My manager noticed, and the requests started coming from other teams."
+      ],
+      "deck": "tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.",
+      "ownership": "I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Never guess",
+          "body": "The plugin builds a prep report first: every field, the file it came from, and whether it will be filled or left for a person. A blank in the documents stays blank and goes on the to-do list. Nothing is written until someone confirms the tire names and types a single-use approval code.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/design-enablement/tire-test-1-pull-in-docs.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The four Workfront documents checked off beside an empty stage admin form for test 363, with counts of 13 test fields, 5 tires, 115 ratings and 13 charts",
+            "caption": "Four documents in, a sealed plan: 12 saves listed and 8 fields left alone.",
+            "width": 2400,
+            "height": 1350
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Read every save back, then check it independently",
+          "body": "Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/design-enablement/tire-test-3-qa-done.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings",
+            "caption": "A separate checker rebuilt the page from the documents: 0 High findings.",
+            "width": 2400,
+            "height": 1350
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Use the production rules in the preview",
+          "body": "The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.",
+          "link": null,
+          "image": {
+            "src": "../../../public/assets/portfolio-safe/web-apps/cover-loop.mp4",
+            "display": null,
+            "poster": "../../../public/assets/portfolio-safe/web-apps/cover-poster.jpg",
+            "video": true,
+            "frame": null,
+            "crop": null,
+            "alt": "Hero Crop Simulator previewing responsive hero crops across breakpoints",
+            "caption": "Production-accurate hero previews across breakpoints, checked before anything touches AEM.",
+            "width": 1280,
+            "height": 646
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
+    }
+  },
+  {
+    "slug": "tire-categories",
+    "index": "06",
+    "title": "Tire Category Redesign",
+    "subtitle": "Path to the right tire",
+    "titleSize": "n",
+    "locked": true,
+    "group": "aem",
+    "groupLabel": "AEM",
+    "type": "aem",
+    "typeLabel": "AEM",
+    "groups": [
+      "aem",
+      "product"
+    ],
+    "theme": {
+      "h": 350,
+      "s": 0.9
+    },
+    "hero": "heroes/tire-categories.jpg",
+    "heroAlt": "A performance tire category screen beside an enlarged comparison chart.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "Up to +50%",
+        "size": "m",
+        "primary": "Initial conversion lift",
+        "secondary": ""
+      },
+      {
+        "value": "Up to +400%",
+        "size": "s",
+        "primary": "Initial growth vs. month prior",
+        "secondary": ""
+      },
+      {
+        "value": "36",
+        "size": "l",
+        "primary": "Icons scaled into a governed sitewide sprite library",
+        "secondary": ""
+      }
+    ],
+    "year": "2024",
+    "category": "Professional work",
+    "back": {
+      "intro": {
+        "src": "../../../public/images/work/tire-categories/tire-categories-reel.mp4",
+        "poster": "../../../public/images/work/tire-categories/tire-categories-reel-poster.jpg",
+        "captions": null,
+        "caption": "The live pages on tirerack.com, captured 24 October 2026: the types page and its Performance chart, three category pages, then eight sub-category pages with their icons in place.",
+        "alt": "The Tire Categories & Types page and its icon grid; the Performance category modal building its performance chart; the Winter, All-Terrain and Performance category pages; then a flip through eight sub-category pages, each with its Tire Features icons.",
+        "frame": "reel",
+        "focus": 0.5,
+        "posterAt": 3.6,
+        "width": 1600,
+        "height": 900
+      }
+    },
+    "panel": {
+      "eyebrow": "Professional work · 2024",
+      "title": "Tire Categories",
+      "status": "Live · 30+ category pages",
+      "role": "Senior Web/Product Designer / UX Engineer",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [
+        {
+          "label": "High Performance Summer (live CSS chart)",
+          "url": "https://www.tirerack.com/tires/summer/high-performance"
+        }
+      ],
+      "tools": [
+        "Figma",
+        "FigJam",
+        "HTML/CSS",
+        "Adobe Creative Suite"
+      ],
+      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "problemPunch": "Make tire-performance tradeoffs useful to everyday shoppers.",
+      "problem": [
+        "The category pages had to explain what a tire's strengths meant for someone's driving. I could not assume a visitor from search already understood the terms our testing team used.",
+        "The pages were dense and almost all text. More than 40 categories, many with 80 or more products, had no shared way to show how one choice differed from another."
+      ],
+      "deck": "One icon and comparison system across 30+ category pages, so a shopper can pick a category without learning our testing vocabulary first.",
+      "ownership": "I redesigned the category layout and template, directed the photoshoots for each category page, designed the icon suite, and contributed page structure, chart motion, SVGs, and shared styles. Ransom Rockliffe owned SEO; engineering partnered on AEM components.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Make the types page a comparison",
+          "body": "Every category on Tire Categories & Types gets an icon, a short description and a Category Performance Averages link. The modal builds its chart in CSS, with reduced-motion behavior, a text fallback and screen-reader labels, so a shopper can compare categories before choosing one.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/tire-categories/primaryHome+icons_safe.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Annotated category-page proof: mobile layouts with numbered callouts mapped to UI Behavior specs for icons, performance averages, and the category modal",
+            "caption": "The annotated proof: category layouts with numbered callouts mapped to written UI behavior specs",
+            "width": 2416,
+            "height": 1439
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Give each category its own photography and template",
+          "body": "I redesigned the layout and template for each category page and directed its photoshoot, so the photography shows the driving conditions the category suits. The performance chart and three essential takeaways come first, so the page makes sense to someone arriving straight from search.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/tire-categories/supporting/outcome/in-page-application.png",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Category detail page showing performance bar charts, product grid, and icon system in context",
+            "caption": "A category page with the performance chart, the icons and the product grid in place.",
+            "width": 3000,
+            "height": 7200
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Design the icons once, place them on every child page",
+          "body": "I designed a suite of over 32 icons for the sub-category pages. Each one names a tire feature, such as winter traction, off-road durability or heavy duty build, and carries a line of copy, so the pages beneath each category explain themselves the same way.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": {
+            "src": "../../../public/images/work/tire-categories/icon-suite.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The tire-feature icon suite: wet, dry and winter traction, track and competition, compact design, summer and winter only, handling, special use, tread life, off-road durability and traction, ride comfort, heavy duty, period-correct aesthetics, studdable, all-season, drag use and authentic handling, each with its label and description, in stacked and inline layouts",
+            "caption": "The icon suite, each icon in its stacked and inline layout, with the label and line of copy it carries on the page.",
+            "width": 4000,
+            "height": 1935
+          },
+          "artboards": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Let authors change the data",
+          "body": "Reusable AEM components give content teams control of category copy and performance data without waiting for engineering.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": {
+        "value": "Up to +400%",
+        "label": "Category entry growth",
+        "context": "Natural-search entries to category pages, compared with the month before launch."
+      },
+      "outcome": "In the first month, Performance All-Season and Performance Summer reached up to a 50% purchase-conversion lift against the month before launch. Niche categories gained 30 to 40% in the same window. We tracked natural-search entries, on-page engagement and whether visitors entering through a category page went on to buy. These are page-level results over that comparison window.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/tire-categories/"
+    }
+  },
+  {
+    "slug": "aem-retail-redesign",
+    "index": "07",
+    "title": "AEM Retail Redesign",
     "subtitle": "",
     "titleSize": "w",
     "locked": true,
@@ -960,15 +1406,15 @@ window.BINDER_CARDS = [
     "typeLabel": "AEM",
     "groups": [
       "aem",
-      "systems"
+      "product"
     ],
     "theme": {
-      "h": 4,
-      "s": 0.9
+      "h": 215,
+      "s": 0.3
     },
-    "hero": "heroes/aem-component-system.jpg",
+    "hero": "heroes/aem-retail-redesign.webp",
     "heroAlt": "An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.",
-    "heroSource": "artwork v2",
+    "heroSource": "supplied file",
     "stats": [
       {
         "value": "60%",
@@ -997,7 +1443,7 @@ window.BINDER_CARDS = [
         "poster": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop-poster.jpg",
         "captions": null,
         "caption": "",
-        "alt": "AEM Component System preview",
+        "alt": "AEM Retail Redesign preview",
         "frame": "preview",
         "focus": 0.5,
         "posterAt": 0,
@@ -1007,8 +1453,8 @@ window.BINDER_CARDS = [
     },
     "panel": {
       "eyebrow": "Professional work · 2024–2026",
-      "title": "AEM Components",
-      "status": "Live components · CSS overhaul in branch · Homepage concepts in Figma",
+      "title": "AEM Retail Redesign",
+      "status": "Homepage concepts in Figma · CSS overhaul in branch · Live components",
       "role": "Senior Web/Product Designer / UX Engineer",
       "nav": [
         "Walkthrough",
@@ -1040,7 +1486,7 @@ window.BINDER_CARDS = [
         "The style picker offered choices with nothing behind them: some options had no CSS, and some could not be combined with others.",
         "Tire size tables took their look from CSS pasted into each page."
       ],
-      "deck": "One component crosses three surfaces: drawn and given a test in Figma, selected by an author in the AEM editor, shipped as a rule in the Sass branch. A seven-page guide keeps the rules, classes, and edge cases together, and a homepage exploration file holds the next options with a test plan behind each one.",
+      "deck": "A retail homepage redesign explored one section at a time, with the data behind each idea: a written hypothesis, the data to request, a customer survey, and the order the tests can run. The research came back to the components, the author references and the Sass branch.",
       "ownership": "I measured the components, defined the rules and edge cases in Figma, wrote the Sass, and built the author references. I also own the homepage exploration and its test plan. The components came from the 2024–2025 rebuild I led.",
       "evidence": [],
       "decisions": [
@@ -1305,190 +1751,12 @@ window.BINDER_CARDS = [
       "outcomeMetric": null,
       "outcome": "The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.",
       "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/aem-component-system/"
-    }
-  },
-  {
-    "slug": "tire-categories",
-    "index": "06",
-    "title": "Tire Category Redesign",
-    "subtitle": "Path to the right tire",
-    "titleSize": "n",
-    "locked": true,
-    "group": "aem",
-    "groupLabel": "AEM",
-    "type": "aem",
-    "typeLabel": "AEM",
-    "groups": [
-      "aem",
-      "product"
-    ],
-    "theme": {
-      "h": 350,
-      "s": 0.9
-    },
-    "hero": "heroes/tire-categories.jpg",
-    "heroAlt": "A performance tire category screen beside an enlarged comparison chart.",
-    "heroSource": "artwork v1",
-    "stats": [
-      {
-        "value": "Up to +50%",
-        "size": "m",
-        "primary": "Initial conversion lift",
-        "secondary": ""
-      },
-      {
-        "value": "Up to +400%",
-        "size": "s",
-        "primary": "Initial growth vs. month prior",
-        "secondary": ""
-      },
-      {
-        "value": "36",
-        "size": "l",
-        "primary": "Icons scaled into a governed sitewide sprite library",
-        "secondary": ""
-      }
-    ],
-    "year": "2024",
-    "category": "Professional work",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/tire-categories/tire-categories-reel.mp4",
-        "poster": "../../../public/images/work/tire-categories/tire-categories-reel-poster.jpg",
-        "captions": null,
-        "caption": "The live pages on tirerack.com, captured 24 October 2026: the types page and its Performance chart, three category pages, then eight sub-category pages with their icons in place.",
-        "alt": "The Tire Categories & Types page and its icon grid; the Performance category modal building its performance chart; the Winter, All-Terrain and Performance category pages; then a flip through eight sub-category pages, each with its Tire Features icons.",
-        "frame": "reel",
-        "focus": 0.5,
-        "posterAt": 3.6,
-        "width": 1600,
-        "height": 900
-      }
-    },
-    "panel": {
-      "eyebrow": "Professional work · 2024",
-      "title": "Tire Categories",
-      "status": "Live · 30+ category pages",
-      "role": "Senior Web/Product Designer / UX Engineer",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [
-        {
-          "label": "High Performance Summer (live CSS chart)",
-          "url": "https://www.tirerack.com/tires/summer/high-performance"
-        }
-      ],
-      "tools": [
-        "Figma",
-        "FigJam",
-        "HTML/CSS",
-        "Adobe Creative Suite"
-      ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
-      "problemPunch": "Make tire-performance tradeoffs useful to everyday shoppers.",
-      "problem": [
-        "The category pages had to explain what a tire's strengths meant for someone's driving. I could not assume a visitor from search already understood the terms our testing team used.",
-        "The pages were dense and almost all text. More than 40 categories, many with 80 or more products, had no shared way to show how one choice differed from another."
-      ],
-      "deck": "One icon and comparison system across 30+ category pages, so a shopper can pick a category without learning our testing vocabulary first.",
-      "ownership": "I redesigned the category layout and template, directed the photoshoots for each category page, designed the icon suite, and contributed page structure, chart motion, SVGs, and shared styles. Ransom Rockliffe owned SEO; engineering partnered on AEM components.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Make the types page a comparison",
-          "body": "Every category on Tire Categories & Types gets an icon, a short description and a Category Performance Averages link. The modal builds its chart in CSS, with reduced-motion behavior, a text fallback and screen-reader labels, so a shopper can compare categories before choosing one.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/tire-categories/primaryHome+icons_safe.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Annotated category-page proof: mobile layouts with numbered callouts mapped to UI Behavior specs for icons, performance averages, and the category modal",
-            "caption": "The annotated proof: category layouts with numbered callouts mapped to written UI behavior specs",
-            "width": 2416,
-            "height": 1439
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Give each category its own photography and template",
-          "body": "I redesigned the layout and template for each category page and directed its photoshoot, so the photography shows the driving conditions the category suits. The performance chart and three essential takeaways come first, so the page makes sense to someone arriving straight from search.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/tire-categories/supporting/outcome/in-page-application.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Category detail page showing performance bar charts, product grid, and icon system in context",
-            "caption": "A category page with the performance chart, the icons and the product grid in place.",
-            "width": 3000,
-            "height": 7200
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Design the icons once, place them on every child page",
-          "body": "I designed a suite of over 32 icons for the sub-category pages. Each one names a tire feature, such as winter traction, off-road durability or heavy duty build, and carries a line of copy, so the pages beneath each category explain themselves the same way.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": {
-            "src": "../../../public/images/work/tire-categories/icon-suite.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "The tire-feature icon suite: wet, dry and winter traction, track and competition, compact design, summer and winter only, handling, special use, tread life, off-road durability and traction, ride comfort, heavy duty, period-correct aesthetics, studdable, all-season, drag use and authentic handling, each with its label and description, in stacked and inline layouts",
-            "caption": "The icon suite, each icon in its stacked and inline layout, with the label and line of copy it carries on the page.",
-            "width": 4000,
-            "height": 1935
-          },
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Let authors change the data",
-          "body": "Reusable AEM components give content teams control of category copy and performance data without waiting for engineering.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": {
-        "value": "Up to +400%",
-        "label": "Category entry growth",
-        "context": "Natural-search entries to category pages, compared with the month before launch."
-      },
-      "outcome": "In the first month, Performance All-Season and Performance Summer reached up to a 50% purchase-conversion lift against the month before launch. Niche categories gained 30 to 40% in the same window. We tracked natural-search entries, on-page engagement and whether visitors entering through a category page went on to buy. These are page-level results over that comparison window.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/tire-categories/"
+      "href": "https://www.rdeboerdesigns.com/work/aem-retail-redesign/"
     }
   },
   {
     "slug": "bolus-binder",
-    "index": "07",
+    "index": "08",
     "title": "T1D Hub",
     "subtitle": "Brand system to Bolus Binder",
     "titleSize": "l",
@@ -1729,7 +1997,7 @@ window.BINDER_CARDS = [
   },
   {
     "slug": "figma-template-governance",
-    "index": "08",
+    "index": "09",
     "title": "Figma starter template & governance",
     "subtitle": "",
     "titleSize": "w",
@@ -1747,7 +2015,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/figma-template-governance.jpg",
     "heroAlt": "Four Figma plugins presented in a published-tools panel.",
-    "heroSource": "artwork v1",
+    "heroSource": "supplied file",
     "stats": [
       {
         "value": "4",
@@ -1893,7 +2161,7 @@ window.BINDER_CARDS = [
   },
   {
     "slug": "landing-pages",
-    "index": "09",
+    "index": "10",
     "title": "AEM Landing Governance",
     "subtitle": "",
     "titleSize": "w",
@@ -1912,7 +2180,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/landing-pages.jpg",
     "heroAlt": "Three automotive campaign pages arranged as overlapping panels.",
-    "heroSource": "artwork v1",
+    "heroSource": "supplied file",
     "stats": [
       {
         "value": "50+",
@@ -2086,142 +2354,6 @@ window.BINDER_CARDS = [
         }
       ],
       "href": "https://www.rdeboerdesigns.com/work/landing-pages/"
-    }
-  },
-  {
-    "slug": "seasonal-content-system",
-    "index": "10",
-    "title": "Seasonal content, without rebuilds",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "aem",
-    "groupLabel": "AEM",
-    "type": "aem",
-    "typeLabel": "AEM",
-    "groups": [
-      "aem"
-    ],
-    "theme": {
-      "h": 205,
-      "s": 0.85
-    },
-    "hero": "heroes/seasonal-content-system.jpg",
-    "heroAlt": "Standard and winter phone homepages beside the AEM folder of winter hero fragments.",
-    "heroSource": "artwork v1",
-    "stats": [
-      {
-        "value": "20+",
-        "size": "l",
-        "primary": "Experience Fragment components swapped",
-        "secondary": ""
-      },
-      {
-        "value": "6",
-        "size": "l",
-        "primary": "High-traffic landing pages governed",
-        "secondary": ""
-      },
-      {
-        "value": "10+",
-        "size": "l",
-        "primary": "Years of system governance + documentation",
-        "secondary": ""
-      }
-    ],
-    "year": "2013–Present",
-    "category": "Professional work",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/seasonal-content-system/seasonal-swap-reel.mp4",
-        "poster": "../../../public/images/work/seasonal-content-system/seasonal-swap-reel-poster-winter.jpg",
-        "captions": null,
-        "caption": "Winter pages captured live on 23 October 2026; non-winter pages from the Internet Archive (homepage 2 August 2026, tires 11 July 2026, packages 6 August 2025). The archive kept no tires hero image, so that pair starts at the headline.",
-        "alt": "The Tire Rack homepage, tires and packages pages on a season timeline: a frost line winterizes each page, the swapped fragments are named, then each page splits to show the non-winter version southern states see beside the winter version for winter climates.",
-        "frame": "reel",
-        "focus": 0.25,
-        "posterAt": 3.5,
-        "width": 1280,
-        "height": 720
-      }
-    },
-    "panel": {
-      "eyebrow": "Professional work · 2013–Present",
-      "title": "AEM Targeting & Seasonal Content",
-      "status": "Live · Ongoing seasonal ownership",
-      "role": "Senior Web/Product Designer / AEM Content Strategist",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Adobe Experience Manager",
-        "Adobe Target",
-        "Figma",
-        "HTML/SCSS",
-        "Adobe Creative Suite"
-      ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
-      "problemPunch": "Seasonal swaps were manual, and winter-climate and southern-state customers saw the same page.",
-      "problem": [
-        "The seasonal program gets customers thinking about winter tires in September and October, before the first snowfall. That preparation shapes the homepage, tire pages, delivery, research and wheel-fitment content.",
-        "Early swaps were manual. As the site grew, rebuilding pages every season became slow, while serving different text on the same URLs complicated search visibility."
-      ],
-      "deck": "More than twenty AEM Experience Fragments serve six pages through Adobe Target. The current program uses a geo-based audience split, with seasonal imagery and content order adapted for winter and southern-state customers.",
-      "ownership": "I designed the fragment architecture, authored and deployed content, documented the workflow, and trained junior designers. I still own system rules and final review.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Map the content to its audience",
-          "body": "Five fragment types organize seasonal heroes, teasers, video, entertainment, and category bars. I coordinate the regional audience split with Analytics, so winter-climate visitors get the winter page.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/seasonal-content-system/supporting/outcome/winter-homepage-desktop.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Winterized homepage with seasonal hero, editorial blocks, and category grid",
-            "caption": "Winterized homepage: full Experience Fragment swap across all above-the-fold sections",
-            "width": 1024,
-            "height": 2560
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Trace each swap through Figma, AEM, and Target",
-          "body": "I map each Figma section to its AEM Experience Fragment and document matching names. Designers can trace a seasonal asset to the fragment and Adobe Target experience that uses it. I still approve the swaps and own the exceptions.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Keep seasonal changes visible without changing the page text",
-          "body": "Natural-search traffic to swapped pages declined over successive years. After reviewing it with SEO, we shifted toward visual winterization in 2025 and 2026 while keeping text consistent on the same URLs. We swap imagery or change content order for seasonal and geographic audiences, with SEO reviewing the annual refresh.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "The geo-based seasonal program is live. Two junior designers author the swaps, and I handle final review and AEM/Target sync issues. Winter conversion has generally strengthened, but weather, marketing, and product changes also contribute.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/seasonal-content-system/"
     }
   },
   {

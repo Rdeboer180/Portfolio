@@ -77,6 +77,25 @@ const write = (store: Storage, key: string) => {
   }
 };
 
+/** Where sealed media keeps the key the password derived (utils/sealedMedia.ts). */
+export const SEAL_KEY_STORE = 'rd-seal-key';
+
+// An unlock without that key shows the public media to someone who typed the
+// password: an unlock from before sealed media, or from a path that didn't keep
+// the key. Such a device is asked once more, at load, so every unlock carries
+// the key. Skipped where the browser can't derive one (plain http off
+// localhost), or the password could never open anything there.
+try {
+  if (typeof window !== 'undefined' && window.crypto?.subtle
+      && (read(localStorage, UNLOCK_KEY) || read(sessionStorage, LEGACY_SESSION_KEY))
+      && !localStorage.getItem(SEAL_KEY_STORE)) {
+    localStorage.removeItem(UNLOCK_KEY);
+    sessionStorage.removeItem(LEGACY_SESSION_KEY);
+  }
+} catch {
+  /* storage blocked: nothing was kept to re-ask about */
+}
+
 export const isUnlocked = (): boolean =>
   read(localStorage, UNLOCK_KEY) || read(sessionStorage, LEGACY_SESSION_KEY);
 

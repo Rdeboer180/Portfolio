@@ -22,8 +22,8 @@ describe('work order', () => {
     expect(new Set(WORK_ORDER).size).toBe(WORK_ORDER.length);
   });
 
-  it('opens on WheelRack, the design enablement tools and PlayDraft', () => {
-    expect(slugsOf(orderedProjects()).slice(0, 3)).toEqual(['wheelrack', 'design-enablement', 'playdraft']);
+  it('opens on WheelRack, PlayDraft and the AEM design system', () => {
+    expect(slugsOf(orderedProjects()).slice(0, 3)).toEqual(['wheelrack', 'playdraft', 'aem-component-system']);
   });
 });
 
@@ -42,7 +42,7 @@ describe('groups', () => {
     for (const id of ['aem', 'systems', 'product'] as const) {
       expect(slugsOf(studiesInGroup(id))).toEqual(slugsOf(ordered.filter((project) => project.groups?.includes(id))));
     }
-    expect(slugsOf(studiesInGroup('aem'))).toEqual(['aem-component-system', 'tire-categories', 'landing-pages', 'seasonal-content-system']);
+    expect(slugsOf(studiesInGroup('aem'))).toEqual(['aem-component-system', 'tire-categories', 'aem-retail-redesign', 'landing-pages']);
   });
 
   it('never files a study under both System Design and Product Design', () => {

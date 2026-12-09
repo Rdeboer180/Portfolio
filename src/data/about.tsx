@@ -79,7 +79,7 @@ export const storySections: StorySection[] = [
         {' '}<Link to="/notes/aem-meeting-authors-where-they-work/">Read my evaluation and pilot plan</Link>.</>,
     ],
     annotation: 'Built to outlast the launch meeting.',
-    related: { to: '/work/aem-component-system/', label: 'See the AEM component system' },
+    related: { to: '/work/aem-component-system/', label: 'See the AEM design system' },
   },
   {
     num: '04',

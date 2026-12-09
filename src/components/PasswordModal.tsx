@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { verifyPassword } from '../utils/unlock';
+import { rememberSealKeyFor } from '../utils/sealedMedia';
 import { EMAIL_HREF } from '../data/site';
 
 type Variant = 'case-study' | 'site';
@@ -144,6 +145,8 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
     try {
       if (await verifyPassword(password)) {
         setError('');
+        // keep the key that opens sealed media (the real-file reels) on this device
+        await rememberSealKeyFor(password);
         onUnlock();
       } else {
         setError('Incorrect password');

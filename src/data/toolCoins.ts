@@ -30,6 +30,14 @@ export const CARDS: PlaygroundCard[] = [
   },
   {
     slug: 'aem-component-system',
+    coins: [{ icon: 'figma-dark.svg', name: 'Figma', x: 8, rot: -8, lift: 0, z: 2 },
+      { icon: 'claude.svg', name: 'Claude', x: 26, rot: 11, lift: 3, z: 3 },
+      { icon: 'experience-manager.svg', name: 'Adobe Experience Manager', x: 45, rot: -6, lift: 0, z: 1 },
+      { icon: 'vscode.svg', name: 'VS Code', x: 62, rot: 8, lift: 4, z: 2 },
+      { icon: 'github.svg', name: 'GitHub', x: 79, rot: -12, lift: 0, z: 1 },],
+  },
+  {
+    slug: 'aem-retail-redesign',
     coins: [{ icon: 'experience-manager.svg', name: 'Adobe Experience Manager', x: 8, rot: -8, lift: 0, z: 2 },
       { icon: 'figma-dark.svg', name: 'Figma', x: 26, rot: 11, lift: 3, z: 3 },
       { icon: 'vscode.svg', name: 'VS Code', x: 45, rot: -6, lift: 0, z: 1 },

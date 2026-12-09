@@ -121,7 +121,7 @@ export const RYAN_NODE_PROOF: Record<string, Proof[]> = {
     { to: '/work/figma-template-governance/', label: 'Figma Template Governance', detail: 'A checklist that saves progress and exports completion notes for senior review.' },
     { to: '/work/landing-pages/', label: 'Landing Page System', detail: 'Review matched to risk: senior, SEO, analytics and QA on high-impact pages.' },
   ],
-  research: [{ to: '/work/aem-component-system/', label: 'AEM Components', detail: 'Each homepage concept carries a hypothesis, the data to request and a fifteen-topic customer survey.' }],
+  research: [{ to: '/work/aem-retail-redesign/', label: 'AEM Retail Redesign', detail: 'Each homepage concept carries a hypothesis, the data to request and a fifteen-topic customer survey.' }],
   figma: [{ to: '/work/figma-template-governance/', label: 'Figma Template Governance', detail: 'A starter template that keeps the cover, proofs, layer names and handoff checklist current.' }],
   prototyping: [
     { to: '/demo/tire-fitment/', label: 'Tire fitment prototype', detail: 'An idea taken past the canvas, in code you can use.' },
@@ -129,16 +129,15 @@ export const RYAN_NODE_PROOF: Record<string, Proof[]> = {
   ],
   handoff: [{ to: '/work/wheelrack/', label: 'WheelRack', detail: '40+ hours checking the React build against Figma, screen by screen.' }],
   storybook: [{ to: '/work/wheelrack/', label: 'WheelRack', detail: '50+ components in Storybook, named the way Figma names them.' }],
-  documentation: [{ to: '/work/aem-component-system/', label: 'AEM Components', detail: 'A read-me page and a status legend for every rule: in the branch, local only, or still pasted in.' }],
+  documentation: [{ to: '/work/aem-component-system/', label: 'AEM Design System', detail: 'A spec on all 30 pages, facts first, then the rules an agent follows.' }],
   'skills-and-plugins': [{ to: '/work/figma-template-governance/', label: 'Figma Template Governance', detail: 'Title Card Generator, Layer Cleanup and Project Checklist, built as Figma plugins.' }],
   cms: [
-    { to: '/work/seasonal-content-system/', label: 'Seasonal Content', detail: 'Five fragment types, each traced from Figma to its AEM Experience Fragment and Target experience.' },
     { to: '/work/landing-pages/', label: 'Landing Page System', detail: 'Governed AEM templates: permissions define what authors can edit.' },
   ],
-  'qa-and-analytics': [{ to: '/work/seasonal-content-system/', label: 'Seasonal Content', detail: 'The regional audience split, coordinated with Analytics.' }],
+  'qa-and-analytics': [{ to: '/work/aem-retail-redesign/', label: 'AEM Retail Redesign', detail: 'Each homepage concept names the data to request before its test runs.' }],
   'ai-tools': [{ to: '/work/design-enablement/', label: 'Internal tools', detail: 'Product design with an AI-assisted build.' }],
   'internal-tools': [{ to: '/work/design-enablement/', label: 'Internal tools', detail: 'On test 363: 12 saves, 115 ratings, 13 charts and 0 High findings.' }],
-  css: [{ to: '/work/aem-component-system/', label: 'AEM Components', detail: 'Production Sass in the branch, including hero buttons that overflowed 375px phones.' }],
+  css: [{ to: '/work/aem-retail-redesign/', label: 'AEM Retail Redesign', detail: 'Production Sass in the branch, including hero buttons that overflowed 375px phones.' }],
   'react-native': [{ to: '/work/playdraft/', label: 'PlayDraft', detail: 'A social drafting game, from brand to App Store.' }],
 };
 

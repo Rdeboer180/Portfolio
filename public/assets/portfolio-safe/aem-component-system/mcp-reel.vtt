@@ -1,0 +1,96 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:03.600
+AEM Design System. Systematized in Figma over MCP, in 3 weeks. It started as a CSS branch and a handful of author frames.
+
+2
+00:00:04.800 --> 00:00:08.000
+/figma-expert. A skill first. Then specs that lead with facts.
+Ryan, 17 Nov 13:02: “…start building a /figma-expert skill to use that stays up to date with figma releases, make it run at 4:30pm every day…”
+
+3
+00:00:08.000 --> 00:00:09.600
+Claude: “The /figma-expert skill is built, and a daily task to keep it current is scheduled.”
+
+4
+00:00:09.600 --> 00:00:13.200
+Ryan, 17 Nov 13:31: “lets make sure we lead with Facts about design within all spec docs and clearly dillineate the rules for agents below it with a clear HR and title…”
+
+5
+00:00:13.200 --> 00:00:15.300
+Claude: “The six spec docs now lead with facts and put the agent rules below a divider.”
+
+6
+00:00:15.300 --> 00:00:18.300
+Responsive breakpoints. One variable. Four breakpoints.
+Ryan, 20 Nov 15:37: “is there any way to toggle the breakpoint selection when auto resizing within figma? /figma-expert”
+
+7
+00:00:18.300 --> 00:00:19.300
+Ryan, 20 Nov 15:39: “do it”
+
+8
+00:00:19.300 --> 00:00:26.000
+Claude: “Breakpoint switching by variable mode is set up and tested.”
+
+9
+00:00:26.000 --> 00:00:29.400
+Component properties. Fewer properties. Only the ones that apply.
+Ryan, 23 Nov 21:07: “…run a pass on simplifying the options within this component, nav selection should have options of megamenu, seach, or account…”
+
+10
+00:00:29.400 --> 00:00:35.000
+Claude: “The Header now has Treatment B only, and its panel is much lighter.”
+
+11
+00:00:35.000 --> 00:00:38.200
+Slot components. Containers take the core parts.
+Ryan, 25 Nov 19:41: “i want the containers to have slot components within them where i can paste or drag and drop a into a container slot”
+
+12
+00:00:38.200 --> 00:00:43.000
+Claude: “…you can drag, paste or use Add instances to put components straight into any Container’s slot.”
+
+13
+00:00:43.000 --> 00:00:44.800
+Stress test. It broke. Now a check catches it.
+Ryan, 3 Dec 17:05: “something broke here”
+
+14
+00:00:44.800 --> 00:00:48.000
+Claude: “It was 8,312px tall because its hero and five teasers had fallen back to their Desktop layout.”
+
+15
+00:00:48.000 --> 00:00:50.600
+Ryan, 4 Dec 12:52: “save this to our /figma-expert skill memory to quickly test this break and prevent it in the future”
+
+16
+00:00:50.600 --> 00:00:53.400
+Claude: “I saved a reusable Breakpoint check to /figma-expert.”
+
+17
+00:00:53.400 --> 00:00:57.400
+Guardrails. Slots accept only what the code accepts.
+Ryan, 7 Dec 12:39: “…I want this to be easy to use and impossible to abuse.”
+
+18
+00:00:57.400 --> 00:01:00.800
+Claude: “…all 8 slots now only accept their listed components, with 0 violations across the file.”
+
+19
+00:01:00.800 --> 00:01:06.000
+Code Connect. 23 component sets linked to code.
+Ryan, 7 Dec 18:16: “- [x] Code Connect Notes: map if we can give me a report either way on if this is mapped”
+
+20
+00:01:06.300 --> 00:01:10.700
+The camera pulls back from Code Connect to the whole library on one board: every template at four breakpoints, the Teaser pages, Code Connect and the cover.
+
+21
+00:01:10.700 --> 00:01:12.900
+The cover lifts off the board and fills the frame. 3 weeks, 17 November to 8 December 2026. The same job took four months by hand in 2021.
+
+22
+00:01:12.900 --> 00:01:16.500
+44 component sets. 129 variables tied to CSS names. A spec on 30 of 30 pages, facts first, then rules. 23 sets linked to code through Code Connect. Built with Claude Code over the Figma MCP connection. Ryan made the calls.

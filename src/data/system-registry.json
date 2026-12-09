@@ -226,6 +226,24 @@
         "ArchiveCard",
         "ScrollReveal"
       ]
+    },
+    "SealedReel": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/SealedReel.tsx",
+      "blocks": [
+        "sealed-reel",
+        "cs",
+        "project-overview"
+      ],
+      "relatives": [
+        "LoopVideo",
+        "BrandIntro",
+        "ProjectOverview",
+        "CaseStudyPage"
+      ]
     }
   },
   "patterns": {
@@ -316,6 +334,11 @@
       "status": "proposed",
       "introduced": "PR #56",
       "stylesheet": "src/styles/components/_about-ipad.scss"
+    },
+    "sealed-reel": {
+      "status": "proposed",
+      "introduced": "PR #63",
+      "stylesheet": "src/styles/components/_sealed-reel.scss"
     }
   }
 }

@@ -94,7 +94,7 @@ const NoteLink: React.FC<{ note: string; id: string; children: React.ReactNode }
 // whose facts and stack it imports; the summary and evidence are its too.
 const GLANCE_SUMMARY = 'I design systems and carry them into the build: tokens, components, states, and governance that hold up in production. Across 12+ years at Tire Rack that means Figma, production Sass, and AEM component variants with authoring guardrails, in partnership with engineering, SEO, and design teams. Outside work it means agent-assisted React Native builds on TestFlight. I am open to remote US roles in product design, design systems, and design engineering.';
 const GLANCE_EVIDENCE = [
-  { to: '/work/aem-component-system/', label: 'AEM component system', text: 'core-component variants, production Sass, and authoring defaults.' },
+  { to: '/work/aem-component-system/', label: 'AEM design system', text: '44 component sets, 129 variables tied to CSS names, and 23 sets linked to code.' },
   { to: '/work/landing-pages/', label: 'Landing page system', text: 'reusable templates and governance for content authors.' },
   { to: '/work/wheelrack/', label: 'WheelRack', text: 'enterprise design systems, tokens, and Storybook components.' },
   { to: '/notes/aem-meeting-authors-where-they-work/', label: 'Agentic AEM authoring', text: 'evaluating Claude and MCP for content updates within our component rules.' },

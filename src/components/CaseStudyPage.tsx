@@ -1,5 +1,6 @@
 import { reviewHref } from '../utils/reviewRoutes';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import SealedReel from './SealedReel';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { Link } from 'react-router-dom';
 import projects, { ANON_CLIENT, Project, ProjectBeat, ProjectImage, orderedProjects } from '../data/projects';
@@ -706,7 +707,12 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
             pointer-events none, so it never blocks a click or a scroll.
             Reduced motion arrives resolved. The corner tab keeps the working
             one glance away after the resolve. */}
-        {!locked && project.featuredReel && (
+        {/* A study with a sealed reel shows its public reel while locked and the
+            sealed one, the real components, once the password opens it. */}
+        {project.sealedReel && project.featuredReel && (
+          <SealedReel reel={project.featuredReel} sealed={project.sealedReel} locked={locked} />
+        )}
+        {!locked && !project.sealedReel && project.featuredReel && (
           <figure className="cs__featured-image cs__featured-image--video">
             {/* The brand plate draws in over the reel's poster, then the reel
                 starts muted; without the plate the reel waits to be played. */}
