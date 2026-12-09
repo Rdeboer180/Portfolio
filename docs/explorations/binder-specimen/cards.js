@@ -1236,7 +1236,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/tire-categories.jpg",
     "heroAlt": "A performance tire category screen beside an enlarged comparison chart.",
-    "heroSource": "artwork v1",
+    "heroSource": "supplied file",
     "stats": [
       {
         "value": "Up to +50%",
@@ -2015,7 +2015,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/figma-template-governance.jpg",
     "heroAlt": "Four Figma plugins presented in a published-tools panel.",
-    "heroSource": "artwork v1",
+    "heroSource": "supplied file",
     "stats": [
       {
         "value": "4",
@@ -2180,7 +2180,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/landing-pages.jpg",
     "heroAlt": "Three automotive campaign pages arranged as overlapping panels.",
-    "heroSource": "artwork v1",
+    "heroSource": "supplied file",
     "stats": [
       {
         "value": "50+",
