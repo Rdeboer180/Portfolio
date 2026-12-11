@@ -29,7 +29,7 @@ const DEMOS: Record<'fitment' | 'playground', Demo> = {
     src: '/lab/playground/',
     // rebuilt 28 Nov 2026 as short notes on what Ryan is exploring, each with something to play with
     title: 'Restless, on purpose',
-    description: 'Short notes on what I’m exploring, from Paper and Inflight to my own agents, each with something to play with: a binder of case-study cards, icon rarities, a sidewall decoder and more.',
+    description: 'Short notes on what I’m exploring, from Paper and Inflight to my own agents, each with something to play with: a binder of case-study cards, a PlayDraft draft room, a sidewall decoder and more.',
   },
 };
 
