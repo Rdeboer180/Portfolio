@@ -244,6 +244,244 @@
         "ProjectOverview",
         "CaseStudyPage"
       ]
+    },
+    "PressBinder": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressBinder.tsx",
+      "blocks": [
+        "album",
+        "archive",
+        "ask",
+        "card",
+        "chapter",
+        "close",
+        "emboss",
+        "hinge",
+        "indexes",
+        "inside",
+        "leather",
+        "link",
+        "meta",
+        "pagebar",
+        "pagegroup",
+        "pagers",
+        "plastic",
+        "safe",
+        "sleeve",
+        "sleevegrid",
+        "wrap"
+      ],
+      "relatives": [
+        "BinderTop",
+        "CaseStudyBinder",
+        "ArchiveCard"
+      ]
+    },
+    "PressCraft": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressCraft.tsx",
+      "blocks": [
+        "buttonline",
+        "craft",
+        "hand",
+        "wrap"
+      ],
+      "relatives": []
+    },
+    "PressDesk": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressDesk.tsx",
+      "blocks": [
+        "base",
+        "bench",
+        "buttonline",
+        "catalog",
+        "demo",
+        "display",
+        "link",
+        "machine",
+        "meta",
+        "restless",
+        "room",
+        "swatches",
+        "wrap"
+      ],
+      "relatives": [
+        "AboutDeskPage",
+        "AboutDeskPanels",
+        "DeskDrawings"
+      ]
+    },
+    "PressHero": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressHero.tsx",
+      "blocks": [
+        "actions",
+        "caption",
+        "cards",
+        "dcard",
+        "fold",
+        "fx",
+        "glare",
+        "holo",
+        "in",
+        "lede",
+        "left",
+        "link",
+        "lip",
+        "meta",
+        "packroom",
+        "packstage",
+        "packwrap",
+        "primary",
+        "proofmain",
+        "right",
+        "row",
+        "scan",
+        "seal",
+        "skin",
+        "sparkle",
+        "tenure"
+      ],
+      "relatives": [
+        "AboutHero",
+        "Hero",
+        "HeroBubbles"
+      ]
+    },
+    "PressHome": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressHome.tsx",
+      "blocks": [
+        "press",
+        "press-home"
+      ],
+      "relatives": []
+    },
+    "PressNav": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressNav.tsx",
+      "blocks": [
+        "hero"
+      ],
+      "relatives": [
+        "SiteNav",
+        "Hero",
+        "HomepageTargeted"
+      ]
+    },
+    "PressNotebook": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressNotebook.tsx",
+      "blocks": [
+        "all",
+        "book",
+        "controls",
+        "filter",
+        "first",
+        "grab",
+        "hand",
+        "holes",
+        "intro",
+        "next",
+        "pad",
+        "press-nb",
+        "prev",
+        "rings",
+        "stage",
+        "topics",
+        "tuck"
+      ],
+      "relatives": [
+        "DeskDrawings"
+      ]
+    },
+    "PressReview": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressReview.tsx",
+      "blocks": [
+        "avatar",
+        "bars",
+        "dots",
+        "gradecard",
+        "link",
+        "meta",
+        "mint",
+        "peerpick",
+        "people",
+        "plate",
+        "seal",
+        "sign",
+        "slab",
+        "subject",
+        "wrap"
+      ],
+      "relatives": []
+    },
+    "PressSkills": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressSkills.tsx",
+      "blocks": [
+        "link",
+        "master",
+        "meta",
+        "sketch",
+        "skills",
+        "tool",
+        "tools",
+        "wrap"
+      ],
+      "relatives": [
+        "HomepageTargeted"
+      ]
+    },
+    "PressSystem": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/PressSystem.tsx",
+      "blocks": [
+        "buttonline",
+        "how",
+        "link",
+        "meta",
+        "sizes",
+        "sr-only",
+        "wrap"
+      ],
+      "relatives": [
+        "SystemSizes",
+        "DesignSystem",
+        "SystemCatalogExplorer"
+      ]
     }
   },
   "patterns": {
@@ -339,6 +577,21 @@
       "status": "proposed",
       "introduced": "PR #63",
       "stylesheet": "src/styles/components/_sealed-reel.scss"
+    },
+    "press-nb": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_press-nb.scss"
+    },
+    "press": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_press.scss"
+    },
+    "press-home": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_press.scss"
     }
   }
 }

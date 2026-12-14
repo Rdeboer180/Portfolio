@@ -39,6 +39,26 @@
   --color-border-default: rgba(27, 27, 27, 0.1);
   --color-border-light: rgba(0, 0, 0, 0.1);
 
+  // Material names (DESIGN.md): the press-proof homepage and its Inflight
+  // frames speak in these, so they alias the scale above rather than repeat it.
+  // Orange Soft is the one new step: the foil's warm band, between Muted and Tint.
+  --color-primary-soft: #f9c4b0;
+  --rd-signal-orange: var(--color-primary);
+  --rd-orange-deep: var(--color-primary-dark);
+  --rd-orange-muted: var(--color-primary-muted);
+  --rd-orange-soft: var(--color-primary-soft);
+  --rd-orange-tint: var(--color-primary-light);
+  --rd-ink: var(--color-neutral-dark);
+  --rd-slate: var(--color-neutral-standard);
+  --rd-graphite: var(--color-neutral-muted);
+  --rd-hairline: var(--color-neutral-light);
+  --rd-mist: var(--color-neutral-lightest);
+  --rd-paper: var(--color-bg-primary);
+  --rd-cool-paper: var(--color-secondary-light);
+  --rd-steel: var(--color-secondary);
+  --rd-steel-dark: var(--color-secondary-dark);
+  --rd-steel-light: var(--color-secondary-muted);
+
   // ==========================================
   // TYPOGRAPHY
   // ==========================================

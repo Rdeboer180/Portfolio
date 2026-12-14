@@ -8,15 +8,11 @@ import ProjectPanel from './components/ProjectPanel';
 import NotFoundPage from './components/NotFoundPage';
 
 // Home-page sections load in the initial chunk — home is the default route.
-import Hero from './components/Hero';
-import SelectedWriting from './components/SelectedWriting';
-import WhyMe from './components/WhyMe';
-import SkillMastery from './components/SkillMastery';
-import CaseStudyBinder from './components/CaseStudyBinder';
-import SystemsInPractice from './components/SystemsInPractice';
+// The press-proof homepage (design/press-proof-home). The previous sections are
+// unchanged in src/components (Hero, CaseStudyBinder, SelectedWriting, WhyMe,
+// SystemsInPractice, Testimonials, SkillMastery) and still serve other routes.
+import PressHome from './components/press/PressHome';
 import Footer from './components/Footer';
-import Testimonials from './components/Testimonials';
-import FAQ from './components/FAQ';
 import { usePageMeta } from './hooks/usePageMeta';
 import { SITE } from './data/site';
 import { SEARCH_META } from './data/seo';
@@ -25,11 +21,9 @@ import { UnlockProvider, useUnlock } from './context/UnlockContext';
 import PasswordModal from './components/PasswordModal';
 import { AuthorModeProvider, useAuthorMode } from './context/AuthorModeContext';
 import { WorkNavigatorProvider } from './context/WorkNavigatorContext';
-import AuthoredSection from './components/AuthoredSection';
 import AuthorBar from './components/AuthorBar';
 import PageProperties from './components/PageProperties';
 import LayoutGrid from './components/LayoutGrid';
-import { AUTHORED_COMPONENTS } from './data/authorChrome';
 
 // Targeted-homepage template. Duplicate homepage-template.tsx per deployment and
 // add a route below. See src/data/targetedHomepage.ts for the contract.
@@ -143,36 +137,9 @@ function HomeRoute() {
     <AuthorModeProvider enabled={authorChrome}>
       <WorkNavigatorProvider>
       <PageShell>
-        <Hero />
-        {/* Below the fold the page is addressable: every section is a component
-            the author chrome can name, select and annotate. The specs live in
-            src/data/authorChrome.ts so the Asset Panel reads the same list. */}
-        {/* The work as the collectible binder, right under the hero, under the
-            section's "Case studies" header; the endorsement that led the
-            old section is gone. The old section is parked, not deleted: put
-            <CaseStudyPlayground /> back here (and its import) to return to the
-            cards (tag parked/case-study-cards, 21 October 2026). */}
-        <AuthoredSection {...AUTHORED_COMPONENTS.playground}>
-          <CaseStudyBinder />
-        </AuthoredSection>
-        <AuthoredSection {...AUTHORED_COMPONENTS.writing}>
-          <SelectedWriting />
-        </AuthoredSection>
-        <AuthoredSection {...AUTHORED_COMPONENTS.bio}>
-          <WhyMe />
-        </AuthoredSection>
-        <AuthoredSection {...AUTHORED_COMPONENTS.process}>
-          <SystemsInPractice />
-        </AuthoredSection>
-        <AuthoredSection {...AUTHORED_COMPONENTS.recommendations}>
-          <Testimonials />
-        </AuthoredSection>
-        <AuthoredSection {...AUTHORED_COMPONENTS.capabilities}>
-          <SkillMastery />
-        </AuthoredSection>
-        <AuthoredSection {...AUTHORED_COMPONENTS.faq}>
-          <FAQ />
-        </AuthoredSection>
+        {/* The press-proof story: pack, binder, craft, system, notebook,
+            peer review, desk, skills, then the site's FAQ. */}
+        <PressHome />
       </PageShell>
       {/* After <main>, not in it, so it is the page's contentinfo landmark */}
       <Footer />

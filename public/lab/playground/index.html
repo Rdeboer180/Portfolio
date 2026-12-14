@@ -1720,6 +1720,44 @@ html.pg-fullon .pg-x:focus-visible{outline:2px solid var(--orange);outline-offse
   .pdx *,.pdx *::before,.pdx *::after{animation:none!important;transition-duration:0s!important}
 }
 </style>
+<script>
+/* Embed mode (14 Dec 2026): /lab/playground/?embed=motion is that one experiment's board and nothing
+   else, for the homepage desk, which frames it on its laptop screen. Decided before the page paints,
+   so the rest of the page never flashes in the frame. */
+(function () {
+  var id = new URLSearchParams(location.search).get('embed');
+  if (id && /^[a-z]+$/.test(id)) { document.documentElement.classList.add('pg-embed'); document.documentElement.dataset.embed = id; }
+  /* &full=1: the desk opened it full screen on a phone, under its X */
+  if (id && new URLSearchParams(location.search).get('full')) document.documentElement.classList.add('pg-embed-full');
+})();
+</script>
+<style>
+/* Embed mode: the board alone, centered on paper. The tweaks per board are the press-proof frame's,
+   so each one sits on the laptop's screen the way it was pitched. */
+html.pg-embed,html.pg-embed body{background:var(--paper);overflow-x:hidden}
+html.pg-embed body{margin:0;padding:16px;display:grid;align-content:safe center;min-height:100vh}
+html.pg-embed body>:not(.pg-embed-host){display:none!important}
+.pg-embed-host .pg-board{margin:0;max-height:none}
+html.pg-embed .pg-ctl{justify-content:center}
+html[data-embed="icons"] .pg-ic__scroll{max-height:160px;overflow:auto}
+html[data-embed="icons"] .pg-ic__scroll thead{position:sticky;top:0;background:inherit}
+html[data-embed="icons"] .pg-ic__scroll th{background:var(--ink)}
+html[data-embed="sidewall"] body,html[data-embed="curtain"] body{padding:10px}
+html[data-embed="sidewall"] .pg-tire{width:414px;margin:auto}
+html[data-embed="sidewall"] .pg-dec{margin:0 12px 12px}
+html[data-embed="sidewall"] .pg-dec td,html[data-embed="sidewall"] .pg-dec th{padding:6px 10px}
+html[data-embed="sidewall"] .pg-dec td small{display:inline;margin-left:10px}
+html[data-embed="sidewall"] .pg-dec__out{padding:9px;min-height:42px}
+html[data-embed="curtain"] .pg-sc__map{max-width:630px;margin:auto}
+html[data-embed="curtain"] .pg-sc{padding:10px}
+html[data-embed="curtain"] .pg-bin{min-height:132px}
+html[data-embed="curtain"] .pg-sc__out{min-height:4.5em}
+/* a phone opening it full screen gets the board's own phone layout, not the laptop crop, and room
+   at the top for the desk's X */
+html.pg-embed-full body{padding:calc(env(safe-area-inset-top,0px) + 68px) 12px calc(env(safe-area-inset-bottom,0px) + 28px)}
+html.pg-embed-full[data-embed="sidewall"] .pg-tire{width:100%}
+html.pg-embed-full[data-embed="icons"] .pg-ic__scroll{max-height:none}
+</style>
 </head>
 <body>
 <script>window.RD_HOSTED = true;</script><script data-current="playground">
@@ -4431,6 +4469,8 @@ window.IF = {
 /* Every experiment opens from a preview. The frame on rdeboerdesigns.com grows to the page's full
    height, so vh inside it means nothing: measure the reader's window and fit to that. */
 (function () {
+  /* ?embed=<id> frames one board on its own (the homepage desk): no previews, no pills, no X */
+  if (document.documentElement.classList.contains('pg-embed')) return;
   const hostWin = (() => { try { return window.frameElement && window.parent.document ? window.parent : null; } catch (_) { return null; } })();
   const vh = () => (hostWin || window).innerHeight;
   const budget = () => vh() - (hostWin ? 76 : 20); /* the site's sticky nav sits above the frame */
@@ -4583,6 +4623,41 @@ window.IF = {
   addEventListener('load', () => { fit(); setTimeout(fit, 1200); });
   if (document.fonts) document.fonts.ready.then(fit);
   fit(); fromHash();
+})();
+</script>
+<script>
+/* Embed mode, once every experiment has wired itself up: lift the one board out of the page into its
+   own host, send its links to the whole window, and run its animation once it's on screen, as opening
+   it from the preview would. */
+(function () {
+  var id = document.documentElement.dataset.embed;
+  if (!id) return;
+  var a = document.getElementById(id), fig = a && a.querySelector('.pg-board');
+  if (!fig) return;
+  var host = document.createElement('div');
+  host.className = 'pg-embed-host';
+  host.appendChild(fig);
+  document.body.appendChild(host);
+  fig.querySelectorAll('a[href]').forEach(function (l) { if (!l.target && l.getAttribute('href').charAt(0) !== '#') l.target = '_top'; });
+  /* full screen on the desk: Escape backs out even while a control in here has focus */
+  if (document.documentElement.classList.contains('pg-embed-full')) addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    try { window.parent.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } catch (_) { /* another origin */ }
+  });
+  var RUN = { icons: 'icPlay', sidewall: 'decRun', snow: 'roadRun', curtain: 'scRun', loopstack: 'lsRun' };
+  var run = RUN[id] && document.getElementById(RUN[id]);
+  if (!run) return;
+  var hostWin = null;
+  try { hostWin = window.frameElement && window.parent.document ? window.parent : null; } catch (_) { hostWin = null; }
+  var done = false;
+  function check() {
+    if (done) return;
+    var top = 0, bottom = innerHeight, vh = innerHeight;
+    if (hostWin && window.frameElement) { var f = window.frameElement.getBoundingClientRect(); top = f.top; bottom = f.bottom; vh = hostWin.innerHeight; }
+    if (bottom > vh * .15 && top < vh * .85 && (!window.frameElement || window.frameElement.getClientRects().length)) { done = true; setTimeout(function () { run.click(); }, 250); }
+  }
+  [window, hostWin].filter(Boolean).forEach(function (w) { w.addEventListener('scroll', check, { passive: true }); w.addEventListener('resize', check); });
+  addEventListener('load', check); check();
 })();
 </script>
 </body>
