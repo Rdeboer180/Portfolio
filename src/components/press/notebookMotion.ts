@@ -1,3 +1,4 @@
+import { reviewHref } from "../../utils/reviewRoutes";
 /* The notebook's page turn, ported from the press-proof frame. The sheet is a
    belt over two rollers: the fold travelling across the page, and the wire at
    the spine. A turning page is cut into thin strips placed in 3D along that
@@ -52,7 +53,7 @@ export function mountNotebook(root: HTMLElement, notes: Note[], labels: Labels):
   let drag: { dir: number; x0: number; g0: number; left: number; off: number; moved: boolean; lx: number; lt: number; v: number } | null = null;
   let pending: { x: number; y: number } | null = null; let suppress = false;
 
-  const article = (n: Note) => `<article><a href="/notes/${n.slug}/"><small>${esc(labels[n.kind] || n.kind)} &nbsp; / &nbsp; ${esc(n.date)} · ${esc(n.read)}</small><h2>${esc(n.title)}</h2><p>${esc(n.dek)}</p><span class="read">Read note ↗</span></a></article>`;
+  const article = (n: Note) => `<article><a href="${reviewHref(`/notes/${n.slug}/`)}"><small>${esc(labels[n.kind] || n.kind)} &nbsp; / &nbsp; ${esc(n.date)} · ${esc(n.read)}</small><h2>${esc(n.title)}</h2><p>${esc(n.dek)}</p><span class="read">Read note ↗</span></a></article>`;
   const sheet = (n: Note) => article(n).replace('</article>', `<span class="folio" aria-hidden="true">${fmt(notes.indexOf(n) + 1)}</span></article>`);
   function controls() {
     prev.disabled = pos === 0; next.disabled = pos === list.length - 1;
