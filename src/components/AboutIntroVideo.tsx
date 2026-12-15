@@ -87,7 +87,10 @@ const HomeScreen: React.FC = () => (
   </div>
 );
 
-export function IntroVideoLink() {
+// The plain player: a link that opens the video in a dialog centred in the viewport, on
+// whatever page it sits on (About's desk panels, and the homepage hero's "Watch how I work").
+// `deepLink` (About only) also opens it on arrival at /about/#video.
+export function IntroVideoLink({ className, children = 'How I work', deepLink = true }: { className?: string; children?: React.ReactNode; deepLink?: boolean }) {
   const link = useRef<HTMLAnchorElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -98,18 +101,19 @@ export function IntroVideoLink() {
     video.current?.play().catch(() => {}); // A linked visit can require a tap.
   }, [playing]);
   useEffect(() => {
+    if (!deepLink) return undefined;
     const followLink = () => { if (window.location.hash === DEEP_LINK) setPlaying(true); };
     followLink();
     window.addEventListener('hashchange', followLink);
     return () => window.removeEventListener('hashchange', followLink);
-  }, []);
+  }, [deepLink]);
 
   return <>
-    <a ref={link} href={SRC} aria-haspopup="dialog" onClick={event => {
+    <a ref={link} href={SRC} className={className} aria-haspopup="dialog" onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       setPlaying(true);
-    }}>How I work</a>
+    }}>{children}</a>
     {playing && createPortal(<dialog ref={dialog} className="about-video-dialog" aria-label="How I work, video" onClick={event => {
       if (event.target === dialog.current) dialog.current?.close();
     }} onClose={() => {

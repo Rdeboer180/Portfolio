@@ -150,6 +150,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
         {project.slug === 'playdraft' && <PlayDraftStoreLink>Get PlayDraft for iPhone</PlayDraftStoreLink>}
         {project.slug !== 'playdraft' && project.outcomeLiveLinks?.slice(0, project.slug === 'loopstack' ? 3 : 2).map(link => {
           const kind = outboundKind(link.url);
+          if (link.url.startsWith('mailto:')) return <a key={link.url} href={link.url}>{link.label} →</a>;
           return kind
             ? <OutboundLink key={link.url} href={link.url} kind={kind} label={link.label} />
             : <a key={link.url} href={reviewHref(link.url)} target="_blank" rel="noopener noreferrer">{link.label}<span className="sr-only"> (opens in a new tab)</span> ↗</a>;

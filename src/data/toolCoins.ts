@@ -110,6 +110,13 @@ export const CARDS: PlaygroundCard[] = [
       { icon: 'photoshop.svg', name: 'Photoshop', x: 48, rot: 6, lift: 0, z: 2 },
       { icon: 'vscode.svg', name: 'VS Code', x: 67, rot: -12, lift: 2, z: 1 },],
   },
+  {
+    // the four Paste Board layouts and the brain concepts were Inflight artboards (14 Dec 2026)
+    slug: 'command-taste',
+    coins: [{ icon: 'claude.svg', name: 'Claude Code', x: 10, rot: -9, lift: 0, z: 2 },
+      { icon: 'inflight.svg', name: 'Inflight', x: 33, rot: 8, lift: 4, z: 3 },
+      { icon: 'github.svg', name: 'GitHub', x: 56, rot: -7, lift: 0, z: 1 },],
+  },
 ];
 
 export type CoinPhase = 'idle' | 'in' | 'out';

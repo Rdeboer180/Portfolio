@@ -109,6 +109,32 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/button-states.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Button library page labelling hover and focus treatments, with four state rows for each icon placement",
+              "caption": "Buttons: hover, focus and disabled for every size and icon placement.",
+              "width": 1373,
+              "height": 665
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/filter-reset-states.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Reset Filters link in default, hover, focus and disabled states",
+              "caption": "A small control still gets all four states.",
+              "width": 320,
+              "height": 260
+            }
+          ],
           "points": [],
           "quote": null
         },
@@ -138,6 +164,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -160,6 +187,56 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/fitment-step1-finish-change.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Front and rear size options where changing the finish greys out sizes that finish does not come in",
+              "caption": "A finish change greys out the sizes it does not come in.",
+              "width": 1000,
+              "height": 590
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/optional-rear-fitment.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Product tile with an optional rear fitment selected, its own size, quantity and price, and a set-of-four total",
+              "caption": "An optional rear set, priced on its own and in the set total.",
+              "width": 940,
+              "height": 560
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/details-stacked-mobile.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The same two stacked notes on the mobile details page",
+              "caption": "The same stack on mobile.",
+              "width": 430,
+              "height": 810
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/empty-no-wheels-vehicle.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Empty state for a vehicle with no available wheels, with a New Vehicle Search action",
+              "caption": "No wheels for this vehicle: say so, and offer a new search.",
+              "width": 1400,
+              "height": 460
+            }
+          ],
           "points": [],
           "quote": null
         },
@@ -182,6 +259,32 @@ window.BINDER_CARDS = [
             "height": 1000
           },
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/form-how-to-use.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Form documentation: focus uses box-shadow var(--focus-std), orange outline on focus, blue radio for navigation filters",
+              "caption": "How to use it and how not to: focus is always var(--focus-std).",
+              "width": 340,
+              "height": 920
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/form-state-tables.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Form component state tables listing sizes, icon placements and every state for inputs, radios, checkboxes and dropdowns",
+              "caption": "State tables an engineer can build each variant from.",
+              "width": 1540,
+              "height": 1205
+            }
+          ],
           "points": [],
           "quote": {
             "text": "That gave us one vocabulary to work from instead of two, and it made my half of the work a lot easier to do well.",
@@ -197,6 +300,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -356,6 +460,7 @@ window.BINDER_CARDS = [
             "height": 2978
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -406,6 +511,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -456,6 +562,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -496,6 +603,7 @@ window.BINDER_CARDS = [
             "height": 1500
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -525,9 +633,9 @@ window.BINDER_CARDS = [
       "h": 4,
       "s": 0.9
     },
-    "hero": "heroes/aem-component-system.webp",
+    "hero": "heroes/aem-component-system.jpg",
     "heroAlt": "An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v2",
     "stats": [
       {
         "value": "44",
@@ -612,6 +720,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -634,6 +743,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -670,6 +780,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -706,6 +817,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -728,6 +840,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -739,6 +852,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -794,7 +908,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/loopstack.jpg",
     "heroAlt": "LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v1",
     "stats": [
       {
         "value": "90 days",
@@ -890,6 +1004,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -912,6 +1027,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -948,6 +1064,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -970,6 +1087,7 @@ window.BINDER_CARDS = [
             "height": 1500
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1006,6 +1124,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [
             "Each tile has a glance face and a detail face one click in. Detail opens beside the tile, not over it.",
             "What Loop did shows fourteen days by twenty-four hours against the scheduled basal, with the selected hour explained beside the grid.",
@@ -1046,6 +1165,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1074,9 +1194,9 @@ window.BINDER_CARDS = [
       "h": 205,
       "s": 0.8
     },
-    "hero": "heroes/design-enablement.webp",
+    "hero": "heroes/design-enablement.jpg",
     "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v1",
     "stats": [
       {
         "value": "~12 h → 1.5⁠–⁠3.5 h",
@@ -1161,6 +1281,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1183,6 +1304,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1205,6 +1327,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1216,8 +1339,210 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "tire-categories",
+    "slug": "command-taste",
     "index": "06",
+    "title": "⌘ Taste",
+    "subtitle": "A clipboard that learns your taste",
+    "titleSize": "m",
+    "locked": false,
+    "group": "product",
+    "groupLabel": "Product design",
+    "type": "mobile",
+    "typeLabel": "Mobile app",
+    "groups": [
+      "product"
+    ],
+    "theme": {
+      "h": 22,
+      "s": 0.55
+    },
+    "hero": "heroes/command-taste.jpg",
+    "heroAlt": "A letterpress contour brain in pink, green and blue lobes around a command-key mark, pressed into cream paper inside a dashed dial.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "3",
+        "size": "l",
+        "primary": "Boards",
+        "secondary": "Paste, Saved and Taste"
+      },
+      {
+        "value": "3",
+        "size": "l",
+        "primary": "Surfaces from one core package",
+        "secondary": "Mac, iPhone and widget"
+      },
+      {
+        "value": "0",
+        "size": "l",
+        "primary": "Rules reach an agent without my approval",
+        "secondary": ""
+      }
+    ],
+    "year": "2026",
+    "category": "Personal product",
+    "back": {
+      "intro": {
+        "src": "../../../public/images/work/command-taste/command-taste-film.mp4",
+        "poster": "../../../public/images/work/command-taste/command-taste-film-poster.jpg",
+        "captions": null,
+        "caption": "Thirty seconds: browse, save, approve, split the Commander, reuse the rule.",
+        "alt": "Command Taste product film: browsing the clipboard history, starring a clip for later, approving a rule so only approved rules reach the AI, one Commander splitting into three specialists, and reusing the rule in the next AI project",
+        "frame": "reel",
+        "focus": 0.5,
+        "posterAt": 0,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "panel": {
+      "eyebrow": "Personal product · 2026",
+      "title": "⌘ Taste",
+      "status": "iPhone app on TestFlight · Mac app in local testing",
+      "role": "Product design · Mac and iPhone app · Agent-assisted build",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [
+        {
+          "label": "Request a TestFlight invite",
+          "url": "mailto:rdeboer180@gmail.com?subject=Command%20Taste%20TestFlight%20invite"
+        }
+      ],
+      "tools": [
+        "Claude Code",
+        "Inflight",
+        "SwiftUI",
+        "Xcode / TestFlight",
+        "CloudKit",
+        "WidgetKit"
+      ],
+      "context": "Command Taste is a keyboard-first clipboard for the Mac (⌘⇧T), with an iPhone app and a widget.",
+      "problemPunch": "",
+      "problem": [],
+      "deck": "I copy dozens of references a day and lose most of them. Command Taste keeps them and turns the ones I like into rules for my AI agents.",
+      "ownership": "I designed and built it alone with Claude Code in December: a Mac menu-bar app, an iPhone app and a widget on one shared core.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Paste first, taste second",
+          "body": "The clipboard has to earn a place in my day before anything learns from it. I asked for three boards and three-line clips, then tried four layouts in Inflight. I kept the Workbench sidebar.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/command-taste/paste-workbench.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Workbench layout: a sidebar with Paste Board, Saved Board and Commander, a list of copied clips with keyboard numbers, and a large preview of the selected Alpine study image with Save, Save to Taste and Copy.",
+              "caption": "A · Workbench. The sidebar I kept.",
+              "width": 1280,
+              "height": 820
+            },
+            {
+              "src": "../../../public/images/work/command-taste/paste-quick-find.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Quick Find layout in dark mode: a large search field over a filtered list of clips, with the selected clip previewed below.",
+              "caption": "B · Quick Find. Search first, in the dark.",
+              "width": 1280,
+              "height": 820
+            },
+            {
+              "src": "../../../public/images/work/command-taste/paste-contact-sheet.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Contact Sheet layout: copied clips as a grid of picture cards, with a quote, a link, a color swatch and a chart each drawn as its own thumbnail.",
+              "caption": "C · Contact Sheet. Every clip as a picture.",
+              "width": 1280,
+              "height": 820
+            },
+            {
+              "src": "../../../public/images/work/command-taste/paste-ledger.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Ledger layout: a serif Paste Board title, a large preview on the left and a timestamped list of clips on the right.",
+              "caption": "D · Ledger. A timestamped list beside one big preview.",
+              "width": 1280,
+              "height": 820
+            }
+          ],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "The agent proposes, I approve",
+          "body": "A Like or a Dislike is the cheapest signal I could ask for. Each one goes into a room, an agent drafts a rule from the pattern, and nothing reaches my agents until I approve it. Approved rules export as a skill file.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/command-taste/commander.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Commander screen: a contour-line brain in pink, green and blue lobes around a command-key mark, beside three approved rules for Voice, Vision and Interaction and a Split into specialists button.",
+            "caption": "The Commander artboard in Inflight. One approved rule per area of the brain.",
+            "width": 1280,
+            "height": 820
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Teaching should feel like thinking",
+          "body": "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/command-taste/halo-synapse.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Add to Taste sheet: a copied line of text reading Link copied, a guess that reads Looks like Voice · Microcopy with a one-line reason, and the Product brain drawn as overlapping pink, green and blue contours, with Add to Taste and Add to Avoid buttons.",
+            "caption": "The Synapse direction, an Inflight artboard. The guess comes with its reason.",
+            "width": 1200,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "The iPhone app is on TestFlight. The Mac app needs App Sandbox before it can go there too. I have no usage results yet. The code is private, so email me for an invite.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/command-taste/"
+    }
+  },
+  {
+    "slug": "tire-categories",
+    "index": "07",
     "title": "Tire Category Redesign",
     "subtitle": "Path to the right tire",
     "titleSize": "n",
@@ -1236,7 +1561,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/tire-categories.jpg",
     "heroAlt": "A performance tire category screen beside an enlarged comparison chart.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v1",
     "stats": [
       {
         "value": "Up to +50%",
@@ -1324,6 +1649,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1346,6 +1672,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1368,6 +1695,7 @@ window.BINDER_CARDS = [
             "height": 1935
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1379,6 +1707,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1395,7 +1724,7 @@ window.BINDER_CARDS = [
   },
   {
     "slug": "aem-retail-redesign",
-    "index": "07",
+    "index": "08",
     "title": "AEM Retail Redesign",
     "subtitle": "",
     "titleSize": "w",
@@ -1414,7 +1743,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/aem-retail-redesign.webp",
     "heroAlt": "An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.",
-    "heroSource": "supplied file",
+    "heroSource": "web copy",
     "stats": [
       {
         "value": "60%",
@@ -1547,6 +1876,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1583,6 +1913,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1605,6 +1936,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1641,6 +1973,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1677,6 +2010,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [
             "Hero CTAs use min(250px, 100%). The old forced 350px minimum overflowed 375px phones once padding was added.",
             "Phone hero content can shrink (min-width: 0), so long titles and buttons stay inside the screen instead of pushing the page sideways.",
@@ -1744,6 +2078,7 @@ window.BINDER_CARDS = [
               "height": 13490
             }
           ],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1756,7 +2091,7 @@ window.BINDER_CARDS = [
   },
   {
     "slug": "bolus-binder",
-    "index": "08",
+    "index": "09",
     "title": "T1D Hub",
     "subtitle": "Brand system to Bolus Binder",
     "titleSize": "l",
@@ -1772,9 +2107,9 @@ window.BINDER_CARDS = [
       "h": 224,
       "s": 0.8
     },
-    "hero": "heroes/bolus-binder.webp",
+    "hero": "heroes/bolus-binder.jpg",
     "heroAlt": "Bolus Binder recipe preview with net-carb, protein and fat rings and the estimated two-wave absorption curve.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v2",
     "stats": [
       {
         "value": "React Native + Expo",
@@ -1864,6 +2199,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1900,6 +2236,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1911,6 +2248,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1940,6 +2278,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1972,6 +2311,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1996,170 +2336,6 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "figma-template-governance",
-    "index": "09",
-    "title": "Figma starter template & governance",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "systems",
-    "groupLabel": "System design",
-    "type": "tools",
-    "typeLabel": "Internal tools",
-    "groups": [
-      "systems"
-    ],
-    "theme": {
-      "h": 35,
-      "s": 0.35
-    },
-    "hero": "heroes/figma-template-governance.jpg",
-    "heroAlt": "Four Figma plugins presented in a published-tools panel.",
-    "heroSource": "supplied file",
-    "stats": [
-      {
-        "value": "4",
-        "size": "l",
-        "primary": "Internal Figma plugins built with agent assistance",
-        "secondary": ""
-      },
-      {
-        "value": "15+",
-        "size": "l",
-        "primary": "Web and UX designers the shared template and tools are built for",
-        "secondary": ""
-      }
-    ],
-    "year": "2026",
-    "category": "Professional work",
-    "back": {
-      "intro": {
-        "src": "../../../public/assets/portfolio-safe/figma-template-governance/plugin-quicklook.mp4",
-        "poster": "../../../public/assets/portfolio-safe/figma-template-governance/plugin-quicklook-poster.jpg",
-        "captions": null,
-        "caption": "16-second tour using original screenshots and footage. Layer Cleanup is shown in the published tools list.",
-        "alt": "Quick tour of four internal Figma plugins using original screenshots and footage",
-        "frame": "reel",
-        "focus": 0.5,
-        "posterAt": 0,
-        "width": 1280,
-        "height": 800
-      }
-    },
-    "panel": {
-      "eyebrow": "Professional work · 2026",
-      "title": "Figma Template Governance",
-      "status": "Internally published · Governance and rollout ongoing",
-      "role": "Design & UX Workflow Design · Figma Template Governance · Agent-Assisted Plugin Development",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Figma",
-        "Claude",
-        "Workfront"
-      ],
-      "context": "Tire Rack is a national online tire and wheel retailer. Its Web and UX designers use Figma for design and Workfront for project tracking and approvals.",
-      "problemPunch": "A reviewer should not have to reconstruct the project from the file.",
-      "problem": [
-        "Project context lived in Workfront while the design evolved in Figma. Reviewers needed a consistent way to find the brief, inspect the proof, and see what was ready for handoff.",
-        "I moved proof preparation from Figma Slides into the working design file, where the team was already comfortable."
-      ],
-      "deck": "A shared Figma starter and four internal plugins for a team of 15+ Web and UX designers.",
-      "ownership": "I designed the template and workflows, built the plugins with agent assistance, and partnered with the lead PM on project metadata.",
-      "evidence": [
-        {
-          "src": "../../../public/images/work/figma-template-governance/starter-template-cover.png",
-          "display": null,
-          "poster": null,
-          "video": false,
-          "frame": null,
-          "crop": null,
-          "alt": "Original Figma starter-template cover with the Project Info Card, plugin instructions, and supporting links",
-          "caption": "The starter-template cover keeps the brief, guide, and project links together.",
-          "width": 3516,
-          "height": 1532
-        },
-        {
-          "src": "../../../public/images/work/figma-template-governance/plugin-suite.png",
-          "display": null,
-          "poster": null,
-          "video": false,
-          "frame": null,
-          "crop": null,
-          "alt": "Four internal Figma plugins: Project Checklist, Proof Assist, Title Card Generator, and Layer Cleanup",
-          "caption": "Four tools published to the team’s Figma workspace.",
-          "width": 646,
-          "height": 872
-        }
-      ],
-      "decisions": [
-        {
-          "title": "Put the project context where the work starts",
-          "body": "A standard cover imports exported project metadata and links back to the master project. The starter file gives UX and Design a shared structure with guidance beside the work.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Keep proof preparation with the design",
-          "body": "Linked snapshot slots bring source frames into review boards. Designers control refreshes, preserving the reviewed version while the working frames continue to change.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/figma-template-governance/proof-template.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Original proof template with desktop and mobile snapshots",
-            "caption": "Proofs use shared layouts and explicit snapshot refreshes.",
-            "width": 2740,
-            "height": 1540
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Say why a step was skipped",
-          "body": "Layer Cleanup supports file naming. Project Checklist saves progress and exports completion notes for senior review, including explanations for skipped steps.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/figma-template-governance/actual-checklist-frame.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Project Checklist in the original working Figma file",
-            "caption": "",
-            "width": 1280,
-            "height": 720
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "Four plugins are published internally for a team of 15+ Web and UX designers. Team rollout is ongoing; adoption and time savings are not yet measured.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/figma-template-governance/"
-    }
-  },
-  {
     "slug": "landing-pages",
     "index": "10",
     "title": "AEM Landing Governance",
@@ -2180,7 +2356,7 @@ window.BINDER_CARDS = [
     },
     "hero": "heroes/landing-pages.jpg",
     "heroAlt": "Three automotive campaign pages arranged as overlapping panels.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v1",
     "stats": [
       {
         "value": "50+",
@@ -2274,6 +2450,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2296,6 +2473,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2321,6 +2499,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -2467,6 +2646,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2489,6 +2669,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2511,6 +2692,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -2639,6 +2821,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2675,6 +2858,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2686,6 +2870,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }

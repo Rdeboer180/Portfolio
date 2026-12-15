@@ -2563,6 +2563,107 @@ export const packs = {
   },
 
   // =============================================
+  // Command Taste — Mac clipboard that teaches your agents  [passion]
+  // Solo build (Dec 2026). The repo is private: link a TestFlight request,
+  // never GitHub. Artboards are Inflight explorations, labeled as such.
+  // =============================================
+  {
+    slug: 'command-taste',
+    coverGround: '#f3ede2',
+    overview: {
+      title: '⌘ Taste',
+      category: 'Personal product',
+      role: 'Product design · Mac and iPhone app · Agent-assisted build',
+      deck: "I copy dozens of references a day and lose most of them. Command Taste keeps them and turns the ones I like into rules for my AI agents.",
+      ownership: "I designed and built it alone with Claude Code in December: a Mac menu-bar app, an iPhone app and a widget on one shared core.",
+      status: 'iPhone app on TestFlight · Mac app in local testing',
+      decisions: [
+        {
+          title: 'Paste first, taste second',
+          body: "The clipboard has to earn a place in my day before anything learns from it. I asked for three boards and three-line clips, then tried four layouts in Inflight. I kept the Workbench sidebar.",
+          gallery: [
+            { src: '/images/work/command-taste/paste-workbench.jpg', alt: 'Workbench layout: a sidebar with Paste Board, Saved Board and Commander, a list of copied clips with keyboard numbers, and a large preview of the selected Alpine study image with Save, Save to Taste and Copy.', layout: 'full', caption: 'A · Workbench. The sidebar I kept.' },
+            { src: '/images/work/command-taste/paste-quick-find.jpg', alt: 'Quick Find layout in dark mode: a large search field over a filtered list of clips, with the selected clip previewed below.', layout: 'full', caption: 'B · Quick Find. Search first, in the dark.' },
+            { src: '/images/work/command-taste/paste-contact-sheet.jpg', alt: 'Contact Sheet layout: copied clips as a grid of picture cards, with a quote, a link, a color swatch and a chart each drawn as its own thumbnail.', layout: 'full', caption: 'C · Contact Sheet. Every clip as a picture.' },
+            { src: '/images/work/command-taste/paste-ledger.jpg', alt: 'Ledger layout: a serif Paste Board title, a large preview on the left and a timestamped list of clips on the right.', layout: 'full', caption: 'D · Ledger. A timestamped list beside one big preview.' },
+          ],
+          prompts: {
+            rows: [
+              { prompt: 'command taste history should just show a max 3 line snipet until expanded so that you can go back through past history of paste board Paste Board, Saved Board, Taste Board should be the three options', outcome: 'Three tabs, and every clip shows three lines until you expand it. Paste Board stays on the Mac and never syncs.' },
+            ],
+            caption: 'Prompts from the December 2026 build sessions, with my original spelling. The four layouts are Inflight artboards, not shipped screens.',
+          },
+        },
+        {
+          title: 'The agent proposes, I approve',
+          body: "A Like or a Dislike is the cheapest signal I could ask for. Each one goes into a room, an agent drafts a rule from the pattern, and nothing reaches my agents until I approve it. Approved rules export as a skill file.",
+          image: { src: '/images/work/command-taste/commander.jpg', alt: 'Commander screen: a contour-line brain in pink, green and blue lobes around a command-key mark, beside three approved rules for Voice, Vision and Interaction and a Split into specialists button.', layout: 'full', caption: 'The Commander artboard in Inflight. One approved rule per area of the brain.' },
+          prompts: {
+            rows: [
+              { prompt: 'Base level Like or dislike  Then map up to 5 different taste sections for each person and map them to a part of the brain building a 3d like visual demo of setting up your rooms, these being your key interests to track including voice by default…', outcome: 'Rooms and the brain started here. Voice is still the room it guesses for plain text.' },
+              { prompt: "I like this direction  • Connect a repo: write the skill as markdown into the user's own GitHub repo or existing MCP. Free for you, and the user owns their data.", outcome: 'Repo sync writes SKILL.md and the evidence behind it into a repo the user owns. There is no server, and sync runs through their own iCloud.' },
+              { prompt: 'or remove this look entirely if we can clearly communicate the rubric and tiers concept using just the brain, build me 5 concepts with full animation of this idea… think Cerebral from X-men', outcome: 'Five animated concepts. I kept the one where the rubric is the brain’s map and dropped the separate rubric view.' },
+            ],
+          },
+        },
+        {
+          title: 'Teaching should feel like thinking',
+          body: "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit.",
+          image: { src: '/images/work/command-taste/halo-synapse.jpg', alt: 'Add to Taste sheet: a copied line of text reading Link copied, a guess that reads Looks like Voice · Microcopy with a one-line reason, and the Product brain drawn as overlapping pink, green and blue contours, with Add to Taste and Add to Avoid buttons.', layout: 'full', caption: 'The Synapse direction, an Inflight artboard. The guess comes with its reason.' },
+          wide: {
+            src: '/images/work/command-taste/inflight-canvas-tour.mp4',
+            layout: 'full',
+            isVideo: true,
+            videoPoster: '/images/work/command-taste/inflight-canvas-tour-poster.jpg',
+            alt: 'A tour of the Command Taste canvas in Inflight: the whole board zoomed out, then in on the three brain directions, out to the row of Add to Taste explorations, in on the send wave and the drop-on-the-brain frame, and in on the Premium rooms.',
+            caption: 'The Inflight canvas behind Command Taste: 62 frames, from the release audit to every Add to Taste direction.',
+          },
+          prompts: {
+            rows: [
+              { prompt: "Using Rids. 14 principles of design and interface design… The biggest thing I really would like feedback on is the adding to taste interaction that happens. It doesn't feel as cerebral as the other events going on. Also pitch a few ideas for the button interactions…", outcome: 'Synapse for the sheet. Five save-state animations are built and I have not picked one yet.' },
+            ],
+          },
+        },
+      ],
+      outcome: "The iPhone app is on TestFlight. The Mac app needs App Sandbox before it can go there too. I have no usage results yet. The code is private, so email me for an invite.",
+    },
+    thesis: 'Teach your agents with what you already copy.',
+    timeToLive: 'First commit on December 4, 2026. The iPhone app reached TestFlight that same week.',
+    stream: 'passion',
+    groups: ['product'],
+    clientLabel: 'Personal product',
+    client: 'Command Taste (personal product)',
+    context: 'Command Taste is a keyboard-first clipboard for the Mac (⌘⇧T), with an iPhone app and a widget.',
+    title: 'Command Taste: a clipboard that teaches your agents what you like',
+    cardTitle: '⌘ Taste: A clipboard that learns your taste',
+    seoTitle: 'Command Taste: a Mac clipboard that turns approved taste into agent skills',
+    summary: 'A Mac clipboard and iPhone app I designed and built with Claude Code. Like a clip, approve the rule an agent drafts, and export it as a skill.',
+    cardHook: 'I lose most of what I copy. I built a Mac clipboard that keeps it and teaches my agents only the rules I approve.',
+    year: '2026',
+    tags: ['0 → 1 Product Execution', 'macOS', 'Mobile (iOS)', 'Agentic Workflow', 'Interaction Design'],
+    role: 'Product Design · Interaction Design · Agent-Assisted Build (SwiftUI)',
+    tools: ['Claude Code', 'Inflight', 'SwiftUI', 'Xcode / TestFlight', 'CloudKit', 'WidgetKit'],
+    timeline: 'December 2026 · iOS TestFlight',
+    featured: '/images/work/command-taste/brain-letterpress.jpg',
+    featuredVideo: '/images/work/command-taste/command-taste-film.mp4',
+    featuredReel: {
+      src: '/images/work/command-taste/command-taste-film.mp4',
+      poster: '/images/work/command-taste/command-taste-film-poster.jpg',
+      alt: 'Command Taste product film: browsing the clipboard history, starring a clip for later, approving a rule so only approved rules reach the AI, one Commander splitting into three specialists, and reusing the rule in the next AI project',
+      caption: 'Thirty seconds: browse, save, approve, split the Commander, reuse the rule.',
+    },
+    outcomeLiveLinks: [
+      { label: 'Request a TestFlight invite', url: 'mailto:rdeboer180@gmail.com?subject=Command%20Taste%20TestFlight%20invite' },
+    ],
+    metrics: [
+      // mentor board, 15 Dec 2026: how far I explored, one call I made, and the rule that answers the problem
+      { value: '62', label: 'Frames on the canvas, from release audit to every Add to Taste idea' },
+      { value: '4', label: 'Clipboard layouts tried before I kept Workbench' },
+      { value: '0', label: 'Rules reach my agents before I approve them' },
+    ],
+  },
+
+  // =============================================
   // Overscroll Tactics — studio identity + the ident that boots PlayDraft  [passion]
   // Ryan's own LLC and studio brand, so nothing here is client-confidential.
   // The mark's construction is the subject: it is public artwork on a public
@@ -2987,13 +3088,14 @@ export const WORK_ORDER = [
   'aem-component-system', // third since 8 Dec 2026: the design system, systematized over MCP
   'loopstack',
   'design-enablement', // Internal Tools Shipped
+  'command-taste', // sixth, in Figma template's place in the binder (Ryan, 14 Dec 2026)
   'tire-categories',
   'aem-retail-redesign', // the redesign, split from the design system on 8 Dec 2026
   'bolus-binder',
-  'figma-template-governance',
   'landing-pages',
   'overscroll-tactics',
   'heatherwood',
+  'figma-template-governance', // off the binder since 14 Dec 2026; still a study, last in the index
 ];
 
 /**

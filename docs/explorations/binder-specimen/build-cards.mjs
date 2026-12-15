@@ -42,7 +42,7 @@ const heroBySlug = new Map(manifest.map((entry) => [entry.slug, entry]));
 // PNGs become JPEGs through macOS sips to keep the page light; elsewhere the
 // PNG is copied as it is.
 const OVERRIDE_DIR = join(here, 'hero-overrides');
-const overrideFor = (slug) => ['webp', 'png', 'jpg'].map((ext) => join(OVERRIDE_DIR, `${slug}.${ext}`)).find((p) => existsSync(p));
+const overrideFor = (slug) => (slug === 'command-taste' ? CT_HERO : null) ?? ['webp', 'png', 'jpg'].map((ext) => join(OVERRIDE_DIR, `${slug}.${ext}`)).find((p) => existsSync(p));
 const artworkFor = (slug) => {
   const dir = join(heroDir, 'artwork');
   const versions = readdirSync(dir)
@@ -62,7 +62,12 @@ const placeHero = (src, slug) => {
   return name;
 };
 // The manifest's alt text still describes the older AEM and Seasonal images.
+// Command Taste's hero is the study's own letterpress brain; Ryan picked it
+// over the neon concept on 14 Dec 2026. It has no manifest entry.
+const CT_HERO = join(repo, 'public/images/work/command-taste/brain-letterpress.jpg');
+
 const CURRENT_ALT = {
+  'command-taste': 'A letterpress contour brain in pink, green and blue lobes around a command-key mark, pressed into cream paper inside a dashed dial.',
   loopstack: 'LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.',
   'aem-component-system': 'An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.',
   'aem-retail-redesign': 'An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.',
@@ -288,6 +293,7 @@ const panelFor = (project) => {
       images: mediaList(d.images),
       wide: mediaFor(d.wide),
       artboards: mediaList(d.artboards),
+      gallery: mediaList(d.gallery),
       points: d.points ?? [],
       quote: d.quote ?? null,
     })),
@@ -307,6 +313,7 @@ const TYPE = {
   loopstack: 'mobile', 'design-enablement': 'tools', 'figma-template-governance': 'tools',
   'landing-pages': 'aem', 'seasonal-content-system': 'aem', 'bolus-binder': 'mobile',
   'overscroll-tactics': 'web', heatherwood: 'web',
+  'command-taste': 'mobile', // Mac and iPhone; the four types have no desktop app yet (ask Ryan)
 };
 const TYPE_LABEL = { web: 'Web', mobile: 'Mobile app', aem: 'AEM', tools: 'Internal tools' };
 
@@ -327,6 +334,7 @@ const THEME = {
   'bolus-binder': { h: 224, s: 0.8 },             // the nutrition rings
   'overscroll-tactics': { h: 35, s: 0.35 },       // the paper, nearly neutral
   heatherwood: { h: 85, s: 0.6 },                 // second hue, the sage ground
+  'command-taste': { h: 22, s: 0.55 },            // the ⌘ centre's orange on cream paper (Ryan, 14 Dec)
 };
 
 // A study split from another keeps that study's manifest entry (its own art
@@ -337,16 +345,19 @@ const HERO_FROM = { 'aem-retail-redesign': 'aem-component-system' };
 rmSync(join(here, 'heroes'), { recursive: true, force: true });
 mkdirSync(join(here, 'heroes'), { recursive: true });
 
-const cards = P.orderedProjects().map((project, i) => {
+// The binder holds twelve. Figma template gave its sleeve to Command Taste
+// (Ryan, 14 Dec 2026); the study itself stays on the site.
+const OFF_BINDER = new Set(['figma-template-governance']);
+const cards = P.orderedProjects().filter((project) => !OFF_BINDER.has(project.slug)).map((project, i) => {
   const locked = project.stream === 'professional';
   const hero = heroBySlug.get(HERO_FROM[project.slug] ?? project.slug);
-  if (!hero) throw new Error(`No hero in the manifest for ${project.slug}`);
   const override = overrideFor(project.slug);
+  if (!hero && !override) throw new Error(`No hero in the manifest for ${project.slug}`);
   const artwork = override ? null : artworkFor(project.slug);
   const heroFile = override ?? artwork?.file ?? join(heroDir, hero.web);
   const heroName = placeHero(heroFile, project.slug);
   const heroSource = override ? 'supplied file' : artwork ? `artwork v${artwork.version}` : 'web copy';
-  const alt = CURRENT_ALT[project.slug] ?? hero.alt;
+  const alt = CURRENT_ALT[project.slug] ?? hero?.alt ?? '';
 
   const [title, subtitle = ''] = (CARD_TITLE[project.slug] ?? P.cardTitleFor(project)).split(/:\s+/);
   const titleClass = titleSize(title, subtitle);
