@@ -1,3 +1,4 @@
+import { reviewHref } from "../../utils/reviewRoutes";
 // "One system, from sketch to production": the SystemSizes figure (the site's
 // own sizes__ styles), made something to try. Each layer of the source opens
 // to say what it does, and the drift loop runs one real question: my cards
@@ -26,10 +27,10 @@ const PressSystem: React.FC = () => {
       <div className="sysIntro">
         <span className="meta">How I work / Design systems</span>
         <h2 id="how-title">One system, from sketch to production</h2>
-        <p>Cheryl and I used the <a href="/work/wheelrack/">WheelRack library</a> across ten retail partners. For Tire Rack’s retail redesign, I matched the <a href="/work/aem-component-system/">AEM component library</a> to the names in our Sass.</p>
+        <p>Cheryl and I used the <a href={reviewHref('/work/wheelrack/')}>WheelRack library</a> across ten retail partners. For Tire Rack’s retail redesign, I matched the <a href={reviewHref('/work/aem-component-system/')}>AEM component library</a> to the names in our Sass.</p>
         <p>On this site, my agents flag changes. I decide what belongs in the system. Take the links on my cards. Do they need their own style?</p>
         <div className="systemLinks">
-          <a className="buttonline" href="/notes/a-design-system-in-more-than-one-size/">Read my approach ↗</a>
+          <a className="buttonline" href={reviewHref('/notes/a-design-system-in-more-than-one-size/')}>Read my approach ↗</a>
           <Link className="link" to="/design-system">Explore the live system ↗</Link>
         </div>
       </div>
