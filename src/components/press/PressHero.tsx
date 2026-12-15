@@ -1,6 +1,8 @@
 // The lede and the foil pack. The pack's motion lives in packMotion.ts; this
 // renders the frame's markup once and hands it over.
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { EMAIL_HREF } from '../../data/site';
 import { mountPack } from './packMotion';
 
 const Arrow = () => (
@@ -19,12 +21,15 @@ const PressHero: React.FC = () => {
           <p>I design products and the systems behind them. I’ve been shipping front-end code at Tire Rack for 12 years.</p>
           <p>I’m looking for a team where I can set design direction and stay hands-on from the first sketch through the last pull request.</p>
           <p>The tools will change. <strong>Giving a damn doesn’t.</strong></p>
-          <div className="actions">
-            <button className="primary" id="openBtn" type="button" aria-expanded="false" aria-controls="cards">
-              <span id="openLabel">Open the pack</span><Arrow />
-            </button>
-            <a className="link" href="#work">See the work <span aria-hidden="true">↓</span></a>
-          </div>
+          {/* The live hero's byline and links (Hero.tsx): status and place, then the work and the video. */}
+          <p className="pressByline">
+            <a href={EMAIL_HREF} className="pressByline__status"><span className="pressByline__dot" aria-hidden="true" />Open to new work</a>
+            <span>South Bend, IN / Remote US, Eastern Time</span>
+          </p>
+          <p className="hero-intro__links">
+            <a href="#projects" className="hero-intro__links-work">See the work <span aria-hidden="true">↓</span></a>
+            <Link to="/about#video" className="hero-intro__links-video">Watch how I work</Link>
+          </p>
         </section>
         <section className="packstage" id="stage" aria-label="Foil card pack">
           <div className="packroom" id="room" />
@@ -69,6 +74,9 @@ const PressHero: React.FC = () => {
               </div>
             </div>
           </div>
+          <button className="packOpen link" id="openBtn" type="button" aria-expanded="false" aria-controls="cards">
+            <span id="openLabel">Open the pack</span><Arrow />
+          </button>
           <div className="caption">
             <em>Three sides of my work</em>
             <svg viewBox="0 0 60 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3 24c18 4 36 0 48-18M42 6h9v9" /></svg>

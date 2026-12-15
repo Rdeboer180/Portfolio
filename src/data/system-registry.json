@@ -482,6 +482,19 @@
         "DesignSystem",
         "SystemCatalogExplorer"
       ]
+    },
+    "deskSketches": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/press/deskSketches.tsx",
+      "blocks": [],
+      "relatives": [
+        "AboutDeskPage",
+        "AboutDeskPanels",
+        "DeskDrawings"
+      ]
     }
   },
   "patterns": {

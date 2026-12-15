@@ -591,6 +591,21 @@ button,select,input{font:inherit}
 .close li + li{margin-top:6px}
 @media (max-width:620px){.rv{padding:12px}}
 </style>
+<script>
+/* Embed mode (14 Dec 2026): ?embed=pdp is the working product page alone, for the homepage desk,
+   which frames it on its laptop screen. &full=1 is a phone opening it full screen under the desk's X. */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('embed') !== 'pdp') return;
+  document.documentElement.classList.add('fc-embed');
+  if (q.get('full')) document.documentElement.classList.add('fc-embed-full');
+})();
+</script>
+<style>
+html.fc-embed,html.fc-embed body{overflow:hidden!important;background:#fff}
+html.fc-embed #pdp{position:fixed!important;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:2147483000;margin:0!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff}
+html.fc-embed-full #pdp{overflow-y:auto;overscroll-behavior:contain;padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+</style>
 </head>
 <body>
 <script>window.RD_HOSTED = true;</script><script data-current="fit">
@@ -1820,6 +1835,46 @@ button,select,input{font:inherit}
 
   // For debugging and for the checks: the engine is plain functions
   window.fitPage = { initial, reduce, view, fitOptions, motionPlan, supersede, decode, query, fromQuery, announcement, CHECKS, TIME, get state() { return S; }, get motion() { return ui.motion; } };
+})();
+</script>
+<script>
+/* Embed mode: the desk's tease. Once the frame is on screen the page shops for each vehicle in turn,
+   so the size list narrows, the sidewall zooms to the size and the check runs, the way a visitor
+   would see it. Any touch or key hands it over for good. Reduced motion picks one vehicle and stays. */
+(function () {
+  var html = document.documentElement;
+  if (!html.classList.contains('fc-embed')) return;
+  document.body.classList.add('no-pins');
+  var pdp = document.getElementById('pdp');
+  if (pdp) pdp.querySelectorAll('a[href]').forEach(function (l) { if (!l.target && l.getAttribute('href').charAt(0) !== '#') l.target = '_top'; });
+  var host = null;
+  try { host = window.frameElement && window.parent.document ? window.parent : null; } catch (_) { host = null; }
+  if (html.classList.contains('fc-embed-full')) {
+    addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || e.defaultPrevented || !host) return;
+      host.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    });
+  }
+  var pick = function (id) { var r = document.querySelector('#garage input[value="' + id + '"]'); if (r && !r.checked) r.click(); };
+  var TOUR = ['suv', 'sedan', 'truck', 'hd'], i = 0, t = 0, handed = false;
+  var seen = function () {
+    if (!host || !window.frameElement) return true;
+    var f = window.frameElement.getBoundingClientRect();
+    return f.width > 0 && f.bottom > host.innerHeight * .1 && f.top < host.innerHeight * .9;
+  };
+  var stop = function (e) { if (e.isTrusted) { handed = true; clearTimeout(t); } };
+  addEventListener('pointerdown', stop, true);
+  addEventListener('keydown', stop, true);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('fc-embed-full')) {
+    addEventListener('load', function () { if (!handed) pick('suv'); });
+    return;
+  }
+  var step = function () {
+    if (handed) return;
+    if (seen()) { pick(TOUR[i % TOUR.length]); i += 1; }
+    t = setTimeout(step, seen() ? 4200 : 600);
+  };
+  addEventListener('load', function () { t = setTimeout(step, 700); });
 })();
 </script>
 </body>

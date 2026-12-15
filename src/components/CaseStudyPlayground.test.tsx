@@ -73,7 +73,7 @@ test('the section opens on All as cards, led by the featured studies, with the a
   expect(cardSlugs(container).slice(0, FEATURED.length)).toEqual([...FEATURED]);
   expect(viewButton('Cards')).toHaveAttribute('aria-pressed', 'true');
   expect(pager(container)).not.toHaveClass('case-playground__pager--single');
-  expect(screen.getByText('1 / 4')).toBeInTheDocument();
+  expect(screen.getByText('1 / 5')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Previous case studies' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Next case studies' })).toBeEnabled();
   expect(container.querySelector('.side-panel')).toBeNull();
@@ -139,7 +139,7 @@ test('Cards, List and Grid lay out the same filtered set; the pager belongs to C
 
   fireEvent.click(viewButton('Cards'));
   expect(cardSlugs(container)).toEqual(ALL);
-  expect(screen.getByText('1 / 4')).toBeInTheDocument();
+  expect(screen.getByText('1 / 5')).toBeInTheDocument();
   expect(window.localStorage.length).toBe(0);
 });
 
@@ -243,7 +243,7 @@ test('the Asset Panel opens the folders under Case studies, a client folder filt
   const folders = within(panel).getByRole('list', { name: 'Case study folders' });
   fireEvent.click(within(folders).getByRole('button', { name: /^Client/ }));
   fireEvent.click(within(folders).getByRole('button', { name: /^Personal products/ }));
-  expect(cardSlugs(container)).toEqual(['playdraft', 'loopstack', 'bolus-binder', 'overscroll-tactics']);
+  expect(cardSlugs(container)).toEqual(['playdraft', 'loopstack', 'command-taste', 'bolus-binder', 'overscroll-tactics']);
   // No chip claims a client selection.
   expect(within(chips()).getAllByRole('button').every((button) => button.getAttribute('aria-pressed') === 'false')).toBe(true);
 });

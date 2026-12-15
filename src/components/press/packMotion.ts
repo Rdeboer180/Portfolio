@@ -26,7 +26,6 @@ export function mountPack(root: HTMLElement): () => void {
   const captionText = caption.querySelector('em')!;
   const studyRow = q('#cardStudies');
   const opener = q<HTMLButtonElement>('#openBtn');
-  const work = opener.parentElement!.querySelector('a')!;
   const leftFold = q('#leftFold');
   const rightFold = q('#rightFold');
   const lip = q('#lip');
@@ -173,15 +172,10 @@ export function mountPack(root: HTMLElement): () => void {
       scans[i].style.opacity = String(reduce ? 0 : Math.sin(scan * Math.PI) * 0.68);
       scans[i].style.backgroundPosition = `0 ${100 - scan * 100}%`;
     });
-    // Opened, the primary action becomes "See the work" and the opener steps back to a link.
+    // The pack's own control, beside it, names what a click does next.
     if (opener.getAttribute('aria-expanded') !== String(open)) {
-      const focused = document.activeElement === opener;
       label.textContent = open ? 'Reseal the pack' : 'Open the pack';
       opener.setAttribute('aria-expanded', String(open));
-      opener.className = open ? 'link' : 'primary';
-      work.className = open ? 'primary' : 'link';
-      opener.parentElement!.prepend(open ? work : opener);
-      if (focused) (open ? work : opener).focus({ preventScroll: true });
     }
     showStudies(open, active);
     captionText.textContent = open ? 'Bring a card forward' : 'Three sides of my work';
@@ -307,11 +301,7 @@ export function mountPack(root: HTMLElement): () => void {
     delete studyRow.dataset.index;
     studyRow.replaceChildren();
     captionHome.append(studyRow);
-    // put the actions back in source order for the next mount
-    opener.className = 'primary';
-    work.className = 'link';
     opener.setAttribute('aria-expanded', 'false');
     label.textContent = 'Open the pack';
-    opener.parentElement!.prepend(opener);
   };
 }

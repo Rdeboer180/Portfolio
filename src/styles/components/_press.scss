@@ -220,24 +220,13 @@
   .projectCopy { min-height:176px }
   .projectCopy p { margin:14px 0 }
   .room { position:relative;min-width:0;height:570px }
-  .machine { position:absolute;z-index:1;width:91%;top:9%;left:8%;transform:rotate(3deg);filter:drop-shadow(2px 12px 10px rgb(27 27 27/.18)) }
-  .machine .display { border:14px solid var(--ink);border-radius:20px;background:white;outline:2px solid var(--rd-steel);overflow:hidden;aspect-ratio:1.55;position:relative }
-  .machine:after { content:'';position:absolute;top:-3px;left:45%;width:10%;height:14px;background:var(--ink);border-radius:0 0 6px 6px }
-  .base { position:absolute;top:98%;height:22px;width:113%;left:-6.5%;background:linear-gradient(180deg,var(--line),white 12%,var(--rd-steel) 25%,var(--line) 55%,var(--d));border-radius:2px 2px 18px 18px }
-  .base:before { content:'';position:absolute;top:0;left:43%;width:14%;height:8px;background:var(--rd-steel);border-radius:0 0 12px 12px }
-  .room .uiNote { position:absolute;left:34%;bottom:3%;font-size:26px }
   @media(max-width:1100px) {
     .bench .wrap,.studioSkills .wrap { display:flex;flex-direction:column;align-items:stretch;gap:25px }
     .room { width:min(100%,670px);margin:auto;height:auto;aspect-ratio:1.24 }
-    .room .uiNote { font-size:19px }
     .bench,.bookBand,.studioSkills,.deskline { padding:52px 0 }
     .projectCopy { min-height:0 }
   }
   @media(max-width:760px) {
-    .room .uiNote { font-size:16px;bottom:-4% }
-    .machine .display { border-width:6px;border-radius:9px }
-    .machine:after { height:9px }
-    .base { height:11px }
     .catalog button small:last-child { font-size:10px }
     .catalog button b { font-size:17px }
     .catalog button { gap:8px }
@@ -251,8 +240,6 @@
   .bench .restless { font:600 25px Caveat;color:var(--d);margin:8px 0 22px }
   .projectCopy { min-height:174px;padding-bottom:20px }
   .bench .buttonline { font-size:14px }
-  .bench .uiNote { left:30%;bottom:3% }
-  .bench .room:hover .uiNote { color:var(--deep) }
   .slabBand { border-block:1px solid var(--line);background:var(--p) }
   .leather button { font-weight:550 }
   .album .emboss { color:var(--line);text-shadow:0 -1px 2px var(--ink) }
@@ -506,14 +493,11 @@
   @media(max-width:900px) {
     #play .wrap>div:first-child { display:contents }
     #play .wrap { display:flex;flex-direction:column;align-items:stretch;gap:0 }
-    #play .room { order:1;margin:12px auto 4px }
     #play .projectCopy { order:2 }
     #play .wrap>div:first-child>.buttonline { order:3;align-self:flex-start }
     #play .catalog { margin-top:0 }
     #play .catalog button { padding:12px 0;min-height:46px }
     #play .restless { margin-bottom:14px }
-    #play .machine { left:5%;width:90%;top:6% }
-    #play .uiNote { bottom:0;left:18% }
     #reviews .gradeNote { margin-top:12px }
     #reviews .slab { margin-top:26px }
     #reviews .people { margin:16px 0 }
@@ -693,7 +677,6 @@
   @media(max-width:710px) {
     .how figure.sizes .sizes__core { margin-bottom:24px }
   }
-  #play .room .uiNote { left:0;width:100%;text-align:center }
   #play .display { container-type:inline-size }
   #play .demo { height:100%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;background:var(--cool);padding:3cqw 5cqw;gap:1cqw }
   #play .demo small { font:500 max(10px,2.1cqw) Menlo,monospace;color:var(--d);letter-spacing:.04em }
@@ -711,7 +694,6 @@
     #play .demo { padding:2cqw 3cqw }
     #play .room { margin-bottom:14px }
   }
-  #play .room .uiNote { bottom:1%;color:var(--d) }
   #play .display iframe { border:0;display:block;position:absolute;top:0;left:0;transform-origin:top left }
   #stage.unwrapped #cards { translate:0 5px }
   #stage.unwrapped .caption { bottom:52px }
@@ -748,40 +730,227 @@
   #cards .dcard:nth-child(2) #cardStudies a { font-size:15px;letter-spacing:-.015em }
 }
 
-// Anchors (Work, the notebook, the FAQ) land below the fixed site nav, whose
-// height PressHome measures into --press-nav.
+// Anchors (Work, the notebook, the FAQ) land below the fixed site nav.
 .press-home section[id] { scroll-margin-top: calc(var(--press-nav, 76px) + 8px) }
 
-// The desk on phones: the laptop is a live preview, too small to use, so the
-// whole screen is one tap that opens the snippet full screen, with an X to back
-// out. The playground's own phone pattern (#58): the same pill, the same X.
-.press .deskOpen { display: none }
-@media (max-width: 700px) {
-  .press #play .display iframe { pointer-events: none }
-  .press .deskOpen {
-    position: absolute; inset: 0; z-index: 2; display: grid; place-items: end center;
-    padding: 0 0 6%; border: 0; background: linear-gradient(180deg, transparent 55%, rgb(255 255 255 / .55)); cursor: pointer;
-  }
-  .press .deskOpen__pill {
-    display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 14px; border-radius: 999px;
-    background: var(--rd-ink); color: var(--rd-paper); font: 700 12.5px/1 'Hubot Sans', sans-serif; white-space: nowrap;
-    box-shadow: 0 8px 18px -8px rgb(27 27 27 / .5); transition: transform .2s cubic-bezier(.2,.8,0,1);
-  }
-  .press .deskOpen__pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
-  .press .deskOpen:active .deskOpen__pill { transform: scale(.96) }
-  .press .deskOpen:focus-visible { outline: none }
-  .press .deskOpen:focus-visible .deskOpen__pill { outline: 2px solid var(--rd-signal-orange); outline-offset: 3px }
+// The hero's byline and links, as the live hero has them (Hero.tsx, 10 Nov
+// 2026): the status chip and place on one line, then "See the work" and the
+// How I work video. The pack keeps its own control beside it.
+.press .newPack .lede .pressByline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg);
+  margin: 30px 0 22px; max-width: none; font: var(--text-body)/var(--leading-body) var(--font-body); color: var(--color-text-secondary);
 }
-html.desk-full-on, html.desk-full-on body { overflow: hidden; overscroll-behavior: none }
-.press .deskFull { position: fixed; inset: 0; z-index: 2147483000; background: var(--rd-paper) }
-.press .deskFull iframe { display: block; width: 100%; height: 100%; border: 0 }
-.press .deskFull__x {
-  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 12px; z-index: 1; display: grid; place-items: center;
-  width: 44px; height: 44px; padding: 0; border: 1px solid rgb(255 255 255 / .28); border-radius: 50%;
-  background: rgb(27 27 27 / .82); color: var(--rd-paper); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px -6px rgb(0 0 0 / .45); animation: deskXIn .24s cubic-bezier(.2,.8,.2,1) both;
+.press .newPack .lede .pressByline__status {
+  display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 36px; box-sizing: border-box;
+  padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-full);
+  background: var(--color-bg-primary); font: var(--weight-medium) var(--text-body-sm)/1 var(--font-body); color: var(--color-text-primary);
+  text-decoration: none; transition: border-color .2s ease, color .2s ease;
 }
-.press .deskFull__x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
-.press .deskFull__x:focus-visible { outline: 2px solid var(--rd-signal-orange); outline-offset: 3px }
-@keyframes deskXIn { from { opacity: 0; transform: scale(.8) } }
-@media (prefers-reduced-motion: reduce) { .press .deskFull__x { animation: none } }
+.press .newPack .lede .pressByline__status:hover, .press .newPack .lede .pressByline__status:focus-visible { border-color: var(--color-primary); color: var(--color-primary-dark) }
+.press .newPack .lede .pressByline__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); flex: 0 0 8px }
+.press .newPack .lede .hero-intro__links { margin: 0; font-size: 18px; line-height: 1.4 }
+// the frame's link reset (.press .newPack a) would flatten them, so the live hero's two styles again
+.press .newPack .lede .hero-intro__links-work {
+  color: var(--color-neutral-dark); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.press .newPack .lede .hero-intro__links-work:hover { color: var(--color-primary-dark) }
+.press .newPack .lede .hero-intro__links-video { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-neutral-muted) }
+.press .newPack .lede .hero-intro__links-video:hover { color: var(--color-neutral-dark) }
+// The opener is for the cropped pack on tablets and phones. Everywhere else the pack is its own
+// button and the handwritten caption sits where this would, so it stays out of the way.
+.press .newPack .packOpen {
+  position: absolute; left: 50%; bottom: 16px; z-index: 6; translate: -50% 0;
+  display: none; align-items: center; gap: 8px; min-height: 44px; font-weight: 600;
+}
+.press .newPack .packOpen svg { width: 16px; height: 16px }
+@media (max-width: 760px) {
+  .press .newPack .lede .hero-intro__links { font-size: 16px }
+}
+
+// On my desk: a sheet of paper with the first sketch, and a cut-out of the real thing taped over
+// its corner (Ryan, 14 and 15 Dec 2026). The stage is the phase machine in PressDesk: is-rest (both
+// down, nothing moving), is-wait (desk clear), is-drop (the sheet falls, rolls flat, is taped and
+// drawn on), is-paste (the cut-out is laid down, taped and tagged), is-out (both picked up).
+// Everything sizes off the stage (cqw), so the phone gets the same desk, smaller. Both papers
+// stay flat in the overhead view. Light from the upper left throws shadows down and right.
+.press #play { overflow-x: clip }
+.press #play .deskStage { container-type: inline-size }
+.press .deskStage > * { --sheet-h: calc(70cqw / 1.12) }
+// the beats, from the moment the sheet is let go (and, for the cut-out, from the moment it comes in)
+.press .deskStage {
+  --tape: color-mix(in srgb, var(--rd-orange-soft) 72%, var(--p));
+  --desk-place: 400ms; --desk-press: 280ms;
+  --desk-ask: 410ms; --desk-ink: 530ms; --desk-notes: 800ms;
+  // PressDesk reads these two phase boundaries.
+  --desk-paste: 1100ms; --desk-tag: 480ms; --desk-done: 800ms;
+  --fall-y: -9cqw; --lay-y: 6cqw;
+}
+.press .deskSheet {
+  position: absolute; left: 0; top: 3%; width: 70cqw; height: var(--sheet-h); display: block; padding: 0; text-align: left;
+  background: linear-gradient(var(--p), var(--p)) padding-box; border: 1px solid var(--line); border-radius: 2px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); transform: rotate(-2deg); transform-origin: 30% 60%; cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+.press .is-rest .deskSheet:hover { transform: rotate(-2deg) translate(-3px, -2px) }
+.press .deskSheet:focus-visible { outline: 2px solid var(--deep); outline-offset: 3px }
+.press .deskSheet__in { position: absolute; inset: 0; padding: 4.6cqw 4.4cqw 3.4cqw; display: grid; grid-template-rows: auto 1fr auto; gap: 1.4cqw }
+.press .deskSheet__ask { font: 700 4.3cqw/1.05 Caveat, cursive; max-width: 44cqw; text-wrap: balance }
+.press .deskSheet__art { width: 100%; height: 100%; min-height: 0; overflow: visible }
+.press .deskSheet__art path { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .82 }
+.press .deskSheet__art path.is-o { stroke: var(--o); stroke-width: 2.2; opacity: 1 }
+.press .deskSheet__art text { font: 600 13px Caveat, cursive; fill: var(--d) }
+.press .deskSheet__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: .2cqw; font: 600 3.1cqw/1.15 Caveat, cursive; color: var(--d) }
+.press .deskSheet__notes li::before { content: '– ' }
+
+// a strip of tape, torn at both ends
+.press .deskTape {
+  position: absolute; z-index: 2; left: 12%; top: -2.1cqw; width: 13cqw; height: 4cqw; transform: rotate(-5deg); transform-origin: 0 50%; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--p) 45%, transparent), transparent 18% 84%, color-mix(in srgb, var(--o) 10%, transparent)), var(--tape); opacity: .9;
+  clip-path: polygon(0 0, 100% 0, 97.6% 12.5%, 100% 25%, 97.6% 37.5%, 100% 50%, 97.6% 62.5%, 100% 75%, 97.6% 87.5%, 100% 100%, 0 100%, 2.4% 87.5%, 0 75%, 2.4% 62.5%, 0 50%, 2.4% 37.5%, 0 25%, 2.4% 12.5%);
+}
+
+// The real thing, cut from the top of its page and taped over the sketch's corner. A tease: the
+// shot is cropped, the full prototype is the link, and the tag that says so sits under its edge.
+.press .deskProof {
+  position: absolute; z-index: 1; right: 0; bottom: 5%; width: 56%; display: block; color: var(--ink); text-decoration: none;
+  transform: rotate(2.5deg); transform-origin: 60% 40%; transition: transform 200ms var(--ease-out);
+}
+.press .is-rest .deskProof:hover { transform: rotate(1.5deg) translate(-2px, -3px) }
+.press .deskProof:focus-visible { outline: none }
+.press .deskProof:focus-visible .deskProof__shot { outline: 2px solid var(--deep); outline-offset: 3px }
+.press .deskProof__card { position: relative; z-index: 1; display: block; transform-origin: 50% 100% }
+.press .deskProof__card .deskTape { left: 39%; top: -1.9cqw; width: 12cqw; height: 3.7cqw; transform: rotate(3deg) }
+.press .deskProof__shot {
+  position: relative; display: block; aspect-ratio: 1.42; overflow: hidden; background: var(--p); border: 1px solid var(--line); border-radius: 2px;
+}
+// its resting shadow is a layer of its own, so it can fade in under the press without a repaint
+.press .deskProof__rest {
+  position: absolute; inset: 0; border-radius: 2px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 16%, transparent), 0 14px 26px -12px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+.press .deskProof__shot iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none }
+// only when the prototype is slower than its wait: pencil hatching says something goes here
+.press .deskProof__shot::after {
+  content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 200ms linear;
+  background: repeating-linear-gradient(-38deg, color-mix(in srgb, var(--ink) 20%, transparent) 0 1px, transparent 1px 7px), var(--p);
+}
+.press .deskProof__shot.is-hatched::after { opacity: 1; transition: none }
+.press .deskProof__tag {
+  position: absolute; right: 3%; top: calc(100% - .2em); padding: .42em .6em .2em; transform: rotate(-3deg); transform-origin: 100% 50%; white-space: nowrap;
+  font: 700 clamp(15px, 3.4cqw, 24px)/1.1 Caveat, cursive; color: var(--deep); background: var(--p); border: 1px solid var(--line); border-radius: 99px;
+}
+.press .deskProof__tag i { display: inline-block; font-style: normal; transition: transform 200ms var(--ease-out) }
+.press .deskProof:hover .deskProof__tag { color: var(--o) }
+.press .deskProof:hover .deskProof__tag i { transform: translate(2px, -2px) }
+
+// Both pieces use the same placement. Fade the broad shadow into the contact shadow without sliding it across the paper.
+.press .deskSheet::before, .press .deskProof__lift {
+  position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none;
+  box-shadow: 1cqw 2cqw 3cqw color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.press .deskSheet::before { content: '' }
+@keyframes deskFall {
+  from { transform: translate(5cqw, var(--fall-y)) rotate(1.5deg) }
+  to { transform: translate(0, 0) rotate(-2deg) }
+}
+@keyframes deskLay {
+  from { transform: translate(-4cqw, var(--lay-y)) rotate(6deg) }
+  to { transform: translate(0, 0) rotate(2.5deg) }
+}
+@keyframes deskContact { from { opacity: 1 } to { opacity: 0 } }
+.press .deskStage:is(.is-drop, .is-paste) .deskSheet,
+.press .is-paste .deskProof {
+  transition: none;
+  animation: var(--placement) var(--desk-place) var(--ease-out) both, deskInk 65ms linear both;
+}
+.press .deskStage:is(.is-drop, .is-paste) .deskSheet::before,
+.press .is-paste .deskProof__lift {
+  animation: deskContact var(--desk-place) ease-in-out both;
+}
+.press .deskStage:is(.is-drop, .is-paste) {
+  .deskSheet { --placement: deskFall }
+  .deskSheet .deskTape { animation: deskTapeOn 200ms var(--ease-out) var(--desk-press) both }
+  .deskSheet__ask { animation: deskWrite 260ms ease-out var(--desk-ask) both }
+  .deskSheet__art path { animation: deskDraw 290ms ease-in-out calc(var(--desk-ink) + var(--i) * 36ms) both }
+  .deskSheet__art path.is-o { animation-delay: calc(var(--desk-ink) + 80ms + var(--i) * 36ms) }
+  .deskSheet__art text { animation: deskInk 160ms linear calc(var(--desk-ink) + 130ms + var(--i) * 36ms) both }
+  .deskSheet__notes li { animation: deskWrite 240ms ease-out calc(var(--desk-notes) + var(--i) * 90ms) both }
+}
+@keyframes deskTapeOn { from { visibility: hidden; transform: rotate(-5deg) scaleX(.05) } to { transform: rotate(-5deg) scaleX(1) } }
+// (hidden until its turn: a round cap leaves a dot even at zero length)
+@keyframes deskDraw { from { visibility: hidden; stroke-dashoffset: 1 } }
+@keyframes deskInk { from { opacity: 0 } }
+@keyframes deskWrite { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
+
+// The tag stays tucked under the moving card until the tape is down.
+.press .is-paste {
+  .deskProof { --placement: deskLay }
+  .deskProof__rest { animation: deskInk 200ms linear 100ms both }
+  .deskProof__card .deskTape { animation: deskTapeOn2 200ms var(--ease-out) var(--desk-press) both }
+  .deskProof__tag { animation: deskTagOut 220ms var(--ease-out) var(--desk-tag) both }
+  .deskProof__tag i { animation: deskArrow 160ms var(--ease-out) calc(var(--desk-tag) + 120ms) both }
+}
+@keyframes deskTapeOn2 { from { visibility: hidden; transform: rotate(3deg) scaleX(.05) } to { transform: rotate(3deg) scaleX(1) } }
+@keyframes deskTagOut { from { visibility: hidden; transform: translateY(-110%) rotate(0deg) } to { transform: translateY(0) rotate(-3deg) } }
+@keyframes deskArrow { from { opacity: 0; transform: translate(-.3em, .3em) } }
+
+// the desk clear, and both papers picked up off it
+.press .is-wait .deskSheet, .press :is(.is-wait, .is-drop) .deskProof { visibility: hidden; transition: none }
+.press .is-out {
+  .deskSheet, .deskProof { pointer-events: none; opacity: 0; transition: transform 160ms cubic-bezier(.4, 0, 1, 1), opacity 160ms linear }
+  .deskSheet { transform: rotate(-3deg) translateY(-3%) }
+  .deskProof { transform: rotate(4deg) translateY(-4%) }
+}
+// tablets and phones: the sketch and the cut-out sit above the list that picks them (Ryan, 14 Dec 2026)
+@media (max-width: 1100px) {
+  .press #play .wrap > div:first-child { display: contents }
+  .press #play .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0 }
+  .press #play .room { order: 1; width: min(100%, 720px); margin: 6px auto 36px; aspect-ratio: 1.32 }
+  .press #play .catalog { order: 2; margin-top: 0 }
+  .press #play .projectCopy { order: 3 }
+  .press #play .wrap > div:first-child > .buttonline { order: 4; align-self: flex-start }
+  .press .deskSheet { top: 2% }
+  // the words are over the desk and the list is under it here: both papers stay off them
+  .press .deskStage { --fall-y: -1.5cqw; --lay-y: 1cqw }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press .deskStage, .press .deskStage *, .press .deskStage *::before { transition: none !important; animation: none !important }
+  .press .is-rest .deskSheet:hover { transform: rotate(-2deg) }
+  .press .is-rest .deskProof:hover { transform: rotate(2.5deg) }
+  .press .deskProof:hover .deskProof__tag i { transform: none }
+}
+
+// Tablets and phones: the object comes first, then the words and the controls that pick from it
+// (Ryan, 14 Dec 2026). The hero's pack sits above the heading, cropped to its top two thirds so
+// it doesn't push the heading off the first screen; opening it gives it its full height back.
+// The peer review's graded slab sits between the title and the people who pick its quote.
+@media (max-width: 1000px) {
+  .press .newPack .proofmain { padding-top: 18px }
+  .press .newPack .packstage { order: -1; margin-top: 0; transition: height 420ms var(--ease-out) }
+  .press .newPack .packstage:not(.moving):not(.unwrapped) { height: 452px }
+  .press .newPack .packstage:not(.moving):not(.unwrapped) .caption { display: none }
+  .press .newPack .packstage:not(.moving):not(.unwrapped) .packOpen {
+    display: inline-flex; padding: 0 16px; background: var(--p); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .press .newPack .lede { margin-top: 22px }
+}
+@media (max-width: 1050px) {
+  .press #reviews .wrap > div:first-child { display: contents }
+  .press #reviews .slab { order: 1; margin: 6px 0 20px }
+  .press #reviews .people { order: 2 }
+  .press #reviews .wrap > div:first-child > .link { order: 3; align-self: flex-start }
+  .press #reviews .gradeNote { order: 4 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press .newPack .packstage { transition: none }
+}
+
+// Homepage v2 (Ryan, 15 Dec 2026)
+// a little more air between the desk's words and its drawing on desktop
+@media (min-width: 1101px) { .press .bench .wrap { gap: 52px } }
+// the craft note: the line in small writing, the mentor's question large under it
+.press .craft aside .hand--aside { font-size: clamp(21px, 1.7vw, 27px); color: var(--d); margin-bottom: 2px }
+// skills and peer review sit on paper, and the skills section runs straight into the FAQ
+html.home-desk .press-home .press .skills { background: var(--rd-paper); margin-bottom: 0 }
+html.home-desk .press-home #testimonials { background: var(--rd-paper) }

@@ -3037,6 +3037,7 @@ void main(){
     const proof = [
       d.wide ? figureHTML(d.wide) : '',
       d.artboards?.length ? `<div class="fo-comparison">${d.artboards.map((m) => figureHTML(m)).join('')}</div>` : '',
+      d.gallery?.length ? `<div class="fo-comparison">${d.gallery.map((m) => figureHTML(m)).join('')}</div>` : '',
       d.points?.length ? `<ul class="fo-points">${d.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
       d.quote ? `<figure class="fo-quote"><blockquote>${esc(d.quote.text)}</blockquote><figcaption>${esc(d.quote.name)}<span>${esc(d.quote.role)}</span></figcaption></figure>` : '',
     ].join('');

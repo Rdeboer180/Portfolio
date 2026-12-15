@@ -137,8 +137,8 @@ function HomeRoute() {
     <AuthorModeProvider enabled={authorChrome}>
       <WorkNavigatorProvider>
       <PageShell>
-        {/* The press-proof story: pack, binder, craft, system, notebook,
-            peer review, desk, skills, then the site's FAQ. */}
+        {/* Homepage v2: the live hero and binder, then craft, system,
+            notebook, the live peer review, desk, skills, then the FAQ. */}
         <PressHome />
       </PageShell>
       {/* After <main>, not in it, so it is the page's contentinfo landmark */}
