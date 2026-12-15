@@ -374,7 +374,7 @@
     }
     @media(max-width:720px) {
       .proofmain { padding-top:32px }
-      .packstage { zoom:calc((100vw - 36px)/646px);margin-top:14px }
+      .packstage { --pack-natural-width:646px;zoom:calc((100vw - 36px)/var(--pack-natural-width));margin-top:14px }
       .meta { font-size:11px }
       .lede p { font-size:16px;margin:18px 0 }
       .actions { font-size:14px;gap:17px;margin-top:18px }
