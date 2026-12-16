@@ -17,6 +17,19 @@ const CONTACT = {
   linkedinUrl: SITE.linkedinUrl,
 };
 
+// vCard text values escape backslashes, commas and semicolons (RFC 2426); the headline has a comma.
+const vcardText = (value: string) => value.replace(/[\\,;]/g, char => `\\${char}`);
+
+// Site addresses are typed out the way the PDF types them: rdeboerdesigns.com/work/playdraft/
+const SITE_HOST = SITE.portfolioUrl.replace(/^https?:\/\/(www\.)?/, '');
+
+/** A site page shown by its typed address. /lab/ pages are static files outside the router, so they take a plain link. */
+const TypedLink: React.FC<{ href: string; className?: string }> = ({ href, className }) => (
+  href.startsWith('/lab/')
+    ? <a className={className} href={href}>{SITE_HOST}{href}</a>
+    : <Link className={className} to={href}>{SITE_HOST}{href}</Link>
+);
+
 const BulletCopy: React.FC<{ bullet: ResumeBullet }> = ({ bullet }) => {
   const index = bullet.emphasis ? bullet.text.indexOf(bullet.emphasis) : -1;
   if (!bullet.emphasis || index < 0) return <>{bullet.text}</>;
@@ -29,7 +42,7 @@ const Entry: React.FC<{ entry: ResumeEntry }> = ({ entry }) => (
     <p className="resume-page__date">{entry.dates}</p>
     {entry.summary && <p>{entry.summary}</p>}
     <ul>{entry.bullets.map(bullet => <li key={bullet.text}><BulletCopy bullet={bullet} /></li>)}</ul>
-    {entry.href && <p className="resume-page__project-link"><Link to={entry.href}>{entry.name} case study →</Link></p>}
+    {entry.href && <p className="resume-page__project-link"><TypedLink href={entry.href} /></p>}
   </div>
 );
 
@@ -44,7 +57,7 @@ const ResumePage: React.FC = () => {
   const handleDownloadVCard = () => {
     const vcard = [
       'BEGIN:VCARD', 'VERSION:3.0', `N:${CONTACT.lastName};${CONTACT.firstName};;;`,
-      `FN:${CONTACT.firstName} ${CONTACT.lastName}`, `TITLE:${CONTACT.title}`,
+      `FN:${CONTACT.firstName} ${CONTACT.lastName}`, `TITLE:${vcardText(CONTACT.title)}`,
       `EMAIL;TYPE=INTERNET,PREF:${CONTACT.email}`, `URL:${CONTACT.portfolioUrl}`,
       `X-SOCIALPROFILE;TYPE=linkedin:${CONTACT.linkedinUrl}`, `ADR;TYPE=HOME:;;;${CONTACT.city};;;;`, 'END:VCARD',
     ].join('\r\n');
@@ -75,9 +88,9 @@ const ResumePage: React.FC = () => {
             <h1 id="resume-name" className="resume-page__name">Ryan DeBoer</h1>
             <p className="resume-page__role">{CONTACT.title}</p>
             <div className="resume-page__contact">
-              <span>Portfolio: <a href={reviewHref(CONTACT.portfolioUrl)}>{CONTACT.portfolioUrl.replace(/^https?:\/\//, '')}</a> | Pass: #showWork</span>
+              <span>Portfolio: <a href={reviewHref(CONTACT.portfolioUrl)}>{CONTACT.portfolioUrl.replace(/^https?:\/\//, '')}</a> | <span className="resume-page__password">Password: #showWork</span></span>
               <span>{CONTACT.city} · US Remote · Eastern Time · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></span>
-              <a href={CONTACT.linkedinUrl}>{CONTACT.linkedinUrl.replace(/^https?:\/\//, '')}</a>
+              <span><a href={CONTACT.linkedinUrl}>{CONTACT.linkedinUrl.replace(/^https?:\/\//, '')}</a> · <span className="resume-page__start">Start here:</span> <TypedLink className="resume-page__start-link" href={RESUME.startHere} /></span>
             </div>
           </header>
 
@@ -109,11 +122,15 @@ const ResumePage: React.FC = () => {
           <section className="resume-page__section">
             <h2 className="resume-page__section-title">Selected work &amp; recommendations</h2>
             <ul className="resume-page__work-links">
-              <li><Link to="/work/wheelrack/">WheelRack</Link></li>
-              <li><Link to="/work/tire-categories/">Tire categories</Link></li>
-              <li><Link to="/#systems">Systems overview</Link></li>
+              {RESUME.selected.map(link => <li key={link.href}>{link.label}: <TypedLink href={link.href} /></li>)}
             </ul>
-            <p className="resume-page__note">Employer-work case studies use the portfolio password above.</p>
+            <p className="resume-page__note">{RESUME.selectedNote}</p>
+            {RESUME.recommendations.map(rec => (
+              <figure key={rec.name} className="resume-page__quote">
+                <blockquote><p>“{rec.quote}”</p></blockquote>
+                <figcaption>{rec.name}, {rec.role}</figcaption>
+              </figure>
+            ))}
           </section>
         </article>
       </div>
