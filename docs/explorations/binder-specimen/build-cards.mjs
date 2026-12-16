@@ -62,12 +62,13 @@ const placeHero = (src, slug) => {
   return name;
 };
 // The manifest's alt text still describes the older AEM and Seasonal images.
-// Command Taste's hero is the study's own letterpress brain; Ryan picked it
-// over the neon concept on 14 Dec 2026. It has no manifest entry.
-const CT_HERO = join(repo, 'public/images/work/command-taste/brain-letterpress.jpg');
+// Command Taste's hero was the study's letterpress brain (Ryan's pick, 14 Dec
+// 2026). Trying "The Shortcut" (16 Dec): the ⌘⇧T keycaps in front of the brain
+// card. The study keeps the letterpress brain. It has no manifest entry.
+const CT_HERO = join(repo, 'public/images/work/command-taste/shortcut-keys.jpg');
 
 const CURRENT_ALT = {
-  'command-taste': 'A letterpress contour brain in pink, green and blue lobes around a command-key mark, pressed into cream paper inside a dashed dial.',
+  'command-taste': 'Three keycaps, Command, Shift and an orange T, in front of a cream card with the contour brain beside three saved clips: a mountain picture, a T for text and colour swatches.',
   loopstack: 'LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.',
   'aem-component-system': 'An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.',
   'aem-retail-redesign': 'An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.',
@@ -132,6 +133,12 @@ const CARD_ROWS = {
     { value: '3 wks', label: 'Over MCP · The same job took four months in 2021' },
   ],
   heatherwood: [{ value: '4+', label: 'Weekly hours saved' }, { value: '+600%', label: 'Service inquiry lift' }, null],
+  // the Shortcut card (Ryan, 16 Dec 2026): reach, structure, and who stays in control
+  'command-taste': [
+    { value: '1', label: 'Shortcut to open from anywhere' },
+    { value: '3', label: 'Boards for Paste, Saved and Taste' },
+    { value: '0', label: 'Rules shared without approval' },
+  ],
 };
 const rowsFor = (project) => {
   const own = (project.metrics ?? []).slice(0, 3);
@@ -139,6 +146,9 @@ const rowsFor = (project) => {
 };
 // and a card's name, where the study's card title says more than Ryan wants
 const CARD_TITLE = { 'landing-pages': 'AEM Landing Governance' };
+// and a card's footer, where the study's eyebrow isn't what the card should say
+// (the ⌘ Taste study keeps "Personal product"; Ryan, 16 Dec 2026)
+const CARD_CATEGORY = { 'command-taste': 'Product design' };
 // and the spine's disciplines: WheelRack was a full design-system build, so
 // it is filed under System Design too, where work order puts it first. The
 // site's groups (src/data/projects.ts) still say product only.
@@ -313,9 +323,9 @@ const TYPE = {
   loopstack: 'mobile', 'design-enablement': 'tools', 'figma-template-governance': 'tools',
   'landing-pages': 'aem', 'seasonal-content-system': 'aem', 'bolus-binder': 'mobile',
   'overscroll-tactics': 'web', heatherwood: 'web',
-  'command-taste': 'mobile', // Mac and iPhone; the four types have no desktop app yet (ask Ryan)
+  'command-taste': 'mac', // a Mac app first, opened with ⌘⇧T (Ryan, 16 Dec 2026: the Shortcut card)
 };
-const TYPE_LABEL = { web: 'Web', mobile: 'Mobile app', aem: 'AEM', tools: 'Internal tools' };
+const TYPE_LABEL = { web: 'Web', mobile: 'Mobile app', mac: 'macOS app', aem: 'AEM', tools: 'Internal tools' };
 
 // Each card's hue comes from its hero: the strongest saturated hue measured
 // in the image, moved to the hero's second hue only where two neighbours on a
@@ -334,7 +344,7 @@ const THEME = {
   'bolus-binder': { h: 224, s: 0.8 },             // the nutrition rings
   'overscroll-tactics': { h: 35, s: 0.35 },       // the paper, nearly neutral
   heatherwood: { h: 85, s: 0.6 },                 // second hue, the sage ground
-  'command-taste': { h: 22, s: 0.55 },            // the ⌘ centre's orange on cream paper (Ryan, 14 Dec)
+  'command-taste': { h: 22, s: 0.55 },            // the ⌘ centre's orange on cream paper (Ryan, 14 Dec; kept over charcoal, 16 Dec)
 };
 
 // A study split from another keeps that study's manifest entry (its own art
@@ -384,7 +394,7 @@ const cards = P.orderedProjects().filter((project) => !OFF_BINDER.has(project.sl
     heroSource,
     stats: rowsFor(project).map(stat),
     year: P.yearSpanFor(project),
-    category: project.overview?.category ?? project.clientLabel ?? '',
+    category: CARD_CATEGORY[project.slug] ?? project.overview?.category ?? project.clientLabel ?? '',
   };
 
   const intro = introFor(project);
