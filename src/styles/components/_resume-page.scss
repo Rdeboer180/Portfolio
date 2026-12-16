@@ -72,6 +72,7 @@
     text-transform: uppercase;
   }
   &__contact { display: flex; flex-direction: column; gap: 2px; color: $color-text-secondary; font-size: $font-size-body-sm; overflow-wrap: anywhere; }
+  &__start { white-space: nowrap; } // a phone wraps before the label, never inside it
   &__paper a { color: $color-primary-text; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   &__paper a:hover { text-decoration-thickness: 2px; }
   &__section { margin-top: $spacing-2xl; }
@@ -104,8 +105,15 @@
   &__job li + li { margin-top: $spacing-sm; }
   &__job li::marker { color: $color-neutral-muted; }
   &__job .resume-page__project-link { font-size: $font-size-body-sm; }
-  &__work-links { display: flex; flex-wrap: wrap; gap: $spacing-sm $spacing-xl; padding: 0; margin: 0 0 $spacing-md; list-style: none; }
+  // one per line, "Label: typed address", as the PDF lists them
+  &__work-links { display: flex; flex-direction: column; gap: $spacing-xs; padding: 0; margin: 0 0 $spacing-md; list-style: none; overflow-wrap: anywhere; }
   &__section .resume-page__note { color: $color-text-secondary; font-size: $font-size-body-sm; }
+  // the master's quotes, as the PDF sets them: an Orange Muted rule, then name and role in the date colour
+  &__quote { margin: $spacing-lg 0 0; padding-left: $spacing-md; border-left: 1px solid $color-primary-muted; break-inside: avoid; }
+  &__quote + &__quote { margin-top: $spacing-md; }
+  &__quote blockquote { margin: 0; }
+  &__quote p { margin: 0; font-size: inherit; line-height: inherit; } // the paper's size, in print too, like the section's own paragraphs
+  &__quote figcaption { margin-top: 2px; color: $color-secondary-dark; font-size: $font-size-body-sm; }
 
   @media screen and (max-width: #{$breakpoint-md - 1}) {
     padding-bottom: 0;
@@ -144,6 +152,8 @@
     &__job li { padding-left: 2pt; margin: 0 0 3pt; }
     &__job li + li { margin-top: 0; }
     &__job .resume-page__project-link, &__section .resume-page__note { font-size: 8.3pt; }
-    &__work-links { font-size: 8.6pt; margin-bottom: 6pt; }
+    &__work-links { font-size: 8.6pt; margin-bottom: 6pt; gap: 2pt; }
+    &__quote, &__quote + .resume-page__quote { margin-top: 6pt; padding-left: 9pt; border-left-width: .75pt; }
+    &__quote figcaption { margin-top: 1.5pt; font-size: 8.2pt; }
   }
 }
