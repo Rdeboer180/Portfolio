@@ -106,7 +106,9 @@
       align-items: center;
       gap: $spacing-2xl;
 
-      a {
+      // the nav's links; "Email me" is the system's secondary sticker (.btn,
+      // 16 Dec 2026), so it keeps its own label colour and peel
+      a:where(:not(.btn)) {
         font-size: $font-size-body-sm;
         color: $color-neutral-muted;
         text-decoration: none;
@@ -115,21 +117,6 @@
         &:hover {
           color: $color-neutral-dark;
         }
-      }
-    }
-
-    &-cta {
-      font-weight: $font-weight-medium;
-      color: $color-neutral-dark !important;
-      padding: $spacing-sm $spacing-lg;
-      border: 1px solid $color-neutral-light;
-      border-radius: $radius-full;
-      transition: all $transition-fast !important;
-
-      &:hover {
-        background: $color-neutral-dark !important;
-        color: $color-white !important;
-        border-color: $color-neutral-dark !important;
       }
     }
 
@@ -2391,9 +2378,10 @@ $intro-easing:        cubic-bezier(0.2, 0.8, 0.2, 1);
 @media (max-width: $breakpoint-sm) {
   .hero {
     &__nav {
-      // All inline links (CTA included) collapse into the menu at this width —
-      // the bar reduces to logo + toggle, contact becomes the menu's last row
-      &-links a {
+      // The page links collapse into the menu at this width. "Email me" stays
+      // in the bar, as on About: a phone's first screen keeps a way to reach
+      // Ryan (breakpoint pass, 16 Dec 2026). It fits beside the logo at 320px.
+      &-links a:not(.hero__nav-cta) {
         display: none;
       }
 

@@ -15,6 +15,8 @@ import { createPortal } from 'react-dom';
 const SRC = '/videos/about/how-i-work.mp4';
 const POSTER = '/videos/about/how-i-work-poster.jpg';
 const LENGTH = '1:37';
+// The homepage hero's video button reads its length from here, never typed twice.
+export const INTRO_VIDEO_LENGTH = LENGTH;
 const DEEP_LINK = '#video';
 
 // flipping: the desk iPad turns edge-on · opening: the player tumbles in · open

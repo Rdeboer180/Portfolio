@@ -18,6 +18,10 @@
     border-radius: $radius-xl;
     padding: 4.5px;
     gap: 0;
+    // a long set wraps wherever it runs out of room, not only on phones
+    flex-wrap: wrap;
+    row-gap: 2px;
+    max-width: 100%;
   }
 
   &__tab {

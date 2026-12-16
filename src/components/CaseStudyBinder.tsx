@@ -105,14 +105,23 @@ const fetchText = (file: string) => fetch(`${BASE}/${file}${VERSION}`).then((r) 
   return r.text();
 });
 
+// The site's one button, compiled from src/styles (scripts/system-catalog.mjs):
+// a shadow root doesn't see the page's stylesheet, so the binder's pager and
+// lock dialog load the same .btn sticker the rest of the site uses (16 Dec 2026).
+const fetchButtonCss = () => fetch(`${process.env.PUBLIC_URL}/system/button.css${VERSION}`).then((r) => {
+  if (!r.ok) throw new Error(`button.css answered ${r.status}`);
+  return r.text();
+});
+
 const build = (el: HTMLDivElement, attempt = 0) => {
   const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' });
   Promise.all([
     fetchText('binder.css'),
     fetchText('binder.html'),
+    fetchButtonCss(),
     loadScript(),
-  ]).then(([css, markup]) => {
-    root.innerHTML = `<style>${css}</style>${markup}`;
+  ]).then(([css, markup, buttonCss]) => {
+    root.innerHTML = `<style>${buttonCss}</style><style>${css}</style>${markup}`;
     window.__binderCss = css;
     window.__binderNavigate = openStudy;
     window.__binderOverview = openOverview;

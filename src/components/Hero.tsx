@@ -3,12 +3,13 @@ import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'reac
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import LayersPanel from './LayersPanel';
-import { IntroVideoLink } from './AboutIntroVideo';
+import { IntroVideoLink, INTRO_VIDEO_LENGTH } from './AboutIntroVideo';
 import HeroBubbles, { BUBBLES_STRETCH } from './HeroBubbles';
 import { progression } from './About';
 import AuthoredSection from './AuthoredSection';
 import { AUTHORED_COMPONENTS } from '../data/authorChrome';
 import { useHighlightSweep } from '../hooks/useHighlightSweep';
+import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 import { useReveal } from '../hooks/useReveal';
 import { useHeroRoleTransition } from '../hooks/useHeroRoleTransition';
 
@@ -69,6 +70,7 @@ const Hero: React.FC = () => {
   const { selectedRole, displayedRole, switching, input, selectRole } = useHeroRoleTransition(defaultRole);
   const roleStoryId = useId();
   const [navOpen, setNavOpen] = useState(false);
+  useCloseMenuWhenWide(navOpen, setNavOpen);
   // Work scrolls to the binder and asks nothing (canvas N1): a locked card
   // offers its overview first, so the nav no longer raises the password prompt.
   const handleWorkNav = () => setNavOpen(false);
@@ -88,7 +90,7 @@ const Hero: React.FC = () => {
           <a href="#projects" onClick={handleWorkNav}>Work</a>
           <Link to="/notes">Notes</Link>
           <Link to="/resume">Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-cta">Get in touch</a>
+          <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
           {/* Mobile-only menu toggle — three "layer rows" that morph to an X;
               the open state reads as selected (corner handles + orange), the
               same grammar as the selection-frame cards. */}
@@ -118,7 +120,7 @@ const Hero: React.FC = () => {
             <Link to="/notes" onClick={() => setNavOpen(false)}>Notes</Link>
             <Link to="/resume" onClick={() => setNavOpen(false)}>Resume</Link>
             <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>
-              Get in touch
+              Email me
             </a>
           </div>
         )}
@@ -149,15 +151,17 @@ const Hero: React.FC = () => {
             </AuthoredSection>
             <AuthoredSection {...AUTHORED_COMPONENTS.heroByline} className="authored--above hero-intro__byline-slot">
               {/* CTA concept 01 (Inflight, 15 Dec 2026): one orange button owns the hero, the
-                  video is a quiet outline beside it, and the status sits under both. */}
+                  video sits beside it, and the status sits under both. Since 16 Dec both are the
+                  system's stickers (primary, secondary); the video label carries its length. */}
               <p className="hero-intro__links hero-intro__links--buttons">
-                <a href="#projects" className="hero-intro__links-work" onClick={handleWorkNav}>See the work <span aria-hidden="true">↓</span></a>
-                <IntroVideoLink className="hero-intro__links-video" deepLink={false}>Watch how I work</IntroVideoLink>
+                <a href="#projects" className="hero-intro__links-work btn btn--primary btn--lg" onClick={handleWorkNav}>See the work <span aria-hidden="true">↓</span></a>
+                <IntroVideoLink className="hero-intro__links-video btn btn--secondary btn--lg" deepLink={false}>Watch how I work, {INTRO_VIDEO_LENGTH}</IntroVideoLink>
               </p>
               <p className="hero-intro__byline hero-intro__byline--inline hero-intro__byline--quiet">
-                <a href={EMAIL_HREF} className="hero-intro__status">
+                {/* A status, not a link: the nav's "Email me" is the contact (board, 16 Dec 2026) */}
+                <span className="hero-intro__status">
                   <span className="hero-intro__status-dot" aria-hidden="true" />Open to new work
-                </a>
+                </span>
                 <span className="hero-intro__byline-place">Remote US, Eastern Time</span>
               </p>
             </AuthoredSection>

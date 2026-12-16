@@ -30,8 +30,7 @@ const PressSystem: React.FC = () => {
         <p>Cheryl and I used the <a href={reviewHref('/work/wheelrack/')}>WheelRack library</a> across ten retail partners. For Tire Rack’s retail redesign, I matched the <a href={reviewHref('/work/aem-component-system/')}>AEM component library</a> to the names in our Sass.</p>
         <p>On this site, my agents flag changes. I decide what belongs in the system. Take the links on my cards. Do they need their own style?</p>
         <div className="systemLinks">
-          <a className="buttonline" href={reviewHref('/notes/a-design-system-in-more-than-one-size/')}>Read my approach ↗</a>
-          <Link className="link" to="/design-system">Explore the live system ↗</Link>
+          <Link className="btn btn--secondary btn--md" to="/design-system">Open the live system →</Link>
         </div>
       </div>
       <figure className="sizes sizes--source">
@@ -70,7 +69,7 @@ const PressSystem: React.FC = () => {
               <li className="sizes__loop-step"><span className="sizes__tag sizes__loop-who">agent</span><span className="sizes__loop-text"><strong className="sizes__loop-title">Notice</strong><span className="sizes__body">Spot a new link style.</span></span></li>
               <li className="sizes__loop-step"><span className="sizes__tag sizes__loop-who">agent</span><span className="sizes__loop-text"><strong className="sizes__loop-title">Propose</strong><span className="sizes__body">Use the existing text link.</span></span></li>
               <li className="sizes__loop-step sizes__loop-step--decide"><span className="sizes__tag sizes__loop-who">person</span><span className="sizes__loop-text"><strong className="sizes__loop-title">Decide</strong>
-                <span className="sizes__body">
+                <span className="sizes__body segmented" role="group" aria-label="Decide">
                   {['Reuse', 'Add style'].map((label, i) => (
                     <button key={label} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>{label}</button>
                   ))}

@@ -1154,7 +1154,7 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
             Case studies show the resolved work. The thinking behind it lands on LinkedIn first.
           </p>
           <div className="cs__continue-actions">
-            <a href={EMAIL_HREF} className="cs__continue-mail">Get in touch</a>
+            <a href={EMAIL_HREF} className="cs__continue-mail">Email me</a>
             <LinkedInLink label="Follow the work in progress" surface="case_study_close" />
             {/* the playground snippet this work grew into */}
             <Link to={playgroundHref(project.slug)} className="cs__continue-mail">
