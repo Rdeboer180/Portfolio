@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import Footer from './Footer';
 import { EMAIL_HREF, SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 import './labDemo.scss';
 
 export const FITMENT_DEMO_PATH = '/demo/tire-fitment';
@@ -57,6 +58,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
   }, []);
   const [height, setHeight] = useState(1600);
   const [navOpen, setNavOpen] = useState(false);
+  useCloseMenuWhenWide(navOpen, setNavOpen);
 
   useEffect(() => {
     if (!navOpen) return undefined;

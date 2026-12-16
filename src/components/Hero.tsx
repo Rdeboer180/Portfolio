@@ -9,6 +9,7 @@ import { progression } from './About';
 import AuthoredSection from './AuthoredSection';
 import { AUTHORED_COMPONENTS } from '../data/authorChrome';
 import { useHighlightSweep } from '../hooks/useHighlightSweep';
+import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 import { useReveal } from '../hooks/useReveal';
 import { useHeroRoleTransition } from '../hooks/useHeroRoleTransition';
 
@@ -69,6 +70,7 @@ const Hero: React.FC = () => {
   const { selectedRole, displayedRole, switching, input, selectRole } = useHeroRoleTransition(defaultRole);
   const roleStoryId = useId();
   const [navOpen, setNavOpen] = useState(false);
+  useCloseMenuWhenWide(navOpen, setNavOpen);
   // Work scrolls to the binder and asks nothing (canvas N1): a locked card
   // offers its overview first, so the nav no longer raises the password prompt.
   const handleWorkNav = () => setNavOpen(false);

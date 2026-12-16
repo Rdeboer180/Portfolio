@@ -2,6 +2,7 @@ import React, { useEffect, useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import { getHomeHref } from '../utils/homeSession';
+import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 
 // ============================================
 // SiteNav: the one primary header every page shares (11 November 2026), the
@@ -18,6 +19,7 @@ type Section = 'about' | 'work' | 'notes' | 'resume' | null;
 export default function SiteNav({ current = null }: { current?: Section }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  useCloseMenuWhenWide(open, setOpen);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
