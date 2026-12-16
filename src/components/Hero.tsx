@@ -3,6 +3,7 @@ import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'reac
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import LayersPanel from './LayersPanel';
+import { IntroVideoLink } from './AboutIntroVideo';
 import HeroBubbles, { BUBBLES_STRETCH } from './HeroBubbles';
 import { progression } from './About';
 import AuthoredSection from './AuthoredSection';
@@ -17,12 +18,14 @@ const roles = ['Product Designer', 'System Designer', 'Design Engineer', 'UI/UX 
 const defaultRole = 2;
 // The dated career rule under the hero; off while Ryan tries the hero without it.
 const SHOW_HISTORY = false;
+// Two sentences each, three lines at most, a result in each (15 Dec 2026):
+// short, measurable proof reads faster than a paragraph about me.
 const roleDescriptions: React.ReactNode[] = [
-  <>I designed <ProjectLink to="/work/wheelrack/" className="about__inline-link">WheelRack</ProjectLink>&rsquo;s dealer experience from vehicle search through checkout. During the build, we went from six retail partners to ten. On <ProjectLink to="/work/playdraft/" className="about__inline-link">PlayDraft</ProjectLink> I built too much around the core game, so I’m cutting XP and competitive modes to get friends to the draft sooner.</>,
-  <>I brought 200+ <strong><ProjectLink to="/work/wheelrack/" className="about__inline-link">WheelRack</ProjectLink></strong> tokens and 50+ Storybook components into one library that every retail partner shares. <strong><ProjectLink to="/work/aem-component-system/" className="about__inline-link">Our AEM components</ProjectLink></strong> follow the same rules in Figma and production Sass, so SEO authors can build pages without waiting on me.</>,
-  <>I’ve spent 12 years in the Tire Rack codebase, shipping HTML, CSS, and Sass straight to production, with React and React Native when the build calls for it. I write the code and I speak the language, so I can direct engineers and agents at their speed. My <Link to="/prototypingPlayground/" className="about__inline-link">playground</Link> is where I try new tools on my own work first.</>,
-  <>I redesigned the <ProjectLink to="/work/tire-categories/" className="about__inline-link">tire category pages</ProjectLink> to help shoppers compare their options. In the first month, purchase conversion rose up to 50% on the top pages. <ProjectLink to="/work/loopstack/" className="about__inline-link">LoopStack</ProjectLink> grew out of my own meal and glucose history. It helps me spot patterns I can review with my care team.</>,
-  <>I built a <ProjectLink to="/work/figma-template-governance/" className="about__inline-link">Figma starter template and four internal plugins</ProjectLink> to put our brand standards in the hands of 15+ Web and UX designers. For <ProjectLink to="/work/overscroll-tactics/" className="about__inline-link">Overscroll Tactics</ProjectLink>, I built the studio mark out of a game board. It takes about two seconds to play out when you launch PlayDraft.</>,
+  <>I designed <ProjectLink to="/work/wheelrack/" className="about__inline-link">WheelRack</ProjectLink>&rsquo;s dealer experience from vehicle search to checkout. During the build it grew from six retail partners to ten.</>,
+  <>I brought 200+ <ProjectLink to="/work/wheelrack/" className="about__inline-link">WheelRack</ProjectLink> tokens and 50+ Storybook components into one library ten retail partners share. <ProjectLink to="/work/aem-component-system/" className="about__inline-link">Our AEM components</ProjectLink> follow the same rules from Figma to Sass.</>,
+  <>I&rsquo;ve shipped HTML, CSS and Sass to production in the Tire Rack codebase for 12 years. I write the code, so I can direct engineers and agents at their speed.</>,
+  <>I redesigned the <ProjectLink to="/work/tire-categories/" className="about__inline-link">tire category pages</ProjectLink> to help shoppers compare their options. Purchase conversion rose up to 50% on the top pages in the first month.</>,
+  <>I built a <ProjectLink to="/work/figma-template-governance/" className="about__inline-link">Figma starter template and four plugins</ProjectLink> that put our brand standards in the hands of 15+ designers. For <ProjectLink to="/work/overscroll-tactics/" className="about__inline-link">Overscroll Tactics</ProjectLink>, I built the studio mark out of a game board.</>,
 ];
 
 const Hero: React.FC = () => {
@@ -126,7 +129,9 @@ const Hero: React.FC = () => {
           <div className="hero-intro__copy">
             <AuthoredSection {...AUTHORED_COMPONENTS.heroTitle} className="authored--above">
             <h1 ref={headlineRef} className={`hero__typed-wrap hero-intro__headline${headlineVisible ? ' is-visible' : ''}`}>
-                <span className="hero-intro__headline-line"><span className="hero-intro__headline-text hero__typed-final-gradient">Passionate Designer</span></span>
+                {/* name and role, inside the H1 for search, styled as the eyebrow */}
+                <span className="hero-intro__eyebrow">Ryan DeBoer <span aria-hidden="true">&nbsp;/&nbsp;</span> Product Design Engineer</span>{' '}
+                <span className="hero-intro__headline-line"><span className="hero-intro__headline-text hero__typed-final-gradient">Passionate Designer</span></span>{' '}
                 <span className="hero-intro__headline-line"><span className="hero-intro__headline-text">Curious Builder</span></span>
               </h1>
             </AuthoredSection>
@@ -143,16 +148,17 @@ const Hero: React.FC = () => {
               </div>
             </AuthoredSection>
             <AuthoredSection {...AUTHORED_COMPONENTS.heroByline} className="authored--above hero-intro__byline-slot">
-              {/* Status and place on one line (canvas L4); the name is in the nav. */}
-              <p className="hero-intro__byline hero-intro__byline--inline">
+              {/* CTA concept 01 (Inflight, 15 Dec 2026): one orange button owns the hero, the
+                  video is a quiet outline beside it, and the status sits under both. */}
+              <p className="hero-intro__links hero-intro__links--buttons">
+                <a href="#projects" className="hero-intro__links-work" onClick={handleWorkNav}>See the work <span aria-hidden="true">↓</span></a>
+                <IntroVideoLink className="hero-intro__links-video" deepLink={false}>Watch how I work</IntroVideoLink>
+              </p>
+              <p className="hero-intro__byline hero-intro__byline--inline hero-intro__byline--quiet">
                 <a href={EMAIL_HREF} className="hero-intro__status">
                   <span className="hero-intro__status-dot" aria-hidden="true" />Open to new work
                 </a>
-                <span className="hero-intro__byline-place">South Bend, IN / Remote US, Eastern Time</span>
-              </p>
-              <p className="hero-intro__links">
-                <a href="#projects" className="hero-intro__links-work" onClick={handleWorkNav}>See the work <span aria-hidden="true">↓</span></a>
-                <Link to="/about#video" className="hero-intro__links-video">Watch how I work</Link>
+                <span className="hero-intro__byline-place">Remote US, Eastern Time</span>
               </p>
             </AuthoredSection>
           </div>

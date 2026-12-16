@@ -26,13 +26,22 @@ export function mountPack(root: HTMLElement): () => void {
   const captionText = caption.querySelector('em')!;
   const studyRow = q('#cardStudies');
   const opener = q<HTMLButtonElement>('#openBtn');
-  const work = opener.parentElement!.querySelector('a')!;
   const leftFold = q('#leftFold');
   const rightFold = q('#rightFold');
   const lip = q('#lip');
   const ripLight = q('.ripLight');
   const cards = Array.from(root.querySelectorAll<HTMLElement>('.dcard'));
   const scans = Array.from(root.querySelectorAll<HTMLElement>('.scan'));
+  // The bench (tablets and phones): the frame's label, its reseal, the card tabs, the study row.
+  const bench = root.querySelector<HTMLElement>('#packBench');
+  const benchDim = root.querySelector<HTMLElement>('#benchDim');
+  const reseal = root.querySelector<HTMLButtonElement>('#resealBtn');
+  const benchStudies = root.querySelector<HTMLElement>('#benchStudies');
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.benchTabs [role=tab]'));
+  const narrow = window.matchMedia('(max-width: 1000px)');
+  /** Which card a fresh open puts in front: the middle one on the desk, the first tab on the bench. */
+  const firstCard = () => (narrow.matches ? 0 : 1);
+  let active = firstCard();
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const off = new AbortController();
   const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement | Window, type: K, fn: (e: HTMLElementEventMap[K]) => void) =>
@@ -40,12 +49,12 @@ export function mountPack(root: HTMLElement): () => void {
 
   const live = { o: -1, g: 0.14, rx: 0, ry: 0 };
   let raf = 0;
-  let active = 1;
   let peel = false;
   let busy = false;
   let drag: { id: number; y: number; start: number; active: boolean } | null = null;
   let suppress = false;
   let suppressTimer = 0;
+  let refocus: HTMLElement | null = null;
 
   // The press marks printed on the foil: registration squares, the colour bar,
   // the "16 years" box. Drawn from the tokens, so the pack prints in the system's inks.
@@ -83,8 +92,11 @@ export function mountPack(root: HTMLElement): () => void {
   const captionHome = studyRow.parentElement!;
   function showStudies(open: boolean, index: number) {
     studyRow.hidden = !open;
-    if (!open || studyRow.dataset.index === String(index)) return;
-    cards[index].querySelector('.studySlot')!.append(studyRow);
+    if (!open) return;
+    // On the bench the links sit in their own row under the tabs, not on the card.
+    const home = narrow.matches && benchStudies ? benchStudies : cards[index].querySelector('.studySlot')!;
+    if (studyRow.parentElement !== home) home.append(studyRow);
+    if (studyRow.dataset.index === String(index)) return;
     studyRow.dataset.index = String(index);
     studyRow.replaceChildren(...PACK_STUDIES[index].map(([name, slug]) => {
       const a = document.createElement('a');
@@ -161,29 +173,37 @@ export function mountPack(root: HTMLElement): () => void {
       const spread = curve(t, 1.45 + (k === 1 ? 0.075 : 0), 2.1 + (k === 1 ? 0.07 : 0));
       const shift = curve(t, 1.45, 2.12);
       const scan = cl((t - 1.66 - i * 0.075) / 0.72);
-      const x = 3 * (1 - lift) + 12 * settle + k * 16 * Math.sin(Math.PI * lift) + (k === -1 ? -133 : k === 1 ? 119 : -6) * spread;
-      const y = 32 + dip - 103 * lift + 70 * settle - 10 * Math.sin(Math.PI * lift) * i + (k === -1 ? 14 : k === 1 ? 43 : 32) * spread;
+      // The desk fans the deal wide; the bench stacks it, the two behind peeking out either side.
+      const fan = narrow.matches;
+      const x = 3 * (1 - lift) + 12 * settle + k * 16 * Math.sin(Math.PI * lift) + (fan ? (k === -1 ? -96 : k === 1 ? 72 : -12) : (k === -1 ? -133 : k === 1 ? 119 : -6)) * spread;
+      const y = 32 + dip - 103 * lift + 70 * settle - 10 * Math.sin(Math.PI * lift) * i + (fan ? (k ? 52 : 32) : (k === -1 ? 14 : k === 1 ? 43 : 32)) * spread;
       c.dataset.side = String(k);
       c.tabIndex = open ? 0 : -1;
       c.setAttribute('role', k ? 'button' : 'group');
       c.style.zIndex = k === 0 ? '3' : '2';
       c.setAttribute('aria-label', `${c.querySelector('strong')!.textContent} · ${c.querySelector('p')!.textContent}${k === 0 ? ' · Related case studies' : ' · Bring to front'}`);
       c.style.opacity = '1';
-      c.style.transform = `translate(${x}px,${y}px) rotate(${2.9 * (1 - lift) - 1.85 * (lift - shift) + (k === -1 ? -9 : k === 1 ? 11.5 : [-2.4, 1.6, -1.3][i]) * spread}deg)`;
+      const turn = fan ? (k === -1 ? -7 : k === 1 ? 7 : [-1, 0.8, -0.6][i]) : (k === -1 ? -9 : k === 1 ? 11.5 : [-2.4, 1.6, -1.3][i]);
+      c.style.transform = `translate(${x}px,${y}px) rotate(${2.9 * (1 - lift) - 1.85 * (lift - shift) + turn * spread}deg)${fan ? ` scale(${k ? 1 - 0.1 * spread : 1})` : ''}`;
       scans[i].style.opacity = String(reduce ? 0 : Math.sin(scan * Math.PI) * 0.68);
       scans[i].style.backgroundPosition = `0 ${100 - scan * 100}%`;
     });
-    // Opened, the primary action becomes "See the work" and the opener steps back to a link.
+    // The pack's own control, beside it, names what a click does next.
     if (opener.getAttribute('aria-expanded') !== String(open)) {
-      const focused = document.activeElement === opener;
       label.textContent = open ? 'Reseal the pack' : 'Open the pack';
       opener.setAttribute('aria-expanded', String(open));
-      opener.className = open ? 'link' : 'primary';
-      work.className = open ? 'primary' : 'link';
-      opener.parentElement!.prepend(open ? work : opener);
-      if (focused) (open ? work : opener).focus({ preventScroll: true });
     }
     showStudies(open, active);
+    // The bench: the row under the frame swaps the opener for the tabs, the label names the card.
+    if (bench) {
+      bench.classList.toggle('isOpen', open);
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === active));
+        tab.tabIndex = i === active ? 0 : -1;
+      });
+      if (benchDim) benchDim.textContent = open ? `card 0${active + 1} of 3 ·` : 'pack · 3 cards inside';
+      if (reseal) reseal.hidden = !open;
+    }
     captionText.textContent = open ? 'Bring a card forward' : 'Three sides of my work';
   }
   const render = () => draw(live.o, live.g, live.rx, live.ry);
@@ -202,6 +222,7 @@ export function mountPack(root: HTMLElement): () => void {
         live.ry = 0;
         busy = false;
         render();
+        settleFocus();
         return;
       }
       render();
@@ -209,16 +230,25 @@ export function mountPack(root: HTMLElement): () => void {
     };
     raf = requestAnimationFrame(step);
   }
+  // A control that hides itself (the opener once open, the reseal once sealed) hands focus on.
+  function settleFocus() {
+    if (!refocus) return;
+    const to = live.o >= OPEN ? tabs[active] : opener;
+    refocus = null;
+    if (to && to.offsetParent) to.focus({ preventScroll: true });
+  }
   function toggle() {
     if (busy || drag) return;
     deck.classList.remove('switching');
     const back = live.o >= OPEN;
-    if (!back) active = 1;
+    if (!back) active = firstCard();
     if (document.activeElement === pack) opener.focus({ preventScroll: true });
+    refocus = narrow.matches && (document.activeElement === opener || document.activeElement === reseal) ? opener : null;
     if (reduce) {
       if (back) peel = !peel;
       live.o = back ? -1 : 3;
       render();
+      settleFocus();
     } else play(back);
   }
   function focusCard(i: number) {
@@ -250,7 +280,7 @@ export function mountPack(root: HTMLElement): () => void {
     if (!drag || drag.id !== e.pointerId) return;
     const dy = ((e.clientY - drag.y) * 720) / stage.getBoundingClientRect().height;
     if (!drag.active && dy < 6) return;
-    if (!drag.active) { active = 1; deck.classList.remove('switching'); }
+    if (!drag.active) { active = firstCard(); deck.classList.remove('switching'); }
     drag.active = true;
     live.o = cl(dy / 290) * 1.68;
     render();
@@ -271,6 +301,20 @@ export function mountPack(root: HTMLElement): () => void {
   on(pack, 'pointercancel', release);
   on(pack, 'lostpointercapture', release);
   on(opener, 'click', toggle);
+  if (reseal) on(reseal, 'click', () => { if (live.o >= OPEN) toggle(); });
+  tabs.forEach((tab, i) => {
+    on(tab, 'click', () => focusCard(i));
+    on(tab, 'keydown', (e) => {
+      const j = e.key === 'ArrowRight' ? (active + 1) % 3 : e.key === 'ArrowLeft' ? (active + 2) % 3
+        : e.key === 'Home' ? 0 : e.key === 'End' ? 2 : -1;
+      if (j < 0) return;
+      e.preventDefault();
+      focusCard(j);
+      tabs[active].focus({ preventScroll: true });
+    });
+  });
+  // Crossing 1000px moves the study links between the card and the bench, and re-deals the stack.
+  narrow.addEventListener('change', () => render(), { signal: off.signal });
   on(pack, 'click', () => { if (!suppress) toggle(); });
   on(pack, 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   on(stage, 'pointermove', (e) => {
@@ -307,11 +351,11 @@ export function mountPack(root: HTMLElement): () => void {
     delete studyRow.dataset.index;
     studyRow.replaceChildren();
     captionHome.append(studyRow);
-    // put the actions back in source order for the next mount
-    opener.className = 'primary';
-    work.className = 'link';
     opener.setAttribute('aria-expanded', 'false');
     label.textContent = 'Open the pack';
-    opener.parentElement!.prepend(opener);
+    bench?.classList.remove('isOpen');
+    if (benchDim) benchDim.textContent = 'pack · 3 cards inside';
+    if (reseal) reseal.hidden = true;
+    tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === 0)); tab.tabIndex = i === 0 ? 0 : -1; });
   };
 }

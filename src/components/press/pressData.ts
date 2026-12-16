@@ -61,16 +61,23 @@ export const RECOMMENDATIONS_HREF = 'https://www.linkedin.com/in/ryandeboerdesig
  * (public/lab/playground, article.pg-s#id); `width` is the board's natural
  * width, so the frame scales it to the screen instead of reflowing it.
  */
-export interface Exhibit { id: string; title: string; kind: string; desc: string; action: string; note: string; width: number }
+/**
+ * One thing on the desk. A playground board by default; `src` frames another lab page instead, and
+ * `height` fits the whole page on the screen (contain) rather than filling its width. `href` is where
+ * the exhibit's own link goes, when it isn't its playground section.
+ */
+export interface Exhibit { id: string; title: string; kind: string; desc: string; action: string; note: string; width: number; height?: number; src?: string; href?: string }
 export const EXHIBITS: Exhibit[] = [
+  // First, and the whole page in view: Ryan's favorite exploration (14 Dec 2026). The page tours the
+  // four vehicles on its own until you touch it (public/lab/fitment-confidence, ?embed=pdp).
+  { id: 'fitment', title: 'Tire size picker', kind: 'Commerce prototype', width: 1440, height: 1120, src: '/lab/fitment-confidence/?embed=pdp', href: '/demo/tire-fitment', desc: 'Tire buyers can’t read the size on their own sidewall. I built a product page that narrows to the sizes that fit your vehicle and checks the match on the sidewall itself.', action: 'Open the Tire Fitment Prototype', note: 'Pick a vehicle and watch the sizes narrow' },
   { id: 'motion', title: 'WheelRack picker', kind: 'Product motion', width: 820, desc: 'What happens when the finish you want doesn’t come in your size? I built a picker that finds the closest alternative and shows exactly what changed.', action: 'See the motion code', note: 'Try bronze and watch the code light up' },
   { id: 'curtain', title: 'Steel curtain', kind: 'Design systems', width: 900, desc: 'My own redesign tripped the color check on a pull request. I wanted to see which colors the system could match and which needed a closer look.', action: 'Follow the pull request', note: 'One check, 46 flagged colors' },
   { id: 'snow', title: '25 feet on snow', kind: 'Data visualization', width: 640, desc: 'How far is 25 feet when you’re behind the wheel? I drew two runs from Tire Rack’s snow test to scale so you can watch the gap open up.', action: 'Open the snow test', note: 'One test, two stopping points' },
-  { id: 'sidewall', title: 'Tire size picker', kind: 'Commerce', width: 838, desc: 'I built a sidewall check that reads a tire size one number at a time. Try the same tire on a heavier SUV and watch where the match breaks.', action: 'Open the sidewall check', note: 'Try the heavier SUV' },
   { id: 'icons', title: 'PlayDraft icons', kind: 'Interaction design', width: 720, desc: 'If every icon shines, what makes a win feel special? I built five levels of finish for PlayDraft and saved the last one for a single moment in each flow.', action: 'Explore all five levels', note: 'Promote an icon and watch the finish change' },
 ];
 /** The playground page, framed as one snippet: only that board, no page around it. `full` is a phone's full-screen view. */
-export const snippetSrc = (id: string, full = false) => `/lab/playground/?embed=${id}${full ? '&full=1' : ''}`;
+export const snippetSrc = (ex: Exhibit, full = false) => `${ex.src ?? `/lab/playground/?embed=${ex.id}`}${full ? '&full=1' : ''}`;
 
 export const NOTE_LABELS: Record<'all' | Note['kind'], string> = {
   all: 'Everything', practice: 'Practice', reflection: 'Reflections', exploration: 'Explorations', skill: 'Agent skills', system: 'Systems',

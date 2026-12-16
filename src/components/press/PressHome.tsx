@@ -1,16 +1,17 @@
-// The press-proof homepage ("Press proof · The full story", Inflight). The
-// frame's sections live under .press so its type and color rules stay on the
-// page; the notebook keeps its own boundary (.press-nb), and the site's FAQ
-// sits after them unchanged.
+// Homepage v1: the same page as v2 (design/home-v2) in every section but the
+// hero, which is the press-proof pack. Then the live binder, the press-proof
+// story (Craft, the system figure, the notebook), the live peer review with
+// its iPad, and the press desk, skills and FAQ. The press sections live under
+// .press so the frame's type and color rules stay on them.
 import React, { useCallback, useEffect, useState } from 'react';
 import FAQ from '../FAQ';
 import PressNav from './PressNav';
 import PressHero from './PressHero';
-import PressBinder from './PressBinder';
+import Testimonials from '../Testimonials';
+import CaseStudyBinder from '../CaseStudyBinder';
 import PressCraft from './PressCraft';
 import PressSystem from './PressSystem';
 import PressNotebook from './PressNotebook';
-import PressReview from './PressReview';
 import PressDesk from './PressDesk';
 import PressSkills from './PressSkills';
 import { PRESS_IMG } from './pressData';
@@ -40,22 +41,27 @@ const PressHome: React.FC = () => {
   const onNav = useCallback((h: number) => setNavH(h), []);
   return (
     <>
-      <PressNav onHeight={onNav} />
-      <div className="press-home" style={{ ['--press-nav' as string]: `${navH}px` }}>
+    <PressNav onHeight={onNav} />
+    <div className="press-home" style={{ ['--press-nav' as string]: `${navH}px` }}>
+      {/* The one difference from v2: the pack hero */}
       <div className="press press--top" id="top" style={{ ...ART, paddingTop: navH }}>
         <PressHero />
-        <PressBinder />
+      </div>
+      {/* The live binder, full bleed: "Systems, products, and tools I've shipped" */}
+      <CaseStudyBinder />
+      <div className="press" style={ART}>
         <PressCraft />
         <PressSystem />
       </div>
       <PressNotebook />
+      {/* Peer review stays the live section, iPad and all */}
+      <Testimonials />
       <div className="press" style={ART}>
-        <PressReview />
         <PressDesk />
         <PressSkills />
       </div>
       <FAQ />
-      </div>
+    </div>
     </>
   );
 };

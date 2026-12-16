@@ -39,7 +39,10 @@ html.home-desk {
   .about__differentiator,
   .why-me,
   .testimonials,
-  .faq {
+  .faq,
+  // the press homepage's On my desk and notebook bands sit on the same boards (Ryan, 14 Dec 2026)
+  .press .bench,
+  .press-nb {
     @include desk-grain;
   }
 }

@@ -137,7 +137,7 @@ function HomeRoute() {
     <AuthorModeProvider enabled={authorChrome}>
       <WorkNavigatorProvider>
       <PageShell>
-        {/* The press-proof story: pack, binder, craft, system, notebook,
+        {/* Homepage v1: the pack hero, then v2's page: binder, craft, system, notebook,
             peer review, desk, skills, then the site's FAQ. */}
         <PressHome />
       </PageShell>

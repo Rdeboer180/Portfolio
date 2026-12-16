@@ -27,7 +27,7 @@ const PressNav: React.FC<{ onHeight?: (h: number) => void }> = ({ onHeight }) =>
       <a href="#top" className="hero__nav-logo">Ryan DeBoer</a>
       <div className="hero__nav-links">
         <Link to="/about">About</Link>
-        <a href="#work">Work</a>
+        <a href="#projects">Work</a>
         <Link to={PLAYGROUND_PATH}>Playground</Link>
         <Link to="/notes">Notes</Link>
         <Link to="/resume">Resume</Link>
@@ -54,7 +54,7 @@ const PressNav: React.FC<{ onHeight?: (h: number) => void }> = ({ onHeight }) =>
       {open && (
         <div id="press-nav-menu" className="hero__nav-menu">
           <Link to="/about" onClick={close}>About</Link>
-          <a href="#work" onClick={close}>Work</a>
+          <a href="#projects" onClick={close}>Work</a>
           <Link to={PLAYGROUND_PATH} onClick={close}>Playground</Link>
           <Link to="/notes" onClick={close}>Notes</Link>
           <Link to="/resume" onClick={close}>Resume</Link>

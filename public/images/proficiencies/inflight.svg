@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Inflight">
+  <rect width="64" height="64" rx="14.5" fill="#1d1d1f"/>
+  <path d="M30.6 19.6 L13.6 35.2 Q12.9 36.1 14 36.2 L25.2 34.6 L29.6 44.6 Q30.6 46.2 30.6 44.4 Z" fill="#fff"/>
+  <path d="M33.4 19.6 L50.4 35.2 Q51.1 36.1 50 36.2 L38.8 34.6 L34.4 44.6 Q33.4 46.2 33.4 44.4 Z" fill="#fff"/>
+</svg>
