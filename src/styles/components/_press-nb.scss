@@ -41,6 +41,8 @@
   & { background-color:var(--cool);background-image:radial-gradient(var(--line) .85px,transparent .85px);background-size:22px 22px }
   .press-nb__sheet { display:grid;grid-template-columns:30% 62%;justify-content:space-between;align-items:center;padding-block:76px }
   .intro .press-nb__title { margin:16px 0 24px }
+  // "notebook" is wider than the 30% column below about 930px
+  @media(min-width:761px) { .intro .press-nb__title { font-size:min(52px,5.6vw) } }
   .topics { margin-bottom:20px }
   .topics button { display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 0;border-top:1px solid var(--line);font-weight:600;min-height:44px }
   .topics button[aria-pressed=true] { color:var(--deep) }

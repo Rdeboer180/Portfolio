@@ -666,7 +666,16 @@
   .how .sizes__layer button:after { content:'+';position:absolute;right:0;top:12px;color:var(--deep);font-size:18px }
   .how .sizes__layer button[aria-expanded=true]:after { content:'−' }
   .how .layerInfo { font:14px/1.45 Inter,sans-serif;padding-bottom:12px }
-  .how .sizes__loop-step--decide .sizes__body { margin-top:5px }  // the system Segmented control (16 Dec 2026)
+  .how .sizes__loop-step--decide .sizes__body { margin-top:5px;align-self:flex-start }  // the system Segmented control (16 Dec 2026)
+  // The tablet rail's five columns don't fit here: this figure tops out at 660px,
+  // so "Propose" ran into "Decide" and the toggle over "Record". Keep the thread.
+  @media(min-width:#{$breakpoint-md}) and (max-width:#{$breakpoint-lg - 1}) {
+    .how figure.sizes .sizes__loop { flex-direction:column;border-top:0;border-left:1.5px solid $color-primary-md }
+    .how figure.sizes .sizes__loop-step { display:grid;grid-template-columns:72px minmax(0,1fr);gap:$spacing-sm;padding:8px 0 8px $spacing-lg }
+    .how figure.sizes .sizes__loop-step::before { left:-5px;top:15px }
+    .how figure.sizes .sizes__loop-who { min-height:0 }
+    .how figure.sizes .sizes__curtain { padding-left:$spacing-lg }
+  }
   .how button:focus-visible,#play button:focus-visible { outline:2px solid var(--deep);outline-offset:2px }
   @media(max-width:710px) {
     .how figure.sizes .sizes__core { margin-bottom:24px }

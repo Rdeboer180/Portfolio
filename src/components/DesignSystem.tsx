@@ -638,7 +638,7 @@ const CardsContent: React.FC = () => (
       <h2 className="ds__section-title">Testimonial Card</h2>
       <div className="ds__component-showcase">
         <div className="ds__component-preview">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', width: '100%' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px', width: '100%' }}>
             {/* Placeholder content, deliberately generic. This page is a
                 component gallery, not a portfolio surface — inventing a named
                 reviewer or a real employer here would read as an endorsement
