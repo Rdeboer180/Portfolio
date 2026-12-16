@@ -1,0 +1,35 @@
+// ============================================
+// SEGMENTED CONTROL (16 Dec 2026)
+// ============================================
+// A choice between two or three options shown in place, not a button: a cool-paper
+// track with the chosen option filled Ink. Hubot Sans 700 at 13px, at the sm sticker
+// height so it lines up beside a .btn--sm. Buttons carry aria-pressed.
+// Use this, not a row of .btn: a sticker is an action, a segment is a state.
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: $color-secondary-lightest;
+  border: 1px solid $color-border-default;
+  border-radius: $button-radius;
+
+  button {
+    height: $button-height-sm - 6px;
+    padding: 0 $spacing-md + 2px;
+    border: 0;
+    border-radius: $radius-md;
+    background: transparent;
+    font: $font-weight-bold 13px/1 $font-family-heading;
+    color: $color-neutral-standard;
+    cursor: pointer;
+    transition: background 150ms $ease-out, color 150ms $ease-out;
+
+    &:hover:not([aria-pressed='true']) { color: $color-neutral-dark; background: $color-white; }
+    &[aria-pressed='true'] { background: $color-neutral-dark; color: $color-white; }
+    &:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+}

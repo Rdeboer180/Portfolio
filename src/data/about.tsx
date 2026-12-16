@@ -79,12 +79,12 @@ export const storySections: StorySection[] = [
         {' '}<Link to="/notes/aem-meeting-authors-where-they-work/">Read my evaluation and pilot plan</Link>.</>,
     ],
     annotation: 'Built to outlast the launch meeting.',
-    related: { to: '/work/aem-component-system/', label: 'See the AEM design system' },
+    related: { to: '/work/aem-component-system/', label: 'Read the AEM study' },
   },
   {
     num: '04',
     title: 'Learning by building',
-    related: { to: '/work/playdraft/', label: 'See how I designed and built PlayDraft' },
+    related: { to: '/work/playdraft/', label: 'Read the PlayDraft study' },
     body: [
       'I learn best when there’s something I actually want to make. AI has opened up more of those ' +
         'possibilities, and I keep finding new ways to use it across design, code, and the small ' +

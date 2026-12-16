@@ -95,6 +95,159 @@ const demoTabs = [
 // Sub-sections
 // ============================================
 
+// ============================================
+// Buttons (16 December 2026: V2, picked from three on /lab/button-specimen/)
+// ============================================
+// One button: the flat foil sticker, from one source (_button.scss with
+// _pager.scss, _segmented.scss and _text-link.scss), compiled to
+// /system/button.css for the playground and the binder. Every specimen here is
+// the real part, so this page can't drift from what ships.
+const PAGER_PAGES = 4;
+const SEGMENTS = ['Reuse', 'Add style'];
+const CTA_WORDS: { use: string; not: string }[] = [
+  { use: 'Email me', not: 'Get in touch, Contact, Say hi: one contact label, everywhere' },
+  { use: 'Open the playground →', not: 'Explore the playground ↗: Open is for something you use' },
+  { use: 'Read the WheelRack study →', not: 'View case study, The WheelRack case study →: Read is for writing' },
+  { use: 'Watch how I work, 1:37', not: 'Watch video: a video names its length' },
+  { use: 'See the work ↓', not: 'Scroll down, Explore: See is for this page, with ↓' },
+  { use: '→ to a page on this site', not: '↗ on an internal link: ↗ is a new tab or another site' },
+];
+
+const ButtonsSection: React.FC = () => {
+  const [page, setPage] = useState(1);
+  const [choice, setChoice] = useState(0);
+  return (
+    <section className="ds__section" id="buttons">
+      <h2 className="ds__section-title">Buttons</h2>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Primary · flat orange sticker</h3>
+        <div className="ds__btn-row">
+          <button type="button" className="btn btn--primary btn--sm">Small</button>
+          <button type="button" className="btn btn--primary btn--md">Medium</button>
+          <button type="button" className="btn btn--primary btn--lg">See the work ↓</button>
+          <button type="button" className="btn btn--primary btn--md" disabled>Disabled</button>
+        </div>
+        <div className="ds__btn-specs">
+          <code>Orange Deep · 1.5px foil edge · 3px white die-cut · hover peels the corner (half the height) over 220ms on --ease-out · one per section</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Secondary · white die-cut sticker</h3>
+        <div className="ds__btn-row">
+          <button type="button" className="btn btn--secondary btn--sm">Small</button>
+          <button type="button" className="btn btn--secondary btn--md">Email me</button>
+          <button type="button" className="btn btn--secondary btn--lg">Watch how I work, 1:37</button>
+          <button type="button" className="btn btn--secondary btn--md" disabled>Disabled</button>
+        </div>
+        <div className="ds__btn-specs">
+          <code>white · ink label · 1px foil kiss-cut 4px inside the white edge · hover peels the corner · every other action</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Sizes</h3>
+        <div className="ds__spec-table">
+          <div className="ds__spec-row"><span className="ds__spec-label">lg · 48px</span><code className="ds__spec-value">the hero&apos;s pair only</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">md · 40px</span><code className="ds__spec-value">every other CTA: a section&apos;s link-out, a dialog, the playground&apos;s controls</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">sm · 32px</span><code className="ds__spec-value">a tag, or a control inside a dense figure</code></div>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Square · new</h3>
+        <div className="ds__btn-row">
+          <button type="button" className="btn btn--secondary btn--square" aria-label="Previous">←</button>
+          <button type="button" className="btn btn--secondary btn--square" aria-label="Next">→</button>
+          <button type="button" className="btn btn--secondary btn--square" aria-label="Next" disabled>→</button>
+        </div>
+        <div className="ds__btn-specs">
+          <code>.btn--square · icon-only secondary at 40px · for controls pressed in runs · never peels: hover inks the foil line, a press scales to 96% · label it with aria-label</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Pager · new</h3>
+        <div className="ds__btn-row">
+          <div className="pager">
+            <output aria-live="polite">{`0${page} / 0${PAGER_PAGES}`}</output>
+            <button type="button" className="btn btn--secondary btn--square" aria-label="Previous page" disabled={page === 1} onClick={() => setPage(page - 1)}>←</button>
+            <button type="button" className="btn btn--secondary btn--square" aria-label="Next page" disabled={page === PAGER_PAGES} onClick={() => setPage(page + 1)}>→</button>
+          </div>
+        </div>
+        <div className="ds__btn-specs">
+          <code>.pager · the count, then two squares · the notebook and the binder page with it (the binder&apos;s squares carry its sketched arrows)</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Segmented control · new</h3>
+        <div className="ds__btn-row">
+          <div className="segmented" role="group" aria-label="Decide">
+            {SEGMENTS.map((label, i) => (
+              <button key={label} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="ds__btn-specs">
+          <code>.segmented · a choice shown in place · cool-paper track, the chosen option in Ink · 32px · a sticker is an action, a segment is a state</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Text link · new</h3>
+        <div className="ds__btn-row">
+          <a className="text-link" href="#buttons">Read the WheelRack study <i aria-hidden="true">→</i></a>
+          <a className="text-link" href="#buttons">All notes <i aria-hidden="true">→</i></a>
+        </div>
+        <div className="ds__btn-specs">
+          <code>.text-link · the one standalone link that isn&apos;t a button · Inter 600, Ink, 1px underline · Orange Deep on hover, the arrow nudges 2px</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Icon button · glyph sticker</h3>
+        <div className="ds__btn-row">
+          <button type="button" className="btn btn--icon" aria-label="Email me">
+            <HoloSticker name="communication" size={44} />
+          </button>
+          <button type="button" className="btn btn--icon" aria-label="Read the plan">
+            <HoloSticker name="research" size={44} />
+          </button>
+          <button type="button" className="btn btn--icon" aria-label="Ship it">
+            <HoloSticker name="ship" size={44} />
+          </button>
+        </div>
+        <div className="ds__btn-specs">
+          <code>48px target · the glyph&apos;s own die-cut is the edge · hover: the light moves (foil crossfades) · no peel</code>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Words · use this, not that</h3>
+        <div className="ds__spec-table">
+          {CTA_WORDS.map((w) => (
+            <div key={w.use} className="ds__spec-row">
+              <span className="ds__spec-label">{w.use}</span>
+              <code className="ds__spec-value">not {w.not}</code>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">One source</h3>
+        <div className="ds__spec-table">
+          <div className="ds__spec-row"><span className="ds__spec-label">Source</span><code className="ds__spec-value">src/styles/components/_button.scss · _pager · _segmented · _text-link</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">Outside the app</span><code className="ds__spec-value">/system/button.css, built from the same files · the playground links it, the binder loads it into its shadow root</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">Steel curtain</span><code className="ds__spec-value">BTN001 blocks a page restyling a sticker · BTN002 blocks a .btn with no variant · BTN003 reports ↗ on an internal link</code></div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const AtomsContent: React.FC = () => (
   <>
     {/* ======================== COLORS ======================== */}
@@ -307,7 +460,9 @@ const AtomsContent: React.FC = () => (
   </>
 );
 
+// Buttons have their own tab (16 Dec 2026): they were a section under Cards.
 const moleculeTabs = [
+  { label: 'Buttons', value: 'buttons' },
   { label: 'Navigation', value: 'navigation' },
   { label: 'Cards', value: 'cards' },
 ];
@@ -636,54 +791,6 @@ const CardsContent: React.FC = () => (
       </div>
     </section>
 
-    {/* ======================== BUTTONS ======================== */}
-    {/* The real .btn component (no look-alike), as a holo sticker: a trial for
-        review, 11 November 2026. Tokens: --sticker-foil, --sticker-* in _tokens.scss. */}
-    <section className="ds__section">
-      <h2 className="ds__section-title">Buttons</h2>
-      <div className="ds__btn-group">
-        <h3 className="ds__subsection-title">Primary · flat orange sticker</h3>
-        <div className="ds__btn-row">
-          <button type="button" className="btn btn--primary btn--sm">Small</button>
-          <button type="button" className="btn btn--primary btn--md">Medium</button>
-          <button type="button" className="btn btn--primary btn--lg">Get in touch</button>
-          <button type="button" className="btn btn--primary btn--md" disabled>Disabled</button>
-        </div>
-        <div className="ds__btn-specs">
-          <code>flat #c23001 · 1.5px orange foil edge · 3px white die-cut · flat shadow · hover: the bottom-right corner peels 16px, 400ms --ease-out</code>
-        </div>
-      </div>
-      <div className="ds__btn-group">
-        <h3 className="ds__subsection-title">Secondary · white die-cut sticker</h3>
-        <div className="ds__btn-row">
-          <button type="button" className="btn btn--secondary btn--sm">Small</button>
-          <button type="button" className="btn btn--secondary btn--md">Medium</button>
-          <button type="button" className="btn btn--secondary btn--lg">See my skill tree</button>
-          <button type="button" className="btn btn--secondary btn--md" disabled>Disabled</button>
-        </div>
-        <div className="ds__btn-specs">
-          <code>white · ink label · 1px orange foil kiss-cut line 4px inside the white edge · hover: the corner peels</code>
-        </div>
-      </div>
-      <div className="ds__btn-group">
-        <h3 className="ds__subsection-title">Icon button · glyph sticker</h3>
-        <div className="ds__btn-row">
-          <button type="button" className="btn btn--icon" aria-label="Get in touch">
-            <HoloSticker name="communication" size={44} />
-          </button>
-          <button type="button" className="btn btn--icon" aria-label="Read the plan">
-            <HoloSticker name="research" size={44} />
-          </button>
-          <button type="button" className="btn btn--icon" aria-label="Ship it">
-            <HoloSticker name="ship" size={44} />
-          </button>
-        </div>
-        <div className="ds__btn-specs">
-          <code>48px target · the glyph&apos;s own die-cut is the edge · hover: the light moves (foil crossfades) · no peel</code>
-        </div>
-      </div>
-    </section>
-
     {/* ======================== STICKERS ======================== */}
     <section className="ds__section">
       <h2 className="ds__section-title">Sticker icons</h2>
@@ -778,14 +885,16 @@ const CardsContent: React.FC = () => (
 );
 
 const MoleculesContent: React.FC = () => {
-  const [activeMoleculeTab, setActiveMoleculeTab] = useState('navigation');
+  const [activeMoleculeTab, setActiveMoleculeTab] = useState('buttons');
 
   return (
     <>
       <div style={{ marginBottom: '32px' }}>
         <Tabs tabs={moleculeTabs} activeTab={activeMoleculeTab} onChange={setActiveMoleculeTab} />
       </div>
-      {activeMoleculeTab === 'navigation' ? <NavigationContent /> : <CardsContent />}
+      {activeMoleculeTab === 'buttons' && <ButtonsSection />}
+      {activeMoleculeTab === 'navigation' && <NavigationContent />}
+      {activeMoleculeTab === 'cards' && <CardsContent />}
     </>
   );
 };

@@ -109,7 +109,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
           <Link to="/#projects">Work</Link>
           <Link to="/notes">Notes</Link>
           <Link to="/resume">Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-cta">Get in touch</a>
+          <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
           <button
             type="button"
             className={`hero__nav-toggle${navOpen ? ' hero__nav-toggle--open' : ''}`}
@@ -135,7 +135,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
             <Link to="/#projects" onClick={() => setNavOpen(false)}>Work</Link>
             <Link to="/notes" onClick={() => setNavOpen(false)}>Notes</Link>
             <Link to="/resume" onClick={() => setNavOpen(false)}>Resume</Link>
-            <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>Get in touch</a>
+            <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>Email me</a>
           </div>
         )}
       </nav>

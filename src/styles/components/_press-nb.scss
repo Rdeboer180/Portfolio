@@ -6,11 +6,13 @@
   * { box-sizing:border-box }
   &,.press-nb__title,h2,p { margin:0 }
   & { position:relative;color:var(--ink);font:16px/1.55 Inter,sans-serif;background:var(--cool) } // the frame's shadow host: phones pin "All notes" to it
-  button,input,select { font:inherit;color:inherit;cursor:pointer;background:transparent;border:0 }
-  a { color:inherit;text-decoration:none }
-  button:disabled { opacity:.32;cursor:default }
-  a:hover,button:enabled:hover { color:var(--deep) }
-  :focus-visible { outline:3px solid var(--o);outline-offset:3px }
+  // the frame's resets skip the system's parts (.btn, .text-link, the Segmented
+  // control's options), so those keep their own fill, edge and states (16 Dec 2026)
+  button:where(:not(.btn, .segmented > button)),input,select { font:inherit;color:inherit;cursor:pointer;background:transparent;border:0 }
+  a:where(:not(.btn, .text-link)) { color:inherit;text-decoration:none }
+  button:where(:not(.btn, .segmented > button)):disabled { opacity:.32;cursor:default }
+  a:where(:not(.btn, .text-link)):hover,button:where(:not(.btn, .segmented > button)):enabled:hover { color:var(--deep) }
+  :where(:not(.btn)):focus-visible { outline:3px solid var(--o);outline-offset:3px }  // a .btn keeps its own ring, clear of the die-cut
   .press-nb__sheet { width:min(92%,1186px);margin:auto;padding:72px 0 }
   .press-nb__title,h2,b { font:825 52px/1.05 'Hubot Sans',sans-serif;letter-spacing:-.045em }
   h2 { font-size:32px;line-height:1.13;font-weight:750;letter-spacing:-.035em }
@@ -19,10 +21,9 @@
   small:before { content:'';background:var(--o);width:7px;height:7px;flex:none }
   .all,.read { font-weight:600;border-bottom:1px solid;padding:4px 0;display:inline-block }
   .read { font-size:15px }
-  .controls,.row { display:flex;align-items:center;gap:10px }
+  .row { display:flex;align-items:center;gap:10px }
   .row { justify-content:space-between }
-  .controls button { border:1px solid var(--rd-steel);width:46px;height:46px;border-radius:50%;font-size:22px }
-  .controls output { margin-right:10px }
+  // The page arrows are the system Pager (_pager.scss): square stickers, 16 Dec 2026.
   p { color:var(--s) }
   article h2 { margin:15px 0 12px }
   article p { margin-bottom:16px }
@@ -35,9 +36,6 @@
     .press-nb__title { font-size:37px }
     h2 { font-size:24px }
     small,label,select,output { font-size:11px }
-    .controls { gap:6px }
-    .controls button { width:44px;height:44px }
-    .controls output { margin-right:3px }
     .all { font-size:14px }
   }
   & { background-color:var(--cool);background-image:radial-gradient(var(--line) .85px,transparent .85px);background-size:22px 22px }
@@ -252,9 +250,6 @@
   .pad .book .turning .light { top:0;left:0;pointer-events:none;border-radius:4px 12px 12px 4px }
   .pageTools { display:flex;align-items:center;justify-content:flex-end;gap:22px;margin:44px 0 0;position:relative }
   .pageTools .hand { font:600 22px/1 Caveat,cursive;color:var(--d);transform:rotate(-5deg) }
-  .pageTools .controls button { background:var(--p) }
-  .pageTools .controls button:enabled:hover { border-color:var(--deep) }
-  .pageTools output { margin-right:6px }
   @media(max-width:760px) {
     .pageTools { margin:40px 10px 0 0;gap:14px }
     .pageTools .hand { display:inline;font-size:19px }
@@ -271,7 +266,6 @@
   .grab.prev span { display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--p);font:22px/1 Inter,sans-serif;opacity:0;pointer-events:none;transform:translateX(5px);transition:opacity 120ms,transform 160ms ease-out }
   .stage:not(:has(.turning)) .grab.prev:is(:hover,:focus-visible) span,.stage.previewBack .grab.prev span { opacity:1;transform:none }
   .grab.prev:focus-visible span { outline:2px solid var(--ink);outline-offset:3px }
-  .pageTools .controls button:enabled:is(:hover,:focus-visible) { background:var(--deep);color:var(--p);border-color:var(--deep);cursor:pointer }
   @media(prefers-reduced-motion:reduce) {
     .grab.prev span { transition:none }
   }

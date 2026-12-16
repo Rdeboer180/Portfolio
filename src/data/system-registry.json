@@ -605,6 +605,21 @@
       "status": "proposed",
       "introduced": "this branch",
       "stylesheet": "src/styles/components/_press.scss"
+    },
+    "text-link": {
+      "status": "proposed",
+      "introduced": "design/sticker-buttons (16 Dec 2026)",
+      "stylesheet": "src/styles/components/_text-link.scss"
+    },
+    "pager": {
+      "status": "proposed",
+      "introduced": "design/sticker-buttons (16 Dec 2026)",
+      "stylesheet": "src/styles/components/_pager.scss"
+    },
+    "segmented": {
+      "status": "proposed",
+      "introduced": "design/sticker-buttons (16 Dec 2026)",
+      "stylesheet": "src/styles/components/_segmented.scss"
     }
   }
 }

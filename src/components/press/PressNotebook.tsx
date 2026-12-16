@@ -31,7 +31,7 @@ const PressNotebook: React.FC = () => {
               {TOPICS.map((t) => <option key={t.key} value={t.key}>{t.title}</option>)}
             </select>
           </label>
-          <Link className="all" to="/notes">All notes ↗</Link>
+          <Link className="all text-link" to="/notes">All notes <i aria-hidden="true">→</i></Link>
         </div>
         <div className="pad">
           <div className="book">
@@ -46,11 +46,11 @@ const PressNotebook: React.FC = () => {
           </div>
           <footer className="pageTools">
             <span className="hand">Turn the page ↝</span>
-            <div className="controls">
+            <div className="pager">
               {/* one string: the turn rewrites it as one text node, and the prerender snapshots that */}
               <output aria-live="polite">{`01 / ${fmt(NOTEBOOK.length)}`}</output>
-              <button type="button" aria-label="Previous note" id="prev" disabled>←</button>
-              <button type="button" aria-label="Next note" id="next">→</button>
+              <button type="button" className="btn btn--secondary btn--square" aria-label="Previous note" id="prev" disabled>←</button>
+              <button type="button" className="btn btn--secondary btn--square" aria-label="Next note" id="next">→</button>
             </div>
           </footer>
         </div>

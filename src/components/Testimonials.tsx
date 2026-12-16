@@ -309,9 +309,9 @@ const Testimonials: React.FC = () => {
                       </div>
                     </figure>
                     {/* Drawn as a message box, but it's a link: it says what it does */}
-                    <a href={EMAIL_HREF} className="testimonials__composer" aria-label="Get in touch: email Ryan about your team">
+                    <a href={EMAIL_HREF} className="testimonials__composer" aria-label="Email me about your team">
                       <span className="testimonials__composer-hint" aria-hidden="true">Message Ryan about your team…</span>
-                      <span className="testimonials__send">Get in touch</span>
+                      <span className="testimonials__send">Email me</span>
                     </a>
                   </div>
                 </div>

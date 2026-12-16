@@ -1,0 +1,41 @@
+// ============================================
+// TEXT LINK (proposed, 16 Dec 2026)
+// ============================================
+// The one standalone link: a link on its own line that is not a button ("All
+// notes →", "Open the playground →"). Ink with a 1px underline, Orange Deep on
+// hover, and the arrow nudges toward where it goes. A link inside a sentence
+// stays the page's own inline style; a CTA that should be pressed is a .btn.
+// Arrows: → another page on this site, ↗ only for a new tab or another site.
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: $font-family-primary;
+  font-weight: $font-weight-semibold;
+  color: $color-neutral-dark;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 200ms $ease-out;
+
+  i {
+    display: inline-block;
+    font-style: normal;
+    text-decoration: none;
+    transition: transform 200ms $ease-out;
+  }
+
+  &:hover { color: $color-primary-dark; }
+  &:hover i { transform: translateX(2px); }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    i { transition: none; }
+    &:hover i { transform: none; }
+  }
+}

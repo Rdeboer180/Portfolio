@@ -6,7 +6,7 @@ import { getHomeHref } from '../utils/homeSession';
 // ============================================
 // SiteNav: the one primary header every page shares (11 November 2026), the
 // homepage's bar: the wordmark home on the left; About, Work, Notes, Resume and
-// "Get in touch" on the right; below 640px the links fold into the menu behind
+// "Email me" (the secondary sticker) on the right; below 640px the links fold into the menu behind
 // the layer-row toggle. It uses the homepage's own hero__nav styles, sticky
 // rather than fixed so a page needs no spacer. `current` marks the page's own
 // link. The homepage keeps its own copy inside the hero (its Work link scrolls
@@ -34,7 +34,7 @@ export default function SiteNav({ current = null }: { current?: Section }) {
         <Link to="/#projects" {...at('work')}>Work</Link>
         <Link to="/notes" {...at('notes')}>Notes</Link>
         <Link to="/resume" {...at('resume')}>Resume</Link>
-        <a href={EMAIL_HREF} className="hero__nav-cta">Get in touch</a>
+        <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
         <button
           type="button"
           className={`hero__nav-toggle${open ? ' hero__nav-toggle--open' : ''}`}
@@ -60,7 +60,7 @@ export default function SiteNav({ current = null }: { current?: Section }) {
           <Link to="/#projects" onClick={close} {...at('work')}>Work</Link>
           <Link to="/notes" onClick={close} {...at('notes')}>Notes</Link>
           <Link to="/resume" onClick={close} {...at('resume')}>Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={close}>Get in touch</a>
+          <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={close}>Email me</a>
         </div>
       )}
     </nav>

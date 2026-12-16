@@ -9,10 +9,12 @@
   & { --ink:var(--rd-ink);--s:var(--rd-slate);--d:var(--rd-steel-dark);--line:var(--rd-steel-light);--cool:var(--rd-cool-paper);--p:var(--rd-paper);--o:var(--rd-signal-orange);--deep:var(--rd-orange-deep);--t:var(--rd-orange-tint);--ease:400ms cubic-bezier(.2,.8,0,1);--foil:linear-gradient(117deg,var(--rd-steel-light),var(--rd-paper) 23%,var(--rd-orange-soft) 38%,var(--rd-paper) 57%,var(--rd-steel-light) 72%,var(--rd-paper)) }
   * { box-sizing:border-box }
   &,h1,h2,h3,p { margin:0 }
-  &,button { color:var(--ink);font:16px/1.6 Inter,sans-serif }
-  button,a { cursor:pointer;color:inherit;background:none;border:0;padding:0;text-decoration:none }
-  button:focus-visible,a:focus-visible { outline:3px solid var(--o);outline-offset:4px }
-  a:hover,button:hover { color:var(--deep) }
+  // the frame's reset skips the system's parts (.btn, .text-link, the Segmented
+  // control's options): each keeps its own fill, edge, label colour and focus ring (16 Dec 2026)
+  &,button:where(:not(.btn, .text-link, .segmented > button)) { color:var(--ink);font:16px/1.6 Inter,sans-serif }
+  button:where(:not(.btn, .text-link, .segmented > button)),a:where(:not(.btn, .text-link)) { cursor:pointer;color:inherit;background:none;border:0;padding:0;text-decoration:none }
+  button:where(:not(.btn, .text-link, .segmented > button)):focus-visible,a:where(:not(.btn, .text-link)):focus-visible { outline:3px solid var(--o);outline-offset:4px }
+  a:where(:not(.btn, .text-link)):hover,button:where(:not(.btn, .text-link, .segmented > button)):hover { color:var(--deep) }
   .wrap { width:min(92%,1186px);margin:auto }
   header,.row,footer { display:flex;align-items:center;justify-content:space-between;gap:24px }
   h1,h2,h3,b,summary { font-family:"Hubot Sans",sans-serif;font-weight:750;letter-spacing:-.025em;line-height:1.12 }
@@ -99,12 +101,9 @@
   .showcase,.stories,.craft,.demo,.skills { padding:92px 0 }
   .chapter { display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:44px }
   .chapter .meta { margin-bottom:10px }
-  .buttonline { display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:white;font-size:15px;font-weight:600 }
-  .buttonline img { width:28px;height:28px;border-radius:50%;object-fit:cover }
   .craft .wrap,.skills .wrap,.demo .wrap { display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px }
   .craft p,.skills p,.demo p { font-size:18px }
   .sketch { display:block;width:90%;margin:auto;rotate:4deg;filter:drop-shadow(2px 4px 4px rgb(27 27 27/.12));transition:rotate var(--ease) }
-  .sketch:hover { rotate:0deg }
   .sketch img { display:block;width:100% }
   .tools { display:flex;align-items:center;gap:15px;margin:24px 0 34px }
   .tools img { width:38px;height:38px;object-fit:contain }
@@ -239,7 +238,6 @@
   .bench .room { display:block }
   .bench .restless { font:600 25px Caveat;color:var(--d);margin:8px 0 22px }
   .projectCopy { min-height:174px;padding-bottom:20px }
-  .bench .buttonline { font-size:14px }
   .slabBand { border-block:1px solid var(--line);background:var(--p) }
   .leather button { font-weight:550 }
   .album .emboss { color:var(--line);text-shadow:0 -1px 2px var(--ink) }
@@ -494,7 +492,7 @@
     #play .wrap>div:first-child { display:contents }
     #play .wrap { display:flex;flex-direction:column;align-items:stretch;gap:0 }
     #play .projectCopy { order:2 }
-    #play .wrap>div:first-child>.buttonline { order:3;align-self:flex-start }
+    #play .wrap>div:first-child>.text-link { order:3;align-self:flex-start }
     #play .catalog { margin-top:0 }
     #play .catalog button { padding:12px 0;min-height:46px }
     #play .restless { margin-bottom:14px }
@@ -571,7 +569,6 @@
   .craft i { font-style:normal;color:var(--o) }
   .craft .wrap { display:grid;grid-template-columns:58% 1fr;align-items:center;gap:6% }
   .craft h2 { margin:0 0 28px }
-  .craft .buttonline { margin-top:26px }
   .craft aside { transform:rotate(-3deg);padding:14px 0 20px 28px;position:relative }
   .craft aside .hand { font-size:clamp(33px,3vw,44px);display:block }
   .craft aside svg { width:70%;display:block;overflow:visible;height:22px;color:var(--o);margin:1px 0 10px }
@@ -669,10 +666,7 @@
   .how .sizes__layer button:after { content:'+';position:absolute;right:0;top:12px;color:var(--deep);font-size:18px }
   .how .sizes__layer button[aria-expanded=true]:after { content:'−' }
   .how .layerInfo { font:14px/1.45 Inter,sans-serif;padding-bottom:12px }
-  .how .sizes__loop-step--decide .sizes__body { display:flex;gap:4px;margin-top:5px;flex-wrap:wrap }
-  .how .sizes__body button { font:600 13px Inter,sans-serif;padding:9px 10px;background:var(--p);border:1px solid var(--line);border-radius:7px }
-  .how .sizes__body button[aria-pressed=true] { background:var(--ink);color:var(--p);border-color:var(--ink) }
-  .how .sizes__body button:hover { border-color:var(--deep) }
+  .how .sizes__loop-step--decide .sizes__body { margin-top:5px }  // the system Segmented control (16 Dec 2026)
   .how button:focus-visible,#play button:focus-visible { outline:2px solid var(--deep);outline-offset:2px }
   @media(max-width:710px) {
     .how figure.sizes .sizes__core { margin-bottom:24px }
@@ -836,13 +830,17 @@
   background: repeating-linear-gradient(-38deg, color-mix(in srgb, var(--ink) 20%, transparent) 0 1px, transparent 1px 7px), var(--p);
 }
 .press .deskProof__shot.is-hatched::after { opacity: 1; transition: none }
+// The cut-out's tag is the system's secondary sticker (.btn--sm, 16 Dec 2026), stuck
+// on at -3deg like a label. The card is the link, so hovering or focusing the card
+// peels the sticker's corner, as hovering the sticker itself would.
 .press .deskProof__tag {
-  position: absolute; right: 3%; top: calc(100% - .2em); padding: .42em .6em .2em; transform: rotate(-3deg); transform-origin: 100% 50%; white-space: nowrap;
-  font: 700 clamp(15px, 3.4cqw, 24px)/1.1 Caveat, cursive; color: var(--deep); background: var(--p); border: 1px solid var(--line); border-radius: 99px;
+  position: absolute; right: 3%; top: calc(100% - 12px); transform: rotate(-3deg); transform-origin: 100% 50%;
 }
 .press .deskProof__tag i { display: inline-block; font-style: normal; transition: transform 200ms var(--ease-out) }
-.press .deskProof:hover .deskProof__tag { color: var(--o) }
-.press .deskProof:hover .deskProof__tag i { transform: translate(2px, -2px) }
+.press .deskProof:hover .deskProof__tag, .press .deskProof:focus-visible .deskProof__tag { --peel: var(--peel-to) }
+.press .deskProof:hover .deskProof__tag::before, .press .deskProof:focus-visible .deskProof__tag::before { opacity: 1 }
+.press .deskProof:hover .deskProof__tag i { transform: translateX(2px) }
+@media (prefers-reduced-motion: reduce) { .press .deskProof:hover .deskProof__tag i { transform: none } }
 
 // Both pieces use the same placement. Fade the broad shadow into the contact shadow without sliding it across the paper.
 .press .deskSheet::before, .press .deskProof__lift {
@@ -893,7 +891,7 @@
 }
 @keyframes deskTapeOn2 { from { visibility: hidden; transform: rotate(3deg) scaleX(.05) } to { transform: rotate(3deg) scaleX(1) } }
 @keyframes deskTagOut { from { visibility: hidden; transform: translateY(-110%) rotate(0deg) } to { transform: translateY(0) rotate(-3deg) } }
-@keyframes deskArrow { from { opacity: 0; transform: translate(-.3em, .3em) } }
+@keyframes deskArrow { from { opacity: 0; transform: translateX(-.3em) } }
 
 // the desk clear, and both papers picked up off it
 .press .is-wait .deskSheet, .press :is(.is-wait, .is-drop) .deskProof { visibility: hidden; transition: none }
@@ -909,7 +907,7 @@
   .press #play .room { order: 1; width: min(100%, 720px); margin: 6px auto 36px; aspect-ratio: 1.32 }
   .press #play .catalog { order: 2; margin-top: 0 }
   .press #play .projectCopy { order: 3 }
-  .press #play .wrap > div:first-child > .buttonline { order: 4; align-self: flex-start }
+  .press #play .wrap > div:first-child > .text-link { order: 4; align-self: flex-start }
   .press .deskSheet { top: 2% }
   // the words are over the desk and the list is under it here: both papers stay off them
   .press .deskStage { --fall-y: -1.5cqw; --lay-y: 1cqw }

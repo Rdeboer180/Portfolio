@@ -80,26 +80,21 @@ spacing:
   5xl: "80px"
   6xl: "96px"
 components:
+  # The flat foil sticker (see Buttons). Hover is the corner peel, not a colour swap.
+  # Sizes: lg 48 / md 40 / sm 32 (padding 0 32 / 0 24 / 0 16). Label: Hubot Sans 800, 14px,
+  # sentence case, no tracking (not typography.label, which is uppercase and tracked).
   button-primary:
-    backgroundColor: "{colors.signal-orange}"
+    backgroundColor: "{colors.orange-deep}"
     textColor: "{colors.paper}"
     rounded: "{rounded.lg}"
     padding: "0 32px"
     height: "48px"
-    typography: "{typography.label}"
-  button-primary-hover:
-    backgroundColor: "{colors.orange-deep}"
-    textColor: "{colors.orange-tint}"
   button-secondary:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: "0 32px"
     height: "48px"
-    typography: "{typography.label}"
-  button-secondary-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
   card:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -229,13 +224,23 @@ The signature silhouette is the **selection frame**: square handles quoting a Fi
 ## Components
 
 ### Buttons
-Flat foil stickers (a trial for review, 11 November 2026; simplified the same day). Each button is a flat sticker: the button's own border is a thin brand orange foil line (`--sticker-foil`, metal: deep runs of Orange Deep and Signal Orange broken by short near-white glints), and a white die-cut edge and one flat shadow (`0 1px 2px`, 16% ink) sit outside it as box-shadows, so no button changes size or markup. No gloss, enamel, lift or turn. Hover (and keyboard focus) peels the sticker's bottom-right corner back off the page: the corner is cut away, foil and die-cut with it, so the page shows through; the face darkens where the corner lifts, with a sheen from the upper left; and the flap shows the sticker's warm release-paper backing (bright tip, hard brown crease) with two shadows back onto the face. The peel is half the button's height so it never covers the label: 20px (`--md`), 24px (`--lg`), 14px (`--sm`), a few px further while pressed, over 220ms (the registered `--peel` length). Tokens: `--sticker-foil`, `--sticker-die-cut`, `--sticker-kiss-cut`, `--sticker-shadow`, `--sticker-shadow-raised`, `--sticker-shadow-pressed`.
+Flat foil stickers (a trial for review, 11 November 2026; simplified the same day). Each button is a flat sticker: the button's own border is a thin brand orange foil line (`--sticker-foil`, metal: deep runs of Orange Deep and Signal Orange broken by short near-white glints), and a white die-cut edge and one flat shadow (`0 1px 2px`, 16% ink) sit outside it as box-shadows, so no button changes size or markup. No gloss, enamel, lift or turn. Hover (and keyboard focus) peels the sticker's bottom-right corner back off the page: the corner is cut away, foil and die-cut with it, so the page shows through; the face darkens where the corner lifts, with a sheen from the upper left; and the flap shows the sticker's warm release-paper backing (bright tip, hard brown crease) with two shadows back onto the face. The peel is half the button's height so it never covers the label: 20px (`--md`), 24px (`--lg`), 14px (`--sm`), a few px further while pressed, over 220ms on the house curve (`$ease-out`; the registered `--peel` length). Tokens: `--sticker-foil`, `--sticker-die-cut`, `--sticker-kiss-cut`, `--sticker-hairline`, `--sticker-rest-shadow`, `--sticker-backing`, `--sticker-flap-shadow`, `--sticker-flap-shadow-light`; `_button.scss` holds no colour of its own.
+
+**The system, 16 December 2026 (V2 of three compared on /lab/button-specimen/: Derek Briggs's surface rules, Brad Frost's system, both; Ryan picked V2).** The sticker stays exactly as it looks; what changed is that it is one component everywhere. One source: `src/styles/components/_button.scss` (with `_text-link.scss`, `_pager.scss`, `_segmented.scss`). The app imports it; `scripts/system-catalog.mjs` compiles the same files to `/system/button.css` on every start and build, with the `--sticker-*` tokens, and the pages outside the app load that: the playground (`public/lab/playground/`) links it, and the binder's shadow root (`CaseStudyBinder.tsx`) fetches it. The binder's and the lab's own `.btn` copies are gone from both. The steel curtain enforces it (below).
 - **Shape:** 10px radius (`$button-radius`), inline-flex, Hubot Sans 800 / 14px label.
 - **Primary:** flat Orange Deep (`#c23001`; white label at 5.65:1) inside a 1.5px foil edge and a 3px white die-cut.
 - **Secondary:** white with an ink label and a 1px foil kiss-cut line 4px inside its white edge. It stays white on hover; only the corner peels.
+- **Square:** `.btn--square`, an icon-only secondary at the md height (40px), for controls pressed in runs: the Pager's arrows, a player's previous and next. It never peels; hover inks the foil line Orange Deep and a press scales it to 96%. Label it with `aria-label`.
 - **Icon:** `.btn--icon`, a 48px target holding a `HoloSticker` glyph; the glyph's own die-cut is the edge, so it does not peel. Hover moves the light (the foil crossfades); pressed scales to 96%.
 - **States:** focus-visible peels the corner and draws a 2px Signal Orange ring 6px out, clear of the die-cut; disabled is 50% and greyed and never peels. Reduced motion turns the corner without the motion.
-- **Sizes:** `--lg` 48px, `--md` 40px, `--sm` 32px.
+- **Sizes:** `--lg` 48px, `--md` 40px, `--sm` 32px. lg is the hero's pair only; md is every other CTA (a section's link-out, a dialog's actions, the playground's controls); sm is a tag or a control inside a dense figure. A page never resizes a sticker (the About compact nav's 36px and the skill tree's 12px padding were removed, 16 December 2026).
+- **Primary or secondary:** one primary per section, for the action the section exists for (See the work, Read the overview, Brake again). Everything else is secondary. The playground's preview buttons are secondary, so the page has no orange until something runs.
+- **Pager:** `.pager`, the count (mono) then two square stickers. The notebook and the binder both page with it; the binder's squares carry its sketched arrows (Ryan, 22 October).
+- **Segmented control:** `.segmented`, for a choice shown in place (Reuse / Add style, a door placard, a reader): a cool-paper track, the chosen option filled Ink, Hubot Sans 700 / 13px at 26px inside a 32px track, `aria-pressed` on each. A sticker is an action; a segment is a state, so a row of toggles is never a row of `.btn`.
+- **CTA language (16 December 2026):** one contact label, "Email me". Verbs: Open (something you use), Read (writing), Watch (video, with its length from data), See (this page, with ↓). Arrows: → for another page on this site, ↗ only for a new tab or another site, none inside a sentence or on mailto. Two to four words on a sticker. One link per destination per section.
+- **Text link:** `.text-link` (proposed, 16 December 2026) is the one standalone link that is not a button: Inter 600, Ink, a 1px underline 3px under, Orange Deep on hover, the arrow nudging 2px over 200ms on the house curve. A link inside a sentence keeps the page's inline style.
+- **Use this, not that:** a CTA is `.btn` or `.text-link`. Never a section's own pill, outline box or 999px radius (the #66 homepage's `.buttonline`, hero pills and nav pill were replaced by stickers on 16 December 2026). A page may place a sticker (width, gap, margin, alignment) but never restyle it; a new variant or size goes in `_button.scss` so every page gets it. A reset that would flatten a sticker skips it with `:where(:not(.btn, .text-link, .segmented > button))`, which keeps the reset's own weight.
+- **The curtain's button rules:** BTN001 blocks a rule outside `_button.scss` (and `_holo-sticker.scss`) that changes how a `.btn` looks: its height, padding, fill, edge, label, shadow or peel. BTN002 blocks a `.btn` with no variant. BTN003 reports ↗ on a link that stays on the site. Not yet checked: the pages under `public/`, which the curtain doesn't read; the lab's product demos (fitment, deck system, readiness console and the rest) keep their own `.btn` as part of the product they show.
 
 ### Sticker icons
 `HoloSticker` draws a talent glyph as a die-cut foil sticker: a steel kiss-cut edge, the white die-cut following the shape (interiors filled), the brand orange foil, a gloss from the upper left and the 1.8 ink line on top, with a drop shadow down and right. Decorative by default; pass `label` where it stands alone. A wrapper with `.holo-sticker-host` makes it answer hover.

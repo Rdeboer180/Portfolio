@@ -1,0 +1,10 @@
+// Entry for /system/button.css (scripts/system-catalog.mjs compiles it on every
+// start and build). The pages that live outside the app, the playground and the
+// binder's shadow root, load that file, so the sticker and the text link have one
+// source: components/_button.scss, _text-link.scss, _pager.scss and _segmented.scss. The generator
+// prepends the --sticker-* tokens from _tokens.scss; nothing here defines a colour.
+@import 'variables';
+@import 'components/button';
+@import 'components/text-link';
+@import 'components/pager';
+@import 'components/segmented';

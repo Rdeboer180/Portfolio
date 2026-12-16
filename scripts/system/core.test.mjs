@@ -2,7 +2,7 @@
 // share. Run: node --test scripts/system/core.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSource, designColors, nearestToken, relatives, reviewCatalogs, searchSystem, splitSections } from './core.mjs';
+import { blocksMerge, checkButtons, checkSource, designColors, nearestToken, relatives, reviewCatalogs, searchSystem, splitSections } from './core.mjs';
 
 const tokens = { 'color-primary': '#f03d01', 'color-neutral-dark': '#1b1b1b', 'color-white': '#ffffff' };
 const catalog = {
@@ -112,4 +112,30 @@ test('Brad Frost lenses only show when their signal fired', async () => {
   });
   assert.deepEqual(lenses.map((l) => l.skill), ['ds-token-architecture', 'ds-inspection', 'vibe-killer', 'ds-ai-rails']);
   assert.ok(lenses.every((l) => !/—/.test(l.why)), 'no em dashes in the copy');
+});
+
+test('checkButtons: one .btn, a variant on each, ↗ only off the site', () => {
+  const scss = [
+    '.press a:where(:not(.btn, .text-link)):hover { color: red }',
+    '.hero .btn--primary { height: 52px }',
+    '.pg-s .pg-open { transform: none }',
+    '// .btn { in a comment }',
+    '.hero__actions .btn {',
+    '  width: 100%;',
+    '  justify-content: center;',
+    '}',
+  ].join('\n');
+  const s = checkButtons(scss, 'src/styles/components/_press.scss');
+  assert.deepEqual(s.map((f) => [f.code, f.line, f.found]), [['BTN001', 2, '.btn--primary { height }']]);
+  assert.equal(blocksMerge(s[0]), true);
+  assert.deepEqual(checkButtons('.btn--square { width: 40px }', 'src/styles/components/_button.scss'), []);
+  const tsx = [
+    '<a className="btn btn--secondary btn--md" href="mailto:x">Email me</a>',
+    '<button className="btn">Close</button>',
+    '<Link to="/notes">All notes ↗</Link>',
+    '<a href="https://x.com" target="_blank" rel="noopener">Thread ↗</a>',
+  ].join('\n');
+  const t = checkButtons(tsx, 'src/components/X.tsx');
+  assert.deepEqual(t.map((f) => [f.code, f.line]), [['BTN002', 2], ['BTN003', 3]]);
+  assert.equal(blocksMerge(t[1]), false);
 });

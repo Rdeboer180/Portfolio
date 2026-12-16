@@ -474,7 +474,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
             </div>
           )}
           {hybrid ? (
-            <a href={EMAIL_HREF} className="about-desk__cta">Get in touch</a>
+            <a href={EMAIL_HREF} className="about-desk__cta btn btn--secondary btn--md">Email me</a>
           ) : (
             <>
               <button type="button" className="btn btn--primary btn--md" onClick={() => setContact(true)} aria-expanded={contact}>Get in touch</button>

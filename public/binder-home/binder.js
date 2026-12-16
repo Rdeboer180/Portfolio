@@ -2176,9 +2176,9 @@ void main(){
     // the twelve studies are locked, so most first clicks land here.
     lock.overview = $('lockOverview');
     lock.overview.textContent = 'Read the overview';
-    lock.overview.className = 'btn btn--primary';
+    lock.overview.className = 'btn btn--primary btn--md';
     lock.unlock.textContent = 'I have the password';
-    lock.unlock.classList.remove('btn--primary');
+    lock.unlock.classList.replace('btn--primary', 'btn--secondary');
     lock.ask.prepend(lock.overview);
     const keep = $('lockKeep');
     keep.className = '';
