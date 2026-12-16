@@ -24,10 +24,10 @@ const vcardText = (value: string) => value.replace(/[\\,;]/g, char => `\\${char}
 const SITE_HOST = SITE.portfolioUrl.replace(/^https?:\/\/(www\.)?/, '');
 
 /** A site page shown by its typed address. /lab/ pages are static files outside the router, so they take a plain link. */
-const TypedLink: React.FC<{ href: string }> = ({ href }) => (
+const TypedLink: React.FC<{ href: string; className?: string }> = ({ href, className }) => (
   href.startsWith('/lab/')
-    ? <a href={href}>{SITE_HOST}{href}</a>
-    : <Link to={href}>{SITE_HOST}{href}</Link>
+    ? <a className={className} href={href}>{SITE_HOST}{href}</a>
+    : <Link className={className} to={href}>{SITE_HOST}{href}</Link>
 );
 
 const BulletCopy: React.FC<{ bullet: ResumeBullet }> = ({ bullet }) => {
@@ -88,9 +88,9 @@ const ResumePage: React.FC = () => {
             <h1 id="resume-name" className="resume-page__name">Ryan DeBoer</h1>
             <p className="resume-page__role">{CONTACT.title}</p>
             <div className="resume-page__contact">
-              <span>Portfolio: <a href={reviewHref(CONTACT.portfolioUrl)}>{CONTACT.portfolioUrl.replace(/^https?:\/\//, '')}</a></span>
+              <span>Portfolio: <a href={reviewHref(CONTACT.portfolioUrl)}>{CONTACT.portfolioUrl.replace(/^https?:\/\//, '')}</a> | <span className="resume-page__password">Password: #showWork</span></span>
               <span>{CONTACT.city} · US Remote · Eastern Time · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></span>
-              <span><a href={CONTACT.linkedinUrl}>{CONTACT.linkedinUrl.replace(/^https?:\/\//, '')}</a> · <span className="resume-page__start">Start here (no password):</span> <TypedLink href={RESUME.startHere} /></span>
+              <span><a href={CONTACT.linkedinUrl}>{CONTACT.linkedinUrl.replace(/^https?:\/\//, '')}</a> · <span className="resume-page__start">Start here:</span> <TypedLink className="resume-page__start-link" href={RESUME.startHere} /></span>
             </div>
           </header>
 

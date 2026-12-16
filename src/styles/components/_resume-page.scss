@@ -72,7 +72,8 @@
     text-transform: uppercase;
   }
   &__contact { display: flex; flex-direction: column; gap: 2px; color: $color-text-secondary; font-size: $font-size-body-sm; overflow-wrap: anywhere; }
-  &__start { white-space: nowrap; } // a phone wraps before the label, never inside it
+  &__password, &__start { white-space: nowrap; } // a phone wraps before a header label, never inside it
+  &__start-link { display: inline-block; } // the open link drops to its own line whole, and only wraps where a line can't hold it
   &__paper a { color: $color-primary-text; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   &__paper a:hover { text-decoration-thickness: 2px; }
   &__section { margin-top: $spacing-2xl; }
