@@ -2649,8 +2649,8 @@ export const packs = {
     featuredReel: {
       src: '/images/work/command-taste/command-taste-film.mp4',
       poster: '/images/work/command-taste/command-taste-film-poster.jpg',
-      alt: 'Command Taste product film: browsing the clipboard history, starring a clip for later, approving a rule so only approved rules reach the AI, one Commander splitting into three specialists, and reusing the rule in the next AI project',
-      caption: 'Thirty seconds: browse, save, approve, split the Commander, reuse the rule.',
+      alt: 'A copied image becomes an approved rule in Command Taste. Commander splits into three specialists. Suggested explains why a passage fits, then the reader bookmarks it and opens a related section on motion.',
+      caption: 'I can bookmark a passage without teaching it to my agents. Only rules I approve reach them.',
     },
     outcomeLiveLinks: [
       { label: 'Request a TestFlight invite', url: 'mailto:rdeboer180@gmail.com?subject=Command%20Taste%20TestFlight%20invite' },
