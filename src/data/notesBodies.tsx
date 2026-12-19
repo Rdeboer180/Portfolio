@@ -10,6 +10,7 @@ import PlayDraftClockPrototype from '../components/PlayDraftClockPrototype';
 import { SystemSource, SizesReaders, DriftLoop } from '../components/SystemSizes';
 import { FirstDraft, Inputs, EaseDemo } from '../components/VisualProblemSolver';
 import { TrainingToSentences } from '../components/TrainingToSentences';
+import { ConceptCascade, CritGoesAsync } from '../components/DesigningByDictation';
 import { CurtainReceipt, CurtainColourBar, CurtainMaterials, CurtainLadder, CurtainButtons } from '../components/CurtainCaught';
 
 // The notes' bodies, by slug, for the note page (NotePage). Their titles,
@@ -127,6 +128,26 @@ const StackItem: React.FC<{
 );
 
 export const NOTE_BODIES: Record<string, React.ReactNode> = {
+  'designing-by-dictation': (
+    <>
+      <p>On a canvas I&rsquo;d fall for artboard 3, and it would show up again on 4 through 7. Or I&rsquo;d stop there. I never found the different idea, because I found one I liked too soon.</p>
+      <ConceptCascade />
+      <p><strong>On a canvas, the first concept I loved set every option after it. Dictation made me look past it.</strong></p>
+
+      <h2>Asked for at once, concept 3 is one of seven</h2>
+      <p>I don&rsquo;t draw concepts one after another anymore. I ask for them together, &ldquo;Give me 20 concepts pitched on these ideas,&rdquo; then &ldquo;I really like one, three, and seven.&rdquo; My agents build them with guidance from my personal agent: a list of my design tendencies and preferences, and a log of what I picked and rejected.</p>
+      <p>A list of my own tendencies sounds like it should anchor me harder. The timing is what saves it. Concept 5 exists before I fall for 3. I can still love 3 and see something different on 5 or 6. Sometimes it&rsquo;s better, and I can tell because they sit side by side instead of one replacing the other.</p>
+      <p>The picking is still mine, and so is the last stretch by hand. I wrote up how that agent works in <Link to="/notes/my-discernment-deployed-as-an-agent/">My discernment, deployed as an agent</Link>.</p>
+
+      <h2>The cost is the meditative part</h2>
+      <p>Noah Levin, Figma&rsquo;s VP of Design, called prompting &ldquo;very ADHD&rdquo; on Dive Club. You send a few prompts to a few agents, and it feels nothing like meditatively moving pixels. Ridd named the part I recognize. You get allergic to loading states, and suddenly you&rsquo;re working on four things and can&rsquo;t remember where you were.</p>
+      <p>It changed the crit too. &ldquo;Let me just try this&rdquo; used to mean nudging a few things and pointing. Now it can mean &ldquo;give me a minute, I need to send a couple prompts off.&rdquo; The room used to watch the idea change. Now it watches me wait.</p>
+      <CritGoesAsync />
+
+      <h2>Maybe some of the flow I lost was bias I couldn&rsquo;t see</h2>
+      <p>Noah says the next hurdle is deciding what to make. On a canvas, flow kept me focused, and it kept me loyal to the first good idea. I don&rsquo;t know yet how much of what I miss was the second part. I&rsquo;d still like the meditative part back.</p>
+    </>
+  ),
   'my-discernment-deployed-as-an-agent': (
     <>
       <p>I keep a private git repo called ryan-agents. It holds three Claude subagents, taste, mentor and headhunt, and one plain-markdown log for each. The taste agent is the one that works most like me. This note shows its prompt, the routine that keeps it current, and what its log looks like, including a day it failed.</p>
