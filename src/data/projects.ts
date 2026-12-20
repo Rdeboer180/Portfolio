@@ -2041,7 +2041,7 @@ $mobile-max-width: 768px;
     role: 'Product Design · UX · Agent-Assisted Build',
     tools: ['Figma', 'Claude', 'ChatGPT', 'Cursor', 'HealthKit', 'Electron', 'Vitest', 'TestFlight'],
     timeline: 'Initial build ~3–4 weeks; HealthKit wiring and pattern intelligence ongoing; desktop app v1 in November 2026',
-    featured: '/images/work/loopstack/loopstack-card-2026-11-14.jpg',
+    featured: '/assets/portfolio-safe/loopstack/cover-loop-poster.jpg',
     featuredVideo: '/assets/portfolio-safe/loopstack/cover-loop.mp4',
     featuredVideoPrimary: true,
     timeToLive: 'Concept to working build in ~3–4 weeks. Now on TestFlight: build 2 live, build 3 in flight.',
@@ -2082,12 +2082,12 @@ $mobile-max-width: 768px;
         images: [
           {
             src: '/assets/portfolio-safe/loopstack/cover-loop.mp4',
-            alt: 'Sixteen-second LoopStack loop: the phone app’s Trends tab, then the desktop app, where a tile on My dashboard is dragged into a new place, What Loop did is explored hour by hour, and a clinician agrees an option on a synthetic patient’s question in the care-team review, ending on the phone and desktop side by side',
+            alt: 'LoopStack desktop tour showing how to arrange dashboard tiles, save morning glucose readings and preview a simulated handoff to a clinician',
             layout: 'full',
             isVideo: true,
             videoPoster: '/assets/portfolio-safe/loopstack/cover-loop-poster.jpg',
             caption:
-              'One LoopStack on two surfaces: a glance on the phone, a dashboard you arrange yourself on the desktop, and a care-team review a clinician reads in a couple of minutes.',
+              'In this simulated handoff, my doctor sees my question and six mornings of glucose readings. My calendar reminder stays private.',
           },
         ],
       },
@@ -2646,12 +2646,12 @@ export const packs = {
     tools: ['Claude Code', 'Inflight', 'SwiftUI', 'Xcode / TestFlight', 'CloudKit', 'WidgetKit'],
     timeline: 'December 2026 · Mac download, iOS TestFlight',
     featured: '/images/work/command-taste/brain-letterpress.jpg',
-    featuredVideo: '/images/work/command-taste/command-taste-film.mp4',
+    featuredVideo: '/images/work/command-taste/command-taste-film.mp4?v=20261220',
     featuredReel: {
-      src: '/images/work/command-taste/command-taste-film.mp4',
-      poster: '/images/work/command-taste/command-taste-film-poster.jpg',
-      alt: 'A copied image becomes an approved rule in Command Taste. Commander splits into three specialists. Suggested explains why a passage fits, then the reader bookmarks it and opens a related section on motion.',
-      caption: 'I can bookmark a passage without teaching it to my agents. Only rules I approve reach them.',
+      src: '/images/work/command-taste/command-taste-film.mp4?v=20261220',
+      poster: '/images/work/command-taste/command-taste-film-poster.jpg?v=20261220',
+      alt: 'Commander separates into Voice, Vision and Interaction cards with three highlighted rings. The film shows copying references, reviewing rules, organizing and deploying collections, then the exploration canvas and layout decisions behind the app.',
+      caption: 'The working app first, then the prompts and layout decisions behind it. Only rules I approve reach my agents.',
     },
     outcomeLiveLinks: [
       { label: 'Download for Mac', url: 'https://overscrolltactics.com/commandTaste/CommandTaste.dmg' },
