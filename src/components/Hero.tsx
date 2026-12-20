@@ -3,12 +3,24 @@ import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 import { mountPocketPack } from './pocketPack';
-import { DRAFTS } from './about-desk/deskDrafts';
+import { DRAFTS, packOf, ACCENTS } from './about-desk/deskDrafts';
 import '../styles/components/pocketHero.scss';
 
-const lists = ['designers', 'tv', 'games'].map((key) =>
-  DRAFTS[key].picks.map((p) => p?.title ?? 'On the clock'),
-);
+const lists = [
+  ['designers', 'Designers'],
+  ['games', 'Video games'],
+  ['tv', 'TV shows'],
+].map(([key, label]) => {
+  const draft = DRAFTS[key],
+    pack = packOf(draft.pack),
+    colors = ACCENTS[pack.accent];
+  return {
+    label,
+    shield: pack.shield,
+    style: { '--accent': colors.primary, '--base': colors.secondary } as React.CSSProperties,
+    picks: draft.picks.map((p) => p?.title ?? 'On the clock'),
+  };
+});
 const Hero: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -128,6 +140,14 @@ const Hero: React.FC = () => {
                     I care as much about the last pull request as I do about the first sketch. The tools will
                     change. <strong>Giving a damn doesn’t.</strong>
                   </p>
+                  <p aria-hidden="true">
+                    I designed and shipped{' '}
+                    <Link to="/work/playdraft/" aria-label="Read the PlayDraft case study">
+                      PlayDraft
+                    </Link>{' '}
+                    on iPhone. My first release put competitions ahead of playing with friends. In v2, I cut
+                    the rooms and put “Create a draft” first.
+                  </p>
                 </div>
               </div>
             </div>
@@ -136,22 +156,7 @@ const Hero: React.FC = () => {
             <button className="btn btn--primary btn--lg" id="turn">
               Open the pack →
             </button>
-            <button className="packReset" id="openBtn" hidden>
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3 11a9 9 0 1 1 3 8M3 4v7h7" />
-              </svg>
-              Reseal
-            </button>
+
             <a href="#projects" className="secondary">
               See the work ↓
             </a>
@@ -166,64 +171,49 @@ const Hero: React.FC = () => {
               aria-label="Explore Ryan’s Top 10 lists"
               title="My Top 10s"
             >
-              <img src="/images/playdraft/home-released.png" alt="Released PlayDraft Home" />
+              <span className="miniDash" aria-hidden="true">
+                <span className="crop">
+                  <img src="/images/playdraft/home-released.png" alt="" />
+                </span>
+                <span className="pdStack">
+                  <span className="pdTitle">My top 10s</span>
+                  <span className="pdSub">Pick a pack to see my list.</span>
+                  <span className="tileGrid">
+                    {lists.map(({ label, shield, picks, style }, i) => (
+                      <span key={label} className="tile" data-go={i} style={style}>
+                        <img src={shield} alt="" />
+                        <b>{label}</b>
+                        <em>Top 10</em>
+                        <span className="tileRead">{picks[0]}</span>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="pdYellow" data-go="0">
+                    View designers
+                  </span>
+                </span>
+                <span className="crop">
+                  <img src="/images/playdraft/home-released.png" alt="" />
+                </span>
+              </span>
             </button>
             <section id="favorites" aria-label="Ryan’s Top 10s" hidden>
               <div id="appLogo">
                 <img src="/images/playdraft/home-v2.png" alt="PlayDraft" />
               </div>
               <div id="allLists">
-                <small>Ryan DeBoer</small>
-                <strong>My top 10s</strong>
-                <button type="button" aria-label="Top 10 Designers" data-list="0">
-                  <svg
-                    width="21"
-                    height="21"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m4 16 13-13 4 4-13 13-6 2zM14 6l4 4M4 16l4 4" />
-                  </svg>
-                  Designers<span>›</span>
-                </button>
-                <button type="button" aria-label="Top 10 TV shows" data-list="1">
-                  <svg
-                    width="21"
-                    height="21"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="6" width="20" height="14" rx="3" />
-                    <path d="m8 2 4 4 4-4M9 22h6" />
-                  </svg>
-                  TV shows<span>›</span>
-                </button>
-                <button type="button" aria-label="Top 10 Video games" data-list="2">
-                  <svg
-                    width="21"
-                    height="21"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 6h10q3 0 4 5l1 6q0 5-5 0l-2-2H9l-2 2q-5 5-5 0l1-6q1-5 4-5Zm-2 5h5M7.5 8.5v5M15 12h.3M18 10h.3" />
-                  </svg>
-                  Video games<span>›</span>
-                </button>
+                <small>My top 10s</small>
+                <strong>Recent drafts</strong>
+                {lists.map(({ label, shield, picks, style }, i) => (
+                  <button key={label} style={style} data-list={i} aria-label={'Top 10 ' + label}>
+                    <img src={shield} alt="" />
+                    <span>
+                      {label}
+                      <em>{picks[0]} · #1</em>
+                    </span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                ))}
               </div>
               <div id="ranking" hidden>
                 <small>My top 10</small>
@@ -334,7 +324,13 @@ const Hero: React.FC = () => {
 
               <div className="caption">
                 <em>Three sides of my work</em>
-                <svg viewBox="0 0 60 30" fill="none" stroke="var(--rd-steel-dark)" strokeWidth="2" strokeLinecap="round">
+                <svg
+                  viewBox="0 0 60 30"
+                  fill="none"
+                  stroke="var(--rd-steel-dark)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
                   <path d="M3 24c18 4 36 0 48-18M42 6h9v9" />
                 </svg>
                 <div
@@ -347,6 +343,22 @@ const Hero: React.FC = () => {
               </div>
             </section>
           </div>
+          <button className="packReset" id="openBtn" hidden>
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 11a9 9 0 1 1 3 8M3 4v7h7" />
+            </svg>
+            Reseal
+          </button>
           <span className="hand cue">Tap the pack to open ↑</span>
         </div>
       </div>

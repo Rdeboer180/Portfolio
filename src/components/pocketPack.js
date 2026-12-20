@@ -39,12 +39,12 @@ export function mountPocketPack(root, topTen) {
   }
   function animateStory(t) {
     if (reduce) {
-      story(t >= 2.17 ? active : 3);
+      story(t >= 2.17 ? active : step ? 4 : 3);
       return;
     }
     if (flipStart >= 0) {
       const p = (performance.now() - flipStart) / 380;
-      story(active, p, previous);
+      story(t < 0 ? (step ? 4 : 3) : active, p, previous);
       if (p >= 1) flipStart = -1;
       return;
     }
@@ -57,7 +57,7 @@ export function mountPocketPack(root, topTen) {
       story(active, t / 2.52, 3, 0.8, 0.135);
       return;
     }
-    story(t >= 2.17 ? active : 3);
+    story(t >= 2.17 ? active : step ? 4 : 3);
   }
   function flipStory() {
     animateStory(live.o);
@@ -73,22 +73,23 @@ export function mountPocketPack(root, topTen) {
   function placePhone(x) {
     const narrow = window.innerWidth < 800,
       mid = window.innerWidth <= 1050;
-    const lift = Math.sin(x * Math.PI),
-      ease = curve(x, 0, 1),
-      r = 1 - ease;
+    const r = 1 - x;
+    const dx = narrow ? Math.min(78, visual.clientWidth / 2 - 60) : mid ? 83 : 117;
+    const dy = narrow ? -21 : mid ? -29 : -41;
     phone.style.transform =
       'translate(' +
-      ((narrow ? Math.min(78, visual.clientWidth / 2 - 60) : mid ? 83 : 117) * r +
-        lift * (narrow ? 14 : 34)) +
+      dx * r +
       'px,' +
-      ((narrow ? -21 : mid ? -29 : -41) * r - lift * (narrow ? 5 : 23)) +
+      dy * r +
       'px) rotate(' +
-      (7 * r + lift * 3) +
+      7 * r +
       'deg) scale(' +
       (1 - r * (narrow ? 0.4 : mid ? 0.31 : 0.21)) +
       ')';
-    phone.style.zIndex = x > 0.24 ? 7 : 1;
-    host.style.translate = -ease * (narrow ? 13 : 26) + 'px 0';
+    phone.style.zIndex = x > 0.055 ? 7 : 1;
+    if (phone.clientWidth)
+      q('.miniDash').style.transform =
+        'scale(' + phone.clientWidth / 260 + ',' + phone.clientHeight / 560 + ')';
     motion = x;
   }
   let lastList = 0;
@@ -96,6 +97,16 @@ export function mountPocketPack(root, topTen) {
     const old = step;
     step = n;
     const opened = n > 0;
+    if (Boolean(old) !== opened && live.o < 0) {
+      stopFlip();
+      previous = Number(panel.dataset.line ?? 3);
+      if (manual && !reduce) {
+        flipStart = performance.now();
+        flipFrame = requestAnimationFrame(flipStory);
+      } else story(opened ? 4 : 3);
+      next.textContent = opened ? 'Back to pack' : 'Open the pack →';
+      pack.setAttribute('aria-label', opened ? 'Return to the sealed pack' : openLabel);
+    }
     visual.classList.toggle('preview', opened);
     $('tryDraft').hidden = opened;
     $('tryDraft').setAttribute('aria-expanded', String(opened));
@@ -104,10 +115,10 @@ export function mountPocketPack(root, topTen) {
     $('ranking').hidden = $('listsBack').hidden = n !== 2;
     if (n === 2) {
       lastList = choice;
-      $('rankTitle').textContent = ['Designers', 'TV shows', 'Video games'][choice];
+      $('rankTitle').textContent = topTen[choice].label;
 
       q('#ranking ol').replaceChildren(
-        ...topTen[choice].map((title, k) => {
+        ...topTen[choice].picks.map((title, k) => {
           let row = document.createElement('li'),
             rank = document.createElement('b');
           rank.textContent = String(k + 1).padStart(2, '0');
@@ -122,8 +133,8 @@ export function mountPocketPack(root, topTen) {
       start = performance.now();
     if (manual && !reduce && dest !== origin) {
       function advance(now) {
-        const p = cl((now - start) / (opened ? 490 : 365));
-        placePhone(origin + (dest - origin) * p);
+        const p = cl((now - start) / (opened ? 420 : 340));
+        placePhone(origin + (dest - origin) * curve(p, 0, 1));
         if (p < 1) flying = requestAnimationFrame(advance);
       }
       flying = requestAnimationFrame(advance);
@@ -148,7 +159,36 @@ export function mountPocketPack(root, topTen) {
       focus.focus({ preventScroll: true });
     }
   }
-  $('tryDraft').onclick = $('listsBack').onclick = () => showPhoneView(1, 0, true);
+  $('tryDraft').onclick = (e) => {
+    const tile = e.target.closest('[data-go]');
+    showPhoneView(tile ? 2 : 1, Number(tile?.dataset.go ?? 0), true);
+  };
+  const tiles = [...root.querySelectorAll('.tile')],
+    read = q('.pdYellow');
+  let previewTimer;
+  function selectTile(i) {
+    tiles.forEach((el, k) => el.classList.toggle('selected', i === k));
+    read.dataset.go = String(i);
+    read.textContent = ['View designers', 'View video games', 'View TV shows'][i];
+  }
+  function previewTiles() {
+    if (reduce || step || live.o >= 0 || previewTimer) return;
+    let index = 0;
+    function advance() {
+      if (step || live.o >= 0 || index === 2) {
+        selectTile(0);
+        previewTimer = null;
+        return;
+      }
+      selectTile(++index);
+      previewTimer = setTimeout(advance, 2600);
+    }
+    previewTimer = setTimeout(advance, 2600);
+  }
+  selectTile(0);
+  listen(visual, 'pointerenter', previewTiles);
+  listen($('tryDraft'), 'focus', previewTiles);
+  $('listsBack').onclick = () => showPhoneView(1, 0, true);
   $('endDraft').onclick = () => showPhoneView(0, 0, true);
   for (const link of root.querySelectorAll('[data-list]'))
     link.onclick = (e) => {
@@ -159,6 +199,7 @@ export function mountPocketPack(root, topTen) {
     if (e.key === 'Escape' && step) showPhoneView(step - 1, 0, true);
   });
   const pack = $('pack'),
+    openLabel = pack.getAttribute('aria-label'),
     room = $('room'),
     holo = $('holo'),
     glare = $('glare'),
@@ -439,6 +480,11 @@ export function mountPocketPack(root, topTen) {
   }
   function toggle() {
     if (busy || drag) return;
+    if (step) {
+      showPhoneView(0, 0, true);
+      return;
+    }
+    if (motion > 0) return;
     deck.classList.remove('switching');
     const back = live.o >= 2.17;
     if (!back) {
@@ -455,7 +501,7 @@ export function mountPocketPack(root, topTen) {
     suppress = false,
     clickTimer;
   listen(pack, 'pointerdown', (e) => {
-    if (reduce || busy || e.button !== 0 || live.o >= 0) return;
+    if (step || motion > 0 || reduce || busy || e.button !== 0 || live.o >= 0) return;
     pack.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, y: e.clientY, start: performance.now(), active: false };
   });
@@ -513,8 +559,6 @@ export function mountPocketPack(root, topTen) {
     const x = cl((e.clientX - r.left) / r.width),
       y = cl((e.clientY - r.top) / r.height);
     live.g = x * 0.7 + y * 0.3;
-    live.ry = (x - 0.5) * 14;
-    live.rx = (0.5 - y) * 10;
     render();
   });
   listen($('stage'), 'pointerleave', () => {
@@ -531,14 +575,15 @@ export function mountPocketPack(root, topTen) {
       medium = window.innerWidth <= 1050;
     main.classList.toggle('busy', moving);
     const sealedScale = small ? Math.min(0.46, w / 720) : medium ? 0.54 : 0.745;
-    const endScale = Math.min(small ? 0.615 : 0.91, w / (small ? 632 : 663));
+    const endScale = Math.min(small ? 0.57 : medium ? 0.68 : 0.91, w / (small ? 632 : 663));
     const offset = small ? -44 : medium ? -52 : -77;
-    const r = 1 - progress;
+    const r = 1 - progress,
+      dy = -progress * (small ? 26 : medium ? 37 : 17);
     host.style.transform =
       'translate(-50%,-50%) translate(' +
       r * offset +
       'px,' +
-      ((small ? 6 : 17) * r + (small ? 2 : 18) * progress) +
+      (dy + (small ? 6 : 17) * r + (small ? 2 : 18) * progress) +
       'px) rotate(' +
       -11 * r +
       'deg) scale(' +
@@ -555,8 +600,18 @@ export function mountPocketPack(root, topTen) {
       hadFocus = document.activeElement === reset;
     main.classList.toggle('open', open);
     reset.hidden = !open;
+    const enter = curve(t, 2.17, 2.41),
+      settle = curve(t, 2.41, 2.52);
+    reset.style.transform = 'translateY(' + (-19 + 21 * enter - 2 * settle) + 'px)';
+    reset.style.opacity = curve(t, 2.17, 2.32);
+    reset.style.pointerEvents = busy ? 'none' : '';
+    if (was && !open) placePhone(motion);
     animateStory(t);
-    next.textContent = open ? ['Next · Systems', 'Next · Code', 'Next · Product'][active] : 'Open the pack →';
+    next.textContent = step
+      ? 'Back to pack'
+      : open
+        ? ['Next · Systems', 'Next · Code', 'Next · Product'][active]
+        : 'Open the pack →';
     next.setAttribute('aria-disabled', String(moving));
     next.setAttribute('aria-expanded', String(open));
     reset.setAttribute('aria-expanded', String(open));
@@ -576,6 +631,7 @@ export function mountPocketPack(root, topTen) {
   render();
   return () => {
     events.abort();
+    clearTimeout(previewTimer);
     clearTimeout(clickTimer);
     stopFlip();
     cancelAnimationFrame(flying);

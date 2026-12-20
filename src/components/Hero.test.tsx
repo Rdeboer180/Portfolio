@@ -39,7 +39,7 @@ test('the phone shows About rankings and restores keyboard focus on return', () 
     fireEvent.keyDown(screen.getByRole('button', { name: /Lists/ }), { key: 'Escape' });
     expect(control).toHaveFocus();
   }
-  fireEvent.click(screen.getByText('Back to pack'));
+  fireEvent.click(within(screen.getByRole('group', { name: 'PlayDraft' })).getByText('Back to pack'));
   expect(phone).toHaveFocus();
 });
 
@@ -55,4 +55,16 @@ test('reduced motion opens, switches cards and reseals without timers', () => {
   fireEvent.click(screen.getByText('Reseal'));
   expect(turn).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getByRole('button', { name: /Explore Ryan/ })).toBeVisible();
+});
+
+test('a pack tap leaves the phone before a second tap opens the cards', () => {
+  mountHero();
+  fireEvent.click(within(screen.getByRole('button', { name: /Explore Ryan/ })).getByText('Video games'));
+  expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(DRAFTS.games.picks[0]!.title);
+  expect(screen.getByRole('link', { name: 'Read the PlayDraft case study' })).toBeVisible();
+  const pack = screen.getByRole('button', { name: 'Return to the sealed pack' });
+  fireEvent.click(pack);
+  expect(screen.getByText('Reseal')).not.toBeVisible();
+  fireEvent.click(pack);
+  expect(screen.getByRole('button', { name: 'Reseal' })).toBeVisible();
 });
