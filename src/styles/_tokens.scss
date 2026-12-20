@@ -39,6 +39,38 @@
   --color-border-default: rgba(27, 27, 27, 0.1);
   --color-border-light: rgba(0, 0, 0, 0.1);
 
+  // Material names (DESIGN.md): the press-proof homepage and its Inflight
+  // frames speak in these, so they alias the scale above rather than repeat it.
+  // Orange Soft is the one new step: the foil's warm band, between Muted and Tint.
+  --color-primary-soft: #f9c4b0;
+  --rd-signal-orange: var(--color-primary);
+  --rd-orange-deep: var(--color-primary-dark);
+  --rd-orange-muted: var(--color-primary-muted);
+  --rd-orange-soft: var(--color-primary-soft);
+  --rd-orange-tint: var(--color-primary-light);
+  --rd-ink: var(--color-neutral-dark);
+  --rd-slate: var(--color-neutral-standard);
+  --rd-graphite: var(--color-neutral-muted);
+  --rd-hairline: var(--color-neutral-light);
+  --rd-mist: var(--color-neutral-lightest);
+  --rd-paper: var(--color-bg-primary);
+  --rd-cool-paper: var(--color-secondary-light);
+  --rd-steel: var(--color-secondary);
+  --rd-steel-dark: var(--color-secondary-dark);
+  --rd-steel-light: var(--color-secondary-muted);
+
+  // PlayDraft app surfaces and the collectible wrapper.
+  --pd-canvas: #0d1626;
+  --pd-surface: #16223a;
+  --pd-elevated: #1d3052;
+  --pd-text: #e8ecf2;
+  --pd-secondary: #a0b3ca;
+  --pd-line: rgba(160, 179, 202, 0.14);
+  --pd-line-strong: rgba(160, 179, 202, 0.32);
+  --pd-gold: #f0c853;
+  --pd-teal: #5ad1c2;
+  --pack-spectrum: linear-gradient(115deg, #ff8a5b, #ffd86b 18%, #7cf3c8 34%, #6fb6ff 50%, #c792ff 66%, #ff8a5b 84%, #ffd86b);
+
   // ==========================================
   // TYPOGRAPHY
   // ==========================================
@@ -147,6 +179,15 @@
   --sticker-shadow-raised: 2px 4px 3px rgba(27, 27, 27, 0.14), 4px 12px 16px -6px rgba(27, 27, 27, 0.32);
   --sticker-shadow-pressed: 0.5px 1px 1px rgba(27, 27, 27, 0.18);
   --sticker-enamel: linear-gradient(180deg, #d93b06 0%, #c23001 42%, #b02c01 100%);
+  // The sticker button's own parts (16 Dec 2026), so _button.scss holds no colour
+  // of its own: the die-cut's hairline, its one flat resting shadow, the flap's
+  // warm release-paper backing (bright tip, hard brown crease), and the flap's
+  // shadow on the orange face and, lighter, on the white one.
+  --sticker-hairline: rgba(27, 27, 27, 0.12);
+  --sticker-rest-shadow: 0 1px 2px rgba(27, 27, 27, 0.16);
+  --sticker-backing: linear-gradient(to bottom right, #fffdf6 0%, #f1e9d6 18%, #dccfb4 34%, #b9a987 45%, #8c7d60 49%, #5f533d 50%, transparent 50%);
+  --sticker-flap-shadow: drop-shadow(-1px -1px 1px rgba(0, 0, 0, 0.55)) drop-shadow(-4px -4px 6px rgba(0, 0, 0, 0.35));
+  --sticker-flap-shadow-light: drop-shadow(-1px -1px 1px rgba(27, 27, 27, 0.28)) drop-shadow(-3px -3px 4px rgba(27, 27, 27, 0.14));
 
   // The LinkedIn sticker (12 November 2026, direction B "Peeled emblem"):
   // LinkedIn's own rounded-square emblem in blue foil, the one sticker that is

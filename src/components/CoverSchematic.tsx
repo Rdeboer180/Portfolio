@@ -228,6 +228,7 @@ const PLATES: Record<string, React.FC> = {
   'tire-categories': TireCategoriesPlate,
   'seasonal-content-system': SeasonalPlate,
   'aem-component-system': AemPlate,
+  'aem-retail-redesign': AemPlate,
   'design-enablement': DesignEnablementPlate,
   'figma-template-governance': FigmaGovernancePlate,
   'landing-pages': LandingPagesPlate,

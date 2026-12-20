@@ -94,7 +94,7 @@ const NoteLink: React.FC<{ note: string; id: string; children: React.ReactNode }
 // whose facts and stack it imports; the summary and evidence are its too.
 const GLANCE_SUMMARY = 'I design systems and carry them into the build: tokens, components, states, and governance that hold up in production. Across 12+ years at Tire Rack that means Figma, production Sass, and AEM component variants with authoring guardrails, in partnership with engineering, SEO, and design teams. Outside work it means agent-assisted React Native builds on TestFlight. I am open to remote US roles in product design, design systems, and design engineering.';
 const GLANCE_EVIDENCE = [
-  { to: '/work/aem-component-system/', label: 'AEM component system', text: 'core-component variants, production Sass, and authoring defaults.' },
+  { to: '/work/aem-component-system/', label: 'AEM design system', text: '44 component sets, 129 variables tied to CSS names, and 23 sets linked to code.' },
   { to: '/work/landing-pages/', label: 'Landing page system', text: 'reusable templates and governance for content authors.' },
   { to: '/work/wheelrack/', label: 'WheelRack', text: 'enterprise design systems, tokens, and Storybook components.' },
   { to: '/notes/aem-meeting-authors-where-they-work/', label: 'Agentic AEM authoring', text: 'evaluating Claude and MCP for content updates within our component rules.' },
@@ -139,7 +139,7 @@ const FrontReveal: React.FC = () => {
             <dt>{f.label}</dt>
             {f.label === 'Availability' ? (
               // Hybrid A flips this sign over to its other side; elsewhere the back stays out of sight
-              <dd className="fact__sign"><span className="fact__front">{f.value}</span><a className="fact__back" href={EMAIL_HREF}>Yes, say hello →</a></dd>
+              <dd className="fact__sign"><span className="fact__front">{f.value}</span><a className="fact__back" href={EMAIL_HREF}>Yes. Email me</a></dd>
             ) : <dd>{f.value}</dd>}
           </div>
         ))}
@@ -182,7 +182,7 @@ const Glance: React.FC = () => (
       {STACK.map((x) => <span key={x} className="glance__chip">{x}</span>)}
     </div>
     <div className="glance__links">
-      <a className="btn btn--primary btn--md" href={EMAIL_HREF}>Email</a>
+      <a className="btn btn--primary btn--md" href={EMAIL_HREF}>Email me</a>
       <Link className="btn btn--secondary btn--md" to="/resume">Résumé</Link>
       <LinkedInLink label="LinkedIn" surface="candidate_snapshot" variant="button" />
     </div>
@@ -203,7 +203,7 @@ const Story: React.FC<{ num: string; aside?: 'right' | 'left'; desk?: React.Reac
       <h2 id={id}>{s.title}</h2>
       {s.annotation && <p className={`about-desk__aside${aside === 'left' ? ' about-desk__aside--left' : ''}`} aria-hidden="true">{s.annotation}</p>}
       {s.body.map((p, i) => <p key={i} className={i === 0 ? 'lead' : undefined}>{p}</p>)}
-      {s.related && <Link className="more" to={s.related.to}>{s.related.label} →</Link>}
+      {s.related && <Link className="more text-link" to={s.related.to}>{s.related.label} <i aria-hidden="true">→</i></Link>}
       {desk && <p className="about-desk__onthedesk">Open {desk}</p>}
     </section>
   );
@@ -247,7 +247,7 @@ export const WorkPanel: React.FC<{ wiki: Wiki }> = ({ wiki }) => (
       <dl className="kv">
         {TOOL_GROUPS.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.tools}</dd></div>)}
       </dl>
-      <a className="more" href={`${getHomeHref()}#mastery`}>Explore my capabilities and project evidence →</a>
+      <Link className="more text-link" to="/talent-tree">Open the skill tree <i aria-hidden="true">→</i></Link>
       <p className="about-desk__onthedesk">Open <NoteLink note="tree" id="tree-tools">my skill tree</NoteLink></p>
     </section>
     <section aria-labelledby="about-desk-words">
@@ -278,7 +278,7 @@ export const PathPanel: React.FC<{ wiki: Wiki }> = ({ wiki }) => (
             <time>{step.date}</time>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
-            {step.href && <Link className="more" to={step.href}>{step.link} →</Link>}
+            {step.href && <Link className="more text-link" to={step.href}>{step.link} <i aria-hidden="true">→</i></Link>}
             {step.archive && <p className="about-desk__onthedesk">Seven pieces from then: open <NoteLink note="archive" id="archive-2013">the early-work archive</NoteLink></p>}
           </li>
         ))}

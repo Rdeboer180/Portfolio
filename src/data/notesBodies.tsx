@@ -374,7 +374,7 @@ changed.`}</code>
     <>
       <p>The through line between our AEM codebase and Figma is getting thinner and thinner. With the MCP connection, I can now push from code to Figma and from Figma to code, and bring an idea in and out of production with general ease.</p>
       <p>Every push in either direction adheres to the governance skill I built. The rules travel with the component, so what comes back from Figma still follows what the system already holds, and what goes out to Figma arrives as the option an author can select in AEM.</p>
-      <p>The <Link to="/work/aem-component-system/">AEM component system study</Link> shows the line a component crosses: drawn and given a test in Figma, selected in the AEM editor, shipped as a rule in the Sass branch. The MCP connection is what shortens each crossing.</p>
+      <p>The <Link to="/work/aem-retail-redesign/">AEM retail redesign study</Link> shows the line a component crosses: drawn and given a test in Figma, selected in the AEM editor, shipped as a rule in the Sass branch. The MCP connection is what shortens each crossing, as the <Link to="/work/aem-component-system/">AEM design system</Link> shows.</p>
       <p>I wrote earlier about the direction I most wanted to prove, working backward from production AEM components into Figma, in <Link to="/notes/aem-meeting-authors-where-they-work/">AEM is starting to meet authors where they work</Link>. This note is where that experiment stands.</p>
     </>
   ),
@@ -609,7 +609,7 @@ changed.`}</code>
         </a>
         <figcaption>A Figma design carried into AEM in Adobe's Coworker demo. Open any frame at full size.</figcaption>
       </figure>
-      <p>My <Link to="/work/aem-component-system/">AEM component work</Link> covers variants, production styles, and authoring defaults. The <Link to="/work/landing-pages/">template system</Link> defines where authors can use them. I'll map Figma components to those AEM equivalents and provide approved references where the mapping is incomplete.</p>
+      <p>My <Link to="/work/aem-retail-redesign/">AEM component work</Link> covers variants, production styles, and authoring defaults. The <Link to="/work/landing-pages/">template system</Link> defines where authors can use them. I'll map Figma components to those AEM equivalents and provide approved references where the mapping is incomplete.</p>
       <p>A custom skill can hold the guidance we usually have to explain: which variant fits, which brand assets to use, and when to stop and ask. AEM permissions and policies still apply. I'll review what the agent produces against our component rules and the rendered page.</p>
       <p>I'm also studying Adobe's published <OutboundLink href="https://github.com/adobe/skills" kind="github" label={<><code>figma-to-content</code> skill</>} />. It targets document-based Edge Delivery Services content, a separate workflow from the Coworker demo. I'll assess what we can adapt to our system.</p>
       <figure className="notes__figure">
@@ -1665,7 +1665,7 @@ SYSTEM_RIGOR      how strongly output maps to tokens + production
         Looking back at sixteen years of visual design, front-end code, design systems, and now
         AI-assisted product work, the constant was never a tool or even a discipline. It was
         refusing to hand off something I didn&rsquo;t understand. Learning the CMS well enough
-        to author a seasonal storefront, as shown in <Link to="/work/seasonal-content-system/">the seasonal content case study</Link>.
+        to author a seasonal storefront.
         Learning Sass well enough to ship it. Learning the token pipeline well enough to challenge decisions across a design system, as shown in{' '}
         <Link to="/work/wheelrack/">the WheelRack case study</Link>.
       </p>

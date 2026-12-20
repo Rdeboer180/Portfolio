@@ -109,6 +109,32 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/button-states.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Button library page labelling hover and focus treatments, with four state rows for each icon placement",
+              "caption": "Buttons: hover, focus and disabled for every size and icon placement.",
+              "width": 1373,
+              "height": 665
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/filter-reset-states.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Reset Filters link in default, hover, focus and disabled states",
+              "caption": "A small control still gets all four states.",
+              "width": 320,
+              "height": 260
+            }
+          ],
           "points": [],
           "quote": null
         },
@@ -138,6 +164,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -160,6 +187,56 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/fitment-step1-finish-change.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Front and rear size options where changing the finish greys out sizes that finish does not come in",
+              "caption": "A finish change greys out the sizes it does not come in.",
+              "width": 1000,
+              "height": 590
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/optional-rear-fitment.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Product tile with an optional rear fitment selected, its own size, quantity and price, and a set-of-four total",
+              "caption": "An optional rear set, priced on its own and in the set total.",
+              "width": 940,
+              "height": 560
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/details-stacked-mobile.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The same two stacked notes on the mobile details page",
+              "caption": "The same stack on mobile.",
+              "width": 430,
+              "height": 810
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/empty-no-wheels-vehicle.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Empty state for a vehicle with no available wheels, with a New Vehicle Search action",
+              "caption": "No wheels for this vehicle: say so, and offer a new search.",
+              "width": 1400,
+              "height": 460
+            }
+          ],
           "points": [],
           "quote": null
         },
@@ -182,6 +259,32 @@ window.BINDER_CARDS = [
             "height": 1000
           },
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/form-how-to-use.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Form documentation: focus uses box-shadow var(--focus-std), orange outline on focus, blue radio for navigation filters",
+              "caption": "How to use it and how not to: focus is always var(--focus-std).",
+              "width": 340,
+              "height": 920
+            },
+            {
+              "src": "../../../public/images/work/wheelrack/dev-notes/form-state-tables.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Form component state tables listing sizes, icon placements and every state for inputs, radios, checkboxes and dropdowns",
+              "caption": "State tables an engineer can build each variant from.",
+              "width": 1540,
+              "height": 1205
+            }
+          ],
           "points": [],
           "quote": {
             "text": "That gave us one vocabulary to work from instead of two, and it made my half of the work a lot easier to do well.",
@@ -197,6 +300,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -208,170 +312,11 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "design-enablement",
-    "index": "02",
-    "title": "Tools that optimize and automate tasks",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "systems",
-    "groupLabel": "System design",
-    "type": "tools",
-    "typeLabel": "Internal tools",
-    "groups": [
-      "systems"
-    ],
-    "theme": {
-      "h": 205,
-      "s": 0.8
-    },
-    "hero": "heroes/design-enablement.webp",
-    "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
-    "heroSource": "supplied file",
-    "stats": [
-      {
-        "value": "~12 h → 1.5⁠–⁠3.5 h",
-        "size": "s",
-        "primary": "Hands-on per tire test",
-        "secondary": "Estimate from the plan"
-      },
-      {
-        "value": "0 High",
-        "size": "m",
-        "primary": "QA findings on the test 363 pilot",
-        "secondary": ""
-      },
-      {
-        "value": "3 → 1",
-        "size": "l",
-        "primary": "Steps in the photography crop check",
-        "secondary": ""
-      }
-    ],
-    "year": "2025–2026",
-    "category": "Internal tools",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
-        "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
-        "captions": null,
-        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
-        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
-        "frame": "reel",
-        "focus": 0.55,
-        "posterAt": 6.9,
-        "width": 1600,
-        "height": 900
-      }
-    },
-    "panel": {
-      "eyebrow": "Internal tools · 2025–2026",
-      "title": "Tools that optimize and automate tasks",
-      "status": "Plugin piloted on stage · Simulator in daily use",
-      "role": "Product design · AI-assisted build",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Figma",
-        "Claude",
-        "TypeScript",
-        "React",
-        "VS Code"
-      ],
-      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
-      "problemPunch": "People were retyping documents that already had the answers.",
-      "problem": [
-        "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
-        "Hero imagery had the same shape of problem. Checking a crop in AEM pushed breakpoint and safe-zone problems late, after other people had already committed time to the asset.",
-        "I had been using AI-assisted builds to remove repetition from my own work. My manager noticed, and the requests started coming from other teams."
-      ],
-      "deck": "tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.",
-      "ownership": "I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Never guess",
-          "body": "The plugin builds a prep report first: every field, the file it came from, and whether it will be filled or left for a person. A blank in the documents stays blank and goes on the to-do list. Nothing is written until someone confirms the tire names and types a single-use approval code.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/design-enablement/tire-test-1-pull-in-docs.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "The four Workfront documents checked off beside an empty stage admin form for test 363, with counts of 13 test fields, 5 tires, 115 ratings and 13 charts",
-            "caption": "Four documents in, a sealed plan: 12 saves listed and 8 fields left alone.",
-            "width": 2400,
-            "height": 1350
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Read every save back, then check it independently",
-          "body": "Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/design-enablement/tire-test-3-qa-done.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings",
-            "caption": "A separate checker rebuilt the page from the documents: 0 High findings.",
-            "width": 2400,
-            "height": 1350
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Use the production rules in the preview",
-          "body": "The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.",
-          "link": null,
-          "image": {
-            "src": "../../../public/assets/portfolio-safe/web-apps/cover-loop.mp4",
-            "display": null,
-            "poster": "../../../public/assets/portfolio-safe/web-apps/cover-poster.jpg",
-            "video": true,
-            "frame": null,
-            "crop": null,
-            "alt": "Hero Crop Simulator previewing responsive hero crops across breakpoints",
-            "caption": "Production-accurate hero previews across breakpoints, checked before anything touches AEM.",
-            "width": 1280,
-            "height": 646
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
-    }
-  },
-  {
     "slug": "playdraft",
-    "index": "03",
-    "title": "PlayDraft",
+    "index": "02",
+    "title": "PlayDraft TestKitchen",
     "subtitle": "A social drafting game",
-    "titleSize": "l",
+    "titleSize": "n",
     "locked": false,
     "group": "product",
     "groupLabel": "Product design",
@@ -425,7 +370,7 @@ window.BINDER_CARDS = [
     },
     "panel": {
       "eyebrow": "Personal product · 2026",
-      "title": "PlayDraft",
+      "title": "PlayDraft TestKitchen",
       "status": "Original release on iOS · v2 in development",
       "role": "Product design · Design system · Agent-assisted build",
       "nav": [
@@ -515,6 +460,7 @@ window.BINDER_CARDS = [
             "height": 2978
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -565,6 +511,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -615,6 +562,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -655,6 +603,7 @@ window.BINDER_CARDS = [
             "height": 1500
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -663,6 +612,280 @@ window.BINDER_CARDS = [
       "outcome": "The original app is on iOS. The rebuilt screens run on iPhone, and saving packs to an account has passed its first checks. V2 is still in development. On a staging server, three test accounts on three iPhone simulators have created, joined and finished drafts through the shared draft and ticket system. Production release and real-device testing are next. I have no usage results for this version yet.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/playdraft/"
+    }
+  },
+  {
+    "slug": "aem-component-system",
+    "index": "03",
+    "title": "AEM Design System",
+    "subtitle": "Figma in the code’s own names",
+    "titleSize": "m",
+    "locked": true,
+    "group": "aem",
+    "groupLabel": "AEM",
+    "type": "aem",
+    "typeLabel": "AEM",
+    "groups": [
+      "aem",
+      "systems"
+    ],
+    "theme": {
+      "h": 4,
+      "s": 0.9
+    },
+    "hero": "heroes/aem-component-system.jpg",
+    "heroAlt": "An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.",
+    "heroSource": "artwork v2",
+    "stats": [
+      {
+        "value": "44",
+        "size": "l",
+        "primary": "Component sets",
+        "secondary": "129 variables tied to CSS names"
+      },
+      {
+        "value": "23",
+        "size": "l",
+        "primary": "Sets linked to code via Code Connect",
+        "secondary": ""
+      },
+      {
+        "value": "3 wks",
+        "size": "l",
+        "primary": "Over MCP",
+        "secondary": "The same job took four months in 2021"
+      }
+    ],
+    "year": "2026",
+    "category": "Professional work",
+    "back": {
+      "intro": {
+        "src": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.mp4",
+        "poster": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel-poster.jpg",
+        "captions": "../../../public/assets/portfolio-safe/aem-component-system/mcp-reel.vtt",
+        "caption": "76 seconds, redrawn from the real session: my prompts, verbatim, what Claude Code built over the Figma MCP connection, and the whole library on one board.",
+        "alt": "Three weeks of systematizing the AEM components in Figma, with my Claude Code prompts beside the canvas they changed",
+        "frame": "reel",
+        "focus": 0.5,
+        "posterAt": 2.8,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "panel": {
+      "eyebrow": "Professional work · 2026",
+      "title": "AEM Design System",
+      "status": "Library published · 23 sets on Code Connect · 8 Dec 2026",
+      "role": "Senior Web/Product Designer / UX Engineer",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [],
+      "tools": [
+        "Figma",
+        "Figma MCP",
+        "Claude Code",
+        "Code Connect",
+        "AEM",
+        "Sass"
+      ],
+      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "problemPunch": "The components lived in a CSS branch. Figma held a handful of author frames and one Teaser page.",
+      "problem": [
+        "The branch had the real rules: core component Sass for the layout container, navigation, teaser and title, plus template and policy updates. The Figma file had the author-guidance frames and a single Teaser page.",
+        "Nothing in Figma named a CSS token, resized like the live page, or pointed back to the code. Anyone building a page from that file, designer or agent, was guessing."
+      ],
+      "deck": "Figma now uses the code’s own names: 129 variables match the Sass one to one, across 44 component sets, a spec on all 30 pages and 23 sets on Code Connect. Three weeks over the Figma MCP connection, from a CSS branch and a handful of author frames.",
+      "ownership": "Claude Code built and checked. I set the rules it worked to: the local build over the live site, Sass names on every variable, raw HTML left raw, and one approved list per slot. No commits on my behalf, and my own frames stayed untouched.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Code is the source of truth",
+          "body": "Every variable carries its Sass name, measured from the local build, not the live site.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-design-system/03-properties.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The Header with its properties panel cut to the choices that apply",
+            "caption": "Fewer properties: only the ones that apply.",
+            "width": 1280,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "A skill first, then specs that lead with facts",
+          "body": "/figma-expert loads first and updates daily; every spec puts facts before rules.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-design-system/01-skill-and-specs.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The /figma-expert skill and a spec that leads with facts, beside the prompts that asked for them",
+            "caption": "A skill first, then specs that lead with facts.",
+            "width": 1280,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "One variable, four breakpoints, and a check for when it breaks",
+          "body": "One variable mode, four breakpoints. A 375px template grew to 8,312px; that break is now a check.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-design-system/02-breakpoints.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "One template at Wide, with the breakpoint-mode switch for Mobile, Tablet, Desktop and Wide",
+              "caption": "One variable mode, four breakpoints.",
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "src": "../../../public/images/work/aem-design-system/05-stress-test.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The homepage at Mobile, checked by the breakpoint check at 375 pixels wide",
+              "caption": "It broke at 8,312px. Now a check catches it.",
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Slots accept only what the code accepts",
+          "body": "Eight slots take only their listed parts: 0 violations. Raw HTML stays raw.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-design-system/04-slots.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "A Container slot taking Teaser and Video instances through Add instances",
+              "caption": "Containers take the core parts through slots.",
+              "width": 1280,
+              "height": 720
+            },
+            {
+              "src": "../../../public/images/work/aem-design-system/06-guardrails.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "A slot refusing a Search bar that is not on its list, with 0 violations across eight slots",
+              "caption": "Slots accept only their listed parts: 0 violations.",
+              "width": 1280,
+              "height": 720
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Publish first, then link each set to its code",
+          "body": "Published, then 23 sets linked to their AEM folders on main.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-design-system/07-code-connect.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Twenty-three component sets marked as linked to code through Code Connect",
+            "caption": "23 component sets linked to code.",
+            "width": 1280,
+            "height": 720
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "My prompts, beside what each produced",
+          "body": "Claude Code built the components, variables and templates and ran the checks over the Figma MCP connection. These are my prompts from the sessions, verbatim, beside what came of each.",
+          "link": null,
+          "image": null,
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "Figma and the branch now share one vocabulary: 129 variables carry the CSS names, all 30 pages have a spec, and 23 sets are linked to code. The library is published with 44 component sets, from Header and Footer to Link List and patterns such as the FAQ Section and Brand Logo Grid. Three weeks, 17 November to 8 December 2026; in 2021 the same job took me four months by hand. Four skills keep every session consistent: /figma-expert, /systems-expert, /aem-breakpoint-check and /aem-assistant.",
+      "outcomeImages": [
+        {
+          "src": "../../../public/images/work/aem-design-system/09-the-board.jpg",
+          "display": null,
+          "poster": null,
+          "video": false,
+          "frame": null,
+          "crop": null,
+          "alt": "Every page of the library on one Figma board: templates at four breakpoints, the Teaser pages, Code Connect and the cover",
+          "caption": "The whole library on one board.",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "../../../public/images/work/aem-design-system/08-three-weeks.jpg",
+          "display": null,
+          "poster": null,
+          "video": false,
+          "frame": null,
+          "crop": null,
+          "alt": "Three weeks in 2026 against four months by hand for the same job in 2021, with 44 component sets, 129 variables, 30 of 30 specs and 23 sets on Code Connect",
+          "caption": "Three weeks, 17 November to 8 December 2026.",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "href": "https://www.rdeboerdesigns.com/work/aem-component-system/"
     }
   },
   {
@@ -683,9 +906,9 @@ window.BINDER_CARDS = [
       "h": 128,
       "s": 0.85
     },
-    "hero": "heroes/loopstack.webp",
+    "hero": "heroes/loopstack.jpg",
     "heroAlt": "LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v1",
     "stats": [
       {
         "value": "90 days",
@@ -781,6 +1004,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -803,6 +1027,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -839,6 +1064,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -861,6 +1087,7 @@ window.BINDER_CARDS = [
             "height": 1500
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -897,6 +1124,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [
             "Each tile has a glance face and a detail face one click in. Detail opens beside the tile, not over it.",
             "What Loop did shows fourteen days by twenty-four hours against the scheduled basal, with the selected hour explained beside the grid.",
@@ -937,6 +1165,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -948,68 +1177,229 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "aem-component-system",
+    "slug": "design-enablement",
     "index": "05",
-    "title": "AEM Component System",
+    "title": "Internal Tools Shipped",
     "subtitle": "",
     "titleSize": "w",
     "locked": true,
-    "group": "aem",
-    "groupLabel": "AEM",
-    "type": "aem",
-    "typeLabel": "AEM",
+    "group": "systems",
+    "groupLabel": "System design",
+    "type": "tools",
+    "typeLabel": "Internal tools",
     "groups": [
-      "aem",
       "systems"
     ],
     "theme": {
-      "h": 4,
-      "s": 0.9
+      "h": 205,
+      "s": 0.8
     },
-    "hero": "heroes/aem-component-system.jpg",
-    "heroAlt": "An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.",
-    "heroSource": "artwork v2",
+    "hero": "heroes/design-enablement.jpg",
+    "heroAlt": "A laptop open on a published tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.",
+    "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "60%",
-        "size": "l",
-        "primary": "Faster loads across 120+ pages",
-        "secondary": "WebPageTest"
+        "value": "~12 h → 1.5⁠–⁠3.5 h",
+        "size": "s",
+        "primary": "Hands-on per tire test",
+        "secondary": "Estimate from the plan"
       },
       {
-        "value": "7",
-        "size": "l",
-        "primary": "Component pages in the Figma guide",
+        "value": "0 High",
+        "size": "m",
+        "primary": "QA findings on the test 363 pilot",
         "secondary": ""
       },
       {
-        "value": "10+",
+        "value": "3 → 1",
         "size": "l",
-        "primary": "Reusable components shipped to production",
+        "primary": "Steps in the photography crop check",
         "secondary": ""
       }
     ],
-    "year": "2024–2026",
-    "category": "Professional work",
+    "year": "2025–2026",
+    "category": "Internal tools",
     "back": {
       "intro": {
-        "src": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop.mp4",
-        "poster": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop-poster.jpg",
+        "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
+        "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
         "captions": null,
-        "caption": "",
-        "alt": "AEM Component System preview",
-        "frame": "preview",
-        "focus": 0.5,
-        "posterAt": 0,
-        "width": 1280,
-        "height": 960
+        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
+        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
+        "frame": "reel",
+        "focus": 0.55,
+        "posterAt": 6.9,
+        "width": 1600,
+        "height": 900
       }
     },
     "panel": {
-      "eyebrow": "Professional work · 2024–2026",
-      "title": "AEM Components",
-      "status": "Live components · CSS overhaul in branch · Homepage concepts in Figma",
-      "role": "Senior Web/Product Designer / UX Engineer",
+      "eyebrow": "Internal tools · 2025–2026",
+      "title": "Internal Tools Shipped",
+      "status": "Plugin piloted on stage · Simulator in daily use",
+      "role": "Product design · AI-assisted build",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [],
+      "tools": [
+        "Figma",
+        "Claude",
+        "TypeScript",
+        "React",
+        "VS Code"
+      ],
+      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
+      "problemPunch": "People were retyping documents that already had the answers.",
+      "problem": [
+        "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
+        "Hero imagery had the same shape of problem. Checking a crop in AEM pushed breakpoint and safe-zone problems late, after other people had already committed time to the asset.",
+        "I had been using AI-assisted builds to remove repetition from my own work. My manager noticed, and the requests started coming from other teams."
+      ],
+      "deck": "tr-tire-tests is a Claude Code plugin with MCP tools that builds a tire test page in the new stage admin from its four Workfront documents, then checks its own work. The Hero Crop Simulator lets Design and Photography check responsive crops before an image reaches AEM.",
+      "ownership": "I designed and built both tools alongside production work. Our AI team helped host the simulator internally behind company sign-in.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Never guess",
+          "body": "The plugin builds a prep report first: every field, the file it came from, and whether it will be filled or left for a person. A blank in the documents stays blank and goes on the to-do list. Nothing is written until someone confirms the tire names and types a single-use approval code.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/design-enablement/tire-test-1-pull-in-docs.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "The four Workfront documents checked off beside an empty stage admin form for test 363, with counts of 13 test fields, 5 tires, 115 ratings and 13 charts",
+            "caption": "Four documents in, a sealed plan: 12 saves listed and 8 fields left alone.",
+            "width": 2400,
+            "height": 1350
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Read every save back, then check it independently",
+          "body": "Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/design-enablement/tire-test-3-qa-done.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings",
+            "caption": "A separate checker rebuilt the page from the documents: 0 High findings.",
+            "width": 2400,
+            "height": 1350
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Use the production rules in the preview",
+          "body": "The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.",
+          "link": null,
+          "image": {
+            "src": "../../../public/assets/portfolio-safe/web-apps/cover-loop.mp4",
+            "display": null,
+            "poster": "../../../public/assets/portfolio-safe/web-apps/cover-poster.jpg",
+            "video": true,
+            "frame": null,
+            "crop": null,
+            "alt": "Hero Crop Simulator previewing responsive hero crops across breakpoints",
+            "caption": "Production-accurate hero previews across breakpoints, checked before anything touches AEM.",
+            "width": 1280,
+            "height": 646
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
+    }
+  },
+  {
+    "slug": "command-taste",
+    "index": "06",
+    "title": "⌘ Taste",
+    "subtitle": "A clipboard that learns your taste",
+    "titleSize": "m",
+    "locked": false,
+    "group": "product",
+    "groupLabel": "Product design",
+    "type": "mac",
+    "typeLabel": "macOS app",
+    "groups": [
+      "product"
+    ],
+    "theme": {
+      "h": 22,
+      "s": 0.55
+    },
+    "hero": "heroes/command-taste.jpg",
+    "heroAlt": "Three keycaps, Command, Shift and an orange T, in front of a cream card with the contour brain beside three saved clips: a mountain picture, a T for text and colour swatches.",
+    "heroSource": "supplied file",
+    "stats": [
+      {
+        "value": "1",
+        "size": "l",
+        "primary": "Shortcut to open from anywhere",
+        "secondary": ""
+      },
+      {
+        "value": "3",
+        "size": "l",
+        "primary": "Boards for Paste, Saved and Taste",
+        "secondary": ""
+      },
+      {
+        "value": "0",
+        "size": "l",
+        "primary": "Rules shared without approval",
+        "secondary": ""
+      }
+    ],
+    "year": "2026",
+    "category": "Product design",
+    "back": {
+      "intro": {
+        "src": "../../../public/images/work/command-taste/command-taste-film.mp4",
+        "poster": "../../../public/images/work/command-taste/command-taste-film-poster.jpg",
+        "captions": null,
+        "caption": "Thirty seconds: browse, save, approve, split the Commander, reuse the rule.",
+        "alt": "Command Taste product film: browsing the clipboard history, starring a clip for later, approving a rule so only approved rules reach the AI, one Commander splitting into three specialists, and reusing the rule in the next AI project",
+        "frame": "reel",
+        "focus": 0.5,
+        "posterAt": 0,
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "panel": {
+      "eyebrow": "Personal product · 2026",
+      "title": "⌘ Taste",
+      "status": "iPhone app on TestFlight · Mac app in local testing",
+      "role": "Product design · Mac and iPhone app · Agent-assisted build",
       "nav": [
         "Walkthrough",
         "Decisions",
@@ -1017,300 +1407,142 @@ window.BINDER_CARDS = [
       ],
       "links": [
         {
-          "label": "Tire Rack Homepage",
-          "url": "https://www.tirerack.com/"
-        },
-        {
-          "label": "Tires Landing",
-          "url": "https://www.tirerack.com/tires"
+          "label": "Request a TestFlight invite",
+          "url": "mailto:rdeboer180@gmail.com?subject=Command%20Taste%20TestFlight%20invite"
         }
       ],
       "tools": [
-        "AEM",
-        "Figma",
-        "Figma MCP",
-        "Sass",
-        "HTML/CSS",
-        "Git"
+        "Claude Code",
+        "Inflight",
+        "SwiftUI",
+        "Xcode / TestFlight",
+        "CloudKit",
+        "WidgetKit"
       ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
-      "problemPunch": "A style option in the AEM picker, a frame in Figma, and a rule in Sass described the same component three ways, and none of them showed an author the result at each width.",
-      "problem": [
-        "The core components from our 2024–2025 rebuild were live, but parts of the shared CSS still carried older behavior, and a few options did not hold up at phone widths.",
-        "The style picker offered choices with nothing behind them: some options had no CSS, and some could not be combined with others.",
-        "Tire size tables took their look from CSS pasted into each page."
-      ],
-      "deck": "One component crosses three surfaces: drawn and given a test in Figma, selected by an author in the AEM editor, shipped as a rule in the Sass branch. A seven-page guide keeps the rules, classes, and edge cases together, and a homepage exploration file holds the next options with a test plan behind each one.",
-      "ownership": "I measured the components, defined the rules and edge cases in Figma, wrote the Sass, and built the author references. I also own the homepage exploration and its test plan. The components came from the 2024–2025 rebuild I led.",
+      "context": "Command Taste is a keyboard-first clipboard for the Mac (⌘⇧T), with an iPhone app and a widget.",
+      "problemPunch": "",
+      "problem": [],
+      "deck": "I copy dozens of references a day and lose most of them. Command Taste keeps them and turns the ones I like into rules for my AI agents.",
+      "ownership": "I designed and built it alone with Claude Code in December: a Mac menu-bar app, an iPhone app and a widget on one shared core.",
       "evidence": [],
       "decisions": [
         {
-          "title": "Draw the concept and its test together",
-          "body": "The homepage exploration holds a concept for each section rather than one redesign. Each concept carries a written hypothesis, the data to request, a fifteen-topic customer survey, and the order in which tests can run without colliding with the ones already scheduled. Removals carry their reasons.",
+          "title": "Paste first, taste second",
+          "body": "The clipboard has to earn a place in my day before anything learns from it. I asked for three boards and three-line clips, then tried four layouts in Inflight. I kept the Workbench sidebar.",
           "link": null,
           "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/component-order.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Three homepage concept pages side by side, each with a different treatment of the sections below the hero",
-              "caption": "Three concept pages side by side: a category carousel under the hero, a three-step How It Works with the video center, and a version with the pledge. From the exploration file.",
-              "width": 2400,
-              "height": 2676
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/test-plan.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Test plan board with the talking points for each change, the design changes, the removals, and the plan forward",
-              "caption": "The test plan: talking points for each change, the design changes, the removals with their reasons, and the plan forward. Names removed.",
-              "width": 2400,
-              "height": 3368
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/test-notes-how-it-works.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Test card for the How It Works section: the goal and the hypothesis",
-              "caption": "How It Works: gauge which questions customers want answered before shopping. The hypothesis, with names removed.",
-              "width": 2018,
-              "height": 1311
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/test-notes-promo.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Test card for the promotions carousel: the hypothesis, the sales-day evidence, and the data to request",
-              "caption": "Promotions carousel: test its size and location. The hypothesis, the sales-day evidence, and the data to request. Names and competitor references removed.",
-              "width": 2018,
-              "height": 1434
-            }
-          ],
+          "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [
+            {
+              "src": "../../../public/images/work/command-taste/paste-workbench.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Workbench layout: a sidebar with Paste Board, Saved Board and Commander, a list of copied clips with keyboard numbers, and a large preview of the selected Alpine study image with Save, Save to Taste and Copy.",
+              "caption": "A · Workbench. The sidebar I kept.",
+              "width": 1280,
+              "height": 820
+            },
+            {
+              "src": "../../../public/images/work/command-taste/paste-quick-find.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Quick Find layout in dark mode: a large search field over a filtered list of clips, with the selected clip previewed below.",
+              "caption": "B · Quick Find. Search first, in the dark.",
+              "width": 1280,
+              "height": 820
+            },
+            {
+              "src": "../../../public/images/work/command-taste/paste-contact-sheet.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Contact Sheet layout: copied clips as a grid of picture cards, with a quote, a link, a color swatch and a chart each drawn as its own thumbnail.",
+              "caption": "C · Contact Sheet. Every clip as a picture.",
+              "width": 1280,
+              "height": 820
+            },
+            {
+              "src": "../../../public/images/work/command-taste/paste-ledger.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Ledger layout: a serif Paste Board title, a large preview on the left and a timestamped list of clips on the right.",
+              "caption": "D · Ledger. A timestamped list beside one big preview.",
+              "width": 1280,
+              "height": 820
+            }
+          ],
           "points": [],
           "quote": null
         },
         {
-          "title": "Explore section by section, then refine the components from the research",
-          "body": "Three concept pages tried different treatments below the hero, and six boards put one section in focus at a time: new tires, brands, the test track, reviews, the pledge, and articles. What survived became one refined page at desktop and phone widths, built from the components the guide defines, with the vehicle selector as the one new component.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/concept-a-focus.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "The new-tires section as Concept A drew it, with a two-line headline and three link groups",
-              "caption": "Concept A: the new-tires section as first drawn.",
-              "width": 1682,
-              "height": 716
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/focus-new-tires-crop.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "The same section refined: one headline and three short link groups, with the rest of the page dimmed",
-              "caption": "In focus: the same section, refined, with links into the tire categories.",
-              "width": 1401,
-              "height": 596
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Measure the build, then write the rule",
-          "body": "Pixel values come from local AEM builds of the branch, measured at widths from 375 to 1920 pixels. The read-me page sets the frame every component shares, and a status legend marks each rule as in the branch, configured only on local AEM, or still pasted into the page.",
+          "title": "The agent proposes, I approve",
+          "body": "A Like or a Dislike is the cheapest signal I could ask for. Each one goes into a room, an agent drafts a rule from the pattern, and nothing reaches my agents until I approve it. Approved rules export as a skill file.",
           "link": null,
           "image": {
-            "src": "../../../public/images/work/aem-component-system/component-guide/guide-read-me.jpg",
+            "src": "../../../public/images/work/command-taste/commander.jpg",
             "display": null,
             "poster": null,
             "video": false,
             "frame": null,
             "crop": null,
-            "alt": "Component guide read-me page with usage notes, AEM style steps, breakpoints, a status legend, the page index, and open items",
-            "caption": "The read-me page: how to use the guide, how to apply a style in AEM, breakpoints and key sizes, the status legend, and the open items.",
-            "width": 2400,
-            "height": 1574
+            "alt": "Commander screen: a contour-line brain in pink, green and blue lobes around a command-key mark, beside three approved rules for Voice, Vision and Interaction and a Split into specialists button.",
+            "caption": "The Commander artboard in Inflight. One approved rule per area of the brain.",
+            "width": 1280,
+            "height": 820
           },
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
         {
-          "title": "Reuse first, then a variant, then a named gap",
-          "body": "A full-bleed color band is two existing containers nested together, not a new component. Copy Width and the Flex Container extend the existing layout container. The tire size table was a real gap, so I documented it as rendered today and recommended moving its pasted CSS into the branch.",
+          "title": "Teaching should feel like thinking",
+          "body": "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit.",
           "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/aem-component-system/component-guide/flex-rules.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Teaser and Flex page with column rules by screen width and number of children",
-              "caption": "Teaser + Flex: columns follow the screen width and the number of children, and Featured teasers line their links up across each row.",
-              "width": 2400,
-              "height": 1201
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/component-guide/table-gap.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Table page documenting the tire size table as rendered today, marked Not in branch",
-              "caption": "Table: documented as rendered today and marked Not in branch, with a recommendation to move its rules under Tr Table.",
-              "width": 2400,
-              "height": 1682
-            }
-          ],
+          "image": {
+            "src": "../../../public/images/work/command-taste/halo-synapse.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Add to Taste sheet: a copied line of text reading Link copied, a guess that reads Looks like Voice · Microcopy with a one-line reason, and the Product brain drawn as overlapping pink, green and blue contours, with Add to Taste and Add to Avoid buttons.",
+            "caption": "The Synapse direction, an Inflight artboard. The guess comes with its reason.",
+            "width": 1200,
+            "height": 720
+          },
+          "images": [],
           "wide": null,
           "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Define the edge case, then fix it in Sass",
-          "body": "Each change in the branch is listed beside the behavior it replaced: hero buttons that overflowed 375px phones, featured images pinned to the top of a tall row, and a red text-link arrow that could wrap onto a line by itself.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/aem-component-system/component-guide/hero-branch-updates.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "List of hero changes made in the branch, each with the behavior it replaced",
-              "caption": "Hero: each change in the branch, listed beside the behavior it replaced.",
-              "width": 2400,
-              "height": 926
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/component-guide/teaser-before-after.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Featured teaser at 1024px before and after the branch, and stacked at 375px",
-              "caption": "Featured teaser at 1024px: the image pinned to the top before the branch, centered beside the copy after it, and stacked at 375px.",
-              "width": 2400,
-              "height": 1091
-            }
-          ],
-          "wide": null,
-          "artboards": [],
-          "points": [
-            "Hero CTAs use min(250px, 100%). The old forced 350px minimum overflowed 375px phones once padding was added.",
-            "Phone hero content can shrink (min-width: 0), so long titles and buttons stay inside the screen instead of pushing the page sideways.",
-            "Featured teaser images center beside the copy. With object-position: top, a tall description left empty space under the image.",
-            "The red arrow on text links joins the last word with a no-break space, so it can never wrap onto a line by itself.",
-            "Copy Width alignment classes are named --align-left and --align-center. AEM’s Style System drops a class that is a substring of one already applied, and an earlier name silently removed Copy Width."
-          ],
-          "quote": null
-        },
-        {
-          "title": "Show authors what to select, and keep the target in view",
-          "body": "High-fidelity references recreate the AEM editor around live heroes, with numbered steps from selecting the component to the classes that result. The exploration ends in one target homepage at desktop and phone widths, built from the same components.",
-          "link": null,
-          "image": null,
-          "images": [
-            {
-              "src": "../../../public/images/work/aem-component-system/component-guide/hero-author-primary.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "AEM editor reference with the hero selected, Styles open, numbered author steps, and the resulting classes",
-              "caption": "Author reference: the AEM editor at 1440px with Styles open, numbered steps, and the classes that result.",
-              "width": 2400,
-              "height": 975
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/component-guide/hero-author-preview.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": null,
-              "crop": null,
-              "alt": "Homepage hero preview at 1440px and 375px with the image crop held at 50 percent",
-              "caption": "What visitors see at 1440px and at 375px, with the crop held at 50%.",
-              "width": 2400,
-              "height": 865
-            }
-          ],
-          "wide": null,
-          "artboards": [
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/refined-desktop.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": "browser",
-              "crop": null,
-              "alt": "Refined homepage at desktop width",
-              "caption": "The refined homepage at desktop width. From the reDesign file.",
-              "width": 2102,
-              "height": 7328
-            },
-            {
-              "src": "../../../public/images/work/aem-component-system/homepage-boards/refined-phone.jpg",
-              "display": null,
-              "poster": null,
-              "video": false,
-              "frame": "phone",
-              "crop": null,
-              "alt": "Refined homepage at phone width",
-              "caption": "At phone width: the selector collapses to its input, tabs keep their labels, and rows stack.",
-              "width": 856,
-              "height": 13490
-            }
-          ],
+          "gallery": [],
           "points": [],
           "quote": null
         }
       ],
       "outcomeMetric": null,
-      "outcome": "The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.",
+      "outcome": "The iPhone app is on TestFlight. The Mac app needs App Sandbox before it can go there too. I have no usage results yet. The code is private, so email me for an invite.",
       "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/aem-component-system/"
+      "href": "https://www.rdeboerdesigns.com/work/command-taste/"
     }
   },
   {
     "slug": "tire-categories",
-    "index": "06",
+    "index": "07",
     "title": "Tire Category Redesign",
     "subtitle": "Path to the right tire",
     "titleSize": "n",
@@ -1417,6 +1649,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1439,6 +1672,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1461,6 +1695,7 @@ window.BINDER_CARDS = [
             "height": 1935
           },
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1472,6 +1707,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1487,8 +1723,375 @@ window.BINDER_CARDS = [
     }
   },
   {
+    "slug": "aem-retail-redesign",
+    "index": "08",
+    "title": "AEM Retail Redesign",
+    "subtitle": "",
+    "titleSize": "w",
+    "locked": true,
+    "group": "aem",
+    "groupLabel": "AEM",
+    "type": "aem",
+    "typeLabel": "AEM",
+    "groups": [
+      "aem",
+      "product"
+    ],
+    "theme": {
+      "h": 215,
+      "s": 0.3
+    },
+    "hero": "heroes/aem-retail-redesign.webp",
+    "heroAlt": "An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.",
+    "heroSource": "web copy",
+    "stats": [
+      {
+        "value": "60%",
+        "size": "l",
+        "primary": "Faster loads across 120+ pages",
+        "secondary": "WebPageTest"
+      },
+      {
+        "value": "7",
+        "size": "l",
+        "primary": "Component pages in the Figma guide",
+        "secondary": ""
+      },
+      {
+        "value": "10+",
+        "size": "l",
+        "primary": "Reusable components shipped to production",
+        "secondary": ""
+      }
+    ],
+    "year": "2024–2026",
+    "category": "Professional work",
+    "back": {
+      "intro": {
+        "src": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop.mp4",
+        "poster": "../../../public/assets/portfolio-safe/aem-component-system/cover-loop-poster.jpg",
+        "captions": null,
+        "caption": "",
+        "alt": "AEM Retail Redesign preview",
+        "frame": "preview",
+        "focus": 0.5,
+        "posterAt": 0,
+        "width": 1280,
+        "height": 960
+      }
+    },
+    "panel": {
+      "eyebrow": "Professional work · 2024–2026",
+      "title": "AEM Retail Redesign",
+      "status": "Homepage concepts in Figma · CSS overhaul in branch · Live components",
+      "role": "Senior Web/Product Designer / UX Engineer",
+      "nav": [
+        "Walkthrough",
+        "Decisions",
+        "Outcome"
+      ],
+      "links": [
+        {
+          "label": "Tire Rack Homepage",
+          "url": "https://www.tirerack.com/"
+        },
+        {
+          "label": "Tires Landing",
+          "url": "https://www.tirerack.com/tires"
+        }
+      ],
+      "tools": [
+        "AEM",
+        "Figma",
+        "Figma MCP",
+        "Sass",
+        "HTML/CSS",
+        "Git"
+      ],
+      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "problemPunch": "A style option in the AEM picker, a frame in Figma, and a rule in Sass described the same component three ways, and none of them showed an author the result at each width.",
+      "problem": [
+        "The core components from our 2024–2025 rebuild were live, but parts of the shared CSS still carried older behavior, and a few options did not hold up at phone widths.",
+        "The style picker offered choices with nothing behind them: some options had no CSS, and some could not be combined with others.",
+        "Tire size tables took their look from CSS pasted into each page."
+      ],
+      "deck": "A retail homepage redesign explored one section at a time, with the data behind each idea: a written hypothesis, the data to request, a customer survey, and the order the tests can run. The research came back to the components, the author references and the Sass branch.",
+      "ownership": "I measured the components, defined the rules and edge cases in Figma, wrote the Sass, and built the author references. I also own the homepage exploration and its test plan. The components came from the 2024–2025 rebuild I led.",
+      "evidence": [],
+      "decisions": [
+        {
+          "title": "Draw the concept and its test together",
+          "body": "The homepage exploration holds a concept for each section rather than one redesign. Each concept carries a written hypothesis, the data to request, a fifteen-topic customer survey, and the order in which tests can run without colliding with the ones already scheduled. Removals carry their reasons.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/component-order.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Three homepage concept pages side by side, each with a different treatment of the sections below the hero",
+              "caption": "Three concept pages side by side: a category carousel under the hero, a three-step How It Works with the video center, and a version with the pledge. From the exploration file.",
+              "width": 2400,
+              "height": 2676
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/test-plan.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Test plan board with the talking points for each change, the design changes, the removals, and the plan forward",
+              "caption": "The test plan: talking points for each change, the design changes, the removals with their reasons, and the plan forward. Names removed.",
+              "width": 2400,
+              "height": 3368
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/test-notes-how-it-works.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Test card for the How It Works section: the goal and the hypothesis",
+              "caption": "How It Works: gauge which questions customers want answered before shopping. The hypothesis, with names removed.",
+              "width": 2018,
+              "height": 1311
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/test-notes-promo.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Test card for the promotions carousel: the hypothesis, the sales-day evidence, and the data to request",
+              "caption": "Promotions carousel: test its size and location. The hypothesis, the sales-day evidence, and the data to request. Names and competitor references removed.",
+              "width": 2018,
+              "height": 1434
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Explore section by section, then refine the components from the research",
+          "body": "Three concept pages tried different treatments below the hero, and six boards put one section in focus at a time: new tires, brands, the test track, reviews, the pledge, and articles. What survived became one refined page at desktop and phone widths, built from the components the guide defines, with the vehicle selector as the one new component.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/concept-a-focus.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The new-tires section as Concept A drew it, with a two-line headline and three link groups",
+              "caption": "Concept A: the new-tires section as first drawn.",
+              "width": 1682,
+              "height": 716
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/focus-new-tires-crop.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "The same section refined: one headline and three short link groups, with the rest of the page dimmed",
+              "caption": "In focus: the same section, refined, with links into the tire categories.",
+              "width": 1401,
+              "height": 596
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Measure the build, then write the rule",
+          "body": "Pixel values come from local AEM builds of the branch, measured at widths from 375 to 1920 pixels. The read-me page sets the frame every component shares, and a status legend marks each rule as in the branch, configured only on local AEM, or still pasted into the page.",
+          "link": null,
+          "image": {
+            "src": "../../../public/images/work/aem-component-system/component-guide/guide-read-me.jpg",
+            "display": null,
+            "poster": null,
+            "video": false,
+            "frame": null,
+            "crop": null,
+            "alt": "Component guide read-me page with usage notes, AEM style steps, breakpoints, a status legend, the page index, and open items",
+            "caption": "The read-me page: how to use the guide, how to apply a style in AEM, breakpoints and key sizes, the status legend, and the open items.",
+            "width": 2400,
+            "height": 1574
+          },
+          "images": [],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Reuse first, then a variant, then a named gap",
+          "body": "A full-bleed color band is two existing containers nested together, not a new component. Copy Width and the Flex Container extend the existing layout container. The tire size table was a real gap, so I documented it as rendered today and recommended moving its pasted CSS into the branch.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-component-system/component-guide/flex-rules.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Teaser and Flex page with column rules by screen width and number of children",
+              "caption": "Teaser + Flex: columns follow the screen width and the number of children, and Featured teasers line their links up across each row.",
+              "width": 2400,
+              "height": 1201
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/component-guide/table-gap.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Table page documenting the tire size table as rendered today, marked Not in branch",
+              "caption": "Table: documented as rendered today and marked Not in branch, with a recommendation to move its rules under Tr Table.",
+              "width": 2400,
+              "height": 1682
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Define the edge case, then fix it in Sass",
+          "body": "Each change in the branch is listed beside the behavior it replaced: hero buttons that overflowed 375px phones, featured images pinned to the top of a tall row, and a red text-link arrow that could wrap onto a line by itself.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-component-system/component-guide/hero-branch-updates.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "List of hero changes made in the branch, each with the behavior it replaced",
+              "caption": "Hero: each change in the branch, listed beside the behavior it replaced.",
+              "width": 2400,
+              "height": 926
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/component-guide/teaser-before-after.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Featured teaser at 1024px before and after the branch, and stacked at 375px",
+              "caption": "Featured teaser at 1024px: the image pinned to the top before the branch, centered beside the copy after it, and stacked at 375px.",
+              "width": 2400,
+              "height": 1091
+            }
+          ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [
+            "Hero CTAs use min(250px, 100%). The old forced 350px minimum overflowed 375px phones once padding was added.",
+            "Phone hero content can shrink (min-width: 0), so long titles and buttons stay inside the screen instead of pushing the page sideways.",
+            "Featured teaser images center beside the copy. With object-position: top, a tall description left empty space under the image.",
+            "The red arrow on text links joins the last word with a no-break space, so it can never wrap onto a line by itself.",
+            "Copy Width alignment classes are named --align-left and --align-center. AEM’s Style System drops a class that is a substring of one already applied, and an earlier name silently removed Copy Width."
+          ],
+          "quote": null
+        },
+        {
+          "title": "Show authors what to select, and keep the target in view",
+          "body": "High-fidelity references recreate the AEM editor around live heroes, with numbered steps from selecting the component to the classes that result. The exploration ends in one target homepage at desktop and phone widths, built from the same components.",
+          "link": null,
+          "image": null,
+          "images": [
+            {
+              "src": "../../../public/images/work/aem-component-system/component-guide/hero-author-primary.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "AEM editor reference with the hero selected, Styles open, numbered author steps, and the resulting classes",
+              "caption": "Author reference: the AEM editor at 1440px with Styles open, numbered steps, and the classes that result.",
+              "width": 2400,
+              "height": 975
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/component-guide/hero-author-preview.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": null,
+              "crop": null,
+              "alt": "Homepage hero preview at 1440px and 375px with the image crop held at 50 percent",
+              "caption": "What visitors see at 1440px and at 375px, with the crop held at 50%.",
+              "width": 2400,
+              "height": 865
+            }
+          ],
+          "wide": null,
+          "artboards": [
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/refined-desktop.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": "browser",
+              "crop": null,
+              "alt": "Refined homepage at desktop width",
+              "caption": "The refined homepage at desktop width. From the reDesign file.",
+              "width": 2102,
+              "height": 7328
+            },
+            {
+              "src": "../../../public/images/work/aem-component-system/homepage-boards/refined-phone.jpg",
+              "display": null,
+              "poster": null,
+              "video": false,
+              "frame": "phone",
+              "crop": null,
+              "alt": "Refined homepage at phone width",
+              "caption": "At phone width: the selector collapses to its input, tabs keep their labels, and rows stack.",
+              "width": 856,
+              "height": 13490
+            }
+          ],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        }
+      ],
+      "outcomeMetric": null,
+      "outcome": "The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.",
+      "outcomeImages": [],
+      "href": "https://www.rdeboerdesigns.com/work/aem-retail-redesign/"
+    }
+  },
+  {
     "slug": "bolus-binder",
-    "index": "07",
+    "index": "09",
     "title": "T1D Hub",
     "subtitle": "Brand system to Bolus Binder",
     "titleSize": "l",
@@ -1504,9 +2107,9 @@ window.BINDER_CARDS = [
       "h": 224,
       "s": 0.8
     },
-    "hero": "heroes/bolus-binder.webp",
+    "hero": "heroes/bolus-binder.jpg",
     "heroAlt": "Bolus Binder recipe preview with net-carb, protein and fat rings and the estimated two-wave absorption curve.",
-    "heroSource": "supplied file",
+    "heroSource": "artwork v2",
     "stats": [
       {
         "value": "React Native + Expo",
@@ -1596,6 +2199,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1632,6 +2236,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1643,6 +2248,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1672,6 +2278,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -1704,6 +2311,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -1728,172 +2336,8 @@ window.BINDER_CARDS = [
     }
   },
   {
-    "slug": "figma-template-governance",
-    "index": "08",
-    "title": "Figma starter template & governance",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "systems",
-    "groupLabel": "System design",
-    "type": "tools",
-    "typeLabel": "Internal tools",
-    "groups": [
-      "systems"
-    ],
-    "theme": {
-      "h": 35,
-      "s": 0.35
-    },
-    "hero": "heroes/figma-template-governance.jpg",
-    "heroAlt": "Four Figma plugins presented in a published-tools panel.",
-    "heroSource": "artwork v1",
-    "stats": [
-      {
-        "value": "4",
-        "size": "l",
-        "primary": "Internal Figma plugins built with agent assistance",
-        "secondary": ""
-      },
-      {
-        "value": "15+",
-        "size": "l",
-        "primary": "Web and UX designers the shared template and tools are built for",
-        "secondary": ""
-      }
-    ],
-    "year": "2026",
-    "category": "Professional work",
-    "back": {
-      "intro": {
-        "src": "../../../public/assets/portfolio-safe/figma-template-governance/plugin-quicklook.mp4",
-        "poster": "../../../public/assets/portfolio-safe/figma-template-governance/plugin-quicklook-poster.jpg",
-        "captions": null,
-        "caption": "16-second tour using original screenshots and footage. Layer Cleanup is shown in the published tools list.",
-        "alt": "Quick tour of four internal Figma plugins using original screenshots and footage",
-        "frame": "reel",
-        "focus": 0.5,
-        "posterAt": 0,
-        "width": 1280,
-        "height": 800
-      }
-    },
-    "panel": {
-      "eyebrow": "Professional work · 2026",
-      "title": "Figma Template Governance",
-      "status": "Internally published · Governance and rollout ongoing",
-      "role": "Design & UX Workflow Design · Figma Template Governance · Agent-Assisted Plugin Development",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Figma",
-        "Claude",
-        "Workfront"
-      ],
-      "context": "Tire Rack is a national online tire and wheel retailer. Its Web and UX designers use Figma for design and Workfront for project tracking and approvals.",
-      "problemPunch": "A reviewer should not have to reconstruct the project from the file.",
-      "problem": [
-        "Project context lived in Workfront while the design evolved in Figma. Reviewers needed a consistent way to find the brief, inspect the proof, and see what was ready for handoff.",
-        "I moved proof preparation from Figma Slides into the working design file, where the team was already comfortable."
-      ],
-      "deck": "A shared Figma starter and four internal plugins for a team of 15+ Web and UX designers.",
-      "ownership": "I designed the template and workflows, built the plugins with agent assistance, and partnered with the lead PM on project metadata.",
-      "evidence": [
-        {
-          "src": "../../../public/images/work/figma-template-governance/starter-template-cover.png",
-          "display": null,
-          "poster": null,
-          "video": false,
-          "frame": null,
-          "crop": null,
-          "alt": "Original Figma starter-template cover with the Project Info Card, plugin instructions, and supporting links",
-          "caption": "The starter-template cover keeps the brief, guide, and project links together.",
-          "width": 3516,
-          "height": 1532
-        },
-        {
-          "src": "../../../public/images/work/figma-template-governance/plugin-suite.png",
-          "display": null,
-          "poster": null,
-          "video": false,
-          "frame": null,
-          "crop": null,
-          "alt": "Four internal Figma plugins: Project Checklist, Proof Assist, Title Card Generator, and Layer Cleanup",
-          "caption": "Four tools published to the team’s Figma workspace.",
-          "width": 646,
-          "height": 872
-        }
-      ],
-      "decisions": [
-        {
-          "title": "Put the project context where the work starts",
-          "body": "A standard cover imports exported project metadata and links back to the master project. The starter file gives UX and Design a shared structure with guidance beside the work.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Keep proof preparation with the design",
-          "body": "Linked snapshot slots bring source frames into review boards. Designers control refreshes, preserving the reviewed version while the working frames continue to change.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/figma-template-governance/proof-template.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Original proof template with desktop and mobile snapshots",
-            "caption": "Proofs use shared layouts and explicit snapshot refreshes.",
-            "width": 2740,
-            "height": 1540
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Say why a step was skipped",
-          "body": "Layer Cleanup supports file naming. Project Checklist saves progress and exports completion notes for senior review, including explanations for skipped steps.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/figma-template-governance/actual-checklist-frame.jpg",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Project Checklist in the original working Figma file",
-            "caption": "",
-            "width": 1280,
-            "height": 720
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "Four plugins are published internally for a team of 15+ Web and UX designers. Team rollout is ongoing; adoption and time savings are not yet measured.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/figma-template-governance/"
-    }
-  },
-  {
     "slug": "landing-pages",
-    "index": "09",
+    "index": "10",
     "title": "AEM Landing Governance",
     "subtitle": "",
     "titleSize": "w",
@@ -2006,6 +2450,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2028,6 +2473,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2053,6 +2499,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -2086,142 +2533,6 @@ window.BINDER_CARDS = [
         }
       ],
       "href": "https://www.rdeboerdesigns.com/work/landing-pages/"
-    }
-  },
-  {
-    "slug": "seasonal-content-system",
-    "index": "10",
-    "title": "Seasonal content, without rebuilds",
-    "subtitle": "",
-    "titleSize": "w",
-    "locked": true,
-    "group": "aem",
-    "groupLabel": "AEM",
-    "type": "aem",
-    "typeLabel": "AEM",
-    "groups": [
-      "aem"
-    ],
-    "theme": {
-      "h": 205,
-      "s": 0.85
-    },
-    "hero": "heroes/seasonal-content-system.jpg",
-    "heroAlt": "Standard and winter phone homepages beside the AEM folder of winter hero fragments.",
-    "heroSource": "artwork v1",
-    "stats": [
-      {
-        "value": "20+",
-        "size": "l",
-        "primary": "Experience Fragment components swapped",
-        "secondary": ""
-      },
-      {
-        "value": "6",
-        "size": "l",
-        "primary": "High-traffic landing pages governed",
-        "secondary": ""
-      },
-      {
-        "value": "10+",
-        "size": "l",
-        "primary": "Years of system governance + documentation",
-        "secondary": ""
-      }
-    ],
-    "year": "2013–Present",
-    "category": "Professional work",
-    "back": {
-      "intro": {
-        "src": "../../../public/images/work/seasonal-content-system/seasonal-swap-reel.mp4",
-        "poster": "../../../public/images/work/seasonal-content-system/seasonal-swap-reel-poster-winter.jpg",
-        "captions": null,
-        "caption": "Winter pages captured live on 23 October 2026; non-winter pages from the Internet Archive (homepage 2 August 2026, tires 11 July 2026, packages 6 August 2025). The archive kept no tires hero image, so that pair starts at the headline.",
-        "alt": "The Tire Rack homepage, tires and packages pages on a season timeline: a frost line winterizes each page, the swapped fragments are named, then each page splits to show the non-winter version southern states see beside the winter version for winter climates.",
-        "frame": "reel",
-        "focus": 0.25,
-        "posterAt": 3.5,
-        "width": 1280,
-        "height": 720
-      }
-    },
-    "panel": {
-      "eyebrow": "Professional work · 2013–Present",
-      "title": "AEM Targeting & Seasonal Content",
-      "status": "Live · Ongoing seasonal ownership",
-      "role": "Senior Web/Product Designer / AEM Content Strategist",
-      "nav": [
-        "Walkthrough",
-        "Decisions",
-        "Outcome"
-      ],
-      "links": [],
-      "tools": [
-        "Adobe Experience Manager",
-        "Adobe Target",
-        "Figma",
-        "HTML/SCSS",
-        "Adobe Creative Suite"
-      ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
-      "problemPunch": "Seasonal swaps were manual, and winter-climate and southern-state customers saw the same page.",
-      "problem": [
-        "The seasonal program gets customers thinking about winter tires in September and October, before the first snowfall. That preparation shapes the homepage, tire pages, delivery, research and wheel-fitment content.",
-        "Early swaps were manual. As the site grew, rebuilding pages every season became slow, while serving different text on the same URLs complicated search visibility."
-      ],
-      "deck": "More than twenty AEM Experience Fragments serve six pages through Adobe Target. The current program uses a geo-based audience split, with seasonal imagery and content order adapted for winter and southern-state customers.",
-      "ownership": "I designed the fragment architecture, authored and deployed content, documented the workflow, and trained junior designers. I still own system rules and final review.",
-      "evidence": [],
-      "decisions": [
-        {
-          "title": "Map the content to its audience",
-          "body": "Five fragment types organize seasonal heroes, teasers, video, entertainment, and category bars. I coordinate the regional audience split with Analytics, so winter-climate visitors get the winter page.",
-          "link": null,
-          "image": {
-            "src": "../../../public/images/work/seasonal-content-system/supporting/outcome/winter-homepage-desktop.png",
-            "display": null,
-            "poster": null,
-            "video": false,
-            "frame": null,
-            "crop": null,
-            "alt": "Winterized homepage with seasonal hero, editorial blocks, and category grid",
-            "caption": "Winterized homepage: full Experience Fragment swap across all above-the-fold sections",
-            "width": 1024,
-            "height": 2560
-          },
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Trace each swap through Figma, AEM, and Target",
-          "body": "I map each Figma section to its AEM Experience Fragment and document matching names. Designers can trace a seasonal asset to the fragment and Adobe Target experience that uses it. I still approve the swaps and own the exceptions.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        },
-        {
-          "title": "Keep seasonal changes visible without changing the page text",
-          "body": "Natural-search traffic to swapped pages declined over successive years. After reviewing it with SEO, we shifted toward visual winterization in 2025 and 2026 while keeping text consistent on the same URLs. We swap imagery or change content order for seasonal and geographic audiences, with SEO reviewing the annual refresh.",
-          "link": null,
-          "image": null,
-          "images": [],
-          "wide": null,
-          "artboards": [],
-          "points": [],
-          "quote": null
-        }
-      ],
-      "outcomeMetric": null,
-      "outcome": "The geo-based seasonal program is live. Two junior designers author the swaps, and I handle final review and AEM/Target sync issues. Winter conversion has generally strengthened, but weather, marketing, and product changes also contribute.",
-      "outcomeImages": [],
-      "href": "https://www.rdeboerdesigns.com/work/seasonal-content-system/"
     }
   },
   {
@@ -2335,6 +2646,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2357,6 +2669,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2379,6 +2692,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }
@@ -2507,6 +2821,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2543,6 +2858,7 @@ window.BINDER_CARDS = [
           ],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         },
@@ -2554,6 +2870,7 @@ window.BINDER_CARDS = [
           "images": [],
           "wide": null,
           "artboards": [],
+          "gallery": [],
           "points": [],
           "quote": null
         }

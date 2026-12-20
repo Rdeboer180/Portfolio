@@ -136,7 +136,10 @@
   to { opacity: 1; transform: none; }
 }
 
-// a quiet row under the byline: a path to the work, and the How I work video
+// a quiet row under the byline: a path to the work, and the How I work video.
+// The live hero draws both as the system's stickers (.btn, 16 Dec 2026), so the
+// quiet styles below skip a .btn: its label colour, focus ring and ::before
+// (the peel's shading) are the button's own.
 .hero-intro__links {
   display: flex;
   flex-wrap: wrap;
@@ -146,7 +149,7 @@
   font-size: $font-size-body-sm;
 
   a { text-decoration: none; }
-  &-work {
+  &-work:where(:not(.btn)) {
     color: $color-neutral-dark;
     font-weight: $font-weight-semibold;
     text-decoration: underline !important;
@@ -154,7 +157,7 @@
     text-underline-offset: 3px;
     &:hover { color: $color-primary-dark; }
   }
-  &-video {
+  &-video:where(:not(.btn)) {
     display: inline-flex;
     align-items: center;
     gap: $spacing-sm;
@@ -169,7 +172,7 @@
       border-color: transparent transparent transparent currentColor;
     }
   }
-  a:focus-visible { outline: 2px solid $color-primary; outline-offset: 3px; border-radius: 2px; }
+  a:where(:not(.btn)):focus-visible { outline: 2px solid $color-primary; outline-offset: 3px; border-radius: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

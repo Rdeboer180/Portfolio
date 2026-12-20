@@ -17,7 +17,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildCatalog } from './catalog.mjs';
-import { CODES, blocksMerge, checkA11y, checkCopy, checkCustomProperties, checkSource, parseVoice, relatives, reviewCatalogs } from './core.mjs';
+import { CODES, blocksMerge, checkA11y, checkButtons, checkCopy, checkCustomProperties, checkSource, parseVoice, relatives, reviewCatalogs } from './core.mjs';
 
 const REGISTRY = 'src/data/system-registry.json';
 const SKILL = '.claude/skills/ryan-taste/SKILL.md';
@@ -81,6 +81,7 @@ export function runCurtain({ root, base = 'origin/main', pr = null }) {
     // Raw values belong in the token files; a ghost reference doesn't.
     if (TOKEN_FILES.has(file)) keep(checkCustomProperties(text, head), 'system');
     if (/\.tsx$/.test(file) && !/\.test\.tsx$/.test(file)) keep(checkA11y(text), 'accessibility');
+    if (/\.(tsx|scss)$/.test(file) && !/\.test\.tsx$/.test(file)) keep(checkButtons(text, file), 'system');
     if (/\.(tsx|ts|md)$/.test(file) && !/\.test\.tsx?$/.test(file)) keep(checkCopy(text, voice), 'copy');
   }
 

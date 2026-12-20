@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { rememberSealKeyFor } from '../utils/sealedMedia';
 import { BINDER_VERSION } from '../data/binderVersion';
 import { useNavigate } from 'react-router-dom';
 import { useUnlock } from '../context/UnlockContext';
@@ -19,7 +20,7 @@ declare global {
     __binderCss?: string;
     __binderNavigate?: (slug: string) => void;
     __binderOverview?: (slug: string) => void;
-    __binderUnlocked?: () => void;
+    __binderUnlocked?: (password?: string) => void;
     /** Where a visitor without the password can write: a mailto href. */
     __binderEmail?: string;
     binder?: { unlock?: (on?: boolean) => void };
@@ -104,14 +105,23 @@ const fetchText = (file: string) => fetch(`${BASE}/${file}${VERSION}`).then((r) 
   return r.text();
 });
 
+// The site's one button, compiled from src/styles (scripts/system-catalog.mjs):
+// a shadow root doesn't see the page's stylesheet, so the binder's pager and
+// lock dialog load the same .btn sticker the rest of the site uses (16 Dec 2026).
+const fetchButtonCss = () => fetch(`${process.env.PUBLIC_URL}/system/button.css${VERSION}`).then((r) => {
+  if (!r.ok) throw new Error(`button.css answered ${r.status}`);
+  return r.text();
+});
+
 const build = (el: HTMLDivElement, attempt = 0) => {
   const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' });
   Promise.all([
     fetchText('binder.css'),
     fetchText('binder.html'),
+    fetchButtonCss(),
     loadScript(),
-  ]).then(([css, markup]) => {
-    root.innerHTML = `<style>${css}</style>${markup}`;
+  ]).then(([css, markup, buttonCss]) => {
+    root.innerHTML = `<style>${buttonCss}</style><style>${css}</style>${markup}`;
     window.__binderCss = css;
     window.__binderNavigate = openStudy;
     window.__binderOverview = openOverview;
@@ -153,8 +163,13 @@ const CaseStudyBinder: React.FC = () => {
     return () => { routerNavigate = null; };
   }, [navigate]);
   useEffect(() => {
-    window.__binderUnlocked = unlock;
-    return () => { if (window.__binderUnlocked === unlock) delete window.__binderUnlocked; };
+    // the password comes along so sealed media (the real-file reels) can open
+    const onUnlock = (password?: string) => {
+      if (password) rememberSealKeyFor(password);
+      unlock();
+    };
+    window.__binderUnlocked = onUnlock;
+    return () => { if (window.__binderUnlocked === onUnlock) delete window.__binderUnlocked; };
   }, [unlock]);
   // and the other way: the site's own prompt unlocking tells the binder, which
   // only hears another tab's unlock (storage events skip the page that wrote),

@@ -27,7 +27,7 @@
   .hero-intro__byline-slot { margin-top: var(--space-2xl); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
   .hero-intro__copy .hero-intro__byline { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; font: var(--text-caption)/var(--leading-caption) var(--font-body); color: var(--color-text-tertiary); }
   .hero-intro__status { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 36px; box-sizing: border-box; padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-primary); font: var(--weight-medium) var(--text-body-sm)/1 var(--font-body); color: var(--color-text-primary); text-decoration: none; transition: border-color $transition-base, color $transition-base; }
-  .hero-intro__status:hover, .hero-intro__status:focus-visible { border-color: var(--color-primary); color: var(--color-primary-dark); }
+  a.hero-intro__status:hover, a.hero-intro__status:focus-visible { border-color: var(--color-primary); color: var(--color-primary-dark); }
   .hero-intro__status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); flex: 0 0 8px; }
   .hero-intro__portrait-slot { min-width: 0; }
   .layers-panel--roles { width: 100%; }
@@ -285,6 +285,18 @@
 .hero--contract .layers-panel--roles .layers-panel__name {
   font-size: 9px;
   font-family: var(--font-body);
+}
+
+// Name and role, inside the H1 (for search) but styled as the eyebrow: the system marker (Menlo) with its orange square.
+.hero--contract .hero-intro__eyebrow {
+  display: block;
+  margin: 0 0 var(--space-sm);
+  font: 400 14px/1.5 Menlo, ui-monospace, monospace;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-secondary);
+  span { color: inherit; }
+  &::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 12px; background: var(--color-primary); }
 }
 
 // Typography construction: cap-height and baseline guides resolve into the H1.
@@ -782,3 +794,35 @@
 // page's own link in ink.
 .hero__nav.hero__nav--site { position: sticky; }
 .hero__nav-links a[aria-current="page"], .hero__nav-menu a[aria-current="page"] { color: $color-neutral-dark; }
+
+// CTA concept 01 (Inflight "v2 hero / Ten main CTAs", 15 Dec 2026): one orange
+// button for the work and one for the video, then the status as one quiet line
+// under them. Since 16 Dec both are the system's stickers (.btn--primary and
+// .btn--secondary at lg): no fill, border or radius of their own here. The gap
+// clears the 3px die-cut and the peel.
+.hero--contract .hero-intro__byline-slot { gap: var(--space-md); }
+.hero--contract .hero-intro__links--buttons {
+  gap: var(--space-md);
+  a { gap: var(--space-sm); text-decoration: none; }
+}
+.hero--contract .hero-intro__copy .hero-intro__byline--quiet {
+  gap: var(--space-xs);
+  font: var(--text-body-sm)/var(--leading-body) var(--font-body);
+  color: var(--color-text-secondary);
+  .hero-intro__status { min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+  .hero-intro__byline-place::before { content: '· '; }
+}
+@media (max-width: 480px) {
+  .hero--contract .hero-intro__links--buttons a { flex: 1 1 auto; justify-content: center; }
+}
+// Tighter, as in the Inflight frame: 14 under the role line, 20 under the headline,
+// 14 between the paragraphs, 28 to the buttons, 16 to the status.
+.hero--contract .hero-intro__copy {
+  .hero-intro__eyebrow { margin-bottom: 8px; }
+  .hero-intro__headline { margin-bottom: 20px; }
+  .authored > p:not(.hero-intro__mobile-role):not(.hero-intro__links):not(.hero-intro__byline) { margin-bottom: 14px; }
+  .hero-intro__byline-slot > p { margin: 0; }
+  .hero-intro__role-story { margin-bottom: 0; }
+  .hero-intro__byline-slot { margin-top: 28px; gap: 16px; }
+  .hero-intro__byline--quiet { margin: 0; }
+}

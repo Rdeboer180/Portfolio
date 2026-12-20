@@ -42,7 +42,7 @@ const heroBySlug = new Map(manifest.map((entry) => [entry.slug, entry]));
 // PNGs become JPEGs through macOS sips to keep the page light; elsewhere the
 // PNG is copied as it is.
 const OVERRIDE_DIR = join(here, 'hero-overrides');
-const overrideFor = (slug) => ['webp', 'png', 'jpg'].map((ext) => join(OVERRIDE_DIR, `${slug}.${ext}`)).find((p) => existsSync(p));
+const overrideFor = (slug) => (slug === 'command-taste' ? CT_HERO : null) ?? ['webp', 'png', 'jpg'].map((ext) => join(OVERRIDE_DIR, `${slug}.${ext}`)).find((p) => existsSync(p));
 const artworkFor = (slug) => {
   const dir = join(heroDir, 'artwork');
   const versions = readdirSync(dir)
@@ -62,9 +62,16 @@ const placeHero = (src, slug) => {
   return name;
 };
 // The manifest's alt text still describes the older AEM and Seasonal images.
+// Command Taste's hero was the study's letterpress brain (Ryan's pick, 14 Dec
+// 2026). Trying "The Shortcut" (16 Dec): the ⌘⇧T keycaps in front of the brain
+// card. The study keeps the letterpress brain. It has no manifest entry.
+const CT_HERO = join(repo, 'public/images/work/command-taste/shortcut-keys.jpg');
+
 const CURRENT_ALT = {
+  'command-taste': 'Three keycaps, Command, Shift and an orange T, in front of a cream card with the contour brain beside three saved clips: a mountain picture, a T for text and colour swatches.',
   loopstack: 'LoopStack dashboard tiles on a green tray: glucose now, time in range, variability, daily glucose, meal history, the week’s glucose pattern and a care-team review in progress.',
-  'aem-component-system': 'An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.',
+  'aem-component-system': 'An AEM teaser hero on clear acetate sheets, held in a red Figma MCP clamp, its seven parts numbered beside a panel of components and tokens.',
+  'aem-retail-redesign': 'An AEM page editor open on a homepage hero, with its style options, a site-structure map and the button component states.',
   'seasonal-content-system': 'Standard and winter phone homepages beside the AEM folder of winter hero fragments.',
   'design-enablement': 'A laptop open on a published Tire Rack tire test page, beside the tr-tire-tests MCP workflow (read documents, build in stage, independent QA, human review) and the Hero Crop Simulator at desktop and mobile widths.',
 };
@@ -117,7 +124,21 @@ const CARD_ROWS = {
     { value: 'Up to +400%', label: 'Initial growth vs. month prior' },
     { value: '36', label: 'Icons scaled into a governed sitewide sprite library' },
   ],
+  // only the system work: what three weeks over the MCP connection added (Ryan, 8 Dec 2026;
+  // the figures are the AEM design system overview's of that day). The 60% load
+  // figure went back to the redesign, aem-retail-redesign, with its metrics.
+  'aem-component-system': [
+    { value: '44', label: 'Component sets · 129 variables tied to CSS names' },
+    { value: '23', label: 'Sets linked to code via Code Connect' },
+    { value: '3 wks', label: 'Over MCP · The same job took four months in 2021' },
+  ],
   heatherwood: [{ value: '4+', label: 'Weekly hours saved' }, { value: '+600%', label: 'Service inquiry lift' }, null],
+  // the Shortcut card (Ryan, 16 Dec 2026): reach, structure, and who stays in control
+  'command-taste': [
+    { value: '1', label: 'Shortcut to open from anywhere' },
+    { value: '3', label: 'Boards for Paste, Saved and Taste' },
+    { value: '0', label: 'Rules shared without approval' },
+  ],
 };
 const rowsFor = (project) => {
   const own = (project.metrics ?? []).slice(0, 3);
@@ -125,6 +146,9 @@ const rowsFor = (project) => {
 };
 // and a card's name, where the study's card title says more than Ryan wants
 const CARD_TITLE = { 'landing-pages': 'AEM Landing Governance' };
+// and a card's footer, where the study's eyebrow isn't what the card should say
+// (the ⌘ Taste study keeps "Personal product"; Ryan, 16 Dec 2026)
+const CARD_CATEGORY = { 'command-taste': 'Product design' };
 // and the spine's disciplines: WheelRack was a full design-system build, so
 // it is filed under System Design too, where work order puts it first. The
 // site's groups (src/data/projects.ts) still say product only.
@@ -152,7 +176,8 @@ const BACK_FOCUS = {
   heatherwood: 0.08,          // the WordPress sidebar beside the page list
   // the protected studies, shown once unlocked
   wheelrack: 0.75,            // the wheel visualizer and the car
-  'aem-component-system': 0.5, // the Shop by Vehicle sheet
+  'aem-component-system': 0.5, // the MCP clamp art, centred
+  'aem-retail-redesign': 0.5,  // the Shop by Vehicle sheet
   'tire-categories': 0.5,     // the reel's poster: the Performance modal, centred
   'design-enablement': 0.55,  // the crop simulator's previews
   'figma-template-governance': 0.5, // the Tools panel
@@ -177,6 +202,7 @@ const POSTER_AT = {
   'tire-categories': 3.6,    // the reel's Performance modal with its chart built (keyframe there)
   'design-enablement': 6.9,    // the tools reel's held QA state (6.3–7.2s), with a keyframe there
   'landing-pages': 2.0,      // held from 0.8s; at 0.5s only one frame matched the poster, mid-fade
+  'aem-component-system': 2.8, // the MCP reel's opening title, set on the canvas, held 1.2–3.6s
 };
 
 /** The video the study's fly-out opens on: its reel, or the cover loop ProjectPreview plays;
@@ -277,6 +303,7 @@ const panelFor = (project) => {
       images: mediaList(d.images),
       wide: mediaFor(d.wide),
       artboards: mediaList(d.artboards),
+      gallery: mediaList(d.gallery),
       points: d.points ?? [],
       quote: d.quote ?? null,
     })),
@@ -292,12 +319,13 @@ const GROUP_LABEL = { product: 'Product design', systems: 'System design', aem: 
 // its discipline (the spine's tabs file by discipline). Ryan's four types,
 // 21 October 2026; every card must have one.
 const TYPE = {
-  wheelrack: 'web', playdraft: 'mobile', 'aem-component-system': 'aem', 'tire-categories': 'aem',
+  wheelrack: 'web', playdraft: 'mobile', 'aem-component-system': 'aem', 'aem-retail-redesign': 'aem', 'tire-categories': 'aem',
   loopstack: 'mobile', 'design-enablement': 'tools', 'figma-template-governance': 'tools',
   'landing-pages': 'aem', 'seasonal-content-system': 'aem', 'bolus-binder': 'mobile',
   'overscroll-tactics': 'web', heatherwood: 'web',
+  'command-taste': 'mac', // a Mac app first, opened with ⌘⇧T (Ryan, 16 Dec 2026: the Shortcut card)
 };
-const TYPE_LABEL = { web: 'Web', mobile: 'Mobile app', aem: 'AEM', tools: 'Internal tools' };
+const TYPE_LABEL = { web: 'Web', mobile: 'Mobile app', mac: 'macOS app', aem: 'AEM', tools: 'Internal tools' };
 
 // Each card's hue comes from its hero: the strongest saturated hue measured
 // in the image, moved to the hero's second hue only where two neighbours on a
@@ -306,6 +334,7 @@ const THEME = {
   wheelrack: { h: 35, s: 0.8 },                   // the amber and orange palette rows
   playdraft: { h: 310, s: 0.8 },                  // Psychic, after the Espeon card: pink to lilac (Ryan, 23 Oct)
   'aem-component-system': { h: 4, s: 0.9 },       // the header red
+  'aem-retail-redesign': { h: 215, s: 0.3 },      // second hue, the editor's steel; red stays the system's
   'tire-categories': { h: 350, s: 0.9 },          // the category page's red
   loopstack: { h: 128, s: 0.85 },                 // the chart green
   'design-enablement': { h: 205, s: 0.8 },        // second hue; amber would repeat WheelRack
@@ -315,22 +344,30 @@ const THEME = {
   'bolus-binder': { h: 224, s: 0.8 },             // the nutrition rings
   'overscroll-tactics': { h: 35, s: 0.35 },       // the paper, nearly neutral
   heatherwood: { h: 85, s: 0.6 },                 // second hue, the sage ground
+  'command-taste': { h: 22, s: 0.55 },            // the ⌘ centre's orange on cream paper (Ryan, 14 Dec; kept over charcoal, 16 Dec)
 };
+
+// A study split from another keeps that study's manifest entry (its own art
+// comes from hero-overrides/): the AEM redesign was the AEM entry until 8 Dec 2026.
+const HERO_FROM = { 'aem-retail-redesign': 'aem-component-system' };
 
 // heroes/ is generated; clear it so a renamed or retired file never lingers.
 rmSync(join(here, 'heroes'), { recursive: true, force: true });
 mkdirSync(join(here, 'heroes'), { recursive: true });
 
-const cards = P.orderedProjects().map((project, i) => {
+// The binder holds twelve. Figma template gave its sleeve to Command Taste
+// (Ryan, 14 Dec 2026); the study itself stays on the site.
+const OFF_BINDER = new Set(['figma-template-governance']);
+const cards = P.orderedProjects().filter((project) => !OFF_BINDER.has(project.slug)).map((project, i) => {
   const locked = project.stream === 'professional';
-  const hero = heroBySlug.get(project.slug);
-  if (!hero) throw new Error(`No hero in the manifest for ${project.slug}`);
+  const hero = heroBySlug.get(HERO_FROM[project.slug] ?? project.slug);
   const override = overrideFor(project.slug);
+  if (!hero && !override) throw new Error(`No hero in the manifest for ${project.slug}`);
   const artwork = override ? null : artworkFor(project.slug);
   const heroFile = override ?? artwork?.file ?? join(heroDir, hero.web);
   const heroName = placeHero(heroFile, project.slug);
   const heroSource = override ? 'supplied file' : artwork ? `artwork v${artwork.version}` : 'web copy';
-  const alt = CURRENT_ALT[project.slug] ?? hero.alt;
+  const alt = CURRENT_ALT[project.slug] ?? hero?.alt ?? '';
 
   const [title, subtitle = ''] = (CARD_TITLE[project.slug] ?? P.cardTitleFor(project)).split(/:\s+/);
   const titleClass = titleSize(title, subtitle);
@@ -357,7 +394,7 @@ const cards = P.orderedProjects().map((project, i) => {
     heroSource,
     stats: rowsFor(project).map(stat),
     year: P.yearSpanFor(project),
-    category: project.overview?.category ?? project.clientLabel ?? '',
+    category: CARD_CATEGORY[project.slug] ?? project.overview?.category ?? project.clientLabel ?? '',
   };
 
   const intro = introFor(project);

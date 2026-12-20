@@ -21,12 +21,16 @@ export const CODES = {
   A11Y004: 'Click handler on a non-interactive element',
   REG001: 'New component not in the registry',
   REG002: 'Production component not documented',
+  BTN001: 'A second button: .btn restyled outside its source',
+  BTN002: 'A .btn with no variant',
+  BTN003: 'An external arrow (↗) on a link that stays on the site',
 };
 
 /** What the steel curtain stops a merge on: deterministic and unambiguous. Everything else is reported. */
 export const blocksMerge = (f) =>
   ((f.code === 'SYS001' || f.code === 'SYS003') && f.verdict !== 'none') ||
-  f.code === 'SYS002' || f.code === 'SYS004' || f.code === 'A11Y001' || f.code === 'A11Y003';
+  f.code === 'SYS002' || f.code === 'SYS004' || f.code === 'A11Y001' || f.code === 'A11Y003' ||
+  f.code === 'BTN001' || f.code === 'BTN002';
 
 export const COMMON_BLOCKS = new Set(['reveal-fade', 'reveal-mask', 'sr-only', 'btn', 'animated-bold']);
 
@@ -366,6 +370,53 @@ export const jsxTags = (source, names) => {
     tags.push({ tag: m[1], attrs: text.slice(m.index + m[0].length, i), line: text.slice(0, m.index).split('\n').length });
   }
   return tags;
+};
+
+/** Where the button is defined: the sticker, and the icon sticker's holo face. */
+export const BUTTON_SOURCES = new Set(['src/styles/components/_button.scss', 'src/styles/components/_holo-sticker.scss']);
+
+/**
+ * The button system's rules (16 Dec 2026): one .btn, defined in _button.scss and
+ * compiled to /system/button.css for the pages outside the app. A rule elsewhere
+ * that changes how a .btn looks (its height, padding, fill, edge, label, shadow
+ * or peel) is a second button (BTN001). Placing one (width, gap, margin,
+ * alignment) is composition, and excluding it, as a reset's :where(:not(.btn))
+ * does, is fine. Every .btn names its variant (BTN002). ↗ means a new tab or
+ * another site (BTN003, reported, not blocking).
+ */
+const BUTTON_LOOK = /^(?:height|min-height|max-height|padding(?:-[a-z]+)?|background(?:-[a-z]+)?|border(?:-[a-z]+)*|color|font(?:-[a-z]+)?|letter-spacing|text-transform|box-shadow|outline(?:-[a-z]+)?|filter|clip-path|--peel(?:-[a-z]+)?|--cut|--h)$/;
+export const checkButtons = (text, file = '') => {
+  const findings = [];
+  const add = (code, line, found, suggestion) => findings.push({ code, line, found, suggestion, rule: CODES[code] });
+  const style = /\.(s?css)$/.test(file);
+  const lines = text.split('\n');
+  lines.forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line || /^(?:\/\/|\*|\/\*)/.test(line)) return;
+    if (style && !BUTTON_SOURCES.has(file) && line.includes('{')) {
+      const selector = line.slice(0, line.indexOf('{')).replace(/:(?:not|where)\((?:[^()]|\([^()]*\))*\)/g, '');
+      const hit = selector.match(/\.btn(?:--[a-z0-9-]+)?(?![\w-])/);
+      if (hit && !selector.trim().startsWith('@')) {
+        // the block's own declarations, up to its first closing brace
+        let body = raw.slice(raw.indexOf('{') + 1);
+        for (let j = i + 1; !body.includes('}') && j < lines.length; j += 1) body += `\n${lines[j]}`;
+        const looks = [...body.slice(0, body.indexOf('}') + 1 || undefined).matchAll(/([a-z-]+)\s*:(?!:)/g)].map((m) => m[1]).filter((prop) => BUTTON_LOOK.test(prop));
+        if (looks.length) add('BTN001', i + 1, `${hit[0]} { ${looks.join(', ')} }`, 'Use the .btn variants and sizes as they are. A new variant or size goes in src/styles/components/_button.scss, so every page gets it.');
+      }
+    }
+    if (/\.tsx$/.test(file)) {
+      for (const m of raw.matchAll(/className=(?:"([^"]*)"|'([^']*)')/g)) {
+        const words = (m[1] ?? m[2]).split(/\s+/);
+        if (words.includes('btn') && !words.some((w) => /^btn--(?:primary|secondary|icon)$/.test(w))) {
+          add('BTN002', i + 1, m[1] ?? m[2], 'Name the variant: btn--primary (one per section) or btn--secondary, with a size (btn--lg, btn--md, btn--sm).');
+        }
+      }
+      if (raw.includes('↗') && /(?:\bto=|href=["'{]+\/)/.test(raw) && !/_blank/.test(raw)) {
+        add('BTN003', i + 1, '↗', 'Use → for a page on this site. ↗ is for a new tab or another site.');
+      }
+    }
+  });
+  return findings;
 };
 
 export const checkA11y = (text) => {
