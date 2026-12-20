@@ -495,6 +495,27 @@
         "AboutDeskPanels",
         "DeskDrawings"
       ]
+    },
+    "DesigningByDictation": {
+      "size": "playground",
+      "documented": "/notes/designing-by-dictation/",
+      "introduced": "PR #68",
+      "path": "src/components/DesigningByDictation.tsx",
+      "blocks": [
+        "c",
+        "dbd",
+        "h",
+        "l",
+        "m",
+        "note-embed",
+        "r",
+        "t"
+      ],
+      "relatives": [
+        "ArchiveCard",
+        "CurtainCaught",
+        "PlayDraftClockPrototype"
+      ]
     }
   },
   "patterns": {
@@ -620,6 +641,11 @@
       "status": "proposed",
       "introduced": "design/sticker-buttons (16 Dec 2026)",
       "stylesheet": "src/styles/components/_segmented.scss"
+    },
+    "dbd": {
+      "introduced": "PR #68",
+      "stylesheet": "src/styles/components/_designing-by-dictation.scss",
+      "documented": "/notes/designing-by-dictation/"
     }
   }
 }

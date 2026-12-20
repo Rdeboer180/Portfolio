@@ -46,6 +46,15 @@ export const KIND_LABEL: Record<NoteKind, string> = {
 
 export const NOTES: Note[] = [
   {
+    slug: 'designing-by-dictation',
+    kind: 'reflection',
+    date: 'December 9, 2026',
+    dateISO: '2026-12-09',
+    title: 'Designing by dictation cost me my flow. It also stopped me settling.',
+    dek: 'I lost the meditative part of designing. I got the second idea back.',
+    read: '3 min',
+  },
+  {
     slug: 'my-discernment-deployed-as-an-agent',
     kind: 'practice',
     origin: 'portfolio',

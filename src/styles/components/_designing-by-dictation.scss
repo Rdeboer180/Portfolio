@@ -1,0 +1,254 @@
+// ============================================
+// DesigningByDictation — the "Designing by dictation" note's figures. Paper
+// artboards on hairlines, Menlo tags, Signal Orange only on the concept I
+// loved and the one I picked. The canvas row deals 4 and 5 out from under 3;
+// the dictation row lands all at once. Reduced motion shows it settled.
+// ============================================
+
+.notes__body .dbd {
+  margin: $spacing-2xl 0;
+
+  figcaption {
+    margin-top: $spacing-md;
+    font-size: $font-size-body-sm;
+    line-height: 1.6;
+    color: $color-neutral-muted;
+  }
+
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  p { margin: 0; }
+}
+
+.dbd {
+  &__tag {
+    display: block;
+    margin-bottom: $spacing-sm;
+    font-family: $font-family-mono;
+    font-size: 11px;
+    color: $color-secondary-dark;
+  }
+
+  &__tag--mine { color: $color-primary-text; }
+
+  &__note {
+    margin-top: $spacing-sm !important;
+    font-size: $font-size-body-sm;
+    line-height: 1.5;
+    color: $color-secondary-dark;
+  }
+
+  // ── 1. The concept-3 cascade ───────────────────────────────────────────
+  &__lane + &__lane {
+    margin-top: $spacing-xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid $color-border-default;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &__slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__num {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: $font-family-mono;
+    font-size: 11px;
+    color: $color-secondary-dark;
+  }
+
+  &__mark {
+    font-family: $font-family-primary;
+    font-size: 12px;
+    line-height: 1.3;
+    color: $color-primary-text;
+  }
+
+  &__mark--quiet { color: $color-neutral-muted; }
+
+  &__board {
+    position: relative;
+    display: grid;
+    aspect-ratio: 4 / 5;
+    box-sizing: border-box;
+    padding: 8px;
+    gap: 5px;
+    background: $color-white;
+    border: 1px solid $color-border-default;
+    border-radius: 6px;
+    align-content: start;
+
+    i {
+      display: block;
+      min-height: 0;
+      border-radius: 2px;
+      background: $color-secondary-light;
+    }
+
+    .t { height: 7px; width: 70%; background: $color-secondary; }
+    .h { height: 12px; background: $color-secondary; }
+    .l { height: 4px; }
+    .l:last-child { width: 60%; }
+    .m { background: $color-secondary-lightest; border: 1px solid $color-border-default; }
+    .c { background: $color-secondary-lightest; border: 1px solid $color-border-default; }
+    .r { background: $color-secondary-lightest; border: 1px solid $color-border-default; }
+  }
+
+  // The seven layouts. 'lead' is concept 3: one big image, two lines.
+  &__board--cards { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; .t { grid-column: 1 / -1; } .c { height: 100%; } }
+  &__board--split { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto) 1fr; .m { grid-row: 1 / -1; height: 100%; } .t { width: 100%; } }
+  &__board--lead { grid-template-rows: 55% auto auto; .m { height: 100%; } }
+  &__board--type { align-content: end; .h:nth-child(2) { width: 75%; } }
+  &__board--offset { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto; .m { grid-column: 2; grid-row: 1 / 3; height: 100%; } .h { grid-column: 1; grid-row: 2; align-self: end; } .l { grid-column: 1 / -1; } }
+  &__board--mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; .m { height: 100%; } }
+  &__board--rail { grid-template-columns: 28% 1fr; grid-template-rows: repeat(4, auto) 1fr; .r { grid-row: 1 / -1; height: 100%; } }
+
+  // The echoes of 3 drift a hair, nothing more: that's the point.
+  &__board--lead[data-nudge='1'] { grid-template-rows: 52% auto auto; .l:last-child { width: 50%; } }
+  &__board--lead[data-nudge='2'] { grid-template-rows: 58% auto auto; .l:last-child { width: 66%; } }
+
+  &__board--empty {
+    background: transparent;
+    border: 1px dashed $color-secondary;
+  }
+
+  // The concept I loved, and the one I picked: selection frames.
+  .is-loved &__board,
+  .is-picked &__board {
+    border-color: $color-primary;
+    outline: 1px solid $color-primary;
+    outline-offset: 2px;
+  }
+
+  .is-picked &__board { outline-width: 2px; }
+
+  .is-echo &__board { opacity: 0.72; }
+
+  // ── Motion: the canvas row deals 4 and 5 out from under 3; the
+  //    dictation row arrives at once. Only after the figure is in view.
+  &--cascade &__slot {
+    transition: opacity 400ms var(--ease-out), translate 400ms var(--ease-out);
+  }
+
+  &--cascade:not(.is-visible) &__lane--canvas .is-echo {
+    opacity: 0;
+    translate: calc((var(--i) - 3) * -100%) 0;
+  }
+
+  &--cascade:not(.is-visible) &__lane--canvas .is-empty,
+  &--cascade:not(.is-visible) &__lane--dictation &__slot {
+    opacity: 0;
+  }
+
+  &__lane--canvas .is-echo { transition-delay: calc((var(--i) - 3) * 260ms + 200ms); }
+  &__lane--canvas .is-empty { transition-delay: 900ms; }
+  &__lane--dictation &__slot { transition-delay: 1300ms; }
+  &__lane--canvas .is-loved { z-index: 1; }
+
+  // ── 2. The crit goes async ─────────────────────────────────────────────
+  &__crit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-lg;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-lg;
+    background: $color-white;
+    border: 1px solid $color-border-default;
+    border-radius: $card-border-radius;
+  }
+
+  &__quote {
+    min-height: 3em;
+    font-family: $font-family-heading;
+    font-size: $font-size-body;
+    line-height: 1.4;
+    color: $color-text-primary;
+  }
+
+  &__line {
+    display: flex;
+    gap: 6px;
+    margin: $spacing-md 0 auto !important;
+  }
+
+  &__beat {
+    flex: 1;
+    padding: 8px 0;
+    font-family: $font-family-mono;
+    font-size: 11px;
+    text-align: center;
+    color: $color-secondary-dark;
+    background: $color-secondary-lightest;
+    border: 1px solid $color-border-default;
+    border-radius: 6px;
+  }
+
+  &__beat--point { color: $color-primary-text; border-color: $color-primary; }
+
+  &__threads {
+    display: grid;
+    gap: 8px;
+    margin: $spacing-md 0 auto !important;
+  }
+
+  &__thread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    gap: $spacing-sm;
+    align-items: center;
+    font-size: 12px;
+    color: $color-secondary-dark;
+  }
+
+  &__thread-bar {
+    height: 6px;
+    overflow: hidden;
+    background: $color-secondary-lightest;
+    border: 1px solid $color-border-default;
+    border-radius: 3px;
+
+    span {
+      display: block;
+      height: 100%;
+      width: calc(var(--at) * 100%);
+      background: $color-secondary;
+      transform-origin: left;
+      transition: scale 1200ms var(--ease-out);
+    }
+  }
+
+  &__thread.is-done &__thread-bar span { background: $color-primary; }
+
+  &--crit:not(.is-visible) &__thread-bar span { scale: 0 1; }
+
+  // ── Phones: four boards a row, panels stack ───────────────────────────
+  @media (max-width: $breakpoint-sm) {
+    &__row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: $spacing-md; }
+    &__crit { grid-template-columns: minmax(0, 1fr); }
+    &--cascade:not(.is-visible) &__lane--canvas .is-echo { translate: 0 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &--cascade &__slot,
+    &__thread-bar span { transition: none; }
+  }
+}
