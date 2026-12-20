@@ -59,6 +59,18 @@
   --rd-steel-dark: var(--color-secondary-dark);
   --rd-steel-light: var(--color-secondary-muted);
 
+  // PlayDraft app surfaces and the collectible wrapper.
+  --pd-canvas: #0d1626;
+  --pd-surface: #16223a;
+  --pd-elevated: #1d3052;
+  --pd-text: #e8ecf2;
+  --pd-secondary: #a0b3ca;
+  --pd-line: rgba(160, 179, 202, 0.14);
+  --pd-line-strong: rgba(160, 179, 202, 0.32);
+  --pd-gold: #f0c853;
+  --pd-teal: #5ad1c2;
+  --pack-spectrum: linear-gradient(115deg, #ff8a5b, #ffd86b 18%, #7cf3c8 34%, #6fb6ff 50%, #c792ff 66%, #ff8a5b 84%, #ffd86b);
+
   // ==========================================
   // TYPOGRAPHY
   // ==========================================
