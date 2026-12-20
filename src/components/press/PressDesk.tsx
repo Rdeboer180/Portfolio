@@ -165,9 +165,9 @@ const PressDesk: React.FC = () => {
           </div>
           <div className="projectCopy" aria-live="polite">
             <p>{picked.desc}</p>
-            <Link className="link" to={picked.href ?? `${PLAYGROUND_PATH}#${picked.id}`}>{picked.action} ↗</Link>
           </div>
-          <Link className="buttonline" to={PLAYGROUND_PATH}>Explore the playground ↗</Link>
+          {/* the cut-out's sticker opens the picked prototype; this is the way to all of them */}
+          <Link className="text-link" to={PLAYGROUND_PATH}>Open the playground <i aria-hidden="true">→</i></Link>
         </div>
         <div className={`room deskStage is-${phase}`} ref={room}>
           <button
@@ -182,7 +182,7 @@ const PressDesk: React.FC = () => {
           </button>
           {/* the real thing, cut from the top of the page and taped over the sketch's corner */}
           <Link key={`proof-${ex.id}`} className="deskProof" to={href} aria-label={`Open the full ${ex.title} prototype`}>
-            <span className="deskProof__tag">Open the full prototype <i>↗</i></span>
+            <span className="deskProof__tag btn btn--secondary btn--sm">Open the prototype <i aria-hidden="true">→</i></span>
             <span className="deskProof__lift" />
             <span className="deskProof__card">
               <span className="deskProof__rest" />

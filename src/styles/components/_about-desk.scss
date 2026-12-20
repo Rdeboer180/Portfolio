@@ -206,9 +206,9 @@
   .panel p { margin: 0 0 var(--space-md); font: 400 var(--text-body)/var(--leading-body) var(--font-body); color: var(--color-neutral-standard); }
   .panel p.lead { font-size: var(--text-body-lg); line-height: var(--leading-body-lg); color: var(--desk-ink); }
   // text links in the tabs take the accent; buttons keep their own colors
-  .panel a:not(.btn) { color: var(--color-primary-dark); }
-  .panel .more { display: inline-block; margin-top: var(--space-xs); font: 700 var(--text-body-sm)/var(--leading-body-sm) var(--font-heading); text-decoration: none; }
-  .panel .more:hover { text-decoration: underline; }
+  .panel a:not(.btn, .text-link) { color: var(--color-primary-dark); }  // inline links; a .text-link keeps its Ink
+  // a panel's closing link is the system's .text-link (16 Dec 2026); this only places it
+  .panel .more { display: inline-flex; margin-top: var(--space-xs); font: var(--weight-semibold) var(--text-body-sm)/var(--leading-body-sm) var(--font-body); }
   .panel .label { margin: 0 0 var(--space-xs); font: 700 var(--text-caption)/var(--leading-caption) var(--font-heading); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary-dark); }
   &__onthedesk { font: 500 var(--text-body-sm)/var(--leading-body-sm) var(--font-body) !important; color: var(--color-neutral-muted) !important; }
   // the draft lists: the page's own way into every top ten (the only one on a phone).
@@ -908,7 +908,7 @@
   &--compact &__nav-right { gap: var(--space-sm); }
   &--compact &__logo, &--compact &__back { white-space: nowrap; }
   &--compact &__back { margin-left: 0; }
-  &--compact &__nav .btn--md { height: 36px; padding: 0 14px; white-space: nowrap; }
+  &--compact &__nav .btn--md { white-space: nowrap; }  // the md sticker as it is: no 36px size of its own (16 Dec 2026)
   &__compact { padding: var(--space-xl) var(--space-lg) 0; }
   &--compact > .footer { position: relative; z-index: 1; margin-top: 0; }
   &--compact &__folder { position: static; width: auto; max-width: 740px; margin: 0 auto; }

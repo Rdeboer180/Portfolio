@@ -1347,8 +1347,8 @@ window.BINDER_CARDS = [
     "locked": false,
     "group": "product",
     "groupLabel": "Product design",
-    "type": "mobile",
-    "typeLabel": "Mobile app",
+    "type": "mac",
+    "typeLabel": "macOS app",
     "groups": [
       "product"
     ],
@@ -1357,30 +1357,30 @@ window.BINDER_CARDS = [
       "s": 0.55
     },
     "hero": "heroes/command-taste.jpg",
-    "heroAlt": "A letterpress contour brain in pink, green and blue lobes around a command-key mark, pressed into cream paper inside a dashed dial.",
+    "heroAlt": "Three keycaps, Command, Shift and an orange T, in front of a cream card with the contour brain beside three saved clips: a mountain picture, a T for text and colour swatches.",
     "heroSource": "supplied file",
     "stats": [
       {
-        "value": "3",
+        "value": "1",
         "size": "l",
-        "primary": "Boards",
-        "secondary": "Paste, Saved and Taste"
+        "primary": "Shortcut to open from anywhere",
+        "secondary": ""
       },
       {
         "value": "3",
         "size": "l",
-        "primary": "Surfaces from one core package",
-        "secondary": "Mac, iPhone and widget"
+        "primary": "Boards for Paste, Saved and Taste",
+        "secondary": ""
       },
       {
         "value": "0",
         "size": "l",
-        "primary": "Rules reach an agent without my approval",
+        "primary": "Rules shared without approval",
         "secondary": ""
       }
     ],
     "year": "2026",
-    "category": "Personal product",
+    "category": "Product design",
     "back": {
       "intro": {
         "src": "../../../public/images/work/command-taste/command-taste-film.mp4",
