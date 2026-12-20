@@ -192,7 +192,7 @@ const TargetedHero: React.FC<{ content: TargetedHomepageContent }> = ({ content 
           <a href={`#/${slug}#about`}>About Me</a>
           <a href={`#/${slug}#projects`}>My Work</a>
           <Link to="/resume">Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-cta">Get in touch</a>
+          <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
         </div>
       </nav>
 

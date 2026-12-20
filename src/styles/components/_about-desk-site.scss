@@ -23,12 +23,9 @@
   .about-desk__links { display: flex; align-items: center; gap: $spacing-2xl; }
   .about-desk__links a { font-size: $font-size-body-sm; color: $color-neutral-muted; text-decoration: none; transition: color $transition-fast; }
   .about-desk__links a:hover, .about-desk__links a[aria-current='page'] { color: $color-neutral-dark; }
-  .about-desk__cta {
-    font-size: $font-size-body-sm; font-weight: $font-weight-medium; color: $color-neutral-dark; text-decoration: none;
-    padding: $spacing-sm $spacing-lg; border: 1px solid $color-neutral-light; border-radius: $radius-full; transition: all $transition-fast;
-    &:hover { background: $color-neutral-dark; color: $color-white; border-color: $color-neutral-dark; }
-  }
-  .about-desk__links a:focus-visible, .about-desk__cta:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: $radius-full; }
+  // "Email me" is the system's secondary sticker (.btn, 16 Dec 2026): its look and
+  // focus ring are the button's own
+  .about-desk__links a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: $radius-full; }
 
   // ── the page ───────────────────────────────────────────────────────────
   .shelf--site { padding: 112px var(--container-px, 32px) 0; }
@@ -231,14 +228,9 @@
   }
 }
 
-// ── a phone: the wordmark and the Get in touch pill; the four links wait for the wider page ──
+// ── a phone: the wordmark and the "Email me" sticker; the four links wait for the wider page ──
 .about-desk--compact {
   .about-desk__links { display: none; }
-  .about-desk__cta {
-    font-size: $font-size-body-sm; font-weight: $font-weight-medium; color: $color-neutral-dark; text-decoration: none; white-space: nowrap;
-    padding: $spacing-sm $spacing-lg; border: 1px solid $color-neutral-light; border-radius: $radius-full;
-    &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
-  }
 }
 
 // ── the Game Boy's boot screen (PropDrawings.tsx) ─────────────────────────

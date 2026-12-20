@@ -13,6 +13,11 @@
 // Import base styles and resets
 @import 'base';
 
+// The button: one source, also compiled to /system/button.css
+@import 'components/button';
+@import 'components/pager';
+@import 'components/segmented';
+
 // Shared mixins (must precede components that @include them)
 @import 'components/selection-frame';
 @import 'components/holo-sticker';
@@ -80,3 +85,8 @@
 @import 'components/side-panel';
 @import 'components/author-mode';
 @import 'components/work-navigator';
+
+// The press-proof homepage (design/press-proof-home)
+@import 'components/text-link';
+@import 'components/press';
+@import 'components/press-nb';

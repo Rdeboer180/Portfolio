@@ -459,6 +459,8 @@
 
 @media (max-width: $breakpoint-md) {
   .sysx {
+    // Copy sat on top of the command; give it a line of its own
+    &__code { padding-top: 56px; padding-right: $spacing-xl; }
     &__sizes { grid-template-columns: 1fr; }
     &__tools { grid-template-columns: 1fr; }
     &__voice-cols { grid-template-columns: 1fr; gap: $spacing-lg; }

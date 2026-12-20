@@ -582,6 +582,7 @@
     background: $color-neutral-lightest;
     border-radius: $radius-xl;
     display: flex;
+    flex-wrap: wrap;  // a row of specimens wraps on a phone instead of clipping
     align-items: center;
     justify-content: center;
   }
@@ -614,6 +615,8 @@
   }
 
   &__spec-value {
+    min-width: 0;
+    overflow-wrap: anywhere;  // long file paths break instead of running off
     font-family: $font-family-mono;
     font-size: $font-size-caption;
     color: $color-neutral-muted;

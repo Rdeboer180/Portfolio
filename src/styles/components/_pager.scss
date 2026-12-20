@@ -1,0 +1,18 @@
+// ============================================
+// PAGER: count, then two square stickers (16 Dec 2026)
+// ============================================
+// For anything turned a page at a time (the notebook, the binder). The arrows are
+// .btn.btn--secondary.btn--square, so they share the sticker's foil, die-cut and
+// focus ring and never peel. The count is mono, read before the arrows.
+// Markup: <div class="pager"><output>01 / 25</output><button class="btn btn--secondary btn--square" aria-label="Next note">→</button></div>
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  output {
+    margin-right: $spacing-xs;
+    font: #{$font-size-body-sm}/1.4 $font-family-mono;
+    color: $color-neutral-standard;
+  }
+}

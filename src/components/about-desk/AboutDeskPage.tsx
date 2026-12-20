@@ -176,6 +176,8 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
   const [contact, setContact] = useState(false);
   const [scale, setScale] = useState(1);
   const [compact, setCompact] = useState(false);
+  // the site layout: the canvas with the Layers rail (see the className below)
+  const site = hybrid && !compact;
   const [shelf, setShelf] = useState({ tray: 0.53, lower: 1, gutter: 0 });
   const tray = useRef<HTMLDivElement>(null);
   const lowerBox = useRef<HTMLDivElement>(null);
@@ -376,7 +378,10 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
   const folderMarkup = useMemo(() => (
     <NoteOpener.Provider value={onNote}>
     <article className="about-desk__folder" style={compact || contained ? undefined : { left: FOLDER.left, top: FOLDER.top, width: FOLDER.width }} aria-label="About Ryan DeBoer">
-      <div className="about-desk__tabs" role="tablist" aria-label="About, three ways in">
+      {/* On the site layout the Layers panel switches sections and this strip is
+          only visually hidden, so it leaves the Tab order and the reader too:
+          a keyboard stop that showed nothing (breakpoint pass, 16 Dec 2026). */}
+      <div className="about-desk__tabs" role="tablist" aria-label="About, three ways in" aria-hidden={site || undefined}>
         {DESK_TABS.map((t) => (
           <button
             key={t.key}
@@ -386,7 +391,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
             className={`ftab${tab === t.key ? ' is-open' : ''}`}
             aria-selected={tab === t.key}
             aria-controls={`about-desk-panel-${t.key}`}
-            tabIndex={tab === t.key ? 0 : -1}
+            tabIndex={tab === t.key && !site ? 0 : -1}
             onClick={() => setTab(t.key)}
             onKeyDown={tabKey}
           >
@@ -413,7 +418,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
     </article>
     </NoteOpener.Provider>
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  ), [tab, compact, contained, wiki, tabKey, onNote]);
+  ), [tab, compact, contained, site, wiki, tabKey, onNote]);
 
   // the hybrid's mat starts at the page's left edge and runs off the window's right edge at any width
   const matW = Math.max(HYBRID_MAT_MIN_WIDTH, Math.ceil((CONTAINER + shelf.gutter + 80) / shelf.lower));
@@ -474,7 +479,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
             </div>
           )}
           {hybrid ? (
-            <a href={EMAIL_HREF} className="about-desk__cta">Get in touch</a>
+            <a href={EMAIL_HREF} className="about-desk__cta btn btn--secondary btn--md">Email me</a>
           ) : (
             <>
               <button type="button" className="btn btn--primary btn--md" onClick={() => setContact(true)} aria-expanded={contact}>Get in touch</button>

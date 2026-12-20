@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Buttons: three versions · throwaway specimen</title>
+<link rel="stylesheet" href="sticker.css">
+<style>
+/* Page chrome only. The buttons are sticker.css (today's live .btn) plus each version's overrides below. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:min(1240px,94vw);margin:auto;padding:48px 0 96px}
+h1,h2,h3{font-family:'Hubot Sans',Inter,sans-serif;letter-spacing:-.025em;line-height:1.1;margin:0}
+h1{font-size:40px;font-weight:800}
+h2{font-size:26px;font-weight:750;margin-bottom:6px}
+h3{font-size:15px;font-weight:750}
+p{margin:8px 0}
+.meta{font:12px/1.5 Menlo,monospace;color:var(--steel)}
+.meta::before{content:'';display:inline-block;width:7px;height:7px;background:var(--signal);margin-right:8px}
+.lede{max-width:760px;color:#4a4a4a}
+section{margin-top:56px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:22px;min-width:0}
+.card--pick{outline:2px solid var(--signal);outline-offset:-1px}
+.versions{display:grid;gap:20px}
+.versions .card{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:40px;align-items:start}
+.versions .card>*{grid-column:1}
+.versions .card>.rules{grid-column:2;grid-row:1/span 6;margin:0;padding-top:4px}
+.versions .grid{grid-template-columns:96px repeat(5,minmax(0,150px))}
+@media (max-width:980px){.versions .card{grid-template-columns:1fr}.versions .card>.rules{grid-column:1;grid-row:auto}.versions .grid{overflow-x:auto}}
+.card h2{font-size:22px}
+.tag{display:inline-block;font:700 11px/1 Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--deep);background:#fdede9;padding:5px 8px;border-radius:999px;margin-bottom:10px}
+ul.rules{margin:12px 0 0;padding-left:18px;color:#4a4a4a;font-size:14px}
+ul.rules li{margin:4px 0}
+.grid{display:grid;grid-template-columns:88px repeat(5,minmax(0,1fr));gap:14px 10px;align-items:center;margin-top:18px}
+.grid .h{font:11px/1.2 Menlo,monospace;color:var(--steel)}
+.grid .cell{display:flex;align-items:center;justify-content:flex-start;min-height:56px}
+.measure{font:12px Menlo,monospace;color:var(--steel);margin-top:4px}
+.align{display:flex;align-items:center;gap:12px;padding:16px;background:var(--wash);border-radius:12px;margin-top:16px;position:relative}
+.align input{height:40px;border:1px solid rgba(27,27,27,.16);border-radius:8px;padding:0 12px;font:14px Inter;width:150px;background:#fff}
+.align::after{content:'';position:absolute;left:0;right:0;top:calc(50% - 20px);height:40px;border-top:1px dashed rgba(240,61,1,.5);border-bottom:1px dashed rgba(240,61,1,.5);pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font:600 12px/1.3 Menlo,monospace;color:var(--steel);background:#fbfbfa}
+td b{font-weight:650}
+.sev{font:700 11px Menlo,monospace;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.sev--fix{background:#fdede9;color:var(--deep)}
+.sev--polish{background:#eef1f4;color:#3d4652}
+.sev--done{background:#e8f4ec;color:#1f6b3a}
+.hero-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px;background:#fff;border-radius:12px;margin-top:14px}
+.pressbg{background:#eef1f4}
+@media (max-width:980px){.cols{grid-template-columns:1fr}.grid{grid-template-columns:72px repeat(5,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .h.row{grid-column:1/-1}.grid .h.col{display:none}h1{font-size:30px}}
+
+/* ── shared components every version keeps (Brad's inventory) ───────────────── */
+.text-link{white-space:nowrap;display:inline-flex;gap:6px;font:600 15px Inter;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color 200ms var(--ease-out)}
+.text-link i{font-style:normal;display:inline-block;transition:transform 200ms var(--ease-out)}
+.text-link:hover,.text-link.is-hover{color:var(--deep)}
+.text-link:hover i,.text-link.is-hover i{transform:translateX(2px)}
+.text-link.is-focus,.text-link:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+.seg{display:inline-flex;padding:2px;gap:2px;background:#eef1f4;border:1px solid var(--hair);border-radius:10px}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:8px;background:transparent;font:700 13px 'Hubot Sans';color:#4a4a4a;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn--square{width:40px;height:40px;padding:0;justify-content:center;font-size:16px}
+/* square stickers never peel: a control pressed in runs (pager) would compete with the page turn */
+.btn--square,.btn--square.is-hover,.btn--square.is-focus,.btn--square.is-active{--peel:0px !important}
+.btn--square.is-hover::before,.btn--square.is-focus::before,.btn--square.is-active::before{opacity:0 !important}
+.btn--square.is-hover{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(var(--deep),var(--deep)) border-box}
+.btn--square.is-active{transform:scale(.96)}
+.pager{display:inline-flex;align-items:center;gap:12px;font:12px Menlo,monospace;color:var(--steel)}
+
+/* ── V1 · Derek only: his ingredients on our button, his way (no foil, die-cut or peel) ── */
+.v1 .btn{
+  --peel:0px !important;clip-path:none;border-width:1px;background-clip:padding-box;
+  transition:background-color 200ms var(--ease-out),box-shadow 200ms var(--ease-out);
+  outline:2px solid transparent;outline-offset:4px;
+}
+.v1 .btn::before,.v1 .btn::after{display:none}
+.v1 .btn--primary{
+  background:linear-gradient(color-mix(in srgb,var(--deep),#fff 3%),var(--deep)) padding-box;
+  border-color:color-mix(in srgb,var(--deep),#000 18%);
+  text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 22%,transparent);
+  box-shadow:
+    0 0 0 .5px color-mix(in srgb,var(--ink) 20%,transparent),
+    0 1px 1px -.5px color-mix(in srgb,var(--deep) 30%,transparent),
+    0 2px 2px -1px color-mix(in srgb,var(--deep) 22%,transparent),
+    0 4px 4px -2px color-mix(in srgb,var(--deep) 16%,transparent),
+    inset 0 .5px 0 .5px rgb(255 255 255/.16),
+    inset 0 -3px 0 -2px rgb(255 255 255/.08);
+}
+.v1 .btn--secondary{
+  background:linear-gradient(#fff,#fbfbfa) padding-box;border-color:color-mix(in srgb,var(--ink) 10%,transparent);
+  box-shadow:
+    0 0 0 .5px color-mix(in srgb,var(--ink) 12%,transparent),
+    0 1px 1px -.5px color-mix(in srgb,var(--ink) 6%,transparent),
+    0 2px 2px -1px color-mix(in srgb,var(--ink) 6%,transparent),
+    0 4px 4px -2px color-mix(in srgb,var(--ink) 6%,transparent),
+    0 8px 8px -4px color-mix(in srgb,var(--ink) 6%,transparent),
+    inset 0 1.5px 1px rgb(255 255 255/.9),
+    inset 0 -4px 4px -2px color-mix(in srgb,var(--ink) 6%,transparent);
+}
+.v1 .btn--primary.is-hover,.v1 .btn--primary:hover{background:linear-gradient(color-mix(in srgb,var(--deep),#fff 10%),color-mix(in srgb,var(--deep),#fff 6%)) padding-box}
+.v1 .btn--secondary.is-hover,.v1 .btn--secondary:hover{background:#fff padding-box}
+.v1 .btn.is-active,.v1 .btn:active{box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 20%,transparent),inset 0 1px 2px color-mix(in srgb,var(--ink) 18%,transparent)}
+.v1 .btn.is-focus,.v1 .btn:focus-visible{outline-color:color-mix(in srgb,var(--signal) 70%,transparent);box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) 20%,transparent),0 0 0 4px color-mix(in srgb,var(--signal) 20%,transparent)}
+.v1 .btn--square.is-hover{background:#fff padding-box;border-color:var(--deep)}
+
+/* ── V2 · Brad only: today's sticker, made a system (tokens, one source, every part) ── */
+.v2 .btn{transition:--peel 220ms var(--ease-out),color 150ms ease}  /* the house curve, not a local copy */
+
+/* ── V3 · both, on the sticker: the brand standard proposed ─────────────────────── */
+.v3 .btn{
+  /* size honesty: the die-cut is inside the token height, so a 40px sticker measures 40 */
+  height:calc(var(--h) - 2*var(--cut));margin:var(--cut);
+  transition:--peel 220ms var(--ease-out),color 150ms ease,outline-color 200ms var(--ease-out);
+  outline:2px solid transparent;outline-offset:6px;
+}
+.v3 .btn--lg{--h:48px}.v3 .btn--md{--h:40px}.v3 .btn--sm{--h:32px}.v3 .btn--square{--h:40px;width:calc(var(--h) - 2*var(--cut))}
+.v3 .btn--primary{
+  background:linear-gradient(color-mix(in srgb,var(--deep),#fff 3%),var(--deep)) padding-box,var(--sticker-foil) border-box;
+  text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 22%,transparent);
+  /* one light, from above: die-cut, hairline, then three layers tinted with the fill */
+  box-shadow:
+    0 0 0 var(--cut) var(--sticker-die-cut),
+    0 0 0 calc(var(--cut) + .5px) rgba(27,27,27,.12),
+    0 1px 1px calc(var(--cut) - .5px) color-mix(in srgb,var(--deep) 18%,transparent),
+    0 2px 2px calc(var(--cut) - 1px) color-mix(in srgb,var(--deep) 12%,transparent),
+    0 4px 4px calc(var(--cut) - 2px) color-mix(in srgb,var(--deep) 8%,transparent),
+    inset 0 1px 0 rgb(255 255 255/.14);
+}
+.v3 .btn--secondary{
+  box-shadow:
+    0 0 0 var(--cut) var(--sticker-die-cut),
+    0 0 0 calc(var(--cut) + .5px) rgba(27,27,27,.12),
+    0 1px 1px calc(var(--cut) - .5px) rgba(27,27,27,.08),
+    0 2px 2px calc(var(--cut) - 1px) rgba(27,27,27,.06),
+    0 4px 4px calc(var(--cut) - 2px) rgba(27,27,27,.05),
+    inset 0 -4px 4px -2px rgba(27,27,27,.04);
+}
+/* the flap's shadow was cast up and left (a second light, from below right): now a short contact shadow at the crease */
+.v3 .btn::after{filter:drop-shadow(0 0 1px rgba(0,0,0,.45)) drop-shadow(-1px 1px 3px rgba(0,0,0,.22))}
+.v3 .btn--secondary::after{filter:drop-shadow(0 0 1px rgba(27,27,27,.25)) drop-shadow(-1px 1px 2px rgba(27,27,27,.12))}
+.v3 .btn.is-focus,.v3 .btn:focus-visible{outline-color:var(--signal)}
+</style>
+</head>
+<body>
+<main class="page">
+  <span class="meta">Throwaway specimen · 16 Dec 2026 · not linked from the site</span>
+  <h1>Buttons: three versions</h1>
+  <p class="lede"><b>Picked 16 Dec 2026: V2.</b> The sticker stays as it looks; it became one source (_button.scss, compiled to /system/button.css) with a Square, a Pager and a Segmented control, on the homepage, About, the playground and the binder, and the steel curtain blocks a second button (BTN001, BTN002). This page stays as the record of the three.</p>
+  <p class="lede">The same button three ways: Derek Briggs' rules alone, Brad Frost's rules alone (today's sticker, made a system), and both on the sticker. Every state is pinned on. The dashed band beside each row is a 40px input, so you can see what each version really measures. Hover the live ones to feel the peel.</p>
+
+  <!-- ─────────────────────────────── the audit ─────────────────────────────── -->
+  <section>
+    <span class="meta">Derek's lens</span>
+    <h2>Today's buttons, audited for light, size and surface</h2>
+    <p class="lede">Measured on localhost:3013 and rdeboerdesigns.com. The sources are his three threads (Feb 2023, Mar 2023, Jun 2025) and their CodePens.</p>
+    <table>
+      <thead><tr><th>Where</th><th>What's wrong</th><th>Derek's fix</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b>Sticker .btn</b><br>size</td><td>The white die-cut is a box-shadow drawn outside the box. A 40px md measures 47 and an lg measures 55, so it never lines up with a 40px input or the 46px notebook arrows.</td><td>Keep the size the token says: put the die-cut inside the height (V3).</td><td><span class="sev sev--fix">fix</span></td></tr>
+        <tr><td><b>Sticker .btn</b><br>light</td><td>The resting shadow falls down (light from above). The peel's flap casts its shadow up and left, which means a second light from the lower right.</td><td>One light. The flap gets a short contact shadow at the crease (V3).</td><td><span class="sev sev--fix">fix</span></td></tr>
+        <tr><td><b>Sticker .btn</b><br>depth</td><td>One flat grey shadow (0 1px 2px, 16% ink).</td><td>Three stacked layers at doubling distances, tinted with the fill: orange under orange, ink under white.</td><td><span class="sev sev--polish">polish</span></td></tr>
+        <tr><td><b>Primary label</b></td><td>White on a flat Orange Deep fill, no text shadow. It passes AA (5.65:1), so this isn't a bug.</td><td>A 1px dark text shadow below the label for crisper edges, and a fill gradient too faint to notice.</td><td><span class="sev sev--polish">polish</span></td></tr>
+        <tr><td><b>Peel timing</b></td><td>220ms on cubic-bezier(.2,.8,.2,1), a local copy that matches neither house curve.</td><td>Same 220ms on --ease-out (.2,.8,0,1).</td><td><span class="sev sev--fix">fix</span></td></tr>
+        <tr><td><b>Focus ring</b></td><td>Snaps on at 2px, 6px out. The ring itself is right.</td><td>The same ring, faded in over 200ms.</td><td><span class="sev sev--polish">polish</span></td></tr>
+        <tr><td><b>Hero, #66</b></td><td>The pill was Signal Orange (white label at 3.9:1, failing AA), 52px tall, with no light or edge. The outline pill had a 1px grey border.</td><td>Sticker primary and secondary at lg (48).</td><td><span class="sev sev--done">done locally</span></td></tr>
+        <tr><td><b>.buttonline ×3, #66</b></td><td>54, 50 and 48px tall: three heights for one control. Flat, Inter 600, ↗ on internal routes.</td><td>Two removed. The third became a text link (board).</td><td><span class="sev sev--done">done locally</span></td></tr>
+        <tr><td><b>Nav "Get in touch"</b></td><td>A 42px pill with a grey border that hovers to solid ink. Off-token height and its own hover.</td><td>"Email me" as sticker secondary md.</td><td><span class="sev sev--done">done locally</span></td></tr>
+        <tr><td><b>Desk cut-out tag, #66</b></td><td>Caveat in a 99px pill with a 1px grey line, sitting under a separate "↗" link to the same place.</td><td>Sticker secondary sm, turned −3° like a label, peeling when the card is hovered. The duplicate link is gone.</td><td><span class="sev sev--done">done locally</span></td></tr>
+        <tr><td><b>Notebook arrows, #66</b></td><td>46px circles with no edge or shadow, beside a 46px Orange Deep drag circle.</td><td>Pager: two square stickers and a Menlo count (below).</td><td><span class="sev sev--fix">to build</span></td></tr>
+        <tr><td><b>Reuse / Add style, #66</b></td><td>A 36px toggle with a 7px radius, off the 10/8 scale.</td><td>Segmented control: a 10px track, 8px segments, 2px inset.</td><td><span class="sev sev--fix">to build</span></td></tr>
+        <tr><td><b>Binder pager</b></td><td>Its own flat .btn (white, 8px radius, hairline) inside the shadow root: a second definition of .btn.</td><td>Load the generated button.css into the shadow root and use the Pager.</td><td><span class="sev sev--fix">to build</span></td></tr>
+        <tr><td><b>Playground</b></td><td>An ink pill at 44px with one ambient shadow (0 10px 24px −10px) and a 3px lift, plus 36px controls at an 8px radius. Its own system.</td><td>Sticker secondary for the 11 openers, sticker primary sm for each demo's go button, and Segmented for toggles. PlayDraft's gold buttons stay.</td><td><span class="sev sev--fix">to build</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ───────────────────────────── the three versions ───────────────────────────── -->
+  <section>
+    <span class="meta">Pick one</span>
+    <h2>Three versions, every state</h2>
+    <div class="versions">
+
+      <!-- V1 -->
+      <div class="card v1">
+        <span class="tag">V1 · Derek only</span>
+        <h2>Light, edge, depth</h2>
+        <p>His ingredients, used his way. No foil, no die-cut, no peel.</p>
+        <div class="grid">
+          <span class="h col"></span><span class="h col">Rest</span><span class="h col">Hover</span><span class="h col">Focus</span><span class="h col">Pressed</span><span class="h col">Disabled</span>
+          <span class="h row">Primary</span>
+          <div class="cell"><a class="btn btn--primary btn--md" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-hover" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-focus" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-active" href="#v">Email me</a></div>
+          <div class="cell"><button class="btn btn--primary btn--md" disabled>Email me</button></div>
+          <span class="h row">Secondary</span>
+          <div class="cell"><a class="btn btn--secondary btn--md" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-hover" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-focus" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-active" href="#v">Open →</a></div>
+          <div class="cell"><button class="btn btn--secondary btn--md" disabled>Open →</button></div>
+        </div>
+        <div class="align"><a class="btn btn--primary btn--md" href="#v">Email me</a><input aria-label="40px input" placeholder="40px input"></div>
+        <p class="measure" data-measure=".v1 .align .btn">measuring…</p>
+        <ul class="rules">
+          <li>One light from above: a top inner highlight, a faint bottom curl, shadows below.</li>
+          <li>The edge is a real 1px border, background-clip: padding-box, so it measures what the token says.</li>
+          <li>Three to four shadow layers with negative spread, tinted with the fill.</li>
+          <li>A fill gradient you can't see, and a 1px text shadow under the label.</li>
+          <li>Hover changes the light over 200ms. Nothing moves. Focus is a ring 4px out.</li>
+        </ul>
+      </div>
+
+      <!-- V2 -->
+      <div class="card v2 card--pick">
+        <span class="tag">V2 · Brad only · picked, 16 Dec</span>
+        <h2>Today's sticker, as a system</h2>
+        <p>It looks the same. What changes is everything around it: tokens, one source file, every part, and the curtain.</p>
+        <div class="grid">
+          <span class="h col"></span><span class="h col">Rest</span><span class="h col">Hover</span><span class="h col">Focus</span><span class="h col">Pressed</span><span class="h col">Disabled</span>
+          <span class="h row">Primary</span>
+          <div class="cell"><a class="btn btn--primary btn--md" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-hover" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-focus" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-active" href="#v">Email me</a></div>
+          <div class="cell"><button class="btn btn--primary btn--md" disabled>Email me</button></div>
+          <span class="h row">Secondary</span>
+          <div class="cell"><a class="btn btn--secondary btn--md" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-hover" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-focus" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-active" href="#v">Open →</a></div>
+          <div class="cell"><button class="btn btn--secondary btn--md" disabled>Open →</button></div>
+          <span class="h row">Square</span>
+          <div class="cell"><button class="btn btn--secondary btn--square" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square is-hover" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square is-focus" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square is-active" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square" disabled aria-label="Next">→</button></div>
+          <span class="h row">Text link</span>
+          <div class="cell"><a class="text-link" href="#v">All notes <i>→</i></a></div>
+          <div class="cell"><a class="text-link is-hover" href="#v">All notes <i>→</i></a></div>
+          <div class="cell"><a class="text-link is-focus" href="#v">All notes <i>→</i></a></div>
+          <div class="cell"></div><div class="cell"></div>
+        </div>
+        <div class="align"><a class="btn btn--primary btn--md" href="#v">Email me</a><input aria-label="40px input" placeholder="40px input"></div>
+        <p class="measure" data-measure=".v2 .align .btn">measuring…</p>
+        <ul class="rules">
+          <li><b>Parts:</b> Button (primary, secondary, icon, square), Text link, Segmented control, Pager, Index list, Disclosure. A state control never peels.</li>
+          <li><b>Tokens:</b> the peel runs on --ease-out, and the shadow and flap colours become tokens, with no hex inside the component.</li>
+          <li><b>One source:</b> _button.scss generates /system/button.css. The app, the binder's shadow root and the playground all load it.</li>
+          <li><b>Curtain:</b> it blocks button-like fill+border+radius outside .btn, a second .btn, Signal Orange behind text, off-scale radii, and ↗ on internal links.</li>
+          <li><b>Docs:</b> DESIGN.md's YAML stops saying Signal Orange primary, and a "use this, not that" line goes under each part.</li>
+        </ul>
+      </div>
+
+      <!-- V3 -->
+      <div class="card v3">
+        <span class="tag">V3 · Both, on the sticker</span>
+        <h2>The sticker, lit right, measured right</h2>
+        <p>Brad's system with Derek's surface, on the foil and die-cut you chose. The peel stays.</p>
+        <div class="grid">
+          <span class="h col"></span><span class="h col">Rest</span><span class="h col">Hover</span><span class="h col">Focus</span><span class="h col">Pressed</span><span class="h col">Disabled</span>
+          <span class="h row">Primary</span>
+          <div class="cell"><a class="btn btn--primary btn--md" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-hover" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-focus" href="#v">Email me</a></div>
+          <div class="cell"><a class="btn btn--primary btn--md is-active" href="#v">Email me</a></div>
+          <div class="cell"><button class="btn btn--primary btn--md" disabled>Email me</button></div>
+          <span class="h row">Secondary</span>
+          <div class="cell"><a class="btn btn--secondary btn--md" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-hover" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-focus" href="#v">Open →</a></div>
+          <div class="cell"><a class="btn btn--secondary btn--md is-active" href="#v">Open →</a></div>
+          <div class="cell"><button class="btn btn--secondary btn--md" disabled>Open →</button></div>
+          <span class="h row">Square</span>
+          <div class="cell"><button class="btn btn--secondary btn--square" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square is-hover" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square is-focus" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square is-active" aria-label="Next">→</button></div>
+          <div class="cell"><button class="btn btn--secondary btn--square" disabled aria-label="Next">→</button></div>
+          <span class="h row">Text link</span>
+          <div class="cell"><a class="text-link" href="#v">All notes <i>→</i></a></div>
+          <div class="cell"><a class="text-link is-hover" href="#v">All notes <i>→</i></a></div>
+          <div class="cell"><a class="text-link is-focus" href="#v">All notes <i>→</i></a></div>
+          <div class="cell"></div><div class="cell"></div>
+        </div>
+        <div class="align"><a class="btn btn--primary btn--md" href="#v">Email me</a><input aria-label="40px input" placeholder="40px input"></div>
+        <p class="measure" data-measure=".v3 .align .btn">measuring…</p>
+        <ul class="rules">
+          <li><b>Sticker:</b> foil edge, white die-cut and the corner peel, as today.</li>
+          <li><b>Derek:</b> the die-cut sits inside the token height, there's one light from above, the shadows are three layers tinted with the fill, the label has a 1px text shadow, the gradient is too faint to see, and the focus ring fades in.</li>
+          <li><b>Brad:</b> V2's parts, tokens, single source and curtain rules, unchanged.</li>
+          <li><b>Crosses a settled call:</b> the faint top highlight goes against "no gloss" (11 Nov). Drop it and the rest still holds.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── in context ─────────────────────────────── -->
+  <section>
+    <span class="meta">In context</span>
+    <h2>The hero row and the system parts, all three</h2>
+    <div class="cols">
+      <div class="v1"><h3>V1 · Derek only</h3><div class="hero-row"><a class="btn btn--primary btn--lg" href="#v">See the work ↓</a><a class="btn btn--secondary btn--lg" href="#v">Watch how I work, 1:37</a></div>
+        <div class="hero-row pressbg"><span class="pager"><button class="btn btn--secondary btn--square" aria-label="Previous">←</button>01 / 25<button class="btn btn--secondary btn--square" aria-label="Next">→</button></span><span class="seg"><button aria-pressed="true">Reuse</button><button aria-pressed="false">Add style</button></span></div></div>
+      <div class="v2"><h3>V2 · Brad only</h3><div class="hero-row"><a class="btn btn--primary btn--lg" href="#v">See the work ↓</a><a class="btn btn--secondary btn--lg" href="#v">Watch how I work, 1:37</a></div>
+        <div class="hero-row pressbg"><span class="pager"><button class="btn btn--secondary btn--square" aria-label="Previous">←</button>01 / 25<button class="btn btn--secondary btn--square" aria-label="Next">→</button></span><span class="seg"><button aria-pressed="true">Reuse</button><button aria-pressed="false">Add style</button></span></div></div>
+      <div class="v3"><h3>V3 · Both, on the sticker</h3><div class="hero-row"><a class="btn btn--primary btn--lg" href="#v">See the work ↓</a><a class="btn btn--secondary btn--lg" href="#v">Watch how I work, 1:37</a></div>
+        <div class="hero-row pressbg"><span class="pager"><button class="btn btn--secondary btn--square" aria-label="Previous">←</button>01 / 25<button class="btn btn--secondary btn--square" aria-label="Next">→</button></span><span class="seg"><button aria-pressed="true">Reuse</button><button aria-pressed="false">Add style</button></span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="meta">CTA language, every page</span>
+    <h2>Use this, not that</h2>
+    <table>
+      <thead><tr><th>Use this</th><th>Not that</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Email me</td><td>Get in touch · Yes, say hello → · Message Ryan…</td><td>One contact label everywhere.</td></tr>
+        <tr><td>Open the skill tree →</td><td>Explore the skill tree ↗</td><td>Open is for something you use. → means this site; ↗ only for a new tab.</td></tr>
+        <tr><td>Read the AEM study →</td><td>See the AEM design system →</td><td>Read is for writing. Name the artifact.</td></tr>
+        <tr><td>Watch how I work, 1:37</td><td>Watch how I work</td><td>Media carries its length, read from data.</td></tr>
+        <tr><td>Open the prototype →</td><td>Open the full prototype ↗ plus a second link to the same place</td><td>One link per destination per section.</td></tr>
+        <tr><td>All notes →</td><td>All notes ↗</td><td>A standalone link is a .text-link.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script>
+// Report what each version's "40px" button actually measures, die-cut included.
+document.querySelectorAll('[data-measure]').forEach(p => {
+  const b = document.querySelector(p.dataset.measure);
+  const r = b.getBoundingClientRect();
+  const cs = getComputedStyle(b);
+  const cut = parseFloat(cs.getPropertyValue('--cut')) || 0;
+  const hasCut = !cs.boxShadow.startsWith('none') && /0px 0px 0px [0-9.]+px/.test(cs.boxShadow) && !b.closest('.v1');
+  const visible = r.height + (hasCut ? 2 * cut + 1 : 1);
+  p.textContent = `Token 40 · box ${Math.round(r.height)} · seen ${Math.round(visible)}px${Math.round(visible) <= 41 ? ' · lines up with the input' : ' · overhangs the input'}`;
+});
+</script>
+</body>
+</html>

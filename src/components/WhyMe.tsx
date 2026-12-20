@@ -11,7 +11,7 @@ const PROOF: { value: string; line: string; to: string; link: string }[] = [
     value: 'Craft',
     line: 'I partner with engineers on our CMS framework.',
     to: '/work/aem-component-system/',
-    link: 'AEM Component System',
+    link: 'AEM Design System',
   },
   {
     value: 'Care',

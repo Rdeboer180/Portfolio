@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom';
 import Footer from './Footer';
 import { EMAIL_HREF, SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 import './labDemo.scss';
 
 export const FITMENT_DEMO_PATH = '/demo/tire-fitment';
@@ -57,6 +58,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
   }, []);
   const [height, setHeight] = useState(1600);
   const [navOpen, setNavOpen] = useState(false);
+  useCloseMenuWhenWide(navOpen, setNavOpen);
 
   useEffect(() => {
     if (!navOpen) return undefined;
@@ -109,7 +111,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
           <Link to="/#projects">Work</Link>
           <Link to="/notes">Notes</Link>
           <Link to="/resume">Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-cta">Get in touch</a>
+          <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
           <button
             type="button"
             className={`hero__nav-toggle${navOpen ? ' hero__nav-toggle--open' : ''}`}
@@ -135,7 +137,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
             <Link to="/#projects" onClick={() => setNavOpen(false)}>Work</Link>
             <Link to="/notes" onClick={() => setNavOpen(false)}>Notes</Link>
             <Link to="/resume" onClick={() => setNavOpen(false)}>Resume</Link>
-            <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>Get in touch</a>
+            <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>Email me</a>
           </div>
         )}
       </nav>

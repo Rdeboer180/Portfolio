@@ -42,7 +42,7 @@ export const TALENT_SOURCES: Record<string, TalentSource[]> = {
   ],
   components: [
     { label: 'WheelRack library', tag: '50+', to: '/work/wheelrack/' },
-    { label: 'AEM core variants', tag: '2024', to: '/work/aem-component-system/' },
+    { label: 'AEM core variants', tag: '2024', to: '/work/aem-retail-redesign/' },
     { label: 'PlayDraft library', tag: '37', to: '/work/playdraft/' },
   ],
   figma: [
@@ -66,7 +66,7 @@ export const TALENT_SOURCES: Record<string, TalentSource[]> = {
   html: [
     { label: 'Web Animation minor', tag: '2013' },
     { label: 'Into the browser', tag: '2014' },
-    { label: 'AEM authoring', tag: '12+ yrs', to: '/work/aem-component-system/' },
+    { label: 'AEM authoring', tag: '12+ yrs', to: '/work/aem-retail-redesign/' },
     { label: 'Heatherwood site', tag: '2025', to: '/work/heatherwood/' },
   ],
   git: [

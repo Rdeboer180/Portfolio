@@ -1,7 +1,7 @@
 // "In other people's words" as the homepage's Slack, unfolded into the page
 // (Words 01, Ryan's pick, 1 Nov): each strength is a channel named after it,
 // and the person who saw it left the message, the phrase that proves it
-// marked as the homepage marks it. "View thread" opens the whole
+// marked as the homepage marks it. "Read the thread" opens the whole
 // recommendation in the slide-out (DeskNotes, thread:<name>). An artifact
 // that stands in for a person is a pinned message.
 //
@@ -81,7 +81,7 @@ const Channel: React.FC<{ row: StrengthRow }> = ({ row }) => {
                 <p className="channel__text">“…<mark>{v.quote}</mark>…”</p>
                 {t && (
                   <button type="button" id={`t-${id}`} className="channel__thread" onClick={() => open(`thread:${v.name}`, id)}>
-                    View thread <span aria-hidden="true">→</span><span className="sr-only">: {v.name}’s recommendation in full</span>
+                    Read the thread <span aria-hidden="true">→</span><span className="sr-only">: {v.name}’s recommendation in full</span>
                   </button>
                 )}
               </div>
