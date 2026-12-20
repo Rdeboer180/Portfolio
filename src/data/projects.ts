@@ -2564,8 +2564,9 @@ export const packs = {
 
   // =============================================
   // Command Taste — Mac clipboard that teaches your agents  [passion]
-  // Solo build (Dec 2026). The repo is private: link a TestFlight request,
-  // never GitHub. Artboards are Inflight explorations, labeled as such.
+  // Solo build (Dec 2026). The repo is private: link the notarized DMG on
+  // overscrolltactics.com (live 18 Dec 2026), never GitHub. Artboards are
+  // Inflight explorations, labeled as such.
   // =============================================
   {
     slug: 'command-taste',
@@ -2576,7 +2577,7 @@ export const packs = {
       role: 'Product design · Mac and iPhone app · Agent-assisted build',
       deck: "I copy dozens of references a day and lose most of them. Command Taste keeps them and turns the ones I like into rules for my AI agents.",
       ownership: "I designed and built it alone with Claude Code in December: a Mac menu-bar app, an iPhone app and a widget on one shared core.",
-      status: 'iPhone app on TestFlight · Mac app in local testing',
+      status: 'Mac app live · iPhone app on TestFlight',
       decisions: [
         {
           title: 'Paste first, taste second',
@@ -2625,7 +2626,7 @@ export const packs = {
           },
         },
       ],
-      outcome: "The iPhone app is on TestFlight. The Mac app needs App Sandbox before it can go there too. I have no usage results yet. The code is private, so email me for an invite.",
+      outcome: "The Mac app is a notarized download, and it updates itself. The iPhone app is on TestFlight. I have no usage results yet.",
     },
     thesis: 'Teach your agents with what you already copy.',
     timeToLive: 'First commit on December 4, 2026. The iPhone app reached TestFlight that same week.',
@@ -2643,7 +2644,7 @@ export const packs = {
     tags: ['0 → 1 Product Execution', 'macOS', 'Mobile (iOS)', 'Agentic Workflow', 'Interaction Design'],
     role: 'Product Design · Interaction Design · Agent-Assisted Build (SwiftUI)',
     tools: ['Claude Code', 'Inflight', 'SwiftUI', 'Xcode / TestFlight', 'CloudKit', 'WidgetKit'],
-    timeline: 'December 2026 · iOS TestFlight',
+    timeline: 'December 2026 · Mac download, iOS TestFlight',
     featured: '/images/work/command-taste/brain-letterpress.jpg',
     featuredVideo: '/images/work/command-taste/command-taste-film.mp4?v=20261220',
     featuredReel: {
@@ -2653,8 +2654,9 @@ export const packs = {
       caption: 'The working app first, then the prompts and layout decisions behind it. Only rules I approve reach my agents.',
     },
     outcomeLiveLinks: [
-      { label: 'Request a TestFlight invite', url: 'mailto:rdeboer180@gmail.com?subject=Command%20Taste%20TestFlight%20invite' },
+      { label: 'Download for Mac', url: 'https://overscrolltactics.com/commandTaste/CommandTaste.dmg' },
     ],
+    outcomeLiveLinksLabel: 'The Mac app is live',
     metrics: [
       // mentor board, 15 Dec 2026: how far I explored, one call I made, and the rule that answers the problem
       { value: '62', label: 'Frames on the canvas, from release audit to every Add to Taste idea' },
