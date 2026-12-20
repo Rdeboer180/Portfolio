@@ -15,7 +15,8 @@
    and not a company-scoped ?for= link), it goes there, keeping its hash. */
 (function () {
   try {
-    if (window.top === window.self && /(^|\.)rdeboerdesigns\.com$/.test(location.hostname) && !new URLSearchParams(location.search).has('for')) {
+    const params = new URLSearchParams(location.search);
+    if (window.top === window.self && /(^|\.)rdeboerdesigns\.com$/.test(location.hostname) && !params.has('for') && params.get('embed') !== 'icons') {
       location.replace('/prototypingPlayground/' + location.hash);
     }
   } catch (_) {}
@@ -1733,6 +1734,7 @@ html.pg-embed body{margin:0;padding:16px;display:grid;align-content:safe center;
 html.pg-embed body>:not(.pg-embed-host){display:none!important}
 .pg-embed-host .pg-board{margin:0;max-height:none}
 html.pg-embed .pg-ctl{justify-content:center}
+#icons[hidden]{display:none}
 html[data-embed="icons"] .pg-ic__scroll{max-height:160px;overflow:auto}
 html[data-embed="icons"] .pg-ic__scroll thead{position:sticky;top:0;background:inherit}
 html[data-embed="icons"] .pg-ic__scroll th{background:var(--ink)}
@@ -1882,7 +1884,6 @@ html.pg-embed-full[data-embed="icons"] .pg-ic__scroll{max-height:none}
     <li><a href="#binder">The binder</a></li>
     <li><a href="#draft">PlayDraft TestKitchen</a></li>
     <li><a href="#discernment">Discernment as an agent</a></li>
-    <li><a href="#icons">Icon rarity</a></li>
     <li><a href="#sidewall">The sidewall</a></li>
     <li><a href="#snow">25 feet</a></li>
     <li><a href="#motion">Code behind the motion</a></li>
@@ -2096,7 +2097,7 @@ notify only if something changed.</pre>
 </article>
 
 <!-- icon rarity -->
-<article class="pg-s" id="icons" data-verb="Promote an icon" aria-labelledby="h-icons">
+<article class="pg-s" id="icons" hidden aria-labelledby="h-icons">
   <div class="pg-s__text">
     <h2 id="h-icons">Five rarities, and the shine is earned</h2>
     <p class="pg-solve"><span>Looking to solve</span>When every icon shines, none of them feel earned.</p>
@@ -2881,7 +2882,6 @@ notify only if something changed.</pre>
   icBoard.addEventListener('pointermove', e => { icAt = { x: e.clientX, y: e.clientY }; icBoard.classList.add('is-lit'); if (!icRaf) icRaf = requestAnimationFrame(shine); });
   icBoard.addEventListener('pointerleave', () => { icAt = null; icBoard.classList.remove('is-lit'); });
   $('icPlay').addEventListener('click', promote);
-  onView($('icons'), promote);
 
   /* ── sidewall check (the Tire Fitment Prototype's decode, cut down) ── */
   const LB = { 102: 1874, 104: 1984 }, MPH = { H: 130, T: 118 };
@@ -4484,7 +4484,7 @@ window.IF = {
     const run = RUN[a.id] && document.getElementById(RUN[a.id]);
     if (run) setTimeout(() => run.click(), scroll ? 420 : 60);
   }
-  const RUN = { icons: 'icPlay', sidewall: 'decRun', snow: 'roadRun', curtain: 'scRun', loopstack: 'lsRun' };
+  const RUN = { sidewall: 'decRun', snow: 'roadRun', curtain: 'scRun', loopstack: 'lsRun' };
   function close(a) {
     a.classList.remove('is-open'); a.classList.add('is-preview');
     const fig = a.querySelector('.pg-board'); if (fig && a.id !== 'draft') lock(fig, true);

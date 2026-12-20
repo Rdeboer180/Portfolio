@@ -181,7 +181,7 @@ const PressDesk: React.FC = () => {
             <span className="deskTape" />
           </button>
           {/* the real thing, cut from the top of the page and taped over the sketch's corner */}
-          <Link key={`proof-${ex.id}`} className="deskProof" to={href} aria-label={`Open the full ${ex.title} prototype`}>
+          <Link key={`proof-${ex.id}`} className="deskProof" to={href} reloadDocument={href.startsWith('/lab/')} aria-label={`Open the full ${ex.title} prototype`}>
             <span className="deskProof__tag btn btn--secondary btn--sm">Open the prototype <i aria-hidden="true">→</i></span>
             <span className="deskProof__lift" />
             <span className="deskProof__card">
