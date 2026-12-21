@@ -1,7 +1,7 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
-import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
+import { useMobileMenu } from '../hooks/useMobileMenu';
 import { mountPocketPack } from './pocketPack';
 import { DRAFTS, packOf, ACCENTS } from './about-desk/deskDrafts';
 import '../styles/components/pocketHero.scss';
@@ -28,19 +28,10 @@ const Hero: React.FC = () => {
       return;
     return mountPocketPack(root.current, lists);
   }, []);
-  const [navOpen, setNavOpen] = useState(false);
-  useCloseMenuWhenWide(navOpen, setNavOpen);
+  const { open: navOpen, setOpen: setNavOpen, toggle } = useMobileMenu();
   // Work scrolls to the binder and asks nothing (canvas N1): a locked card
   // offers its overview first, so the nav no longer raises the password prompt.
   const handleWorkNav = () => setNavOpen(false);
-  useEffect(() => {
-    if (!navOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNavOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [navOpen]);
   return (
     <section
       id="intro"
@@ -64,9 +55,10 @@ const Hero: React.FC = () => {
               same grammar as the selection-frame cards. */}
           <button
             type="button"
+            ref={toggle}
             className={`hero__nav-toggle${navOpen ? ' hero__nav-toggle--open' : ''}`}
             aria-expanded={navOpen}
-            aria-controls="hero-nav-menu"
+            aria-controls={navOpen ? "hero-nav-menu" : undefined}
             aria-label={navOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setNavOpen((o) => !o)}
           >
@@ -167,7 +159,7 @@ const Hero: React.FC = () => {
             <button
               id="tryDraft"
               aria-expanded="false"
-              aria-controls="favorites"
+              aria-controls={navOpen ? "favorites" : undefined}
               aria-label="Explore Ryan’s Top 10 lists"
               title="My Top 10s"
             >

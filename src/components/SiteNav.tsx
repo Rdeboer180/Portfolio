@@ -1,8 +1,8 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import { getHomeHref } from '../utils/homeSession';
-import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
+import { useMobileMenu } from '../hooks/useMobileMenu';
 
 // ============================================
 // SiteNav: the one primary header every page shares (11 November 2026), the
@@ -17,15 +17,8 @@ import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
 type Section = 'about' | 'work' | 'notes' | 'resume' | null;
 
 export default function SiteNav({ current = null }: { current?: Section }) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, toggle } = useMobileMenu();
   const menuId = useId();
-  useCloseMenuWhenWide(open, setOpen);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
   const at = (s: Section) => (current === s ? ({ 'aria-current': 'page' } as const) : {});
   const close = () => setOpen(false);
   return (
@@ -39,9 +32,10 @@ export default function SiteNav({ current = null }: { current?: Section }) {
         <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
         <button
           type="button"
+          ref={toggle}
           className={`hero__nav-toggle${open ? ' hero__nav-toggle--open' : ''}`}
           aria-expanded={open}
-          aria-controls={menuId}
+          aria-controls={open ? menuId : undefined}
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((o) => !o)}
         >

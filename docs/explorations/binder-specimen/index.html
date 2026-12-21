@@ -2510,9 +2510,20 @@ void main(){
     return shown;
   };
   const painted = new Set();   // cards that have been on screen once, so are painted
+  // Warm the current sheet only. Hover, focus and opening still load a back immediately.
+  let warmBacksTimer;
+  function scheduleBacks() {
+    clearTimeout(warmBacksTimer);
+    warmBacksTimer = setTimeout(() => {
+      for (const pocket of pockets) {
+        if (!pocket.hidden) loadBack(pocket);
+      }
+    }, 1500);
+  }
   const setPage = (n) => {
     page = Math.max(0, Math.min(pageCount() - 1, n));
     const shown = renderPage(page);
+    scheduleBacks();
     shown.forEach((i) => painted.add(i));
     if (!shown.has(sel)) select(listed()[page * perPage()], false);
     syncControls();
@@ -2838,7 +2849,7 @@ void main(){
   // ---- hover: a card slips a tenth of the way out of its sleeve ----
   // A pointer or pen over the pocket raises it, and so does keyboard focus.
   // A card's back (the study's intro frame) only shows once it turns over, so
-  // it loads when the card is raised or opened, and the rest once the page is
+  // it loads when the card is raised or opened, and the visible sheet once it is
   // idle, never with the page; a protected card's only once it is unlocked.
   function loadBack(pocket) {
     const img = pocket.querySelector('.face--back img[data-src]');
@@ -3828,7 +3839,7 @@ void main(){
     unlocked = Boolean(on);
     document.documentElement.classList.toggle('is-unlocked', unlocked);
     topHost?.classList.toggle('is-unlocked', unlocked);
-    if (unlocked) pockets.forEach(loadBack);
+    if (unlocked) scheduleBacks();
     parts.forEach((p, i) => p.card.setAttribute('aria-label', cardLabel(CARDS[i])));
     pick.querySelectorAll('option').forEach((o, i) => { o.textContent = pickLabel(CARDS[i]); });
     $('spineFoot').textContent = spineFootText();
@@ -4702,7 +4713,7 @@ void main(){
   // idle it is fetched and decoded, so the first turn to a page has nothing
   // to load or decode while the sheet swings.
   const warmArt = () => grid.querySelectorAll('.cf-art img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; img.decode().catch(() => {}); });
-  const warmUp = () => { warmArt(); setTimeout(() => rehearseTurn().catch(() => {}), 400); setTimeout(() => pockets.forEach(loadBack), 1500); };
+  const warmUp = () => { warmArt(); setTimeout(() => rehearseTurn().catch(() => {}), 400); };
   const warmLater = () => (window.requestIdleCallback ? requestIdleCallback(warmUp, { timeout: 2000 }) : setTimeout(warmUp, 600));
   if (document.readyState === 'complete') warmLater(); else window.addEventListener('load', warmLater, { once: true });
   document.fonts?.ready.then(layout);

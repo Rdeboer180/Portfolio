@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom';
 import Footer from './Footer';
 import { EMAIL_HREF, SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useCloseMenuWhenWide } from '../hooks/useCloseMenuWhenWide';
+import { useMobileMenu } from '../hooks/useMobileMenu';
 import './labDemo.scss';
 
 export const FITMENT_DEMO_PATH = '/demo/tire-fitment';
@@ -57,15 +57,8 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
     return () => ro.disconnect();
   }, []);
   const [height, setHeight] = useState(1600);
-  const [navOpen, setNavOpen] = useState(false);
-  useCloseMenuWhenWide(navOpen, setNavOpen);
+  const { open: navOpen, setOpen: setNavOpen, toggle } = useMobileMenu();
 
-  useEffect(() => {
-    if (!navOpen) return undefined;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNavOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [navOpen]);
 
   // the frame takes the prototype's height whenever its page changes size
   const observer = useRef<ResizeObserver | null>(null);
@@ -114,9 +107,10 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
           <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
           <button
             type="button"
+            ref={toggle}
             className={`hero__nav-toggle${navOpen ? ' hero__nav-toggle--open' : ''}`}
             aria-expanded={navOpen}
-            aria-controls="lab-demo-menu"
+            aria-controls={navOpen ? "lab-demo-menu" : undefined}
             aria-label={navOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setNavOpen((o) => !o)}
           >
