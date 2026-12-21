@@ -1446,6 +1446,9 @@
     );
   }
   .visual .newPack {
+    // Contain the pack's layout without clipping the foil or its shadows.
+    contain: layout style;
+    isolation: isolate;
     width: 646px;
     height: 720px;
     position: absolute;
@@ -1465,7 +1468,7 @@
     pointer-events: none;
   }
   .newPack #pack {
-    touch-action: pan-x;
+    touch-action: pan-x pinch-zoom;
     pointer-events: auto;
   }
   .packLayout.busy .visual {
@@ -1498,7 +1501,11 @@
   #turn:disabled {
     pointer-events: none;
   }
-  .visual .newPack {
+  .newPack #pack .skin {
+    // Keep the moving light on the wrapper's own surface in WebKit.
+    transform: translateZ(0);
+  }
+  .packLayout.busy .visual .newPack {
     will-change: transform;
   }
   .packLayout .actions {
