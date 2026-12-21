@@ -236,7 +236,7 @@ const TargetedHero: React.FC<{ content: TargetedHomepageContent }> = ({ content 
             </div>
 
             <p className="hero__body hero__reveal hero__reveal--4">{hero.body}</p>
-            <div className="hero__actions hero__reveal hero__reveal--5">
+            <div className="hero__actions hero__reveal hero__reveal--5" data-button-row="">
               <a href={EMAIL_HREF} className="btn btn--primary btn--lg">
                 <img src="/images/hero/email-icon.svg" alt="" className="hero__btn-icon" />
                 {SITE.email}
@@ -450,7 +450,7 @@ const TargetedFooter: React.FC<{ content: TargetedHomepageContent }> = ({ conten
           <div className="footer__cta">
             <span className="footer__eyebrow">{footer.eyebrow}</span>
           </div>
-          <div className="footer__actions">
+          <div className="footer__actions" data-button-row="">
             <a href={EMAIL_HREF} className="btn btn--primary btn--md">
               {SITE.email}
             </a>

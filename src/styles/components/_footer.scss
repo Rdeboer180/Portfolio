@@ -120,16 +120,6 @@
 
 @media (max-width: $breakpoint-sm) {
   .footer {
-    &__actions {
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .btn {
-      width: 100%;
-      justify-content: center;
-    }
-
     // Copyright over links — the single row can't hold four items at 375px
     // without wrapping mid-label ("Design / system", "Site / index").
     &__bottom {

@@ -145,12 +145,12 @@ const Hero: React.FC = () => {
               </div>
             </div>
           </div>
-          <div className="actions">
+          <div className="actions" data-button-row="">
             <button className="btn btn--primary btn--lg" id="turn">
               Open the pack →
             </button>
 
-            <a href="#projects" className="secondary">
+            <a href="#projects" className="secondary" data-button-link="">
               See the work ↓
             </a>
           </div>

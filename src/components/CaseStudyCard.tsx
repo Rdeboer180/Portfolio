@@ -71,7 +71,7 @@ const CaseStudyCard: React.FC<CaseStudyCardProps> = ({
       )}
 
       {(ctaPrimaryLabel || ctaSecondaryLabel) && (
-        <div className="case-study-card__cta">
+        <div className="case-study-card__cta" data-button-row="">
           {ctaPrimaryLabel && (
             <a href={reviewHref(ctaPrimaryHref ?? '#')} className="btn btn--primary">
               {ctaPrimaryLabel}

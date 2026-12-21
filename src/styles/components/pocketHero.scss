@@ -1566,7 +1566,7 @@
     margin-top: 26px;
   }
   .packLayout.wrap .actions #turn {
-    width: 174px;
+    width: var(--action-width, 174px);
     padding-inline: 8px;
     justify-content: center;
   }
@@ -1600,18 +1600,9 @@
       margin-top: 14px;
     }
     .packLayout.wrap .actions #turn {
-      width: 142px;
+      width: var(--action-width, 142px);
       font-size: 13px;
       padding-inline: 3px;
-    }
-  }
-  @media (max-width: 370px) {
-    .packLayout.wrap .actions {
-      gap: 6px;
-    }
-    .packLayout.wrap .actions #turn {
-      width: 122px;
-      font-size: 12px;
     }
   }
   #cards .dcard {

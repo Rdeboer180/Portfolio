@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
               If my work fits what your team needs, I would be glad to talk.
             </p>
           </div>
-          <div className="footer__actions">
+          <div className="footer__actions" data-button-row="">
             <a href={EMAIL_HREF} className="btn btn--primary btn--md">
               Email me
             </a>

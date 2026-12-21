@@ -321,44 +321,40 @@ window.mountBinder = function (document) {
     stage.style.setProperty('--bh', bh);
     const first = pockets.find((x) => !x.hidden);
     if (first) grid.style.setProperty('--cw', `${first.getBoundingClientRect().width}px`);
-    blanks.forEach((x) => {
-      if (x.hidden) return;
-      const r = x.getBoundingClientRect();
-      x.style.setProperty('--px', Math.round(r.left - br.left));
-      x.style.setProperty('--py', Math.round(r.top - br.top));
-    });
     // The masks are measured and drawn unrounded, at the binder's exact size,
     // so their edges fall on the plastic's on any screen. Rounded to whole
     // pixels they missed it by up to 0.9px, two device pixels on a phone, and
     // the passing glare drew a hairline along a sleeve or left one bare.
     const ex = (v) => Math.round(v * 100) / 100;
     geo.faces.clear(); geo.slots.clear();
-    pockets.forEach((p) => {
-      if (p.hidden) return;
+    // Read all sleeve and art bounds before changing inherited lighting values.
+    const positions = [];
+    for (const p of [...pockets, ...blanks]) {
+      if (p.hidden) continue;
       const r = p.getBoundingClientRect();
-      p.style.setProperty('--px', Math.round(r.left - br.left));
-      p.style.setProperty('--py', Math.round(r.top - br.top));
-      // the way this card's shadow falls when it is raised: away from the lamp
-      const dx = r.left + r.width / 2 - br.left - .5 * br.width, dy = r.top + r.height / 2 - br.top - .42 * br.height;
-      const len = Math.hypot(dx, dy) || 1;
-      p.style.setProperty('--sx', (dx / len).toFixed(3));
-      p.style.setProperty('--sy', Math.max(.35, dy / len).toFixed(3));
-      const fx = ex(r.left - br.left + 10), fy = ex(r.top - br.top + 10), fw = ex(r.width - 20), fh = ex(r.height - 20);
+      const x = r.left - br.left, y = r.top - br.top;
+      geo.slots.set(p, { x: ex(x), y: ex(y), w: ex(r.width), h: ex(r.height) });
       const art = p.querySelector('.face--front .cf-art');
-      geo.faces.set(p, { x: fx, y: fy, w: fw, h: fh, art: [fx + art.offsetLeft, fy + art.offsetTop, art.offsetWidth, art.offsetHeight] });
-    });
-    // the sleeves (every pocket on the page, empty ones too) and the page past the spine
-    [...pockets, ...blanks].forEach((x) => {
-      if (x.hidden) return;
-      const r = x.getBoundingClientRect();
-      geo.slots.set(x, { x: ex(r.left - br.left), y: ex(r.top - br.top), w: ex(r.width), h: ex(r.height) });
-    });
+      positions.push({ p, x, y, r, art });
+      if (!art) continue;
+      const fx = ex(x + 10), fy = ex(y + 10);
+      geo.faces.set(p, { x: fx, y: fy, w: ex(r.width - 20), h: ex(r.height - 20), art: [fx + art.offsetLeft, fy + art.offsetTop, art.offsetWidth, art.offsetHeight] });
+    }
     const bs = getComputedStyle(binder);
     const sw = parseFloat(bs.getPropertyValue('--spine-w')) || 0, sh = parseFloat(bs.getPropertyValue('--strip-h')) || 0;
     Object.assign(geo, { bw: ex(br.width), bh: ex(br.height), page: `M${sw} ${sh}H${ex(br.width)}V${ex(br.height)}H${sw}Z` });
-    buildMasks();
     ringYs = ringEls.map((el) => { const r = el.getBoundingClientRect(); return (r.top + r.height / 2 - br.top) / bh; });
     plateH = ringGlint.parentElement.offsetHeight;
+    for (const { p, x, y, r, art } of positions) {
+      p.style.setProperty('--px', Math.round(x));
+      p.style.setProperty('--py', Math.round(y));
+      if (!art) continue;
+      const dx = x + r.width / 2 - .5 * br.width, dy = y + r.height / 2 - .42 * br.height;
+      const len = Math.hypot(dx, dy) || 1;
+      p.style.setProperty('--sx', (dx / len).toFixed(3));
+      p.style.setProperty('--sy', Math.max(.35, dy / len).toFixed(3));
+    }
+    buildMasks();
     applyLight();
   };
   // Laid out in the frame after a resize is reported, not inside the
@@ -921,13 +917,25 @@ void main(){
   };
   // the page as it stands (its cards and their foil; the light stays on the
   // binder, over the turn), at the binder's size, seen from x0 along the sheet
-  const pageCopy = (g, x0) => {
+  const pageCopy = (g, x0, sheet) => {
     // Only the visible sleeves belong to this sheet. Hidden pages can contain
     // dozens of images and controls that would otherwise be cloned per segment.
     const copy = grid.cloneNode(false);
-    for (const child of grid.children) {
-      if (!child.hidden) copy.append(child.cloneNode(true));
-    }
+    // Every page fills the same slots, including blanks. Borrow their light
+    // coordinates so a reverse turn never has to page the live grid twice.
+    const slots = [...grid.children].filter((child) => !child.hidden);
+    slots.forEach((slot, i) => {
+      const child = (sheet ? sheet[i] : slot).cloneNode(true);
+      child.hidden = false;
+      if (sheet) {
+        for (const key of ['--px', '--py', '--sx', '--sy']) {
+          child.style.setProperty(key, slot.style.getPropertyValue(key));
+        }
+      }
+      // The turning sheet has its own reverse. Only the front art is visible.
+      child.querySelector('.face--back')?.remove();
+      copy.append(child);
+    });
     copy.removeAttribute('id');
     copy.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
     copy.querySelectorAll('.card--nudge').forEach((x) => x.classList.remove('card--nudge'));
@@ -958,10 +966,10 @@ void main(){
   // two 3D layers meeting edge to edge left an antialiased hairline down the
   // turning sheet at the crease (the line Ryan saw now and then).
   const SEG_OVERLAP = 1.5;
-  const segmentOf = (g, x0, w, slots, backAt) => {
+  const segmentOf = (g, x0, w, slots, backAt, sheet) => {
     const over = x0 > 0 ? SEG_OVERLAP : 0;
     const sheen = el('i', 'leaf__sheen', { left: `${-(x0 - over)}px`, width: `${Math.round(g.W * .46)}px` });
-    const front = el('div', 'leaf__face', {}, pageCopy(g, x0 - over), sheen, el('i', 'leaf__shade'));
+    const front = el('div', 'leaf__face', {}, pageCopy(g, x0 - over, sheet), sheen, el('i', 'leaf__shade'));
     const back = el('div', 'leaf__face leaf__face--back', {}, reverseOf(g, slots, backAt), el('i', 'leaf__shade'));
     const seg = el('div', 'leaf__seg', { width: `${w + over}px`, ...(over ? { left: `calc(100% - ${over}px)` } : {}) }, front, back);
     return { seg, front, back, sheen, shades: [front.lastChild, back.lastChild] };
@@ -1033,11 +1041,12 @@ void main(){
     const WAITING = TURN_WAITING;
     const faceFrames = (at, upAtStart, front) => {
       const shown = (o) => at.reduce((up, x) => (o >= x ? !up : up), upAtStart) === front;
-      const near = (o) => at.some((x) => o >= x - 1e-6 && o <= x + .0006);
-      const value = (o, show) => (show ? 1 : WAITING);
-      const list = offs.filter((o) => !near(o)).map((o) => ({ offset: o, opacity: value(o, shown(o)) }));
+      // Opacity is constant between flips, so only the endpoints and the
+      // two samples straddling each crossing need compositor keyframes.
+      const value = (o) => shown(o) ? 1 : WAITING;
+      const list = [0, 1].map((o) => ({ offset: o, opacity: value(o) }));
       for (const x of at) {
-        list.push({ offset: x, opacity: value(x, shown(x - 1e-6)) }, { offset: Math.min(1, x + .0005), opacity: value(x, shown(x + .0005)) });
+        list.push({ offset: x, opacity: value(x - 1e-6) }, { offset: Math.min(1, x + .0005), opacity: value(x + .0005) });
       }
       return list.sort((m, n) => m.offset - n.offset);
     };
@@ -1090,19 +1099,23 @@ void main(){
   // few frames, and so does the flat copy that covers the page on a turn
   // back; either way the turn holds longer before it moves.
   const TURN_WAIT = 60, TURN_WAIT_FIRST = 140;
+  const sheetFor = (n) => {
+    const per = perPage();
+    const cards = listed().slice(n * per, (n + 1) * per).map((i) => pockets[i]);
+    return cards.concat(blanks.slice(0, per - cards.length));
+  };
   const turnBy = (step, hold = null) => {
     finishTurn();
     const n = Math.max(0, Math.min(pageCount() - 1, page + step));
     if (n === page || pending !== null) return Promise.resolve(false);   // a card on its way keeps its page
     if (reduced() || state !== 'seated') { setPage(n); return Promise.resolve(false); }
-    const from = page, dir = n > from ? 1 : -1;
+    const dir = n > page ? 1 : -1;
     const fresh = listed().slice(n * perPage(), n * perPage() + perPage()).some((i) => !painted.has(i));
     const g = turnGeometry();
     const under = dir < 0 ? el('div', 'turn__under', { left: `${g.hx}px`, top: `${g.top}px`, width: `${g.W}px`, height: `${g.H}px` }, pageCopy(g, 0)) : null;
-    if (dir < 0) renderPage(n);
+    const sheet = dir < 0 ? sheetFor(n) : null;
     const slots = slotsOf(g);
-    const a = segmentOf(g, 0, g.wA, slots, -g.wB), b = segmentOf(g, g.wA, g.wB, slots, 0);
-    if (dir < 0) renderPage(from);
+    const a = segmentOf(g, 0, g.wA, slots, -g.wB, sheet), b = segmentOf(g, g.wA, g.wB, slots, 0, sheet);
     a.seg.append(b.seg);
     Object.assign(a.seg.style, { left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px` });
     const shadow = el('i', 'turn__shadow', { left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px` });
@@ -1121,6 +1134,12 @@ void main(){
       t0.anims = turnAnimations(g, { a, b, shadow, cover }, dir, opts);
       if (hold !== null) t0.anims.forEach((x) => x.pause());
       turnLayer.style.visibility = '';
+      // Paint the covering sheet first, then lay out the destination during
+      // the existing still interval. Held turns follow the finger immediately.
+      if (hold === null) {
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (leaf !== t0) return false;
+      }
       if (dir < 0) syncLanded(n);   // the sheet lifting off the cover takes the landed one's place
       setPage(n);
       if (hold === null) live.textContent = `Page ${n + 1} of ${pageCount()}.`;   // a held turn says where it lands when it does
@@ -1143,9 +1162,7 @@ void main(){
     const slots = slotsOf(g);
     const sheet = (x0, w, at) => segmentOf(g, x0, w, slots, at);
     const a = sheet(0, g.wA, -g.wB), b = sheet(g.wA, g.wB, 0);
-    renderPage(next);
-    const c = sheet(0, g.wA, -g.wB);
-    renderPage(page);
+    const c = segmentOf(g, 0, g.wA, slots, -g.wB, sheetFor(next));
     a.seg.append(b.seg);
     for (const [s, deg, left] of [[a, -38, g.hx], [b, -12, null], [c, -60, g.hx]]) {
       s.seg.style.transform = `rotateY(${deg}deg)`;

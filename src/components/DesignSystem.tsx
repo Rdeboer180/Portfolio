@@ -119,10 +119,11 @@ const ButtonsSection: React.FC = () => {
   return (
     <section className="ds__section" id="buttons">
       <h2 className="ds__section-title">Buttons</h2>
+      <p>At 640px and below, grouped actions stack in reading order and fill the row. Icon buttons and pagers stay compact.</p>
 
       <div className="ds__btn-group">
         <h3 className="ds__subsection-title">Primary · flat orange sticker</h3>
-        <div className="ds__btn-row">
+        <div className="ds__btn-row" data-button-row="">
           <button type="button" className="btn btn--primary btn--sm">Small</button>
           <button type="button" className="btn btn--primary btn--md">Medium</button>
           <button type="button" className="btn btn--primary btn--lg">See the work ↓</button>
@@ -135,7 +136,7 @@ const ButtonsSection: React.FC = () => {
 
       <div className="ds__btn-group">
         <h3 className="ds__subsection-title">Secondary · white die-cut sticker</h3>
-        <div className="ds__btn-row">
+        <div className="ds__btn-row" data-button-row="">
           <button type="button" className="btn btn--secondary btn--sm">Small</button>
           <button type="button" className="btn btn--secondary btn--md">Email me</button>
           <button type="button" className="btn btn--secondary btn--lg">Watch how I work, 1:37</button>
