@@ -208,7 +208,8 @@ export function mountPocketPack(root, topTen) {
     spark = $('spark');
   const cards = [...root.querySelectorAll('.dcard')],
     scans = [...root.querySelectorAll('.scan')];
-  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const motionQuery = matchMedia('(prefers-reduced-motion:reduce)');
+  let reduce = motionQuery.matches;
   const cl = (x) => Math.max(0, Math.min(1, x));
   let live = { o: -1, g: 0.14, rx: 0, ry: 0 },
     raf = 0;
@@ -347,6 +348,36 @@ export function mountPocketPack(root, topTen) {
     spark.style.setProperty('--sy', 12 + sheen * 56 + '%');
   }
 
+  // The folds follow the same curve under a finger and during playback.
+  // Give the browser the rotation ahead of time so a slow foil paint in
+  // WebKit doesn't also stop the hinge. Keep the light on the shared clock.
+  const wiggleAt = (t) => curve(t, 0.52, 0.62) * (1 - curve(t, 0.62, 0.89));
+  const foldAt = (t, left) => left
+    ? 'rotate3d(-164,-388,0,' + (curve(t, 0.09, 0.84) * 133 + wiggleAt(t) * 4) + 'deg)'
+    : 'rotate3d(196,-368,0,' + (-curve(t, 0.2, 0.97) * 142 - 3 * wiggleAt(t)) + 'deg)';
+  let folds = [];
+  function stopFolds() {
+    folds.forEach((animation) => animation.cancel());
+    folds = [];
+  }
+  function startFolds(back, initial) {
+    const end = back ? Math.min(0.97, initial) : 0.97;
+    const begin = back ? 0 : initial;
+    if (!peel || begin >= end || !leftFold.animate) return;
+    const steps = Math.ceil((end - begin) * 120);
+    folds = [leftFold, rightFold].map((fold, i) => {
+      const frames = Array.from({ length: steps + 1 }, (_, k) => ({
+        transform: foldAt(begin + (end - begin) * k / steps, i === 0),
+      }));
+      return fold.animate(frames, {
+        duration: (end - begin) * (back ? 417 : 1000),
+        delay: back ? (initial - end) * 417 : 0,
+        direction: back ? 'reverse' : 'normal',
+        fill: 'both',
+      });
+    });
+  }
+
   function draw(o, g, rx, ry) {
     // Measure before writing any transforms or changing card visibility.
     const width = visual.clientWidth;
@@ -356,7 +387,7 @@ export function mountPocketPack(root, topTen) {
       open = t >= 2.17;
     const slip = curve(t, peel ? 0.87 : 0.54, 1.76),
       tension = Math.sin(Math.PI * curve(t, 0, 0.68));
-    const wiggle = curve(t, 0.52, 0.62) * (1 - curve(t, 0.62, 0.89));
+    const wiggle = wiggleAt(t);
     const lift = curve(t, peel ? 0.82 : 0.59, 1.45),
       settle = curve(t, 1.45, 2.12);
     const dip = 12 * tension - 4 * wiggle,
@@ -388,11 +419,11 @@ export function mountPocketPack(root, topTen) {
     pack.style.pointerEvents = atRest || drag ? 'auto' : 'none';
     if (pack.tabIndex !== (atRest ? 0 : -1)) pack.tabIndex = atRest ? 0 : -1;
     if (peel) {
-      const left = curve(t, 0.09, 0.84),
-        right = curve(t, 0.2, 0.97);
-      leftFold.style.transform = 'rotate3d(-164,-388,0,' + (left * 133 + wiggle * 4) + 'deg)';
-      rightFold.style.transform = 'rotate3d(196,-368,0,' + (-right * 142 - 3 * wiggle) + 'deg)';
-      const brightness = String(0.82 * left);
+      if (!folds.length) {
+        leftFold.style.transform = foldAt(t, true);
+        rightFold.style.transform = foldAt(t, false);
+      }
+      const brightness = String(0.82 * curve(t, 0.09, 0.84));
       leftFold.style.setProperty('--bend', brightness);
       rightFold.style.setProperty('--bend', brightness);
     } else {
@@ -479,17 +510,22 @@ export function mountPocketPack(root, topTen) {
   function render() {
     draw(live.o, live.g, live.rx, live.ry);
   }
-  let busy = false;
+  let busy = false, closing = false;
   function play(back = false, resume = false) {
     stopFlip();
     rewinding = back && live.o >= 2.17;
     cancelAnimationFrame(raf);
     busy = true;
-    const start = performance.now(),
-      initial = resume ? Math.max(0, live.o) : back ? 2.52 : 0;
+    closing = back;
+    const initial = resume ? Math.max(0, live.o) : back ? 2.52 : 0;
+    startFolds(back, initial);
+    const start = document.timeline?.currentTime ?? performance.now();
+    folds.forEach((animation) => { animation.startTime = start; });
     function step(now) {
-      live.o = back ? initial - (now - start) / 417 : initial + (now - start) / 1000;
+      const elapsed = Math.max(0, now - start);
+      live.o = back ? initial - elapsed / 417 : initial + elapsed / 1000;
       if (back ? live.o <= 0 : live.o >= 2.52) {
+        stopFolds();
         if (back && initial > 2) peel = !peel;
         live.o = back ? -1 : 3;
         live.rx = live.ry = 0;
@@ -525,13 +561,14 @@ export function mountPocketPack(root, topTen) {
     suppress = false,
     clickTimer;
   listen(pack, 'pointerdown', (e) => {
-    if (step || motion > 0 || reduce || busy || e.button !== 0 || live.o >= 0) return;
+    if (drag || !e.isPrimary || step || motion > 0 || reduce || busy || e.button !== 0 || live.o >= 0) return;
     pack.setPointerCapture(e.pointerId);
-    drag = { id: e.pointerId, y: e.clientY, start: performance.now(), active: false };
+    // Keep the drag distance independent of the pack's animated scale.
+    drag = { id: e.pointerId, y: e.clientY, scale: 720 / stage.getBoundingClientRect().height, start: performance.now(), active: false };
   });
   listen(pack, 'pointermove', (e) => {
     if (!drag || drag.id !== e.pointerId) return;
-    const dy = ((e.clientY - drag.y) * 720) / stage.getBoundingClientRect().height;
+    const dy = (e.clientY - drag.y) * drag.scale;
     if (!drag.active && dy < 6) return;
     if (!drag.active) {
       rewinding = false;
@@ -629,7 +666,8 @@ export function mountPocketPack(root, topTen) {
       : open
         ? ['Next · Systems', 'Next · Code', 'Next · Product'][active]
         : 'Open the pack →');
-    if (next.ariaDisabled !== String(moving)) next.setAttribute('aria-disabled', String(moving));
+    const blocked = busy || moving;
+    if (next.ariaDisabled !== String(blocked)) next.setAttribute('aria-disabled', String(blocked));
     if (next.ariaExpanded !== String(open)) {
       next.setAttribute('aria-expanded', String(open));
       reset.setAttribute('aria-expanded', String(open));
@@ -642,6 +680,26 @@ export function mountPocketPack(root, topTen) {
     else toggle();
   };
 
+  listen(motionQuery, 'change', () => {
+    reduce = motionQuery.matches;
+    if (reduce) {
+      stopFlip();
+      stopFolds();
+      cancelAnimationFrame(flying);
+      placePhone(Number(step > 0));
+      if (drag) {
+        drag = null;
+        live.o = -1;
+      }
+      if (busy) {
+        cancelAnimationFrame(raf);
+        busy = false;
+        if (rewinding) peel = !peel;
+        live.o = closing ? -1 : 3;
+      }
+    }
+    render();
+  });
   listen(window, 'resize', () => {
     placePhone(motion);
     render();
@@ -650,6 +708,7 @@ export function mountPocketPack(root, topTen) {
   render();
   return () => {
     events.abort();
+    stopFolds();
     clearTimeout(previewTimer);
     clearTimeout(clickTimer);
     stopFlip();

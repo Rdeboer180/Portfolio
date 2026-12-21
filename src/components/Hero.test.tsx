@@ -7,7 +7,7 @@ import { DRAFTS } from './about-desk/deskDrafts';
 const originalMatchMedia = window.matchMedia;
 beforeEach(() => {
   jest.spyOn(window, 'scrollBy').mockImplementation(() => undefined);
-  window.matchMedia = jest.fn().mockReturnValue({ matches: true });
+  window.matchMedia = jest.fn().mockReturnValue(Object.assign(new EventTarget(), { matches: true }));
 });
 afterEach(() => {
   jest.restoreAllMocks();
@@ -67,4 +67,23 @@ test('a pack tap leaves the phone before a second tap opens the cards', () => {
   expect(screen.getByText('Reseal')).not.toBeVisible();
   fireEvent.click(pack);
   expect(screen.getByRole('button', { name: 'Reseal' })).toBeVisible();
+});
+
+test('enabling reduced motion during playback settles the pack and releases its controls', () => {
+  const preference = Object.assign(new EventTarget(), { matches: false });
+  window.matchMedia = jest.fn().mockReturnValue(preference);
+  mountHero();
+  const turn = screen.getByRole('button', { name: /Open the pack/ });
+  fireEvent.click(turn);
+  preference.matches = true;
+  preference.dispatchEvent(new Event('change'));
+  expect(turn).toHaveAttribute('aria-expanded', 'true');
+  expect(turn).toHaveAttribute('aria-disabled', 'false');
+  preference.matches = false;
+  preference.dispatchEvent(new Event('change'));
+  fireEvent.click(screen.getByText('Reseal'));
+  preference.matches = true;
+  preference.dispatchEvent(new Event('change'));
+  expect(turn).toHaveAttribute('aria-expanded', 'false');
+  expect(turn).toHaveAttribute('aria-disabled', 'false');
 });

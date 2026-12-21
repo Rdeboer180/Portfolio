@@ -917,7 +917,7 @@ void main(){
   };
   // the page as it stands (its cards and their foil; the light stays on the
   // binder, over the turn), at the binder's size, seen from x0 along the sheet
-  const pageCopy = (g, x0, sheet) => {
+  const pageCopy = (g, x0, sheet, end) => {
     // Only the visible sleeves belong to this sheet. Hidden pages can contain
     // dozens of images and controls that would otherwise be cloned per segment.
     const copy = grid.cloneNode(false);
@@ -925,6 +925,13 @@ void main(){
     // coordinates so a reverse turn never has to page the live grid twice.
     const slots = [...grid.children].filter((child) => !child.hidden);
     slots.forEach((slot, i) => {
+      // Preserve the grid track, but skip art beyond this half's clip.
+      // Allow for seams and shadows that extend past a sleeve.
+      const bounds = geo.slots.get(slot);
+      if (bounds && (bounds.x + bounds.w + 48 < g.hx + x0 || bounds.x - 48 > g.hx + end)) {
+        copy.append(el('div', 'pocket', { visibility: 'hidden' }));
+        return;
+      }
       const child = (sheet ? sheet[i] : slot).cloneNode(true);
       child.hidden = false;
       if (sheet) {
@@ -969,7 +976,7 @@ void main(){
   const segmentOf = (g, x0, w, slots, backAt, sheet) => {
     const over = x0 > 0 ? SEG_OVERLAP : 0;
     const sheen = el('i', 'leaf__sheen', { left: `${-(x0 - over)}px`, width: `${Math.round(g.W * .46)}px` });
-    const front = el('div', 'leaf__face', {}, pageCopy(g, x0 - over, sheet), sheen, el('i', 'leaf__shade'));
+    const front = el('div', 'leaf__face', {}, pageCopy(g, x0 - over, sheet, x0 + w), sheen, el('i', 'leaf__shade'));
     const back = el('div', 'leaf__face leaf__face--back', {}, reverseOf(g, slots, backAt), el('i', 'leaf__shade'));
     const seg = el('div', 'leaf__seg', { width: `${w + over}px`, ...(over ? { left: `calc(100% - ${over}px)` } : {}) }, front, back);
     return { seg, front, back, sheen, shades: [front.lastChild, back.lastChild] };
@@ -1087,17 +1094,9 @@ void main(){
     anims.edges = poses.map((q) => q.edge);
     return anims;
   };
-  // Forward, the copy is this page and the next one is laid out under it at
-  // once. Back, the copy is the page before, and a flat copy of this page
-  // covers the real one until the sheet lands. Either way the real page
-  // changes before anything moves, and the turn starts running but holds
-  // its first frame for TURN_WAIT: the copies and the page are painted and
-  // the animations handed to the compositor while nothing moves, so the
-  // motion never stalls, and it ends with nothing left to paint. hold pauses
-  // the turn at that point instead (the capture script).
-  // A page seen for the first time has its cards painted then, which takes a
-  // few frames, and so does the flat copy that covers the page on a turn
-  // back; either way the turn holds longer before it moves.
+  // Forward, reveal the destination behind the turning page. Backward,
+  // leave the live page in place until the returning sheet covers it.
+  // finishTurn commits the destination or restores a cancelled swipe.
   const TURN_WAIT = 60, TURN_WAIT_FIRST = 140;
   const sheetFor = (n) => {
     const per = perPage();
@@ -1112,7 +1111,6 @@ void main(){
     const dir = n > page ? 1 : -1;
     const fresh = listed().slice(n * perPage(), n * perPage() + perPage()).some((i) => !painted.has(i));
     const g = turnGeometry();
-    const under = dir < 0 ? el('div', 'turn__under', { left: `${g.hx}px`, top: `${g.top}px`, width: `${g.W}px`, height: `${g.H}px` }, pageCopy(g, 0)) : null;
     const sheet = dir < 0 ? sheetFor(n) : null;
     const slots = slotsOf(g);
     const a = segmentOf(g, 0, g.wA, slots, -g.wB, sheet), b = segmentOf(g, g.wA, g.wB, slots, 0, sheet);
@@ -1121,7 +1119,7 @@ void main(){
     const shadow = el('i', 'turn__shadow', { left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px` });
     const cover = el('i', 'turn__shadow turn__shadow--cover', { left: `${g.hx - 300}px`, top: `${g.top}px`, height: `${g.H}px` });
     Object.assign(turnLayer.style, { perspective: `${g.P}px`, perspectiveOrigin: `${g.ex}px ${g.top + g.H / 2}px`, visibility: 'hidden' });
-    turnLayer.replaceChildren(...(under ? [under] : []), el('div', 'turn__floor', {}, shadow, cover), a.seg);
+    turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg);
     turnLayer.hidden = false;
     const t0 = { to: n, anims: [] };
     leaf = t0;
@@ -1136,12 +1134,24 @@ void main(){
       turnLayer.style.visibility = '';
       // Paint the covering sheet first, then lay out the destination during
       // the existing still interval. Held turns follow the finger immediately.
-      if (hold === null) {
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (dir > 0 && hold === null) {
+        // A delayed Safari frame can exhaust the hold before the new page
+        // is ready. Never wait a second frame past the start of the swing.
+        const deadline = performance.now() + opts.delay - 17;
+        await new Promise((resolve) => requestAnimationFrame(() => {
+          if (performance.now() >= deadline) resolve();
+          else requestAnimationFrame(resolve);
+        }));
         if (leaf !== t0) return false;
       }
-      if (dir < 0) syncLanded(n);   // the sheet lifting off the cover takes the landed one's place
-      setPage(n);
+      if (dir < 0) {
+        // The pager follows the turn immediately, even on rapid taps. Leave
+        // the underlying artwork alone until the returning leaf covers it.
+        page = n;
+        t0.pendingPage = true;
+        syncLanded(n);
+        syncControls();
+      } else setPage(n);
       if (hold === null) live.textContent = `Page ${n + 1} of ${pageCount()}.`;   // a held turn says where it lands when it does
       if (hold !== null) {
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -1188,8 +1198,8 @@ void main(){
     // coming back, or cut short before it began; a turn a finger let go of
     // too soon (back) lands on the page it left
     const to = t0.back ?? t0.to;
-    if (page !== to) setPage(to);
-    syncLanded();   // the sheet that just came down lies on the cover
+    if (t0.pendingPage || page !== to) setPage(to);
+    else syncLanded();   // the sheet that just came down lies on the cover
   }
 
   // ---- hover: a card slips a tenth of the way out of its sleeve ----
@@ -2873,6 +2883,7 @@ void main(){
     const row = e.target.closest('.spine__page');
     if (!row || off(row)) return;
     if (state === 'posed') applyPose('live');
+    finishTurn();
     turnBy(Number(row.dataset.page) - page);
   });
   pager.prev.addEventListener('click', () => { if (!off(pager.prev)) turnBy(-1); });
@@ -2960,7 +2971,7 @@ void main(){
     if (lockOf(t.clientX - touchAt.x, t.clientY - touchAt.y) === 'x' && e.cancelable) e.preventDefault();
   }, { passive: false });
   binder.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'touch' || swipe.id !== null || state !== 'seated' || pageCount() < 2) return;
+    if (e.pointerType !== 'touch' || !e.isPrimary || swipe.id !== null || state !== 'seated' || pageCount() < 2) return;
     if (e.target.closest?.('.binder__spine')) return;   // on a phone, the tab bar across the top
     const back = inBackZone(e), cards = grid.contains(e.target);
     if (!back && !cards) return;
@@ -3010,7 +3021,7 @@ void main(){
       // the page is read out once, where the sheet lands: back where it was,
       // or the page it turned to (turnBy says nothing for a held turn)
       if (!go) t0.back = from;
-      live.textContent = `Page ${(go ? page : from) + 1} of ${pageCount()}.`;
+      live.textContent = `Page ${(go ? t0.to : from) + 1} of ${pageCount()}.`;
       // it leaves at the finger's speed, never slower than the turn's own
       const rate = Math.min(2.4, Math.max(go ? 1 : 1.5, (Math.abs(v) * SWIPE_GAIN) / Math.max(edgeSpeed(t0, at), .01)));
       t0.anims.forEach((x) => { x.playbackRate = go ? rate : -rate; x.play(); });
