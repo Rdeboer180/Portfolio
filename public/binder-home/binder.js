@@ -461,6 +461,7 @@ window.mountBinder = function (document) {
     swayLetGo = setTimeout(() => { swayAsked = !window.BINDER_SHARE; syncSway(); }, 900);
   };
   const swayHeld = () => t.light.checked || reduced();
+  let leaf = null;   // the page turning, if one is
   function syncSway() {
     const run = swayVisible && swayAsked && !document.hidden && state === 'seated' && !leaf && !swayHeld();
     swayAnims.forEach((a) => (run ? a.play() : a.pause()));
@@ -707,11 +708,19 @@ void main(){
     return {
       redraw() { if (!running) frame(performance.now()); },
       sync(run) {
-        if (run === running && (run ? raf : true)) { if (!run) requestAnimationFrame(frame); return; }
+        // The last canvas frame already holds the light during a turn.
+        // A page change still redraws its mask through buildMasks().
+        if (run === running && (!run || raf)) {
+          if (!run && !leaf) requestAnimationFrame(frame);
+          return;
+        }
         cancelAnimationFrame(raf); raf = 0;
         running = run; last = 0;
         if (run) raf = requestAnimationFrame(loop);
-        else { vel = [0, 0]; kick = [0, 0]; requestAnimationFrame(frame); }   // a still frame where the lamp now hangs
+        else {
+          vel = [0, 0]; kick = [0, 0];
+          if (!leaf) requestAnimationFrame(frame);
+        }
       },
     };
   };
@@ -880,7 +889,6 @@ void main(){
   const TURN_DUSK = .16;       // a sheet on the cover lies that much further from the lamp than the page
   const TURN_WAITING = .004;   // a face waiting its turn: painted, never seen
   const turnLayer = binder.querySelector('.binder__turn');
-  let leaf = null;           // the page turning, if one is
   const ramp = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
   const hump = (a, b, c, x) => (x < b ? ramp(a, b, x) : 1 - ramp(b, c, x));
   const bezier = (x1, y1, x2, y2) => (x) => {
@@ -1136,6 +1144,26 @@ void main(){
     const cards = listed().slice(n * per, (n + 1) * per).map((i) => pockets[i]);
     return cards.concat(blanks.slice(0, per - cards.length));
   };
+  const watchLanding = (turn) => {
+    // During the final refresh the page is already within a pixel of flat.
+    // Swap in the live grid before WebKit repaints both flattened copies.
+    // A held swipe only gets here on release. A cancelled one heads away.
+    if (turn.pendingPage && turn.back === undefined && mqPhone.matches) {
+      const track = turn.anims[0];
+      const end = track.effect.getTiming().duration;
+      let last = null;
+      const land = (now) => {
+        if (leaf !== turn) return;
+        const interval = last === null ? 0 : Math.min(now - last, 1000 / 60);
+        last = now;
+        if (track.currentTime >= end - interval) finishTurn();
+        else requestAnimationFrame(land);
+      };
+      requestAnimationFrame(land);
+    }
+    // Also covers background tabs and frames that skipped the handoff.
+    Promise.all(turn.anims.map((x) => x.finished)).then(() => { if (leaf === turn) finishTurn(); }, () => {});
+  };
   const turnBy = (step, hold = null) => {
     finishTurn();
     const n = Math.max(0, Math.min(pageCount() - 1, page + step));
@@ -1156,7 +1184,10 @@ void main(){
     leaf = t0;
     syncSway();
     // the copy's art is decoded before the copy is shown, so it never blinks
-    const decoded = Promise.all([...turnLayer.querySelectorAll('img')].map((x) => x.decode().catch(() => {})));
+    // The two halves share the same artwork. Decode each resource once.
+    const images = new Map();
+    for (const img of turnLayer.querySelectorAll('img')) images.set(img.src, img);
+    const decoded = Promise.all([...images.values()].map((img) => img.decode().catch(() => {})));
     return Promise.race([decoded, new Promise((r) => setTimeout(r, 160))]).then(async () => {
       if (leaf !== t0) return false;
       // Only a forward turn has to swap the live grid before moving. A delay
@@ -1191,7 +1222,7 @@ void main(){
         if (leaf === t0) t0.anims.forEach((x) => { x.currentTime = hold * opts.duration; });
         return leaf === t0;
       }
-      Promise.all(t0.anims.map((x) => x.finished)).then(() => { if (leaf === t0) finishTurn(); }, () => {});
+      watchLanding(t0);
       return true;
     });
   };
@@ -3055,7 +3086,7 @@ void main(){
       // it leaves at the finger's speed, never slower than the turn's own
       const rate = Math.min(2.4, Math.max(go ? 1 : 1.5, (Math.abs(v) * SWIPE_GAIN) / Math.max(edgeSpeed(t0, at), .01)));
       t0.anims.forEach((x) => { x.playbackRate = go ? rate : -rate; x.play(); });
-      Promise.all(t0.anims.map((x) => x.finished)).then(() => { if (leaf === t0) finishTurn(); }, () => {});
+      watchLanding(t0);
     });
   };
   binder.addEventListener('pointerup', letGo);
