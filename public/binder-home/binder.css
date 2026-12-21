@@ -656,7 +656,11 @@ button, select { font: inherit; }
   background: linear-gradient(270deg, rgba(6,7,9,.6), rgba(6,7,9,.28) 38%, rgba(6,7,9,0));
 }
 .leaf__seg { position: absolute; top: 0; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; }
-.leaf__seg .leaf__seg { left: 100%; }
+.leaf__edge {
+  position: absolute; left: 100%; top: 0; height: 100%; width: 3px; pointer-events: none;
+  transform: translateX(-50%) rotateY(90deg);
+  background: linear-gradient(90deg, var(--page-3), var(--steel) 40%, var(--paper) 56%, var(--page-1));
+}
 .leaf__face {
   position: absolute; inset: 0; z-index: 0; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;

@@ -897,7 +897,8 @@ void main(){
   // settles on the cover in its last 130ms rather than hovering over it.
   const SWING = bezier(.48, 0, .55, .95);
   const swingAt = (u) => -180 * SWING(u);
-  const bowAt = (u) => -20 * hump(0, .16, .5, u) + 13 * hump(.42, .7, 1, u);
+  // Keep a sliver of the artwork in view as the sleeve passes edge-on.
+  const bowAt = (u) => -20 * hump(0, .16, .5, u) + 13 * hump(.42, .7, 1, u) + 4 * hump(.38, .51, .64, u);
   // The sheet bends just past the rings' holes; the eye sits over its middle.
   const turnGeometry = () => {
     const br = binder.getBoundingClientRect();
@@ -978,7 +979,10 @@ void main(){
     const sheen = el('i', 'leaf__sheen', { left: `${-(x0 - over)}px`, width: `${Math.round(g.W * .46)}px` });
     const front = el('div', 'leaf__face', {}, pageCopy(g, x0 - over, sheet, x0 + w), sheen, el('i', 'leaf__shade'));
     const back = el('div', 'leaf__face leaf__face--back', {}, reverseOf(g, slots, backAt), el('i', 'leaf__shade'));
-    const seg = el('div', 'leaf__seg', { width: `${w + over}px`, ...(over ? { left: `calc(100% - ${over}px)` } : {}) }, front, back);
+    const seg = el('div', 'leaf__seg', {
+      left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px`, width: `${w + over}px`,
+    }, front, back);
+    if (over) seg.append(el('i', 'leaf__edge'));
     return { seg, front, back, sheen, shades: [front.lastChild, back.lastChild] };
   };
   // The pages turned so far lie on the cover, one sheet each, built from the
@@ -1011,6 +1015,13 @@ void main(){
   // Every frame of the turn is worked out up front (TURN_N steps), so each
   // half of the sheet shows its back at the moment it passes the eye, which
   // is not at 90 degrees: the eye sits over the middle of the page.
+  // WebKit can cull the outer half while its parent faces away. Give both
+  // halves the same camera and hinge, then rotate the free half at the crease.
+  const sheetTransform = (g, swing, bow) => {
+    const camera = `translateX(${g.W / 2}px) perspective(${g.P}px) translateX(${-g.W / 2}px)`;
+    const hinge = `${camera} rotateY(${swing}deg)`;
+    return bow === undefined ? hinge : `${hinge} translateX(${g.wA - SEG_OVERLAP}px) rotateY(${bow}deg)`;
+  };
   const turnAnimations = (g, { a, b, shadow, cover }, dir, opts) => {
     const rad = Math.PI / 180;
     const pose = (o) => {
@@ -1062,8 +1073,8 @@ void main(){
     // the frame it starts to move.
     const tilt = (deg) => (Math.abs(deg) < .05 ? -.05 : deg).toFixed(3);
     const anims = [
-      a.seg.animate(frames((q) => ({ transform: `rotateY(${tilt(q.th)}deg)` })), opts),
-      b.seg.animate(frames((q) => ({ transform: `rotateY(${tilt(q.de)}deg)` })), opts),
+      a.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th)) })), opts),
+      b.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th), tilt(q.de)) })), opts),
       shadow.animate(frames((q) => ({
         transform: `translateX(${Math.max(0, q.edge - 6).toFixed(1)}px) scaleX(${((80 + 170 * ramp(0, 85, -q.th)) / 300).toFixed(3)})`,
         opacity: Math.max(WAITING, .62 * ramp(0, 16, -q.th) * (1 - ramp(80, 128, -q.th))),
@@ -1114,12 +1125,10 @@ void main(){
     const sheet = dir < 0 ? sheetFor(n) : null;
     const slots = slotsOf(g);
     const a = segmentOf(g, 0, g.wA, slots, -g.wB, sheet), b = segmentOf(g, g.wA, g.wB, slots, 0, sheet);
-    a.seg.append(b.seg);
-    Object.assign(a.seg.style, { left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px` });
     const shadow = el('i', 'turn__shadow', { left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px` });
     const cover = el('i', 'turn__shadow turn__shadow--cover', { left: `${g.hx - 300}px`, top: `${g.top}px`, height: `${g.H}px` });
-    Object.assign(turnLayer.style, { perspective: `${g.P}px`, perspectiveOrigin: `${g.ex}px ${g.top + g.H / 2}px`, visibility: 'hidden' });
-    turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg);
+    turnLayer.style.visibility = 'hidden';
+    turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg, b.seg);
     turnLayer.hidden = false;
     const t0 = { to: n, anims: [] };
     leaf = t0;
@@ -1173,14 +1182,12 @@ void main(){
     const sheet = (x0, w, at) => segmentOf(g, x0, w, slots, at);
     const a = sheet(0, g.wA, -g.wB), b = sheet(g.wA, g.wB, 0);
     const c = segmentOf(g, 0, g.wA, slots, -g.wB, sheetFor(next));
-    a.seg.append(b.seg);
-    for (const [s, deg, left] of [[a, -38, g.hx], [b, -12, null], [c, -60, g.hx]]) {
-      s.seg.style.transform = `rotateY(${deg}deg)`;
-      if (left !== null) Object.assign(s.seg.style, { left: `${left}px`, top: `${g.top}px`, height: `${g.H}px` });
-      [s.back].forEach((f) => { f.style.backfaceVisibility = 'visible'; });
+    for (const [s, swing, bow] of [[a, -38], [b, -38, -12], [c, -60]]) {
+      s.seg.style.transform = sheetTransform(g, swing, bow);
+      s.back.style.backfaceVisibility = 'visible';
     }
-    Object.assign(turnLayer.style, { perspective: `${g.P}px`, perspectiveOrigin: `${g.ex}px ${g.top + g.H / 2}px`, opacity: TURN_WAITING, visibility: '' });
-    turnLayer.replaceChildren(a.seg, c.seg);
+    Object.assign(turnLayer.style, { opacity: TURN_WAITING, visibility: '' });
+    turnLayer.replaceChildren(a.seg, b.seg, c.seg);
     turnLayer.hidden = false;
     for (let k = 0; k < 4; k++) await new Promise((r) => requestAnimationFrame(r));
     if (!leaf) { turnLayer.hidden = true; turnLayer.replaceChildren(); }
