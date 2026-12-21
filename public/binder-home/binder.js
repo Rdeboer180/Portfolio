@@ -941,7 +941,7 @@ void main(){
         }
       }
       // The turning sheet has its own reverse. Only the front art is visible.
-      child.querySelector('.face--back')?.remove();
+      child.querySelectorAll('.face--back, .card__edge, .face__holo, .face__glint, .card__select, .sr-only').forEach((node) => node.remove());
       copy.append(child);
     });
     copy.removeAttribute('id');
@@ -982,8 +982,24 @@ void main(){
     const seg = el('div', 'leaf__seg', {
       left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px`, width: `${w + over}px`,
     }, front, back);
+    // Slots are mirrored on the reverse. Give each column's cut edge
+    // its own plane so WebKit cannot flatten it into the clipped face.
+    const cards = sheet || [...grid.children].filter((child) => !child.hidden);
+    const stocks = new Map();
+    slots.forEach((r, i) => {
+      const right = g.W - r.x - 10;
+      if (right <= x0 || right > x0 + w || cards[i].classList.contains('pocket--empty')) return;
+      if (!stocks.has(right)) {
+        const plane = el('div', 'leaf__stock', {
+          left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px`, width: 'var(--stock)',
+        });
+        plane.style.setProperty('--cw', `${r.w}px`);
+        stocks.set(right, plane);
+      }
+      stocks.get(right).append(el('i', '', { top: `${r.y + 14}px`, height: `${r.h - 28}px` }));
+    });
     if (over) seg.append(el('i', 'leaf__edge'));
-    return { seg, front, back, sheen, shades: [front.lastChild, back.lastChild] };
+    return { seg, stocks, front, back, sheen, shades: [front.lastChild, back.lastChild] };
   };
   // The pages turned so far lie on the cover, one sheet each, built from the
   // same reverse as the turning sheet's back and laid where it lands, so the
@@ -997,8 +1013,7 @@ void main(){
     shade.style.opacity = TURN_DUSK;
     return el('div', 'leaf__landed', { left: `${g.hx - g.W}px`, top: `${g.top}px`, width: `${g.W}px`, height: `${g.H}px` }, reverseOf(g, slots, 0), shade);
   };
-  const syncLanded = (count = page) => {
-    const g = turnGeometry();
+  const syncLanded = (count = page, g = turnGeometry()) => {
     const key = `${g.bw}x${g.bh}@${g.hx},${g.top}`;
     if (landedLayer.dataset.geo !== key) { landedLayer.replaceChildren(); landedLayer.dataset.geo = key; }
     while (landedLayer.children.length > count) landedLayer.lastChild.remove();
@@ -1090,6 +1105,13 @@ void main(){
     const dusk = (q) => TURN_DUSK * ramp(70, 150, -q.th);
     for (const [s, key, ang] of [[a, 'aUp', (q) => q.t], [b, 'bUp', (q) => q.d]]) {
       const at = flips(key);
+      for (const [right, plane] of s.stocks) {
+        const x = right - (s === b ? g.wA - SEG_OVERLAP : 0);
+        anims.push(plane.animate(frames((q) => ({
+          transform: `${sheetTransform(g, tilt(q.th), s === b ? tilt(q.de) : undefined)} translateX(${x}px) rotateY(90deg)`,
+          opacity: ramp(2, 24, -ang(q) / rad) * (1 - ramp(91, 110, -ang(q) / rad)),
+        })), opts));
+      }
       anims.push(
         s.front.animate(faceFrames(at, poses[0][key], true), opts),
         s.back.animate(faceFrames(at, poses[0][key], false), opts),
@@ -1128,7 +1150,7 @@ void main(){
     const shadow = el('i', 'turn__shadow', { left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px` });
     const cover = el('i', 'turn__shadow turn__shadow--cover', { left: `${g.hx - 300}px`, top: `${g.top}px`, height: `${g.H}px` });
     turnLayer.style.visibility = 'hidden';
-    turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg, b.seg);
+    turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg, b.seg, ...a.stocks.values(), ...b.stocks.values());
     turnLayer.hidden = false;
     const t0 = { to: n, anims: [] };
     leaf = t0;
@@ -1137,7 +1159,9 @@ void main(){
     const decoded = Promise.all([...turnLayer.querySelectorAll('img')].map((x) => x.decode().catch(() => {})));
     return Promise.race([decoded, new Promise((r) => setTimeout(r, 160))]).then(async () => {
       if (leaf !== t0) return false;
-      const opts = { duration: duration(TURN_MS), delay: hold === null ? (fresh || dir < 0 ? TURN_WAIT_FIRST : TURN_WAIT) : 0, fill: 'both', easing: 'linear' };
+      // Only a forward turn has to swap the live grid before moving. A delay
+      // on return makes Safari do a second paint when the delay expires.
+      const opts = { duration: duration(TURN_MS), delay: hold === null && dir > 0 ? (fresh ? TURN_WAIT_FIRST : TURN_WAIT) : 0, fill: 'both', easing: 'linear' };
       t0.anims = turnAnimations(g, { a, b, shadow, cover }, dir, opts);
       if (hold !== null) t0.anims.forEach((x) => x.pause());
       turnLayer.style.visibility = '';
@@ -1158,7 +1182,7 @@ void main(){
         // the underlying artwork alone until the returning leaf covers it.
         page = n;
         t0.pendingPage = true;
-        syncLanded(n);
+        syncLanded(n, g);
         syncControls();
       } else setPage(n);
       if (hold === null) live.textContent = `Page ${n + 1} of ${pageCount()}.`;   // a held turn says where it lands when it does
@@ -1198,7 +1222,6 @@ void main(){
     if (!leaf) return;
     const t0 = leaf;
     leaf = null;
-    syncSway();
     t0.anims.forEach((x) => x.cancel());
     turnLayer.hidden = true;
     turnLayer.replaceChildren();
@@ -1206,7 +1229,7 @@ void main(){
     // too soon (back) lands on the page it left
     const to = t0.back ?? t0.to;
     if (t0.pendingPage || page !== to) setPage(to);
-    else syncLanded();   // the sheet that just came down lies on the cover
+    else { syncLanded(); syncSway(); }   // the sheet that just came down lies on the cover
   }
 
   // ---- hover: a card slips a tenth of the way out of its sleeve ----

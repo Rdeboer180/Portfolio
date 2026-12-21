@@ -528,7 +528,7 @@ button, select { font: inherit; }
 }
 .sleeve::after {             /* the lip's shadow onto whatever is inside */
   content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 10px;
-  background: linear-gradient(to bottom, rgba(0,0,0,.20), rgba(0,0,0,0));
+  background: linear-gradient(to bottom, rgba(0,0,0,.46), rgba(0,0,0,.14) 35%, transparent);
 }
 /* ---------- the one light: sheets over the whole page ----------
    .binder__light is the lamp's falloff and never moves. The other three are
@@ -649,7 +649,10 @@ button, select { font: inherit; }
 .turn__floor { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
 .turn__shadow {              /* the sheet's shadow on the page under it */
   position: absolute; width: 300px; transform-origin: 0 50%; opacity: 0;
-  background: linear-gradient(90deg, rgba(6,7,9,.6), rgba(6,7,9,.28) 38%, rgba(6,7,9,0));
+}
+.turn__shadow:not(.turn__shadow--cover)::before {
+  content: ''; position: absolute; inset: 0 0 0 -48px;
+  background: linear-gradient(90deg, rgba(6,7,9,0), rgba(6,7,9,.85) 12%, rgba(6,7,9,.5) 22%, rgba(6,7,9,.28) 38%, rgba(6,7,9,0));
 }
 .turn__shadow--cover {       /* and on the cover, as the sheet comes down over it */
   transform-origin: 100% 50%;
@@ -661,6 +664,11 @@ button, select { font: inherit; }
   transform: translateX(-50%) rotateY(90deg);
   background: linear-gradient(90deg, var(--page-3), var(--steel) 40%, var(--paper) 56%, var(--page-1));
 }
+/* Each column shares one projected plane for the exposed card cores. */
+.leaf__stock { position: absolute; transform-origin: 0 50%; pointer-events: none; }
+.leaf__stock i { position: absolute; width: 100%; border-radius: 2px; box-shadow: inset 0 2px var(--silver-1), inset 0 -3px var(--page-3), 2px 2px 3px var(--seam); }
+.leaf__paper .card__body { transform-style: flat; transform: none; }
+.leaf__paper .face--front { transform: none; backface-visibility: visible; -webkit-backface-visibility: visible; }
 .leaf__face {
   position: absolute; inset: 0; z-index: 0; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -686,7 +694,12 @@ button, select { font: inherit; }
 .stage--exploded .pocket:not(.is-flying) .card { transform: translate(-6px, 10px) !important; }
 
 /* ---------- the card ---------- */
+.card__body, .leaf__stock {
+  /* A 2 mm core at a nominal 64 mm card width. The pocket has a 10px inset. */
+  --stock: calc((var(--cw, 116px) - 20px) / 32);
+}
 .card__shadow {
+  box-shadow: 1px 1px 0 var(--silver-2), 2px 3px 0 var(--steel-dark), 2px 4px 0 var(--card-ink), 2px 6px 4px var(--seam);
   position: absolute; inset: 10px; border-radius: 6px; z-index: 1; pointer-events: none;
   transition: transform var(--d-lift) var(--e-out), z-index 0s linear var(--d-lift);
 }
@@ -781,19 +794,23 @@ button, select { font: inherit; }
 .face {
   position: absolute; inset: 0; border-radius: 6px; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  transform: translateZ(1.5px);
+  transform: translateZ(calc(var(--stock, 3px) / 2));
   display: flex; flex-direction: column;
   padding: calc(var(--cw) * .032);
 }
 /* hidden until a turn shows it (swapAt): WebKit can draw a back face
    through the front of a card at rest, backface-visibility or not */
-.face--back { transform: rotateY(180deg) translateZ(1.5px); visibility: hidden; }
-.card__edge {
-  position: absolute; top: 0; bottom: 0; width: 3px; left: 0;
-  background: linear-gradient(to bottom, #d9dbe0, #9ea3ab);
-  transform: translateX(-1.5px) rotateY(90deg);
+.face--back { transform: rotateY(180deg) translateZ(calc(var(--stock, 3px) / 2)); visibility: hidden; }
+.card__edge, .leaf__stock i {
+  background:
+    linear-gradient(to bottom, transparent 10%, rgba(6,7,9,.36)),
+    linear-gradient(90deg, var(--card-ink), var(--paper) 13%, var(--silver-2) 23%, var(--silver-4) 48%, var(--steel-dark) 53%, var(--steel) 61%, var(--page-2) 84%, var(--card-ink) 90%);
 }
-.card__edge--r { left: auto; right: 0; transform: translateX(1.5px) rotateY(90deg); }
+.card__edge {
+  position: absolute; top: 0; bottom: 0; width: var(--stock, 3px); left: 0;
+  transform: translateX(-50%) rotateY(-90deg);
+}
+.card__edge--r { left: auto; right: 0; transform: translateX(50%) rotateY(90deg); }
 
 /* the back of a public card is its study's intro video, full bleed */
 .face--video { padding: 0; background: #0b0f14; }
