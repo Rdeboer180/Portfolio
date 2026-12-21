@@ -922,7 +922,12 @@ void main(){
   // the page as it stands (its cards and their foil; the light stays on the
   // binder, over the turn), at the binder's size, seen from x0 along the sheet
   const pageCopy = (g, x0) => {
-    const copy = grid.cloneNode(true);
+    // Only the visible sleeves belong to this sheet. Hidden pages can contain
+    // dozens of images and controls that would otherwise be cloned per segment.
+    const copy = grid.cloneNode(false);
+    for (const child of grid.children) {
+      if (!child.hidden) copy.append(child.cloneNode(true));
+    }
     copy.removeAttribute('id');
     copy.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
     copy.querySelectorAll('.card--nudge').forEach((x) => x.classList.remove('card--nudge'));

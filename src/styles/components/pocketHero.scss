@@ -616,6 +616,9 @@
       filter: drop-shadow(1px 3px 2px rgb(27 27 27/0.17)) drop-shadow(7px 13px 11px rgb(27 27 27/0.14));
       -webkit-tap-highlight-color: transparent;
     }
+    .moving :is(.packwrap, .rib, .fold, .dcard) {
+      will-change: transform;
+    }
     .packwrap:focus-visible {
       outline: 3px solid var(--o);
       outline-offset: 2px;
@@ -1684,14 +1687,21 @@
   .packLayout .story .pulse {
     position: absolute;
     left: -3px;
-    top: calc(100% * var(--progress, 1));
+    top: 0;
+    height: 100%;
+    transform: translateY(calc(100% * var(--progress, 1)));
+    opacity: var(--loading, 0);
+    pointer-events: none;
+  }
+  .packLayout .story .pulse::before {
+    content: '';
+    display: block;
     transform: translateY(-50%);
     width: 9px;
     height: 9px;
     border-radius: 50%;
     background: var(--rd-signal-orange);
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--rd-signal-orange) 14%, transparent);
-    opacity: var(--loading, 0);
   }
   .packLayout .story .wash {
     position: absolute;

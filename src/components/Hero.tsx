@@ -117,16 +117,17 @@ const Hero: React.FC = () => {
                 </span>
                 <div style={{ display: 'grid' }} aria-live="polite" aria-atomic="true">
                   <p aria-hidden="true">
-                    At Tire Rack, I questioned whether drivers needed 90 icons. We landed on 32 to help people
-                    compare tires.
+                    For <Link to="/work/tire-categories/">Tire Categories</Link>, I put the performance
+                    chart first so drivers could compare winter traction before picking a tire type.
                   </p>
                   <p aria-hidden="true">
-                    I designed WheelRack’s dealer flow and worked with a React developer on 50+ Storybook
-                    components that ten partners could share.
+                    On <Link to="/work/wheelrack/">WheelRack</Link>, changing a wheel’s finish could rule
+                    out the size a dealer picked. I designed that state once for ten partners to share.
                   </p>
                   <p aria-hidden="true">
-                    I built PlayDraft with agents and shipped it on iPhone. In v2, I cut the store and put
-                    “Create a draft” first.
+                    On a 375px phone, the buttons ran off the edge of our{' '}
+                    <Link to="/work/aem-retail-redesign/">AEM homepage</Link>. I fixed the overflow in
+                    Sass and documented the layout for authors.
                   </p>
                   <p aria-hidden="false">
                     I care as much about the last pull request as I do about the first sketch. The tools will
@@ -159,7 +160,7 @@ const Hero: React.FC = () => {
             <button
               id="tryDraft"
               aria-expanded="false"
-              aria-controls={navOpen ? "favorites" : undefined}
+              aria-controls="favorites"
               aria-label="Explore Ryan’s Top 10 lists"
               title="My Top 10s"
             >
@@ -263,8 +264,7 @@ const Hero: React.FC = () => {
                     <div>
                       <strong>Product design</strong>
                       <p>
-                        I design products and websites that help customers find the right fit, from search to
-                        checkout.
+                        I redesigned Tire Categories so drivers could compare their options side by side.
                       </p>
                     </div>
                     <div className="studySlot"></div>
@@ -286,8 +286,7 @@ const Hero: React.FC = () => {
                     <div>
                       <strong>Systems</strong>
                       <p>
-                        I matched retail components to the code in AEM and built one wholesale library for ten
-                        partners.
+                        I designed WheelRack’s purchase controls to handle different front and rear wheel sizes.
                       </p>
                     </div>
                     <div className="studySlot"></div>
@@ -306,7 +305,7 @@ const Hero: React.FC = () => {
                     </svg>
                     <div>
                       <strong>Code</strong>
-                      <p>I write HTML, CSS and AEM components at Tire Rack and ship my own pull requests.</p>
+                      <p>I measured our AEM components from phone to desktop and wrote the Sass to fix layout bugs.</p>
                     </div>
                     <div className="studySlot"></div>
                     <i className="scan"></i>
