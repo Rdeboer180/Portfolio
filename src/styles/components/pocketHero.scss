@@ -688,6 +688,9 @@
       background:
         radial-gradient(ellipse at 32% 42%, var(--soft), transparent 48%),
         radial-gradient(ellipse at 72% 56%, var(--line), transparent 52%);
+      // Cache the soft light separately so WebKit can fade it without
+      // repainting the full blur as each card moves.
+      transform: translateZ(0);
       filter: blur(45px);
     }
     .cards {
