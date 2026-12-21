@@ -61,26 +61,8 @@ const BASE = `${process.env.PUBLIC_URL}/binder-home`;
 // cached binder.js, since the server caches scripts for a year.
 const VERSION = `?v=${BINDER_VERSION}`;
 
-// The margin note beside the title is in Ryan's hand (DESIGN.md, the
-// Annotation Rule). Caveat is loaded only with the binder, subset to the
-// note's own letters, so the homepage's first load carries none of it.
+// PressHome loads Caveat for the binder and the other handwritten notes.
 const NOTE = 'pick one, it flies out';
-let noteFont = false;
-const loadNoteFont = () => {
-  if (noteFont) return;
-  noteFont = true;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  // Never render-blocking (it is only a margin note's hand), and marked so the
-  // prerender leaves it out of the static page: captured there it became a
-  // blocking third-party request in every page's head, before the first paint.
-  link.media = 'print';
-  link.onload = () => { link.media = 'all'; };
-  link.dataset.runtimeOnly = 'binder-note-font';
-  // the testimonials' note below shares the font, so its letters ride along
-  link.href = `https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap&text=${encodeURIComponent(`${NOTE} tap a name, it opens`)}`;
-  document.head.appendChild(link);
-};
 
 let host: HTMLDivElement | null = null;
 
@@ -188,7 +170,6 @@ const CaseStudyBinder: React.FC = () => {
       }
       at.appendChild(host);
       if (fresh) build(host);
-      if (window.matchMedia?.('(min-width: 1180px) and (hover: hover)').matches) loadNoteFont();
     };
     // Built once it is about to be seen (a screen early), so the hero and the
     // page's first paint never wait on it; at once when it is already built,

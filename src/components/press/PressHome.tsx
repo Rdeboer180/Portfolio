@@ -18,7 +18,7 @@ import { PRESS_IMG } from './pressData';
 const ART = { '--press-pack-art': `url(${PRESS_IMG}/hero-pack.webp)`, '--press-grain': `url(${PRESS_IMG}/grain.webp)` } as React.CSSProperties;
 
 // The frame's margin notes are in Ryan's hand (DESIGN.md, the Annotation Rule).
-// As with the binder, Caveat loads after the page, never render-blocking, and
+// Caveat loads after the page, never render-blocking, and
 // the prerender leaves the link out of the static page.
 let noteFont = false;
 const loadNoteFont = () => {
