@@ -181,7 +181,7 @@ const Glance: React.FC = () => (
       <span>Current working stack</span>
       {STACK.map((x) => <span key={x} className="glance__chip">{x}</span>)}
     </div>
-    <div className="glance__links">
+    <div className="glance__links" data-button-row="">
       <a className="btn btn--primary btn--md" href={EMAIL_HREF}>Email me</a>
       <Link className="btn btn--secondary btn--md" to="/resume">Résumé</Link>
       <LinkedInLink label="LinkedIn" surface="candidate_snapshot" variant="button" />

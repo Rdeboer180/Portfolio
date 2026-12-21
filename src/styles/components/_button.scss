@@ -175,6 +175,26 @@
   }
 }
 
+// Opt in only on action groups. Keep navigation and toolbars compact.
+@media (max-width: $breakpoint-sm) {
+  [data-button-row] {
+    --action-width: 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+
+    > .btn:not(.btn--square):not(.btn--icon),
+    > [data-button-link] {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: none;
+      min-height: 44px;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+}
+
 // Square (16 Dec 2026): an icon-only secondary at the md height, for controls
 // pressed in runs (the Pager's arrows). It never peels, since a peel on every
 // press would compete with what the control moves; hover inks the foil line Orange

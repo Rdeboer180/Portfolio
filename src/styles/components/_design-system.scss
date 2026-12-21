@@ -404,6 +404,7 @@
   }
 
   &__btn-row {
+    &[data-button-row] { gap: $spacing-lg; }
     display: flex;
     flex-wrap: wrap;
     gap: $spacing-xl;

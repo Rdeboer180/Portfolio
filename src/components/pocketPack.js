@@ -203,6 +203,8 @@ export function mountPocketPack(root, topTen) {
     room = $('room'),
     holo = $('holo'),
     glare = $('glare'),
+    leftFold = $('leftFold'),
+    rightFold = $('rightFold'),
     spark = $('spark');
   const cards = [...root.querySelectorAll('.dcard')],
     scans = [...root.querySelectorAll('.scan')];
@@ -335,6 +337,16 @@ export function mountPocketPack(root, topTen) {
     if (node.textContent !== text) node.textContent = text;
   }
 
+  let lastSheen;
+  function lightFoil(sheen) {
+    if (sheen === lastSheen) return;
+    lastSheen = sheen;
+    glare.style.backgroundPosition = 120 - sheen * 140 + '% 50%';
+    holo.style.backgroundPosition = 20 + sheen * 60 + '% ' + (30 + sheen * 40) + '%';
+    spark.style.setProperty('--sx', 18 + sheen * 66 + '%');
+    spark.style.setProperty('--sy', 12 + sheen * 56 + '%');
+  }
+
   function draw(o, g, rx, ry) {
     // Measure before writing any transforms or changing card visibility.
     const width = visual.clientWidth;
@@ -378,9 +390,11 @@ export function mountPocketPack(root, topTen) {
     if (peel) {
       const left = curve(t, 0.09, 0.84),
         right = curve(t, 0.2, 0.97);
-      $('leftFold').style.transform = 'rotate3d(-164,-388,0,' + (left * 133 + wiggle * 4) + 'deg)';
-      $('rightFold').style.transform = 'rotate3d(196,-368,0,' + (-right * 142 - 3 * wiggle) + 'deg)';
-      pack.style.setProperty('--bend', String(0.82 * left));
+      leftFold.style.transform = 'rotate3d(-164,-388,0,' + (left * 133 + wiggle * 4) + 'deg)';
+      rightFold.style.transform = 'rotate3d(196,-368,0,' + (-right * 142 - 3 * wiggle) + 'deg)';
+      const brightness = String(0.82 * left);
+      leftFold.style.setProperty('--bend', brightness);
+      rightFold.style.setProperty('--bend', brightness);
     } else {
       const tear = curve(t, 0.09, 0.64),
         away = cl((t - 0.63) / 0.48);
@@ -409,11 +423,7 @@ export function mountPocketPack(root, topTen) {
       $('lip').style.transform = 'scaleX(' + tear + ')';
       $('lip').style.transformOrigin = 'left';
     }
-    let sheen = reduce ? 0.14 : g + (0.94 - g) * curve(t, 0.05, 0.82);
-    glare.style.backgroundPosition = 120 - sheen * 140 + '% 50%';
-    holo.style.backgroundPosition = 20 + sheen * 60 + '% ' + (30 + sheen * 40) + '%';
-    spark.style.setProperty('--sx', 18 + sheen * 66 + '%');
-    spark.style.setProperty('--sy', 12 + sheen * 56 + '%');
+    if (t < 1.76) lightFoil(reduce ? 0.14 : g + (0.94 - g) * curve(t, 0.05, 0.82));
     room.style.opacity = 0.12 * settle;
     caption.style.opacity = 1 - curve(t, 0, 0.18) + curve(t, 2.17, 2.42);
     deck.classList.toggle('ready', open);
@@ -566,7 +576,7 @@ export function mountPocketPack(root, topTen) {
     const x = cl((e.clientX - r.left) / r.width),
       y = cl((e.clientY - r.top) / r.height);
     live.g = x * 0.7 + y * 0.3;
-    render();
+    lightFoil(live.g);
   });
   listen($('stage'), 'pointerleave', () => {
     if (live.o >= 0) return;

@@ -150,7 +150,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
       <p>Now I am experimenting with custom builds. My fork adds parabolic carb absorption, an 8-hour curve for heavy meals and a 12-hour curve for dessert, past meals saved as favorites, and a rolling 24-hour carb history. Every patch is public in <OutboundLink href="https://github.com/Rdeboer180/LoopWorkspace" kind="github" label="my LoopWorkspace fork on GitHub" />. The screen on the desk is a working copy of it. Hover the reading.</p>
       <p>LoopStack builds on everything that accumulates while I loop. It compares what Loop predicted after a meal with what happened, then groups repeated curves into patterns worth reviewing with my care team. It is an open-source SaaS for the Loop community, for people who want tighter control of their glucose and the confidence to refine their settings with their care team.</p>
       <p>The same story runs through my other work for people with Type 1: T1D Hub, the brand and design system I built with Dr. Brian Huber for his practice, and Bolus Binder, the companion app that carries it into the kitchen.</p>
-      <div className="note__links">
+      <div className="note__links" data-button-row="">
         <Link className="btn btn--primary btn--md" to="/work/loopstack/">Read the LoopStack case study</Link>
         <Link className="btn btn--secondary btn--md" to="/work/bolus-binder/">T1D Hub &amp; Bolus Binder</Link>
       </div>
@@ -162,7 +162,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
       <h3>The skill tree sketch</h3>
       <h2 id="desk-note-title">The skill tree</h2>
       <p>My skill tree, drawn out: where my points sit across design, the technical work that connects it, and code. The class it computes is {RYAN_CLASS_SHORT}.</p>
-      <div className="note__links">
+      <div className="note__links" data-button-row="">
         <Link className="btn btn--primary btn--md" to="/talent-tree/">Open the skill tree</Link>
       </div>
     </>
@@ -180,7 +180,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
           </li>
         ))}
       </ul>
-      <div className="note__links"><Link className="btn btn--primary btn--md" to="/notes/">All notes</Link></div>
+      <div className="note__links" data-button-row=""><Link className="btn btn--primary btn--md" to="/notes/">All notes</Link></div>
     </>
   ),
   archive: ({ open }) => (
@@ -222,7 +222,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
           </li>
         ))}
       </ul>
-      <div className="note__links">
+      <div className="note__links" data-button-row="">
         <a className="btn btn--primary btn--md" href="/lab/playground/">Open the playground</a>
         <a className="btn btn--secondary btn--md" href="/lab/how-i-work/">How I work</a>
       </div>
