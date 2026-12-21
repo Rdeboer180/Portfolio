@@ -25,7 +25,7 @@ export function mountPocketPack(root, topTen) {
       busyCopy = amount < 1;
     const index = amount < swap ? from : i;
     const wash = busyCopy ? curve(amount, swap - span, swap) * (1 - curve(amount, swap, swap + span)) : 0;
-    region.setAttribute('aria-busy', String(busyCopy));
+    if (region.ariaBusy !== String(busyCopy)) region.setAttribute('aria-busy', String(busyCopy));
     if (panel.dataset.line !== String(index)) {
       panel.dataset.line = index;
       lines.forEach((el, k) => el.setAttribute('aria-hidden', String(k !== index)));
@@ -227,7 +227,7 @@ export function mountPocketPack(root, topTen) {
   ];
   const studyRow = $('cardStudies');
   function showStudies(open, index) {
-    studyRow.hidden = !open;
+    if (studyRow.hidden === open) studyRow.hidden = !open;
     if (!open || studyRow.dataset.index === String(index)) return;
     cards[index].querySelector('.studySlot').append(studyRow);
     studyRow.dataset.index = index;
@@ -329,7 +329,15 @@ export function mountPocketPack(root, topTen) {
     let x = cl((t - a) / (b - a));
     return x * x * (3 - 2 * x);
   };
+  const ripLight = q('.ripLight');
+  const captionText = caption.querySelector('em');
+  function setText(node, text) {
+    if (node.textContent !== text) node.textContent = text;
+  }
+
   function draw(o, g, rx, ry) {
+    // Measure before writing any transforms or changing card visibility.
+    const width = visual.clientWidth;
     // Seconds from the start of the tear. Resealing runs the same clock in reverse.
     const t = reduce ? (o < 0 ? 0 : 3) : Math.max(0, o),
       moving = t > 0 && t < 2.17,
@@ -344,7 +352,7 @@ export function mountPocketPack(root, topTen) {
     const lean = (peel ? -1 : 1) * (1.9 * tension - 1.45 * wiggle + slip * 6);
     const atRest = t === 0;
     pack.classList.toggle('holographic', peel);
-    pack.querySelector('.ripLight').style.opacity = peel
+    ripLight.style.opacity = peel
       ? Math.sin(Math.PI * curve(t, 0.24, 1.18)) * 0.96
       : 0;
     stage.classList.toggle('moving', moving);
@@ -366,7 +374,7 @@ export function mountPocketPack(root, topTen) {
     pack.style.visibility = t >= 1.76 ? 'hidden' : 'visible';
     pack.style.display = t >= 1.76 ? 'none' : 'block';
     pack.style.pointerEvents = atRest || drag ? 'auto' : 'none';
-    pack.tabIndex = atRest ? 0 : -1;
+    if (pack.tabIndex !== (atRest ? 0 : -1)) pack.tabIndex = atRest ? 0 : -1;
     if (peel) {
       const left = curve(t, 0.09, 0.84),
         right = curve(t, 0.2, 0.97);
@@ -379,11 +387,15 @@ export function mountPocketPack(root, topTen) {
       let x = 0,
         y = 0;
       for (let i = 23; i >= 0; i--) {
+        if (away === 1) {
+          ribs[i].style.display = 'none';
+          continue;
+        }
         const bend = cl((tear - i / 24) * 3.6),
           angle = (0.15 + 0.17 * Math.sin((i / 23) * Math.PI + tear * 1.9)) * bend - away * 0.42;
         x += 15.12 * (1 - Math.cos(angle));
         y -= 15.12 * Math.sin(angle);
-        ribs[i].style.display = away === 1 ? 'none' : '';
+        ribs[i].style.display = '';
         ribs[i].style.transform =
           'translate(' +
           (x + away * 56) +
@@ -405,7 +417,7 @@ export function mountPocketPack(root, topTen) {
     room.style.opacity = 0.12 * settle;
     caption.style.opacity = 1 - curve(t, 0, 0.18) + curve(t, 2.17, 2.42);
     deck.classList.toggle('ready', open);
-    deck.inert = !open;
+    if (deck.inert === open) deck.inert = !open;
     cards.forEach((c, i) => {
       const k = ((i - active + 4) % 3) - 1,
         spread = curve(t, 1.45 + (k === 1 ? 0.075 : 0), 2.1 + (k === 1 ? 0.07 : 0));
@@ -423,18 +435,20 @@ export function mountPocketPack(root, topTen) {
         70 * settle -
         10 * Math.sin(Math.PI * lift) * i +
         (k === -1 ? 14 : k === 1 ? 43 : 32) * spread;
-      c.dataset.side = k;
-      c.tabIndex = open ? 0 : -1;
-      c.setAttribute('role', k ? 'button' : 'group');
-      c.style.zIndex = k === 0 ? 3 : 2;
-      c.setAttribute(
-        'aria-label',
-        c.querySelector('strong').textContent +
-          ' · ' +
-          c.querySelector('p').textContent +
-          (k === 0 ? ' · Related case studies' : ' · Bring to front'),
-      );
-      c.style.opacity = 1;
+      if (c.tabIndex !== (open ? 0 : -1)) c.tabIndex = open ? 0 : -1;
+      if (c.dataset.side !== String(k)) {
+        c.dataset.side = k;
+        c.setAttribute('role', k ? 'button' : 'group');
+        c.style.zIndex = k === 0 ? 3 : 2;
+        c.setAttribute(
+          'aria-label',
+          c.querySelector('strong').textContent +
+            ' · ' +
+            c.querySelector('p').textContent +
+            (k === 0 ? ' · Related case studies' : ' · Bring to front'),
+        );
+        c.style.opacity = 1;
+      }
       c.style.transform =
         'translate(' +
         x +
@@ -448,9 +462,9 @@ export function mountPocketPack(root, topTen) {
       scans[i].style.opacity = reduce ? 0 : Math.sin(scan * Math.PI) * 0.68;
       scans[i].style.backgroundPosition = '0 ' + (100 - scan * 100) + '%';
     });
-    syncHero(t, open, moving);
+    syncHero(t, open, moving, width);
     showStudies(open, active);
-    caption.querySelector('em').textContent = open ? 'Bring a card forward' : 'Three sides of my work';
+    setText(captionText, open ? 'Bring a card forward' : 'Three sides of my work');
   }
   function render() {
     draw(live.o, live.g, live.rx, live.ry);
@@ -542,17 +556,10 @@ export function mountPocketPack(root, topTen) {
     }
   });
   listen($('stage'), 'pointermove', (e) => {
-    if (drag) return;
+    if (drag || reduce || busy) return;
     if (live.o >= 0) {
-      if (!reduce)
-        $('cards').style.setProperty(
-          '--shine',
-          100 *
-            (1 -
-              (e.clientX - $('stage').getBoundingClientRect().left) /
-                $('stage').getBoundingClientRect().width) +
-            '%',
-        );
+      const bounds = stage.getBoundingClientRect();
+      deck.style.setProperty('--shine', 100 * (1 - (e.clientX - bounds.left) / bounds.width) + '%');
       return;
     }
     const r = pack.getBoundingClientRect();
@@ -568,9 +575,9 @@ export function mountPocketPack(root, topTen) {
     render();
   });
 
-  function syncHero(t, open, moving) {
+  function syncHero(t, open, moving, width) {
     const progress = curve(t, 0.36, 1.95),
-      w = visual.clientWidth,
+      w = width,
       small = window.innerWidth < 800,
       medium = window.innerWidth <= 1050;
     main.classList.toggle('busy', moving);
@@ -591,15 +598,15 @@ export function mountPocketPack(root, topTen) {
       ')';
     if (t > 0 && visual.classList.contains('preview')) showPhoneView(0);
     phone.style.opacity = 1 - curve(t, 0.03, 0.68);
-    phone.inert = t > 0;
+    if (phone.inert !== (t > 0)) phone.inert = t > 0;
     host.style.pointerEvents = 'none';
     deck.style.pointerEvents = 'none';
     cue.style.opacity = 1 - curve(t, 0, 0.22) + curve(t, 2.16, 2.45);
-    cue.textContent = open ? 'Bring a card forward ↑' : 'Tap the pack to open ↑';
+    setText(cue, open ? 'Bring a card forward ↑' : 'Tap the pack to open ↑');
     const was = main.classList.contains('open'),
       hadFocus = document.activeElement === reset;
     main.classList.toggle('open', open);
-    reset.hidden = !open;
+    if (reset.hidden === open) reset.hidden = !open;
     const enter = curve(t, 2.17, 2.41),
       settle = curve(t, 2.41, 2.52);
     reset.style.transform = 'translateY(' + (-19 + 21 * enter - 2 * settle) + 'px)';
@@ -607,14 +614,16 @@ export function mountPocketPack(root, topTen) {
     reset.style.pointerEvents = busy ? 'none' : '';
     if (was && !open) placePhone(motion);
     animateStory(t);
-    next.textContent = step
+    setText(next, step
       ? 'Back to pack'
       : open
         ? ['Next · Systems', 'Next · Code', 'Next · Product'][active]
-        : 'Open the pack →';
-    next.setAttribute('aria-disabled', String(moving));
-    next.setAttribute('aria-expanded', String(open));
-    reset.setAttribute('aria-expanded', String(open));
+        : 'Open the pack →');
+    if (next.ariaDisabled !== String(moving)) next.setAttribute('aria-disabled', String(moving));
+    if (next.ariaExpanded !== String(open)) {
+      next.setAttribute('aria-expanded', String(open));
+      reset.setAttribute('aria-expanded', String(open));
+    }
     if (was && !open && hadFocus) next.focus({ preventScroll: true });
   }
   next.onclick = () => {
