@@ -2,7 +2,6 @@ import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Hero from './Hero';
-import { DRAFTS } from './about-desk/deskDrafts';
 
 const originalMatchMedia = window.matchMedia;
 beforeEach(() => {
@@ -22,25 +21,35 @@ function mountHero() {
   );
 }
 
-test('the phone shows About rankings and restores keyboard focus on return', () => {
-  mountHero();
-  const phone = screen.getByRole('button', { name: /Explore Ryan/ });
-  fireEvent.click(phone);
-  for (const [key, label] of [
-    ['designers', 'Designers'],
-    ['tv', 'TV shows'],
-    ['games', 'Video games'],
-  ]) {
-    const control = screen.getByRole('button', { name: 'Top 10 ' + label });
-    fireEvent.click(control);
-    const rows = screen.getAllByRole('listitem');
-    expect(rows).toHaveLength(10);
-    DRAFTS[key].picks.forEach((pick, index) => expect(rows[index]).toHaveTextContent(pick!.title));
-    fireEvent.keyDown(screen.getByRole('button', { name: /Lists/ }), { key: 'Escape' });
-    expect(control).toHaveFocus();
-  }
-  fireEvent.click(within(screen.getByRole('group', { name: 'PlayDraft' })).getByText('Back to pack'));
-  expect(phone).toHaveFocus();
+test('the notebook changes the story, remembers picks and returns focus without resizing the pack', () => {
+  const { container } = mountHero();
+  const button = (name: RegExp) => screen.getByRole('button', { name });
+  const lift = button(/Open my playground/);
+  const foil = container.querySelector<HTMLElement>('.newPack')!;
+  const pose = foil.style.transform;
+  fireEvent.click(lift);
+  expect(foil.style.transform).toBe(pose);
+  expect(button(/Close/)).toHaveFocus();
+  fireEvent.keyDown(button(/^225$/), { key: 'ArrowRight' });
+  expect(button(/^65$/)).toHaveFocus();
+  expect(screen.getByText('65 percent')).toBeVisible();
+  fireEvent.click(button(/Turn to wheel/));
+  fireEvent.click(button(/^Bronze$/));
+  expect(screen.getByText('+15 mm')).toBeVisible();
+  expect(screen.getByText('Try bronze.')).toBeVisible();
+  fireEvent.click(button(/Turn to PlayDraft/));
+  fireEvent.click(button(/Legendary/));
+  expect(screen.getByText('Try tier V.')).toBeVisible();
+  expect(screen.getByRole('link', { name: /Try PlayDraft/ })).toHaveAttribute(
+    'href',
+    '/prototypingPlayground/#draft',
+  );
+  fireEvent.click(button(/Previous page/));
+  expect(button(/^Bronze$/)).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.keyDown(button(/^Bronze$/), { key: 'Escape' });
+  expect(lift).toHaveFocus();
+  expect(lift).toHaveAttribute('aria-expanded', 'false');
+  expect(foil.style.transform).toBe(pose);
 });
 
 test('reduced motion opens, switches cards and reseals without timers', () => {
@@ -54,14 +63,12 @@ test('reduced motion opens, switches cards and reseals without timers', () => {
   }
   fireEvent.click(screen.getByText('Reseal'));
   expect(turn).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.getByRole('button', { name: /Explore Ryan/ })).toBeVisible();
+  expect(screen.getByRole('button', { name: /Open my playground/ })).toBeVisible();
 });
 
-test('a pack tap leaves the phone before a second tap opens the cards', () => {
+test('a pack tap closes the notebook before a second tap opens the cards', () => {
   mountHero();
-  fireEvent.click(within(screen.getByRole('button', { name: /Explore Ryan/ })).getByText('Video games'));
-  expect(screen.getAllByRole('listitem')[0]).toHaveTextContent(DRAFTS.games.picks[0]!.title);
-  expect(screen.getByRole('link', { name: 'Read the PlayDraft case study' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: /Open my playground/ }));
   const pack = screen.getByRole('button', { name: 'Return to the sealed pack' });
   fireEvent.click(pack);
   expect(screen.getByText('Reseal')).not.toBeVisible();

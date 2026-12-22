@@ -1,12 +1,13 @@
+import { mountHeroNotebook } from './heroNotebookMotion';
 // Keep the foil and card transforms on a single animation clock. React owns
 // the static content, and this controller lives only as long as its hero.
-export function mountPocketPack(root, topTen) {
+export function mountPocketPack(root) {
   const q = (selector) => root.querySelector(selector),
     $ = (id) => q('#' + id);
   const events = new AbortController();
   const listen = (element, type, fn) => element.addEventListener(type, fn, { signal: events.signal });
   const host = q('.newPack'),
-    phone = q('.phoneProof'),
+    sheet = q('.sheet'),
     main = root,
     cue = q('.cue'),
     panel = q('.story'),
@@ -39,12 +40,12 @@ export function mountPocketPack(root, topTen) {
   }
   function animateStory(t) {
     if (reduce) {
-      story(t >= 2.17 ? active : step ? 4 : 3);
+      story(t >= 2.17 ? active : notebookOpen ? 4 : 3);
       return;
     }
     if (flipStart >= 0) {
       const p = (performance.now() - flipStart) / 380;
-      story(t < 0 ? (step ? 4 : 3) : active, p, previous);
+      story(t < 0 ? (notebookOpen ? 4 : 3) : active, p, previous);
       if (p >= 1) flipStart = -1;
       return;
     }
@@ -57,7 +58,7 @@ export function mountPocketPack(root, topTen) {
       story(active, t / 2.52, 3, 0.8, 0.135);
       return;
     }
-    story(t >= 2.17 ? active : step ? 4 : 3);
+    story(t >= 2.17 ? active : notebookOpen ? 4 : 3);
   }
   function flipStory() {
     animateStory(live.o);
@@ -67,137 +68,28 @@ export function mountPocketPack(root, topTen) {
     cancelAnimationFrame(flipFrame);
     flipStart = -1;
   }
-  let step = 0,
-    motion = 0,
-    flying = 0;
-  function placePhone(x) {
-    const narrow = window.innerWidth < 800,
-      mid = window.innerWidth <= 1050;
-    const r = 1 - x;
-    const dx = narrow ? Math.min(78, visual.clientWidth / 2 - 60) : mid ? 83 : 117;
-    const dy = narrow ? -21 : mid ? -29 : -41;
-    phone.style.transform =
-      'translate(' +
-      dx * r +
-      'px,' +
-      dy * r +
-      'px) rotate(' +
-      7 * r +
-      'deg) scale(' +
-      (1 - r * (narrow ? 0.4 : mid ? 0.31 : 0.21)) +
-      ')';
-    phone.style.zIndex = x > 0.055 ? 7 : 1;
-    if (phone.clientWidth)
-      q('.miniDash').style.transform =
-        'scale(' + phone.clientWidth / 260 + ',' + phone.clientHeight / 560 + ')';
-    motion = x;
-  }
-  let lastList = 0;
-  function showPhoneView(n, choice = 0, manual = false) {
-    const old = step;
-    step = n;
-    const opened = n > 0;
-    if (Boolean(old) !== opened && live.o < 0) {
-      stopFlip();
-      previous = Number(panel.dataset.line ?? 3);
-      if (manual && !reduce) {
-        flipStart = performance.now();
-        flipFrame = requestAnimationFrame(flipStory);
-      } else story(opened ? 4 : 3);
-      next.textContent = opened ? 'Back to pack' : 'Open the pack →';
-      pack.setAttribute('aria-label', opened ? 'Return to the sealed pack' : openLabel);
-    }
-    visual.classList.toggle('preview', opened);
-    $('tryDraft').hidden = opened;
-    $('tryDraft').setAttribute('aria-expanded', String(opened));
-    $('favorites').hidden = !opened;
-    $('allLists').hidden = n !== 1;
-    $('ranking').hidden = $('listsBack').hidden = n !== 2;
-    if (n === 2) {
-      lastList = choice;
-      $('rankTitle').textContent = topTen[choice].label;
 
-      q('#ranking ol').replaceChildren(
-        ...topTen[choice].picks.map((title, k) => {
-          let row = document.createElement('li'),
-            rank = document.createElement('b');
-          rank.textContent = String(k + 1).padStart(2, '0');
-          row.append(rank, title);
-          return row;
-        }),
-      );
+  let notebookOpen = false;
+  function setNotebookOpen(open) {
+    if (open && (busy || drag || live.o >= 0)) return;
+    stopFlip();
+    previous = Number(panel.dataset.line ?? 3);
+    notebookOpen = open;
+    main.classList.toggle('writing', open);
+    const lift = $('lift'), sketch = $('heroSketch');
+    lift.setAttribute('aria-expanded', String(open));
+    lift.inert = open;
+    sketch.inert = !open;
+    sketch.setAttribute('aria-hidden', String(!open));
+    pack.setAttribute('aria-label', open ? 'Return to the sealed pack' : openLabel);
+    if (!reduce && previous !== (open ? 4 : 3)) {
+      flipStart = performance.now();
+      flipFrame = requestAnimationFrame(flipStory);
     }
-    cancelAnimationFrame(flying);
-    const dest = +opened,
-      origin = motion,
-      start = performance.now();
-    if (manual && !reduce && dest !== origin) {
-      function advance(now) {
-        const p = cl((now - start) / (opened ? 420 : 340));
-        placePhone(origin + (dest - origin) * curve(p, 0, 1));
-        if (p < 1) flying = requestAnimationFrame(advance);
-      }
-      flying = requestAnimationFrame(advance);
-    } else placePhone(dest);
-
-    if (manual) {
-      if (opened) {
-        const box = visual.getBoundingClientRect(),
-          top = document.querySelector('.hero__nav').getBoundingClientRect().bottom + 8;
-        if (box.top < top || box.bottom > window.innerHeight)
-          window.scrollBy({ top: box.top - top, behavior: 'instant' });
-      }
-      if (!reduce && n !== old && n > 0)
-        $(n === 1 ? 'allLists' : 'ranking').animate(
-          [
-            { opacity: 0, transform: 'translateY(5px)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 200, delay: old ? 0 : 110, fill: 'backwards' },
-        );
-      const focus = n === 2 ? $('listsBack') : n === 1 ? q('[data-list="' + lastList + '"]') : $('tryDraft');
-      focus.focus({ preventScroll: true });
-    }
+    notebook.settleInk();
+    render();
+    (open ? $('back') : lift).focus({ preventScroll: true });
   }
-  $('tryDraft').onclick = (e) => {
-    const tile = e.target.closest('[data-go]');
-    showPhoneView(tile ? 2 : 1, Number(tile?.dataset.go ?? 0), true);
-  };
-  const tiles = [...root.querySelectorAll('.tile')],
-    read = q('.pdYellow');
-  let previewTimer;
-  function selectTile(i) {
-    tiles.forEach((el, k) => el.classList.toggle('selected', i === k));
-    read.dataset.go = String(i);
-    read.textContent = ['View designers', 'View video games', 'View TV shows'][i];
-  }
-  function previewTiles() {
-    if (reduce || step || live.o >= 0 || previewTimer) return;
-    let index = 0;
-    function advance() {
-      if (step || live.o >= 0 || index === 2) {
-        selectTile(0);
-        previewTimer = null;
-        return;
-      }
-      selectTile(++index);
-      previewTimer = setTimeout(advance, 2600);
-    }
-    previewTimer = setTimeout(advance, 2600);
-  }
-  selectTile(0);
-  listen(visual, 'pointerenter', previewTiles);
-  listen($('tryDraft'), 'focus', previewTiles);
-  $('listsBack').onclick = () => showPhoneView(1, 0, true);
-  $('endDraft').onclick = () => showPhoneView(0, 0, true);
-  for (const link of root.querySelectorAll('[data-list]'))
-    link.onclick = (e) => {
-      e.preventDefault();
-      showPhoneView(2, +link.dataset.list, true);
-    };
-  listen(phone, 'keydown', (e) => {
-    if (e.key === 'Escape' && step) showPhoneView(step - 1, 0, true);
-  });
   const pack = $('pack'),
     openLabel = pack.getAttribute('aria-label'),
     room = $('room'),
@@ -540,11 +432,10 @@ export function mountPocketPack(root, topTen) {
   }
   function toggle() {
     if (busy || drag) return;
-    if (step) {
-      showPhoneView(0, 0, true);
+    if (notebookOpen) {
+      setNotebookOpen(false);
       return;
     }
-    if (motion > 0) return;
     deck.classList.remove('switching');
     const back = live.o >= 2.17;
     if (!back) {
@@ -561,7 +452,7 @@ export function mountPocketPack(root, topTen) {
     suppress = false,
     clickTimer;
   listen(pack, 'pointerdown', (e) => {
-    if (drag || !e.isPrimary || step || motion > 0 || reduce || busy || e.button !== 0 || live.o >= 0) return;
+    if (drag || !e.isPrimary || notebookOpen || reduce || busy || e.button !== 0 || live.o >= 0) return;
     pack.setPointerCapture(e.pointerId);
     // Keep the drag distance independent of the pack's animated scale.
     drag = { id: e.pointerId, y: e.clientY, scale: 720 / stage.getBoundingClientRect().height, start: performance.now(), active: false };
@@ -643,9 +534,8 @@ export function mountPocketPack(root, topTen) {
       'deg) scale(' +
       (r * sealedScale + progress * endScale) +
       ')';
-    if (t > 0 && visual.classList.contains('preview')) showPhoneView(0);
-    phone.style.opacity = 1 - curve(t, 0.03, 0.68);
-    if (phone.inert !== (t > 0)) phone.inert = t > 0;
+    sheet.style.opacity = 1 - curve(t, 0.03, 0.68);
+    if (sheet.inert !== (t > 0)) sheet.inert = t > 0;
     host.style.pointerEvents = 'none';
     deck.style.pointerEvents = 'none';
     cue.style.opacity = 1 - curve(t, 0, 0.22) + curve(t, 2.16, 2.45);
@@ -659,9 +549,8 @@ export function mountPocketPack(root, topTen) {
     reset.style.transform = 'translateY(' + (-19 + 21 * enter - 2 * settle) + 'px)';
     reset.style.opacity = curve(t, 2.17, 2.32);
     reset.style.pointerEvents = busy ? 'none' : '';
-    if (was && !open) placePhone(motion);
     animateStory(t);
-    setText(next, step
+    setText(next, notebookOpen
       ? 'Back to pack'
       : open
         ? ['Next · Systems', 'Next · Code', 'Next · Product'][active]
@@ -685,8 +574,7 @@ export function mountPocketPack(root, topTen) {
     if (reduce) {
       stopFlip();
       stopFolds();
-      cancelAnimationFrame(flying);
-      placePhone(Number(step > 0));
+      notebook.settleInk();
       if (drag) {
         drag = null;
         live.o = -1;
@@ -701,21 +589,21 @@ export function mountPocketPack(root, topTen) {
     render();
   });
   listen(window, 'resize', () => {
-    placePhone(motion);
+    notebook.resize();
     render();
   });
-  showPhoneView(0);
+  const notebook = mountHeroNotebook(root, motionQuery, listen, setNotebookOpen);
+  $('heroSketch').inert = true;
   render();
   return () => {
     events.abort();
     stopFolds();
-    clearTimeout(previewTimer);
     clearTimeout(clickTimer);
     stopFlip();
-    cancelAnimationFrame(flying);
+    notebook.destroy();
     cancelAnimationFrame(raf);
     ribs.forEach((el) => el.remove());
-    for (const el of root.querySelectorAll('button,[data-list],.dcard')) {
+    for (const el of root.querySelectorAll('button,.dcard')) {
       el.onclick = null;
       el.onkeydown = null;
     }
