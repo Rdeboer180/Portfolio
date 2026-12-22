@@ -461,8 +461,10 @@ window.mountBinder = function (document) {
     swayLetGo = setTimeout(() => { swayAsked = !window.BINDER_SHARE; syncSway(); }, 900);
   };
   const swayHeld = () => t.light.checked || reduced();
+  let readyReturn = null;
   let leaf = null;   // the page turning, if one is
   function syncSway() {
+    if (readyReturn && (!swayVisible || document.hidden)) releaseReturn();
     const run = swayVisible && swayAsked && !document.hidden && state === 'seated' && !leaf && !swayHeld();
     swayAnims.forEach((a) => (run ? a.play() : a.pause()));
     // the shader's lamp keeps its own slow drift whenever the binder is on
@@ -816,6 +818,7 @@ void main(){
   const syncControls = () => {
     syncSway();   // the lamp sways only while the binder is at rest
     const still = state === 'seated';
+    if (!still) releaseReturn();
     pager.count.textContent = `Page ${page + 1} of ${pageCount()}`;
     // aria-disabled, not disabled: a disabled button drops keyboard focus to
     // the page, and Next on the last page would lose the reader's place
@@ -1017,12 +1020,15 @@ void main(){
   // turn (a tab, the pick, a resize, reduced motion).
   const landedLayer = binder.querySelector('.binder__landed');
   const landedSheet = (g, slots) => {
-    const shade = el('i', 'leaf__shade');
-    shade.style.opacity = TURN_DUSK;
-    return el('div', 'leaf__landed', { left: `${g.hx - g.W}px`, top: `${g.top}px`, width: `${g.W}px`, height: `${g.H}px` }, reverseOf(g, slots, 0), shade);
+    const sheet = el('div', 'leaf__landed', { left: `${g.hx - g.W}px`, top: `${g.top}px`, width: `${g.W}px`, height: `${g.H}px` });
+    // Keep the tap target. The parked leaf already draws the sleeves.
+    if (!readyReturn) sheet.append(reverseOf(g, slots, 0), el('i', 'leaf__shade', { opacity: TURN_DUSK }));
+    return sheet;
   };
   const syncLanded = (count = page, g = turnGeometry()) => {
     const key = `${g.bw}x${g.bh}@${g.hx},${g.top}`;
+    // A cancelled return needs the real sleeve back in the empty hit area.
+    if (!readyReturn && landedLayer.firstChild && !landedLayer.firstChild.childElementCount) landedLayer.replaceChildren();
     if (landedLayer.dataset.geo !== key) { landedLayer.replaceChildren(); landedLayer.dataset.geo = key; }
     while (landedLayer.children.length > count) landedLayer.lastChild.remove();
     if (landedLayer.children.length < count) {
@@ -1034,7 +1040,7 @@ void main(){
   // The sheet lying on the cover is the page before, and it covers the
   // index there: a click on it turns back to it (the pager and a swipe
   // still do, and the index is in reach again once it lifts).
-  landedLayer.addEventListener('click', () => { if (state === 'seated') turnBy(-1); });
+  landedLayer.addEventListener('click', () => { if (page > 0 && state === 'seated') turnBy(-1); });
   // Every frame of the turn is worked out up front (TURN_N steps), so each
   // half of the sheet shows its back at the moment it passes the eye, which
   // is not at 90 degrees: the eye sits over the middle of the page.
@@ -1164,14 +1170,43 @@ void main(){
     // Also covers background tabs and frames that skipped the handoff.
     Promise.all(turn.anims.map((x) => x.finished)).then(() => { if (leaf === turn) finishTurn(); }, () => {});
   };
+  // On phones keep just the first sheet on the cover briefly. Its paused
+  // return tracks use the same decoded art, clipped halves and stock planes.
+  // The normal landed sheet takes over on expiry or a change of context.
+  function releaseReturn() {
+    if (!readyReturn) return;
+    clearTimeout(readyReturn.timer);
+    readyReturn.anims.forEach((x) => x.cancel());
+    readyReturn = null;
+    turnLayer.hidden = true;
+    turnLayer.replaceChildren();
+    if (binder.isConnected) syncLanded();
+  }
   const turnBy = (step, hold = null) => {
-    finishTurn();
+    if (leaf) finishTurn();
     const n = Math.max(0, Math.min(pageCount() - 1, page + step));
     if (n === page || pending !== null) return Promise.resolve(false);   // a card on its way keeps its page
-    if (reduced() || state !== 'seated') { setPage(n); return Promise.resolve(false); }
+    if (reduced() || state !== 'seated') { releaseReturn(); setPage(n); return Promise.resolve(false); }
     const dir = n > page ? 1 : -1;
     const fresh = listed().slice(n * perPage(), n * perPage() + perPage()).some((i) => !painted.has(i));
     const g = turnGeometry();
+    if (readyReturn && n === 0 && page === 1 && readyReturn.width === g.bw && readyReturn.height === g.bh && readyReturn.filter === filter) {
+      const { timer, anims } = readyReturn;
+      clearTimeout(timer);
+      readyReturn = null;
+      const turn = { to: n, anims, pendingPage: true };
+      leaf = turn;
+      page = n;
+      // Keep the empty hit area until the landing removes it.
+      syncControls();
+      if (hold === null) {
+        anims.forEach((x) => x.play());
+        live.textContent = `Page 1 of ${pageCount()}.`;
+        watchLanding(turn);
+      } else seekTurn(hold);
+      return Promise.resolve(true);
+    }
+    releaseReturn();
     const sheet = dir < 0 ? sheetFor(n) : null;
     const slots = slotsOf(g);
     const a = segmentOf(g, 0, g.wA, slots, -g.wB, sheet), b = segmentOf(g, g.wA, g.wB, slots, 0, sheet);
@@ -1181,6 +1216,15 @@ void main(){
     turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg, b.seg, ...a.stocks.values(), ...b.stocks.values());
     turnLayer.hidden = false;
     const t0 = { to: n, anims: [] };
+    if (mqPhone.matches && page === 0 && n === 1 && !grid.querySelector('.pocket--raised')) {
+      // Build the return only after a completed turn, never an interrupted drag.
+      t0.prepareReturn = () => {
+        const opts = { duration: duration(TURN_MS), fill: 'both', easing: 'linear' };
+        const anims = turnAnimations(g, { a, b, shadow, cover }, -1, opts);
+        anims.forEach((x) => x.pause());
+        readyReturn = { width: g.bw, height: g.bh, filter, anims, timer: setTimeout(releaseReturn, 12000) };
+      };
+    }
     leaf = t0;
     syncSway();
     // the copy's art is decoded before the copy is shown, so it never blinks
@@ -1231,7 +1275,7 @@ void main(){
   // turn paints in 3D (the cards' foil, its masks, the art) is painted and
   // cached before a visitor's first turn rather than during it.
   const rehearseTurn = async () => {
-    if (leaf || state !== 'seated' || reduced() || pageCount() < 2) return;
+    if (leaf || readyReturn || state !== 'seated' || reduced() || pageCount() < 2) return;
     const g = turnGeometry(), next = Math.min(pageCount() - 1, page + 1);
     const slots = slotsOf(g);
     const sheet = (x0, w, at) => segmentOf(g, x0, w, slots, at);
@@ -1250,12 +1294,17 @@ void main(){
   };
   const seekTurn = (at) => { if (leaf) leaf.anims.forEach((x) => { const t = x.effect.getTiming(); x.currentTime = t.delay + at * t.duration; }); };
   function finishTurn() {
-    if (!leaf) return;
+    if (!leaf) { releaseReturn(); return; }
     const t0 = leaf;
     leaf = null;
+    if (t0.prepareReturn && swayVisible && !document.hidden && t0.back === undefined && t0.anims.length && t0.anims.every((x) => x.playState === 'finished')) {
+      t0.prepareReturn();
+    }
     t0.anims.forEach((x) => x.cancel());
-    turnLayer.hidden = true;
-    turnLayer.replaceChildren();
+    if (!readyReturn) {
+      turnLayer.hidden = true;
+      turnLayer.replaceChildren();
+    }
     // coming back, or cut short before it began; a turn a finger let go of
     // too soon (back) lands on the page it left
     const to = t0.back ?? t0.to;
@@ -2253,6 +2302,7 @@ void main(){
   };
   let topHost = null;   // the site panel's study top (mountTop), its own shadow root
   const setUnlocked = (on, remember) => {
+    releaseReturn();
     unlocked = Boolean(on);
     document.documentElement.classList.toggle('is-unlocked', unlocked);
     topHost?.classList.toggle('is-unlocked', unlocked);
