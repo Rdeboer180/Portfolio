@@ -667,6 +667,10 @@ button, select { font: inherit; }
 /* Each column shares one projected plane for the exposed card cores. */
 .leaf__stock { position: absolute; transform-origin: 0 50%; pointer-events: none; }
 .leaf__stock i { position: absolute; width: 100%; border-radius: 2px; box-shadow: inset 0 2px var(--silver-1), inset 0 -3px var(--page-3), 2px 2px 3px var(--seam); }
+/* The copied cards travel with the sheet. A seated copy never lifts, so
+   WebKit needs neither its elevated shadow nor separate lift layers. */
+.leaf__paper .pocket:not(.pocket--raised) .card { transform: none; }
+.leaf__paper .pocket:not(.pocket--raised) .card__shadow::after { display: none; }
 .leaf__paper .card__body { transform-style: flat; transform: none; }
 .leaf__paper .face--front { transform: none; backface-visibility: visible; -webkit-backface-visibility: visible; }
 .leaf__face {
@@ -675,7 +679,7 @@ button, select { font: inherit; }
 }
 .leaf__face--back { transform: rotateY(180deg); }
 .leaf__paper { position: absolute; border-radius: 6px 14px 14px 6px; }
-.leaf__paper .pockets { position: absolute; margin: 0; }
+.leaf__paper .pockets { position: absolute; margin: 0; contain: layout style; }
 .leaf__reverse {             /* the back of the sheet: a page of empty sleeves */
   position: absolute; top: 0; height: 100%; border-radius: 14px 0 0 14px;
   background:
