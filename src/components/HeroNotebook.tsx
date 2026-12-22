@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function HeroNotebook() {
   return (
@@ -231,15 +232,15 @@ export default function HeroNotebook() {
             </button>
           </div>
           <output aria-live="polite"></output>
-          <a
+          <Link
             target="_blank"
             rel="noopener"
             className="text-link"
-            href="/prototypingPlayground/#sidewall"
+            to="/prototypingPlayground/#sidewall"
             tabIndex={-1}
           >
             Playground ↗
-          </a>
+          </Link>
         </div>
         <div className="leaf" data-page="1" hidden>
           <h2>Will my wheels still fit?</h2>
@@ -381,15 +382,15 @@ export default function HeroNotebook() {
             </button>
           </div>
           <output aria-live="polite"></output>
-          <a
+          <Link
             target="_blank"
             rel="noopener"
             className="text-link"
-            href="/prototypingPlayground/#motion"
+            to="/prototypingPlayground/#motion"
             tabIndex={-1}
           >
             Playground ↗
-          </a>
+          </Link>
         </div>
         <div className="leaf" data-page="2" hidden>
           <h2>How rare does it look?</h2>
@@ -728,15 +729,15 @@ export default function HeroNotebook() {
             </button>
           </div>
           <output aria-live="polite"></output>
-          <a
+          <Link
             className="text-link"
             target="_blank"
             rel="noopener"
-            href="/prototypingPlayground/#draft"
+            to="/prototypingPlayground/#draft"
             tabIndex={-1}
           >
             Try PlayDraft ↗
-          </a>
+          </Link>
         </div>
         <div className="roll" aria-hidden="true"></div>
         <button id="corner" aria-label="Turn to wheel fitment" tabIndex={-1}>

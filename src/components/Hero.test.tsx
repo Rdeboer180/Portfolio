@@ -21,6 +21,19 @@ function mountHero() {
   );
 }
 
+test('notebook links stay inside the review site on every page', () => {
+  const { container } = render(
+    <MemoryRouter basename="/dive" initialEntries={['/dive/']}>
+      <Hero />
+    </MemoryRouter>,
+  );
+  expect(Array.from(container.querySelectorAll('#heroSketch a'), link => link.getAttribute('href'))).toEqual([
+    '/dive/prototypingPlayground/#sidewall',
+    '/dive/prototypingPlayground/#motion',
+    '/dive/prototypingPlayground/#draft',
+  ]);
+});
+
 test('the notebook changes the story, remembers picks and returns focus without resizing the pack', () => {
   const { container } = mountHero();
   const button = (name: RegExp) => screen.getByRole('button', { name });
