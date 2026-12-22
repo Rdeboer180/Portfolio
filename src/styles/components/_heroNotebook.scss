@@ -1,0 +1,1116 @@
+.pocketHero {
+  .packLayout .story p {
+    margin: 0;
+  }
+  .visual {
+    position: relative;
+  }
+  .visual .sheet {
+    position: absolute;
+    z-index: 1;
+    text-decoration: none;
+    color: var(--rd-slate);
+    font:
+      600 22px/1.03 Caveat,
+      cursive;
+  }
+  .paper {
+    position: absolute;
+    inset: 0;
+  }
+  .paper:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--hero-grain) center/500px;
+    mix-blend-mode: multiply;
+  }
+  .sheet:is(:hover, :focus-visible) {
+    translate: 0 0;
+    rotate: 8deg;
+  }
+  .sheet .go {
+    position: absolute;
+    font: 700 20px Caveat;
+    color: var(--d);
+    white-space: nowrap;
+  }
+  .go:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 85%;
+    border-bottom: 1.4px solid;
+    border-radius: 50%;
+    transform: rotate(-2deg);
+  }
+  .sheet:is(:hover, :focus-visible) .go:after {
+    width: 100%;
+  }
+  .note {
+    position: absolute;
+  }
+  .note svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.55;
+  }
+  .note text {
+    font: 600 17px Caveat;
+    stroke: none;
+    fill: currentColor;
+  }
+  .note .accent {
+    color: var(--d);
+    stroke: var(--d);
+  }
+  .visual .sheet {
+    width: 248px;
+    right: 47px;
+    top: 75px;
+    height: 373px;
+    rotate: 8deg;
+    transform: perspective(980px) rotateX(5deg) rotateY(-5deg);
+    filter: drop-shadow(1px 2px 1px rgb(27 27 27/0.25)) drop-shadow(7px 12px 9px rgb(27 27 27/0.16));
+  }
+  .paper {
+    border-radius: 5px 6px 15px 5px;
+    background:
+      linear-gradient(90deg, rgb(27 27 27/0.23), transparent 28%),
+      linear-gradient(180deg, rgb(27 27 27/0.11), transparent 7%),
+      radial-gradient(circle, color-mix(in srgb, var(--s) 30%, transparent) 0.65px, transparent 0.94px) 0
+        0/11px 11px,
+      var(--p);
+    box-shadow:
+      inset -1px -1px 1px var(--l),
+      0.4px 1px var(--rd-steel),
+      0.7px 2px var(--c),
+      1px 3px var(--l),
+      1.5px 4px var(--p),
+      1.8px 5px var(--l),
+      2px 6px var(--c),
+      2.3px 7px var(--rd-steel),
+      2.6px 8px var(--p),
+      3px 9px var(--l),
+      3.4px 10px var(--k),
+      4px 12px var(--k);
+  }
+  .paper:after {
+    border-radius: inherit;
+    opacity: 0.35;
+  }
+  .binding {
+    position: absolute;
+    left: 0;
+    top: -19px;
+    width: 100%;
+    height: 54px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .note {
+    top: 31px;
+    width: 180px;
+    right: 13px;
+    font-size: 22px;
+    line-height: 1.02;
+    transform: rotate(-3deg);
+    text-align: center;
+  }
+  .note .tire {
+    width: 226px;
+    margin: -7px 0 -11px -69px;
+    stroke-width: 1.18;
+    rotate: -3deg;
+  }
+  .note .field {
+    width: 168px;
+    margin-left: 8px;
+  }
+  .sheet .go {
+    bottom: 16px;
+    right: 17px;
+  }
+  .sheet:after {
+    content: '';
+    position: absolute;
+    top: 65px;
+    right: -14px;
+    width: 21px;
+    height: 65px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(
+      90deg,
+      var(--d),
+      var(--rd-orange-muted) 54%,
+      var(--rd-orange-muted) 92%,
+      var(--o)
+    );
+    box-shadow: 1px 2px 2px rgb(27 27 27/0.26);
+    z-index: -1;
+  }
+  .shine {
+    opacity: 0.92;
+    transition: opacity 0.3s;
+  }
+  .sheet:is(:hover, :focus-visible) .shine {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .visual .sheet:is(:hover, :focus-visible) {
+      translate: none;
+      rotate: 7deg;
+    }
+  }
+  .packLayout.wrap:before {
+    background:
+      linear-gradient(90deg, var(--p) 0%, rgb(255 255 255/0.94) 27%, rgb(255 255 255/0.4) 68%),
+      var(--hero-desk) center/1400px;
+  }
+  .packLayout.wrap .visual {
+    height: 600px;
+  }
+  .visual .sheet #lift {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    border-radius: 12px;
+  }
+  .visual .note {
+    display: block;
+  }
+  .writing .visual .sheet {
+    z-index: 7;
+    transform: perspective(980px) rotateX(0) rotateY(0) scale(1.38);
+    rotate: 0deg;
+    translate: 1px 33px;
+    filter: drop-shadow(1px 3px 2px rgb(27 27 27/0.21)) drop-shadow(12px 20px 23px rgb(27 27 27/0.18));
+  }
+  .writing .sheet #lift {
+    opacity: 0;
+  }
+  .visual .sheet #heroSketch {
+    position: absolute;
+    opacity: 0;
+  }
+  .writing .visual .sheet #heroSketch {
+    opacity: 1;
+  }
+  .writing .cue {
+    visibility: hidden;
+  }
+  .packLayout .story p[aria-hidden='true'] {
+    pointer-events: none;
+  }
+  .packLayout .introText {
+    max-width: 515px;
+  }
+  #heroSketch .text-link {
+    font-size: 12px;
+  }
+  .visual .sheet:focus-within {
+    outline: none;
+  }
+  .visual .sheet #lift:focus-visible {
+    outline-offset: 6px;
+  }
+  .visual .sheet #heroSketch {
+    transition: opacity 0.13s;
+  }
+  .writing .visual .sheet #heroSketch {
+    transition-delay: 0.14s;
+  }
+  .packLayout .story [aria-hidden='true'] a {
+    visibility: hidden;
+  }
+  #heroSketch .draw tspan.hot {
+    font-size: 18px;
+  }
+  .packLayout .story [aria-live] {
+    align-items: start;
+  }
+  .visual .sheet:not(:hover) .shine {
+    opacity: 0.7;
+  }
+  #heroSketch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--k);
+  }
+  #heroSketch header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 600 11px Inter;
+    color: var(--s);
+  }
+  #heroSketch header button {
+    font: 600 11px Inter;
+    min-height: 32px;
+    cursor: pointer;
+    text-underline-offset: 3px;
+  }
+  #heroSketch h2 {
+    font: 700 23px/1 Caveat;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  #heroSketch .draw {
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+  #heroSketch svg {
+    overflow: visible;
+  }
+  #heroSketch .draw .tire {
+    height: 136px;
+    stroke: var(--rd-slate);
+    fill: none;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+  }
+  #heroSketch .draw text {
+    font: 700 17px Caveat;
+    fill: var(--k);
+    stroke: none;
+  }
+  #heroSketch .accent {
+    stroke: var(--d);
+  }
+  #heroSketch .segmented {
+    align-self: center;
+  }
+  #heroSketch .segmented > button {
+    padding: 0 10px;
+    font: 700 12px 'Hubot Sans';
+    height: 30px;
+    color: var(--rd-slate);
+  }
+  #heroSketch .segmented > button[aria-pressed='true'] {
+    background: var(--k);
+    color: var(--p);
+  }
+  #heroSketch output {
+    font: 500 12px/1.38 Inter;
+    text-align: center;
+    display: grid;
+    align-content: center;
+    height: 51px;
+    width: 215px;
+  }
+  #heroSketch output b {
+    font: 750 13px/1.4 'Hubot Sans';
+    color: var(--d);
+  }
+  #heroSketch a {
+    color: var(--k);
+    text-decoration: underline;
+    text-decoration-color: var(--o);
+    text-underline-offset: 3px;
+  }
+  #spokes {
+    transform-origin: 106px 63px;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .wheel {
+    filter: drop-shadow(2px 4px 2px rgb(27 27 27/0.18));
+  }
+  .wheel #finish {
+    transition: color 0.25s;
+  }
+  .visual #heroSketch .segmented > button:hover {
+    outline: 1px solid var(--s);
+  }
+  .visual #lift {
+    cursor: pointer;
+  }
+  .writing #heroSketch {
+    isolation: isolate;
+  }
+  .sheet #heroSketch[inert],
+  .sheet #lift[inert] {
+    pointer-events: none;
+  }
+  .writing .shine {
+    opacity: 1;
+  }
+  #heroSketch .draw .wheel {
+    width: 216px;
+    height: 129px;
+  }
+  .writing .visual .sheet #heroSketch:focus {
+    outline: none;
+  }
+  .writing .sheet .paper:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(255 255 255/0.78), transparent 55%);
+  }
+  .visual .sheet #lift {
+    font-family: Caveat;
+  }
+  .writing .visual #heroSketch {
+    pointer-events: auto;
+  }
+  .visual .sheet #heroSketch {
+    inset: 0;
+    display: block;
+    isolation: isolate;
+  }
+  .binding {
+    z-index: 10;
+  }
+  #heroSketch header {
+    position: absolute;
+    z-index: 6;
+    top: 20px;
+    left: 15px;
+    width: 218px;
+    height: 32px;
+  }
+  #heroSketch #back {
+    order: 3;
+  }
+  #heroSketch #heroPrev {
+    order: 1;
+  }
+  #heroSketch #counter {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    font: 10px Menlo;
+    white-space: nowrap;
+  }
+  #heroSketch header button {
+    color: var(--s);
+    text-decoration: none;
+  }
+  #heroSketch header button:hover {
+    color: var(--d);
+  }
+  #heroSketch .leaf {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 54px 14px 15px;
+    border-radius: 5px 6px 15px 5px;
+    background:
+      radial-gradient(circle, color-mix(in srgb, var(--s) 22%, transparent) 0.65px, transparent 0.94px) 0
+        0/11px 11px,
+      linear-gradient(180deg, var(--l), var(--p) 8%, var(--p) 96%, var(--c));
+  }
+  #heroSketch .leaf[hidden] {
+    display: none;
+  }
+  #heroSketch .leaf .text-link {
+    margin-right: 44px;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+  }
+  #heroSketch .draw {
+    height: 120px;
+  }
+  #heroSketch .draw svg.tire {
+    height: 123px;
+  }
+  #heroSketch .draw svg.wheel {
+    height: 119px;
+  }
+  #heroSketch h2 {
+    font-size: 21px;
+  }
+  #heroSketch .leaf output {
+    height: 48px;
+  }
+  #heroSketch .rarity {
+    position: relative;
+  }
+  #heroSketch .badge {
+    width: 92px;
+    height: 92px;
+    position: absolute;
+    right: 3px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    rotate: 5deg;
+    background: var(--k);
+    border-radius: 12px;
+    box-shadow: 1px 2px 2px rgb(27 27 27/0.2);
+  }
+  #heroSketch .badge svg {
+    grid-area: 1/1;
+    transition:
+      scale 0.32s var(--ease-out),
+      opacity 0.2s;
+  }
+  #heroSketch .badge svg:not(.chosen) {
+    opacity: 0;
+    scale: 0.5;
+  }
+  #heroSketch .tiers button {
+    width: 34px;
+    padding: 0;
+  }
+  #heroSketch .draw.rarity text {
+    font: 600 17px Caveat;
+  }
+  #heroSketch #corner {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 6;
+    width: 73px;
+    height: 58px;
+    cursor: pointer;
+    text-align: right;
+  }
+  #corner svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    filter: drop-shadow(-2px -2px 2px rgb(27 27 27/0.18));
+    transition: scale 0.24s var(--ease-out);
+    transform-origin: 100% 100%;
+  }
+  #corner:is(:hover, :focus-visible) svg {
+    scale: 1.13;
+  }
+  #corner span {
+    position: absolute;
+    right: 44px;
+    bottom: 18px;
+    rotate: -8deg;
+    color: var(--d);
+    font: 700 15px Caveat;
+  }
+  #heroSketch .roll {
+    position: absolute;
+    inset: 0;
+    display: none;
+    z-index: 4;
+    pointer-events: none;
+  }
+  #heroSketch.turning .roll {
+    display: block;
+  }
+  #heroSketch .leaf[inert] {
+    pointer-events: none;
+  }
+  #heroSketch .leaf a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .sheet .go:after {
+    border-bottom-width: 1px;
+  }
+  .writing .visual .sheet {
+    overflow: visible;
+  }
+  .visual #heroSketch button:focus-visible {
+    outline: 2px solid var(--d);
+    outline-offset: 2px;
+  }
+  .visual #heroSketch button:focus:not(:focus-visible) {
+    outline: none;
+  }
+  #heroSketch.turning #corner {
+    visibility: visible;
+  }
+  #heroSketch .roll {
+    border-radius: 5px 6px 15px 5px;
+    box-shadow: inset 0 0 1px var(--l);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #heroSketch .badge svg,
+    #heroSketch #corner svg {
+      transition: none !important;
+    }
+  }
+  .sheet {
+    --shade: 27 27 27;
+    --square:
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/10px 10px,
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/10px 10px,
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0/50px 50px,
+      linear-gradient(var(--rule) 1px, transparent 1px) 0 0/50px 50px;
+    --stock:
+      var(--square),
+      linear-gradient(
+        178deg,
+        rgb(var(--shade)/0.11),
+        transparent 8%,
+        transparent 91%,
+        rgb(var(--shade)/0.035)
+      ),
+      var(--p);
+  }
+  .sheet .paper,
+  #heroSketch .leaf {
+    background: var(--stock);
+  }
+  .sheet .paper:after,
+  #heroSketch .leaf:after,
+  .st.back:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--hero-grain) center/460px;
+    mix-blend-mode: multiply;
+    opacity: 0.46;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  #heroSketch .leaf:before,
+  .sheet .paper:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--fibers) center/214px 214px;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+  }
+  #heroSketch .leaf {
+    background-position: 0 0;
+    box-shadow: inset 0 0 0 0.6px var(--l);
+  }
+  #heroSketch.turning {
+    isolation: auto;
+    transform-style: preserve-3d;
+    perspective: 1500px;
+    perspective-origin: 55% 42%;
+  }
+  #heroSketch.turning .roll {
+    transform-style: preserve-3d;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+  #heroSketch .roll canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    transform: translateZ(0.13px) matrix(0, 1, 1, 0, 0, 0);
+    border-radius: 5px;
+  }
+  #heroSketch .roll .st {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 248px;
+    transform-origin: 0 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--p);
+  }
+  #heroSketch .roll .st .leaf {
+    position: absolute;
+    top: var(--sy);
+    left: 0;
+    height: 373px;
+    width: 248px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #heroSketch .roll .st .leaf:after {
+    opacity: 0.32;
+  }
+  #heroSketch .roll .st.back {
+    background: var(--stock);
+    background-position: 0 var(--sy);
+  }
+  #heroSketch .roll .st.back .leaf {
+    opacity: 0.075;
+  }
+  #heroSketch .st .sh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #heroSketch .roll .st.ridge .leaf {
+    visibility: hidden;
+  }
+  #heroSketch .roll .st.last {
+    border-radius: 0 0 14px 6px;
+  }
+  #heroSketch .roll .st.back.last {
+    border-bottom: 1px solid var(--l);
+  }
+  #heroSketch.turning header {
+    transform: translateZ(1px);
+  }
+  #heroSketch.turning #corner {
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #heroSketch #corner {
+    touch-action: none;
+  }
+  .writing .visual .sheet:has(#heroSketch.turning) {
+    transition: none;
+  }
+  .sheet:has(#heroSketch.turning) .binding {
+    filter: brightness(calc(1 + var(--height, 0) * 0.25));
+  }
+  .sheet:has(#heroSketch.turning) .binding .shine {
+    translate: 0 calc(var(--height, 0) * 4px);
+  }
+  #heroSketch .roll .st.back .leaf:before {
+    display: none;
+  }
+  #heroSketch .roll .st .leaf * {
+    transition: none !important;
+  }
+  #heroSketch .leaf .draw .tire {
+    stroke: var(--k);
+  }
+  #heroSketch header {
+    pointer-events: none;
+  }
+  #heroSketch header button {
+    pointer-events: auto;
+  }
+  #heroSketch.turning .leaf:not(.copy) {
+    transform: translateZ(0);
+  }
+  #heroSketch.turning .roll .leaf.copy {
+    transform: none;
+  }
+  .sheet .paper:after {
+    opacity: 0.38;
+  }
+
+  #heroSketch .roll .st .leaf:before,
+  #heroSketch .roll .st .leaf:after,
+  .st.back:before {
+    display: none;
+  }
+  #heroSketch .roll .st.beneath .sh {
+    background: linear-gradient(90deg, var(--l) 92%, var(--c) 97%, var(--l) 99%, var(--rd-steel)) !important;
+  }
+  #heroSketch .roll .st.beneath .leaf {
+    visibility: hidden;
+  }
+  #heroSketch.turning header {
+    z-index: 0;
+  }
+  #heroSketch .roll .st .leaf {
+    --grid: color-mix(in srgb, var(--rd-steel) 12%, transparent);
+  }
+  #heroSketch header .copy-back {
+    order: 3;
+  }
+  #heroSketch header .copy-heroPrev {
+    order: 1;
+  }
+  #heroSketch header .copy-counter {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    font: 10px Menlo;
+  }
+  .copy header button {
+    pointer-events: none !important;
+  }
+  #heroSketch .roll header {
+    transform: none;
+  }
+  #heroSketch.turning > header {
+    z-index: 1;
+  }
+  #heroSketch.turning .roll {
+    z-index: 2;
+  }
+  #heroSketch .carriedFold {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  #heroSketch .roll .st.back .carriedFold {
+    opacity: 0.36;
+  }
+  #heroSketch .roll .st .copy header button {
+    pointer-events: none;
+  }
+  #heroSketch.turning .roll .st:not(.back) .leaf {
+    background-color: var(--p);
+  }
+  #heroSketch.turning #corner {
+    cursor: grabbing;
+  }
+  #heroSketch .copy-spokes {
+    transform-origin: 106px 63px;
+  }
+  .sheet {
+    --fibers: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22214%22%20height%3D%22214%22%3E%3Cfilter%20id%3D%22f%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.63%20.42%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23f)%22%2F%3E%3C%2Fsvg%3E');
+  }
+  /* A single paper surface stays under the ink in every state. */
+  .sheet {
+    --inkIn: 0;
+    --inkOut: 1;
+    --travel: 0;
+    --distance: 1;
+    --grid: color-mix(in srgb, var(--rd-steel) 13%, transparent);
+    --rule: color-mix(in srgb, var(--s) 5%, transparent);
+  }
+  .sheet .paper,
+  .writing .sheet .paper {
+    background: var(--stock);
+  }
+  .visual .sheet .paper:before,
+  .writing .visual .sheet .paper:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--fibers) center/214px;
+    mix-blend-mode: multiply;
+    opacity: 0.12;
+  }
+  .visual .sheet .paper:after {
+    opacity: 0.29;
+  }
+  #heroSketch > .leaf {
+    background: none;
+    box-shadow: none;
+  }
+  #heroSketch > .leaf:before,
+  #heroSketch > .leaf:after {
+    display: none;
+  }
+  .visual .sheet #heroSketch,
+  .writing .visual .sheet #heroSketch {
+    opacity: 1 !important;
+    transition: none;
+  }
+  .visual .sheet #lift {
+    opacity: var(--inkOut) !important;
+    transition: none;
+  }
+  .writing .visual .sheet .go {
+    visibility: visible;
+  }
+  #lift .note .tire {
+    visibility: hidden;
+  }
+  #heroSketch > header,
+  #heroSketch:not(.turning) > #corner,
+  #heroSketch > .leaf > :not(.draw),
+  #heroSketch > .leaf:not([data-page='0']) > .draw {
+    opacity: var(--inkIn);
+  }
+  #heroSketch > .leaf[data-page='0'] > .draw .tire {
+    transform: translate(calc(-25px * var(--distance)), calc(39px * var(--distance)))
+      rotate(calc(-5deg * var(--distance))) scale(calc(1 + 0.837 * var(--distance)));
+    transform-origin: center;
+    stroke: var(--rd-slate);
+  }
+  #heroSketch .draw text,
+  #heroSketch .draw tspan.hot {
+    font: 600 17px Caveat;
+  }
+  #heroSketch .draw tspan.hot {
+    fill: color-mix(in srgb, var(--d) calc(100% * var(--inkIn)), var(--k));
+    text-decoration: none;
+  }
+  #heroSketch .draw .pencilArc {
+    stroke: var(--d);
+    stroke-width: 1.65;
+    fill: none;
+    stroke-linecap: round;
+    opacity: var(--inkIn);
+    transition:
+      stroke-dashoffset 0.3s var(--ease-out),
+      stroke-dasharray 0.3s var(--ease-out);
+  }
+  #heroSketch > .leaf > output {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  #heroSketch output .delta {
+    color: var(--d);
+    font-weight: 700;
+  }
+  #heroSketch output .changeLine {
+    display: block;
+  }
+  #heroSketch output b {
+    letter-spacing: -0.015em;
+  }
+  #heroSketch .segmented button {
+    position: relative;
+    transition:
+      color 0.18s ease,
+      background-color 0.18s ease,
+      transform 0.22s var(--ease-out);
+  }
+  #heroSketch .segmented button:active {
+    transform: scale(0.94);
+  }
+  #heroSketch .badge .sw {
+    transform: translateX(-50px);
+  }
+  #heroSketch .badge .glare {
+    opacity: 0.48;
+  }
+  #heroSketch .roll .st .leaf:before,
+  #heroSketch .roll .st .leaf:after {
+    display: none;
+  }
+  #heroSketch .roll .st .leaf {
+    background: var(--stock);
+  }
+  #heroSketch .roll .st.back .leaf {
+    background: none;
+  }
+  #heroSketch .roll .st.back {
+    background-color: var(--p);
+  }
+  #heroSketch .roll .st .sh {
+    mix-blend-mode: multiply;
+  }
+  #heroSketch .roll .st .pencilArc {
+    transition: none;
+  }
+  #heroSketch > .leaf .segmented {
+    background: var(--c);
+  }
+  #heroSketch .draw .tire text {
+    fill: var(--k);
+  }
+  #heroSketch > .leaf > h2 {
+    opacity: var(--inkIn);
+  }
+  #heroSketch > .leaf > output,
+  #heroSketch > .leaf > a,
+  #heroSketch > .leaf > .segmented {
+    translate: 0 calc((1 - var(--inkIn)) * 5px);
+  }
+  #heroSketch:not(.turning) > #corner svg {
+    translate: 0 calc((1 - var(--inkIn)) * 4px);
+  }
+  #heroSketch > header {
+    translate: 0 calc((var(--inkIn) - 1) * 4px);
+  }
+  #heroSketch .roll .st {
+    will-change: auto;
+  }
+  #heroSketch .roll .st .leaf:after {
+    display: none;
+  }
+  .sheet .binding .shine {
+    opacity: calc(0.68 + 0.3 * var(--travel));
+  }
+  .visual .sheet:focus-within #lift:focus-visible {
+    outline: 2px solid var(--d);
+  }
+  .packLayout .story p {
+    align-self: start;
+  }
+  #heroSketch .leaf .badge svg {
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .visual .sheet,
+    .visual .sheet * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  .sheet.returning #lift .note .tire {
+    visibility: visible;
+  }
+  #heroSketch .leaf:not(.copy) .segmented button:focus-visible {
+    outline-offset: 2px;
+  }
+  #heroSketch .leaf .draw .tire .pencilArc {
+    stroke-width: 1.5;
+  }
+  .packLayout .story strong {
+    white-space: normal;
+  }
+  .packLayout .story {
+    min-height: 4.5em;
+  }
+  .packLayout .story [aria-live] {
+    min-height: 81px;
+  }
+  .packLayout .story p {
+    text-wrap: pretty;
+  }
+  #heroSketch > .leaf:not(.copy) .draw .tire text {
+    stroke: none;
+  }
+  #heroSketch .leaf:not(.copy) .badge .sw {
+    pointer-events: none;
+  }
+  .packLayout.writing .story [aria-live] {
+    animation: none;
+  }
+  /* The ink stays over a continuous sheet until the advancing fold picks it up. */
+  #heroSketch.turning > .leaf {
+    transform: none;
+    transition: none;
+  }
+  #heroSketch.turning .roll .st[hidden] {
+    display: none;
+  }
+  #heroSketch.turning .roll .st .leaf.copy {
+    --grid: color-mix(in srgb, var(--rd-steel) 13%, transparent);
+    --rule: color-mix(in srgb, var(--s) 5%, transparent);
+  }
+  #heroSketch.turning .roll .st:not(.back) .leaf.copy:before {
+    display: block;
+    opacity: 0.12;
+  }
+  #heroSketch.turning .roll .st:not(.back) .leaf.copy:after {
+    display: block;
+    opacity: 0.29;
+  }
+  #heroSketch.turning .roll .st.back:before {
+    display: block;
+    opacity: 0.29;
+    background-position: center calc(50% + var(--sy, 0px) + 181px);
+  }
+  #heroSketch.turning .roll .st.back {
+    background-color: var(--p);
+  }
+  #heroSketch.turning .roll .st .sh {
+    mix-blend-mode: normal;
+  }
+  #heroSketch.turning > .leaf,
+  #heroSketch.turning > header {
+    will-change: clip-path;
+  }
+  #heroSketch .liftedTip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 73px;
+    height: 58px;
+  }
+  #heroSketch .liftedTip span {
+    position: absolute;
+    right: 44px;
+    bottom: 18px;
+    rotate: -8deg;
+    color: var(--d);
+    font: 700 15px Caveat;
+  }
+  #heroSketch .liftedTip svg {
+    filter: drop-shadow(-2px -2px 2px rgb(27 27 27/0.18));
+  }
+  #heroSketch.turning #corner {
+    opacity: var(--tip, 0);
+  }
+  #heroSketch.turning .roll .st .leaf.copy .draw .tire {
+    stroke: var(--rd-slate);
+  }
+  .writing .visual .sheet:has(#heroSketch.turning) {
+    filter: drop-shadow(1px 3px 2px rgb(27 27 27/0.21))
+      drop-shadow(
+        var(--drop, 12px) var(--reach, 20px) var(--soften, 23px) rgb(27 27 27 / var(--density, 0.18))
+      );
+  }
+
+  #heroSketch.turning > .leaf > .liftedTip {
+    opacity: 1;
+    pointer-events: none;
+  }
+  #heroSketch.turning > .leaf > .liftedTip svg {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  #heroSketch output {
+    font-variant-numeric: tabular-nums;
+  }
+  #heroSketch .leaf[data-page='1'] output {
+    font-size: 11.5px;
+  }
+  #heroSketch .roll .st .copy .liftedTip,
+  .leaf > .liftedTip {
+    pointer-events: none;
+  }
+
+  .packLayout .visual .sheet:not(:has(.turning)) {
+    transition: filter 0.5s var(--ease-out);
+  }
+  .visual .sheet:has(#lift:hover) .shine {
+    opacity: 1;
+  }
+  .visual .newPack {
+    transition: none;
+  }
+}
+.pocketHero {
+  .visual .sheet #lift {
+    cursor: pointer;
+  }
+  .visual .sheet #heroSketch[aria-hidden='true'],
+  .writing .sheet #lift {
+    pointer-events: none;
+  }
+  @media (max-width: 1050px) {
+    .packLayout.wrap .visual {
+      height: 446px;
+    }
+    .packLayout .visual .sheet {
+      top: calc(50% - 186.5px);
+      right: calc(50% - 215px);
+      scale: 0.72;
+      &:not(:has(.turning)) {
+        transition:
+          scale 0.56s ease-in-out,
+          right 0.56s ease-in-out,
+          filter 0.5s var(--ease-out);
+      }
+    }
+    .packLayout.writing .visual .sheet {
+      scale: 0.78;
+      right: calc(50% - 165px);
+      translate: 0 0;
+    }
+  }
+  @media (max-width: 799px) {
+    .packLayout.wrap .visual {
+      height: 390px;
+    }
+    .packLayout .visual .sheet {
+      scale: 0.61;
+      right: calc(50% - 124px - min(22vw, 81px));
+    }
+    .packLayout.writing .visual .sheet {
+      scale: 0.67;
+      right: calc(50% - 124px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .packLayout.wrap .visual .sheet,
+    .packLayout.wrap .visual .sheet * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}

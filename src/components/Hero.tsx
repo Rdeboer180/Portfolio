@@ -3,30 +3,16 @@ import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import { useMobileMenu } from '../hooks/useMobileMenu';
 import { mountPocketPack } from './pocketPack';
-import { DRAFTS, packOf, ACCENTS } from './about-desk/deskDrafts';
+import HeroNotebook from './HeroNotebook';
 import '../styles/components/pocketHero.scss';
+import '../styles/components/_heroNotebook.scss';
 
-const lists = [
-  ['designers', 'Designers'],
-  ['games', 'Video games'],
-  ['tv', 'TV shows'],
-].map(([key, label]) => {
-  const draft = DRAFTS[key],
-    pack = packOf(draft.pack),
-    colors = ACCENTS[pack.accent];
-  return {
-    label,
-    shield: pack.shield,
-    style: { '--accent': colors.primary, '--base': colors.secondary } as React.CSSProperties,
-    picks: draft.picks.map((p) => p?.title ?? 'On the clock'),
-  };
-});
 const Hero: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!root.current || (window as Window & { __PORTFOLIO_PRERENDER__?: boolean }).__PORTFOLIO_PRERENDER__)
       return;
-    return mountPocketPack(root.current, lists);
+    return mountPocketPack(root.current);
   }, []);
   const { open: navOpen, setOpen: setNavOpen, toggle } = useMobileMenu();
   // Work scrolls to the binder and asks nothing (canvas N1): a locked card
@@ -36,7 +22,11 @@ const Hero: React.FC = () => {
     <section
       id="intro"
       className="hero pocketHero"
-      style={{ '--pack-image': 'url(/images/playdraft/heroPack.jpg)' } as React.CSSProperties}
+      style={{
+        '--hero-grain': 'url(/lab/playground/a/2.webp)',
+        '--hero-desk': 'url(/images/playdraft/heroDesk.svg)',
+        '--pack-image': 'url(/images/playdraft/heroPack.jpg)',
+      } as React.CSSProperties}
     >
       <nav className="hero__nav" aria-label="Primary">
         <div className="hero__nav-logo">Ryan DeBoer</div>
@@ -134,12 +124,8 @@ const Hero: React.FC = () => {
                     change. <strong>Giving a damn doesn’t.</strong>
                   </p>
                   <p aria-hidden="true">
-                    I designed and shipped{' '}
-                    <Link to="/work/playdraft/" aria-label="Read the PlayDraft case study">
-                      PlayDraft
-                    </Link>{' '}
-                    on iPhone. My first release put competitions ahead of playing with friends. In v2, I cut
-                    the rooms and put “Create a draft” first.
+                    Where do you find your tire size? I built a sketch that lets you point to each number
+                    on the sidewall and see what it means. <strong>Pick a number.</strong>
                   </p>
                 </div>
               </div>
@@ -156,71 +142,7 @@ const Hero: React.FC = () => {
           </div>
         </div>
         <div className="visual">
-          <div className="phoneProof" role="group" aria-label="PlayDraft">
-            <button
-              id="tryDraft"
-              aria-expanded="false"
-              aria-controls="favorites"
-              aria-label="Explore Ryan’s Top 10 lists"
-              title="My Top 10s"
-            >
-              <span className="miniDash" aria-hidden="true">
-                <span className="crop">
-                  <img src="/images/playdraft/home-released.png" alt="" />
-                </span>
-                <span className="pdStack">
-                  <span className="pdTitle">My top 10s</span>
-                  <span className="pdSub">Pick a pack to see my list.</span>
-                  <span className="tileGrid">
-                    {lists.map(({ label, shield, picks, style }, i) => (
-                      <span key={label} className="tile" data-go={i} style={style}>
-                        <img src={shield} alt="" />
-                        <b>{label}</b>
-                        <em>Top 10</em>
-                        <span className="tileRead">{picks[0]}</span>
-                      </span>
-                    ))}
-                  </span>
-                  <span className="pdYellow" data-go="0">
-                    View designers
-                  </span>
-                </span>
-                <span className="crop">
-                  <img src="/images/playdraft/home-released.png" alt="" />
-                </span>
-              </span>
-            </button>
-            <section id="favorites" aria-label="Ryan’s Top 10s" hidden>
-              <div id="appLogo">
-                <img src="/images/playdraft/home-v2.png" alt="PlayDraft" />
-              </div>
-              <div id="allLists">
-                <small>My top 10s</small>
-                <strong>Recent drafts</strong>
-                {lists.map(({ label, shield, picks, style }, i) => (
-                  <button key={label} style={style} data-list={i} aria-label={'Top 10 ' + label}>
-                    <img src={shield} alt="" />
-                    <span>
-                      {label}
-                      <em>{picks[0]} · #1</em>
-                    </span>
-                    <span aria-hidden="true">›</span>
-                  </button>
-                ))}
-              </div>
-              <div id="ranking" hidden>
-                <small>My top 10</small>
-                <strong id="rankTitle" aria-live="polite"></strong>
-                <ol></ol>
-              </div>
-              <div className="returnRow">
-                <button id="listsBack" hidden>
-                  ← Lists
-                </button>
-                <button id="endDraft">Back to pack</button>
-              </div>
-            </section>
-          </div>
+          <HeroNotebook />
           <div className="newPack">
             <section className="packstage" id="stage" aria-label="Foil card pack">
               <div className="packroom" id="room"></div>
