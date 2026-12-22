@@ -606,6 +606,16 @@
     overflow: visible;
     pointer-events: none;
   }
+  // Wire axis at R2 - d. Counter the 1500px perspective at its origin
+  // so the binding does not jump when it joins the turning sheet.
+  #heroSketch.turning .roll .binding {
+    z-index: auto;
+    transform-origin: 55% calc(19px + 373px * 0.42);
+    transform: translateZ(7px) scale(0.99533333);
+  }
+  #heroSketch.turning .roll .st.overWire {
+    z-index: 1;
+  }
   #heroSketch .roll canvas {
     position: absolute;
     top: 0;

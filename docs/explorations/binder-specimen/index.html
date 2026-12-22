@@ -685,7 +685,7 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
 }
 /* Each column shares one projected plane for the exposed card cores. */
 .leaf__stock { position: absolute; transform-origin: 0 50%; pointer-events: none; }
-.leaf__stock i { position: absolute; width: 100%; border-radius: 2px; box-shadow: inset 0 2px var(--silver-1), inset 0 -3px var(--page-3), 2px 2px 3px var(--seam); }
+.leaf__stock i { position: absolute; width: 100%; border-right: 1px solid var(--card-ink); border-radius: 2px; box-shadow: inset 0 2px var(--silver-1), inset 0 -3px var(--page-3), 2px 2px 3px var(--seam); }
 /* The copied cards travel with the sheet. A seated copy never lifts, so
    WebKit needs neither its elevated shadow nor separate lift layers. */
 .leaf__paper .pocket:not(.pocket--raised) .card { transform: none; }
@@ -2281,16 +2281,16 @@ void main(){
   tint = mix(tint, vec3(.88, 1., .9), g(across - 120., 90.) * .5);
   vec3 col = tint * (g(across, 190.) * .3 + g(across, 36.) * .16) * (.55 + .45 * g(r, 520.));
   // the sun: a filled disc with a soft edge, a hot core, a halo and a wide falloff
-  float disc = smoothstep(165., 95., r);   // 2.5x the size, .7 the strength (Ryan, 11 November)
-  col += vec3(1., .985, .96) * (disc * .31 + g(r, 70.) * .31 + g(r, 375.) * .18 + exp(-r / 850.) * .056);
+  float disc = 1. - smoothstep(80., 180., r);
+  col += vec3(1., .985, .96) * (disc * .22 + g(r, 85.) * .19 + g(r, 375.) * .18 + exp(-r / 850.) * .056);
   // a faint starburst and a horizontal streak, as a lens catches a bright light
   float a = atan(d.y, d.x);
   float rays = pow(abs(cos(a * 6. + .3)), 30.) * .6 + pow(abs(cos(a * 9. - .8)), 48.) * .4;
   col += vec3(1.) * rays * g(r, 600.) * smoothstep(75., 200., r) * .07;
-  col += vec3(.92, .96, 1.) * g(d.y, 8.75) * g(d.x, 1300.) * .1;
+  col += vec3(.92, .96, 1.) * g(d.y, 8.75) * g(d.x, 1300.) * .065;
   // the ghosts: filled, soft discs with a coloured rim, along the lens's axis
-  vec2 axis = (uOptic - L) * .9 + vec2(.14, .2) * uRes;
-  float lift = 1. + uMove * 1.4;   // a little brighter while the light swings
+  vec2 axis = (uOptic - L) * .55 + vec2(.14, .2) * uRes;
+  float lift = 1. + uMove * .65;   // a little brighter while the light swings
   for (int k = 0; k < 4; k++) {
     float t = k == 0 ? .42 : (k == 1 ? .86 : (k == 2 ? 1.34 : 1.9));
     float rad = k == 0 ? 50. : (k == 1 ? 120. : (k == 2 ? 75. : 175.));
@@ -2347,7 +2347,7 @@ void main(){
     stage.classList.add('stage--flair');
     const SCALE = .5;
     const LAMP = [.56, .21];                   // the one light, over the middle card's picture (the pockets' centre, not the binder's: that is a gutter)
-    const W = 6.2, ZETA = .62;                 // the spring home: about a second, one soft overshoot
+    const W = 4.4, ZETA = .86;                 // the spring home: a slower return with little overshoot
     let raf = 0, running = false, last = 0;
     let pos = [...LAMP], vel = [0, 0], kick = [0, 0], steelY = -1, move = 0;
     const slotArr = new Float32Array(48), holeArr = new Float32Array(12), ownArr = new Float32Array(3), owners = new Map();
@@ -2357,8 +2357,8 @@ void main(){
       const y = window.scrollY, dy = y - lastScroll;
       lastScroll = y;
       if (!running) return;
-      kick[1] = Math.max(-.34, Math.min(.34, kick[1] + dy * .0012));
-      kick[0] = Math.max(-.16, Math.min(.16, kick[0] - dy * .00045));
+      kick[1] = Math.max(-.15, Math.min(.15, kick[1] + dy * .00048));
+      kick[0] = Math.max(-.065, Math.min(.065, kick[0] - dy * .00018));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     // The homepage mounts a fresh binder each time it is visited: the last one's
@@ -2716,7 +2716,7 @@ void main(){
       if (right <= x0 || right > x0 + w || cards[i].classList.contains('pocket--empty')) return;
       if (!stocks.has(right)) {
         const plane = el('div', 'leaf__stock', {
-          left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px`, width: 'var(--stock)',
+          left: `${g.hx}px`, top: `${g.top}px`, height: `${g.H}px`, width: 'calc(var(--stock) * 1.28)',
         });
         plane.style.setProperty('--cw', `${r.w}px`);
         stocks.set(right, plane);
@@ -2806,20 +2806,29 @@ void main(){
     const WAITING = TURN_WAITING;
     const faceFrames = (at, upAtStart, front) => {
       const shown = (o) => at.reduce((up, x) => (o >= x ? !up : up), upAtStart) === front;
-      // Opacity is constant between flips, so only the endpoints and the
-      // two samples straddling each crossing need compositor keyframes.
+      // Step between faces at the crossing. Even a paused drag must never
+      // interpolate through two half-transparent faces.
       const value = (o) => shown(o) ? 1 : WAITING;
-      const list = [0, 1].map((o) => ({ offset: o, opacity: value(o) }));
+      // Paired offsets keep the switch instantaneous without WebKit's
+      // extra main-thread work for a steps() timing function.
+      const list = [{ offset: 0, opacity: value(0) }];
       for (const x of at) {
-        list.push({ offset: x, opacity: value(x - 1e-6) }, { offset: Math.min(1, x + .0005), opacity: value(x + .0005) });
+        list.push({ offset: x, opacity: value(x - 1e-6) }, { offset: x, opacity: value(x) });
       }
-      return list.sort((m, n) => m.offset - n.offset);
+      list.push({ offset: 1, opacity: value(1) });
+      return list;
+
     };
     // Pre-tilt the outgoing page to warm its 3D layer. The returning page
     // must reach zero so the last frame lines up with the seated cards.
     const tilt = (deg) => (dir > 0 && Math.abs(deg) < .05 ? -.05 : deg).toFixed(3);
     const anims = [
       a.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th)) })), opts),
+      // The fixed pocket mask otherwise shines through the raised cards.
+      // Let the moving sleeve carry the reflection until it clears the grid.
+      sheetsOn.sleeves[0].animate(frames((q) => ({
+        opacity: 1 - .88 * ramp(0, 39, -q.th) * ramp(0, g.W * .52, q.edge),
+      })), opts),
       b.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th), tilt(q.de)) })), opts),
       shadow.animate(frames((q) => ({
         transform: `translateX(${Math.max(0, q.edge - 6).toFixed(1)}px) scaleX(${((80 + 170 * ramp(0, 85, -q.th)) / 300).toFixed(3)})`,
@@ -2840,7 +2849,7 @@ void main(){
         const x = right - (s === b ? g.wA - SEG_OVERLAP : 0);
         anims.push(plane.animate(frames((q) => ({
           transform: `${sheetTransform(g, tilt(q.th), s === b ? tilt(q.de) : undefined)} translateX(${x}px) rotateY(90deg)`,
-          opacity: ramp(2, 24, -ang(q) / rad) * (1 - ramp(91, 110, -ang(q) / rad)),
+          opacity: ramp(2, 24, -ang(q) / rad) * (1 - ramp(99, 127, -ang(q) / rad)),
         })), opts));
       }
       anims.push(
