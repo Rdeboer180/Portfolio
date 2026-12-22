@@ -242,16 +242,13 @@ window.mountBinder = function (document) {
   // faces, less the art windows, which stay clean as in the reference. One
   // even-odd path covers the page; it changes only when the layout does.
   const prism = binder.querySelector('.binder__prism');
-  const sheetsOn = {
-    sleeves: [binder.querySelector('.binder__glare')],
-    page: [binder.querySelector('.binder__light'), binder.querySelector('.binder__hand')],
-  };
+  const glare = binder.querySelector('.binder__glare');
   const roundRect = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
   const prismMask = (w, h, d) => `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><path fill-rule='evenodd' d='${d}'/></svg>")`;
   const size = { w: 1000, h: 700 };
   // What the masks are drawn from, measured in layout(): each card's face and
   // art window, and each pocket's plastic, in binder pixels.
-  const geo = { bw: 1000, bh: 700, page: '', faces: new Map(), slots: new Map() };
+  const geo = { bw: 1000, bh: 700, faces: new Map(), slots: new Map() };
   // The rainbow falls on the cards' foil (their faces less the art windows),
   // the glare and the band on the plastic, the lamp's dimming and the hand on
   // the page. A raised card stands over the plastic of the pocket above it,
@@ -261,13 +258,12 @@ window.mountBinder = function (document) {
   const lifted = new Set();
   const MASK_STEP = 3;
   let drawn = '';
-  let drawnPage = '';
   const buildMasks = () => {
     // The shader cuts its own sleeves and the raised card out of the light, every
     // frame, so its sheet carries no mask: a new SVG mask takes the browser a frame
     // to decode, and the glare blinked each time a card rose or sank (Ryan,
     // 11 November: "when moving between cards"). It redraws here while it is still.
-    flair?.redraw();
+    if (flair) { flair.redraw(); return; }
     let d = '', sleeves = '';
     geo.faces.forEach((f) => { d += roundRect(f.x, f.y, f.w, f.h, 6) + roundRect(...f.art, 4); });
     // the glare keeps half a pixel inside each sleeve's welded edge, so its
@@ -292,16 +288,12 @@ window.mountBinder = function (document) {
       geo.slots.forEach((r, el) => { if (el !== p) sleeves += cut(r); });
       geo.faces.forEach((o, el) => { if (el !== p) d += cut(o); });
     });
-    const key = `${geo.bw}x${geo.bh}|${d}|${sleeves}|${geo.page}`;
+    const key = `${geo.bw}x${geo.bh}|${d}|${sleeves}`;
     if (key === drawn) return;   // a card moving where it covers nothing changes nothing
     drawn = key;
-    const onFoil = prismMask(geo.bw, geo.bh, d), onSleeves = prismMask(geo.bw, geo.bh, sleeves), onPage = prismMask(geo.bw, geo.bh, geo.page);
-    if (!flair) {
-      prism.style.webkitMaskImage = onFoil; prism.style.maskImage = onFoil;
-      for (const el of sheetsOn.sleeves) { el.style.webkitMaskImage = onSleeves; el.style.maskImage = onSleeves; }
-    } else for (const el of sheetsOn.sleeves) { el.style.webkitMaskImage = 'none'; el.style.maskImage = 'none'; }
-    // the page's own mask changes only with the layout; setting it again re-decodes it
-    if (onPage !== drawnPage) { drawnPage = onPage; for (const el of sheetsOn.page) { el.style.webkitMaskImage = onPage; el.style.maskImage = onPage; } }
+    const onFoil = prismMask(geo.bw, geo.bh, d), onSleeves = prismMask(geo.bw, geo.bh, sleeves);
+    prism.style.webkitMaskImage = onFoil; prism.style.maskImage = onFoil;
+    glare.style.webkitMaskImage = onSleeves; glare.style.maskImage = onSleeves;
   };
   // Open on the homepage: the inside cover shows OPEN_COVER of itself inside
   // the content column, then the flat spine, then the page's margin.
@@ -340,9 +332,7 @@ window.mountBinder = function (document) {
       const fx = ex(x + 10), fy = ex(y + 10);
       geo.faces.set(p, { x: fx, y: fy, w: ex(r.width - 20), h: ex(r.height - 20), art: [fx + art.offsetLeft, fy + art.offsetTop, art.offsetWidth, art.offsetHeight] });
     }
-    const bs = getComputedStyle(binder);
-    const sw = parseFloat(bs.getPropertyValue('--spine-w')) || 0, sh = parseFloat(bs.getPropertyValue('--strip-h')) || 0;
-    Object.assign(geo, { bw: ex(br.width), bh: ex(br.height), page: `M${sw} ${sh}H${ex(br.width)}V${ex(br.height)}H${sw}Z` });
+    geo.bw = ex(br.width); geo.bh = ex(br.height);
     ringYs = ringEls.map((el) => { const r = el.getBoundingClientRect(); return (r.top + r.height / 2 - br.top) / bh; });
     plateH = ringGlint.parentElement.offsetHeight;
     for (const { p, x, y, r, art } of positions) {
@@ -835,13 +825,19 @@ void main(){
     ro.state.textContent = state === 'posed' && poseAt !== null ? `posed at ${poseAt.toFixed(2)}` : state;
   };
   // what a page holds, laid out; the selection and the pager follow in setPage
-  const renderPage = (n) => {
+  const renderPage = (n, saved) => {
     const per = perPage(), list = listed();
     const shown = new Set(list.slice(n * per, n * per + per));
     // a card raised on the page it leaves (focus came back to it) comes down
     pockets.forEach((p, i) => { p.hidden = !shown.has(i); if (p.hidden) p.classList.remove('pocket--raised'); });
     blanks.forEach((x, k) => { x.hidden = k >= per - shown.size; });
-    layout();
+    // A quick phone return already has the exact slot and art measurements.
+    // Avoid forcing layout after unhiding the grid in the landing frame.
+    if (saved && !n && saved.filter === filter && saved.width === size.w && saved.height === size.h && mqPhone.matches && !lifted.size) {
+      geo.faces = saved.faces;
+      geo.slots = saved.slots;
+      buildMasks();
+    } else layout();
     return shown;
   };
   const painted = new Set();   // cards that have been on screen once, so are painted
@@ -855,9 +851,9 @@ void main(){
       }
     }, 1500);
   }
-  const setPage = (n) => {
+  const setPage = (n, saved) => {
     page = Math.max(0, Math.min(pageCount() - 1, n));
-    const shown = renderPage(page);
+    const shown = renderPage(page, saved);
     scheduleBacks();
     shown.forEach((i) => painted.add(i));
     if (!shown.has(sel)) select(listed()[page * perPage()], false);
@@ -1028,7 +1024,14 @@ void main(){
     if (!readyReturn) sheet.append(reverseOf(g, slots, 0), el('i', 'leaf__shade', { opacity: TURN_DUSK }));
     return sheet;
   };
-  const syncLanded = (count = page, g = turnGeometry()) => {
+  const syncLanded = (count = page, g) => {
+    // No cover geometry is needed once the last sheet has lifted.
+    if (!count) {
+      landedLayer.hidden = true;
+      if (landedLayer.firstChild) landedLayer.replaceChildren();
+      return;
+    }
+    g ??= turnGeometry();
     const key = `${g.bw}x${g.bh}@${g.hx},${g.top}`;
     // A cancelled return needs the real sleeve back in the empty hit area.
     if (!readyReturn && landedLayer.firstChild && !landedLayer.firstChild.childElementCount) landedLayer.replaceChildren();
@@ -1115,7 +1118,7 @@ void main(){
       a.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th)) })), opts),
       // The fixed pocket mask otherwise shines through the raised cards.
       // Let the moving sleeve carry the reflection until it clears the grid.
-      sheetsOn.sleeves[0].animate(frames((q) => ({
+      glare.animate(frames((q) => ({
         opacity: 1 - .88 * ramp(0, 39, -q.th) * ramp(0, g.W * .52, q.edge),
       })), opts),
       b.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th), tilt(q.de)) })), opts),
@@ -1203,13 +1206,16 @@ void main(){
     if (n === page || pending !== null) return Promise.resolve(false);   // a card on its way keeps its page
     if (reduced() || state !== 'seated') { releaseReturn(); setPage(n); return Promise.resolve(false); }
     const dir = n > page ? 1 : -1;
-    const fresh = listed().slice(n * perPage(), n * perPage() + perPage()).some((i) => !painted.has(i));
-    const g = turnGeometry();
-    if (readyReturn && n === 0 && page === 1 && readyReturn.width === g.bw && readyReturn.height === g.bh && readyReturn.filter === filter) {
+    // Only validate the binder box here. Measuring the hinge and walking the
+    // card list are necessary only when building a new turn.
+    const saved = readyReturn?.saved;
+    const box = saved && binder.getBoundingClientRect();
+    if (box && n === 0 && page === 1 && mqPhone.matches && saved.filter === filter &&
+        saved.width === Math.round(box.width) && saved.height === Math.round(box.height)) {
       const { timer, anims } = readyReturn;
       clearTimeout(timer);
       readyReturn = null;
-      const turn = { to: n, anims, pendingPage: true, returning: true };
+      const turn = { to: n, anims, pendingPage: true, returning: true, saved };
       leaf = turn;
       page = n;
       // Keep the empty hit area until the landing removes it.
@@ -1222,6 +1228,8 @@ void main(){
       return Promise.resolve(true);
     }
     releaseReturn();
+    const fresh = dir > 0 && listed().slice(n * perPage(), (n + 1) * perPage()).some((i) => !painted.has(i));
+    const g = turnGeometry();
     const sheet = dir < 0 ? sheetFor(n) : null;
     const slots = slotsOf(g);
     const a = segmentOf(g, 0, g.wA, slots, -g.wB, sheet), b = segmentOf(g, g.wA, g.wB, slots, 0, sheet);
@@ -1232,12 +1240,13 @@ void main(){
     turnLayer.hidden = false;
     const t0 = { to: n, anims: [], returning: dir < 0 };
     if (mqPhone.matches && page === 0 && n === 1 && !grid.querySelector('.pocket--raised')) {
+      const snapshot = { width: g.bw, height: g.bh, filter, faces: new Map(geo.faces), slots: new Map(geo.slots) };
       // Build the return only after a completed turn, never an interrupted drag.
       t0.prepareReturn = () => {
         const opts = { duration: duration(TURN_MS), fill: 'both', easing: 'linear' };
         const anims = turnAnimations(g, { a, b, shadow, cover }, -1, opts);
         anims.forEach((x) => x.pause());
-        readyReturn = { width: g.bw, height: g.bh, filter, anims, timer: setTimeout(releaseReturn, 12000) };
+        readyReturn = { saved: snapshot, anims, timer: setTimeout(releaseReturn, 12000) };
       };
     }
     leaf = t0;
@@ -1324,7 +1333,7 @@ void main(){
     // too soon (back) lands on the page it left
     const to = t0.back ?? t0.to;
     if (t0.pendingPage || page !== to) {
-      setPage(to);
+      setPage(to, t0.saved);
       // The moving sheet carries the broad sweep. Let the fine grain and
       // spectrum build from that same finish as the live cards take over.
       if (t0.pendingPage && t0.back === undefined && !reduced() && t0.anims.length) {
