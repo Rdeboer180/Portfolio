@@ -218,6 +218,9 @@ export function mountHeroNotebook(root, reduce, listen, setOpen) {
       const p = pts[i];
       const q = pts[i + 1];
       const a = head[i];
+      // WebKit can flatten the SVG over the entire roll. Order each strip
+      // by its midpoint relative to the wire axis, including on reverse drags.
+      st.classList.toggle('overWire', (p[1] + q[1]) / 2 > M.R2 - M.d);
       st.classList.toggle('ridge', Math.abs(Math.cos(a)) < 0.36);
       st.classList.toggle('beneath', p[1] < -1 && q[1] < -1);
       const back = Math.cos(a) < 0;
@@ -254,6 +257,7 @@ export function mountHeroNotebook(root, reduce, listen, setOpen) {
   function releaseSheet() {
     if (!T) return;
     T.moving.querySelector('.liftedTip')?.remove();
+    sheet.insertBefore(ringsEl, q('#lift'));
     roll.replaceChildren();
     T = null;
     play.style.removeProperty('--edge');
@@ -335,6 +339,8 @@ export function mountHeroNotebook(root, reduce, listen, setOpen) {
       T = makeTurn(from, to);
     }
     const t = T;
+    // Move the wire only once the roll is visible. Keep the canvas first.
+    if (ringsEl.parentNode !== roll) roll.append(ringsEl);
     play.classList.add('turning');
     leaves.forEach((l) => {
       l.hidden = l !== t.moving && l !== t.under;

@@ -546,9 +546,11 @@ button, select { font: inherit; }
 /* the sway and the pointer's lean, run by the browser (see "the one light") */
 .binder__tilt, .binder__sway { position: absolute; left: 0; top: 0; will-change: transform; }
 .binder__tilt { transition: transform 1400ms cubic-bezier(.15, .6, .3, 1); }
-/* masks from layout(): the glare and the band fall on the sleeves only, and
-   the lamp's dimming and the hand on the page, never on the spine */
-.binder__light, .binder__glare, .binder__hand {
+/* The page is a rectangle. Clip at the same rail and header offsets as
+   the pockets instead of decoding a binder-sized SVG mask on a page swap. */
+.binder__light, .binder__hand { clip-path: inset(var(--strip-h) 0 0 var(--spine-w)); }
+@media (max-width: 599px) { :host { isolation: isolate; } }
+.binder__glare {
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
@@ -630,7 +632,7 @@ button, select { font: inherit; }
    binder's top and bottom; it comes down on the cover. */
 .binder__turn {
   position: absolute; inset: 0; z-index: 5; pointer-events: none;
-  clip-path: polygon(var(--turn-clip, 0px) -200%, 400% -200%, 400% 400%, var(--turn-clip, 0px) 400%);
+  clip-path: inset(-200% -300% -300% var(--turn-clip, 0px));
 }
 .binder__turn[hidden] { display: none; }
 /* Where a turned page goes (Ryan, 25 October: it used to fade away past
@@ -640,7 +642,7 @@ button, select { font: inherit; }
    the binder's edge, so the sheet leaves past that edge instead. */
 .binder__landed {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  clip-path: polygon(var(--turn-clip, 0px) -200%, 400% -200%, 400% 400%, var(--turn-clip, 0px) 400%);
+  clip-path: inset(-200% -300% -300% var(--turn-clip, 0px));
 }
 .leaf__landed { position: absolute; pointer-events: auto; cursor: pointer; }   /* the page lying there is the one before: a click turns back to it */
 @media (max-width: 1179px) { .binder { --turn-clip: var(--spine-w); } }
@@ -671,7 +673,7 @@ button, select { font: inherit; }
 }
 /* Each column shares one projected plane for the exposed card cores. */
 .leaf__stock { position: absolute; transform-origin: 0 50%; pointer-events: none; }
-.leaf__stock i { position: absolute; width: 100%; border-radius: 2px; box-shadow: inset 0 2px var(--silver-1), inset 0 -3px var(--page-3), 2px 2px 3px var(--seam); }
+.leaf__stock i { position: absolute; width: 100%; border-right: 1px solid var(--card-ink); border-radius: 2px; box-shadow: inset 0 2px var(--silver-1), inset 0 -3px var(--page-3), 2px 2px 3px var(--seam); }
 /* The copied cards travel with the sheet. A seated copy never lifts, so
    WebKit needs neither its elevated shadow nor separate lift layers. */
 .leaf__paper .pocket:not(.pocket--raised) .card { transform: none; }
