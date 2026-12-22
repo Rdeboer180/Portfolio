@@ -516,6 +516,40 @@
         "CurtainCaught",
         "PlayDraftClockPrototype"
       ]
+    },
+    "HeroNotebook": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #84",
+      "path": "src/components/HeroNotebook.tsx",
+      "blocks": [
+        "accent",
+        "badge",
+        "binding",
+        "draw",
+        "field",
+        "glare",
+        "go",
+        "leaf",
+        "note",
+        "paper",
+        "rarity",
+        "roll",
+        "segmented",
+        "sheet",
+        "shine",
+        "sw",
+        "text-link",
+        "tiers",
+        "tire",
+        "wheel"
+      ],
+      "relatives": [
+        "Hero",
+        "PressHero",
+        "PressNotebook"
+      ]
     }
   },
   "patterns": {
