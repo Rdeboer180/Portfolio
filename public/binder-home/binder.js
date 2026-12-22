@@ -465,11 +465,14 @@ window.mountBinder = function (document) {
   let leaf = null;   // the page turning, if one is
   function syncSway() {
     if (readyReturn && (!swayVisible || document.hidden)) releaseReturn();
-    const run = swayVisible && swayAsked && !document.hidden && state === 'seated' && !leaf && !swayHeld();
+    // Keep the light moving on the return. Freezing its spring until the
+    // grid reappears made the whole reflection restart at the handoff.
+    const lit = swayVisible && !document.hidden && state === 'seated' && (!leaf || leaf.returning) && !swayHeld();
+    const run = lit && swayAsked;
     swayAnims.forEach((a) => (run ? a.play() : a.pause()));
     // the shader's lamp keeps its own slow drift whenever the binder is on
     // screen and at rest, pointer or not (Ryan, 11 November: subtle by default)
-    flair?.sync(swayVisible && !document.hidden && state === 'seated' && !leaf && !swayHeld());
+    flair?.sync(lit);
     // the bench's readout of where the lamp is (the specimen page only)
     if (run && !lampClock && !window.BINDER_SHARE) lampClock = setInterval(readLamp, 250);
     if (!run && lampClock) { clearInterval(lampClock); lampClock = 0; }
@@ -1054,7 +1057,11 @@ void main(){
   const turnAnimations = (g, { a, b, shadow, cover }, dir, opts) => {
     const rad = Math.PI / 180;
     const pose = (o) => {
-      const u = dir > 0 ? o : 1 - o;
+      // Ease the last bit of flex out one sample before the handoff. The
+      // final refresh and the live grid then show the same flat surface.
+      const left = 1 - o;
+      const settle = (1 - ramp(1 / TURN_N, .16, left)) / TURN_N;
+      const u = dir > 0 ? o : Math.max(0, left - settle);
       const th = swingAt(u), de = bowAt(u);
       const t = th * rad, d = (th + de) * rad;
       const qx = g.hx + g.wA * Math.cos(t), qz = -g.wA * Math.sin(t);
@@ -1097,10 +1104,9 @@ void main(){
       }
       return list.sort((m, n) => m.offset - n.offset);
     };
-    // Flat is never quite flat (0.05 degrees, under a pixel at the free edge),
-    // so the sheet is already a 3D layer while it is painted, not first on
-    // the frame it starts to move.
-    const tilt = (deg) => (Math.abs(deg) < .05 ? -.05 : deg).toFixed(3);
+    // Pre-tilt the outgoing page to warm its 3D layer. The returning page
+    // must reach zero so the last frame lines up with the seated cards.
+    const tilt = (deg) => (dir > 0 && Math.abs(deg) < .05 ? -.05 : deg).toFixed(3);
     const anims = [
       a.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th)) })), opts),
       b.seg.animate(frames((q) => ({ transform: sheetTransform(g, tilt(q.th), tilt(q.de)) })), opts),
@@ -1129,7 +1135,7 @@ void main(){
       anims.push(
         s.front.animate(faceFrames(at, poses[0][key], true), opts),
         s.back.animate(faceFrames(at, poses[0][key], false), opts),
-        s.shades[0].animate(frames((q) => ({ opacity: Math.max(WAITING, TURN_SHADE * (1 - Math.cos(ang(q)))) })), opts),
+        s.shades[0].animate(frames((q) => ({ opacity: Math.max(dir > 0 ? WAITING : 0, TURN_SHADE * (1 - Math.cos(ang(q)))) })), opts),
         s.shades[1].animate(frames((q) => ({ opacity: Math.max(WAITING, TURN_SHADE * (1 + Math.cos(ang(q))), dusk(q)) })), opts),
         s.sheen.animate(frames((q) => ({
           transform: `translateX(${(g.W * (.95 - 1.45 * ramp(0, 75, -q.th))).toFixed(1)}px)`,
@@ -1154,7 +1160,7 @@ void main(){
     // During the final refresh the page is already within a pixel of flat.
     // Swap in the live grid before WebKit repaints both flattened copies.
     // A held swipe only gets here on release. A cancelled one heads away.
-    if (turn.pendingPage && turn.back === undefined && mqPhone.matches) {
+    if (turn.pendingPage && turn.back === undefined) {
       const track = turn.anims[0];
       const end = track.effect.getTiming().duration;
       let last = null;
@@ -1194,7 +1200,7 @@ void main(){
       const { timer, anims } = readyReturn;
       clearTimeout(timer);
       readyReturn = null;
-      const turn = { to: n, anims, pendingPage: true };
+      const turn = { to: n, anims, pendingPage: true, returning: true };
       leaf = turn;
       page = n;
       // Keep the empty hit area until the landing removes it.
@@ -1215,7 +1221,7 @@ void main(){
     turnLayer.style.visibility = 'hidden';
     turnLayer.replaceChildren(el('div', 'turn__floor', {}, shadow, cover), a.seg, b.seg, ...a.stocks.values(), ...b.stocks.values());
     turnLayer.hidden = false;
-    const t0 = { to: n, anims: [] };
+    const t0 = { to: n, anims: [], returning: dir < 0 };
     if (mqPhone.matches && page === 0 && n === 1 && !grid.querySelector('.pocket--raised')) {
       // Build the return only after a completed turn, never an interrupted drag.
       t0.prepareReturn = () => {
@@ -1308,8 +1314,16 @@ void main(){
     // coming back, or cut short before it began; a turn a finger let go of
     // too soon (back) lands on the page it left
     const to = t0.back ?? t0.to;
-    if (t0.pendingPage || page !== to) setPage(to);
-    else { syncLanded(); syncSway(); }   // the sheet that just came down lies on the cover
+    if (t0.pendingPage || page !== to) {
+      setPage(to);
+      // The moving sheet carries the broad sweep. Let the fine grain and
+      // spectrum build from that same finish as the live cards take over.
+      if (t0.pendingPage && t0.back === undefined && !reduced() && t0.anims.length) {
+        for (const film of grid.querySelectorAll('.pocket:not([hidden]) :is(.face__holo, .face__glint)')) {
+          film.animate([{ opacity: TURN_WAITING }, { offset: 1 }], { duration: 240, easing: 'ease-in-out' });
+        }
+      }
+    } else { syncLanded(); syncSway(); }   // the sheet that just came down lies on the cover
   }
 
   // ---- hover: a card slips a tenth of the way out of its sleeve ----
