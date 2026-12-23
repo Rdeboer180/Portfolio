@@ -1,37 +1,27 @@
-import React from 'react';
-import ScrollReveal from './ScrollReveal';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { NOTES_BY_DATE, KIND_LABEL } from '../data/notes';
+import { ARCHIVE, FRONT_COLUMN, LEAD, LEAD_TOPIC, LEAD_TEASER } from '../data/notes';
+import { preloadNotePage } from '../utils/notePages';
+import { savedScroll } from '../utils/scrollMemory';
 import Footer from './Footer';
-import LinkedInLink from './LinkedInLink';
-import { PlayDraftLaunch } from './PlayDraftRelease';
-import '../styles/styles.scss';
 import SiteNav from './SiteNav';
+import NotesMast from './notes/NotesMast';
+import NoteWatch from './notes/NoteWatch';
+import { arrive, leave } from './notes/watchTravel';
+import '../styles/styles.scss';
 
 // ============================================
-// Notes index — the writing stream. Editorial list (rows, not cards):
-// date · kind chip · title · dek. A pinned "start here" block wears the
-// selection frame and puts the design system + taste skill front and center.
-// Three streams, ordered by how settled the thinking is: field notes, work still moving (build logs), then the resolved artifacts.
+// Notes index, the Sunday edition (23 December 2026): a nameplate, one lead
+// with its art, a column of three, then every other note as a dated line.
+// Which notes run on the front is set in data/notes.tsx.
 // ============================================
 
 const NotesPage: React.FC = () => {
   const location = useLocation();
-  const fieldNotes = NOTES_BY_DATE.filter((n) => ['reflection', 'exploration', 'practice'].includes(n.kind) && !n.inProgress);
-  const logs = NOTES_BY_DATE.filter((n) => n.inProgress);
-  const resolved = NOTES_BY_DATE.filter((n) => n.kind === 'skill' || n.kind === 'system');
-  // The three streams, in reading order. The jump row and the sections both
-  // read this list, so a stream's name and count can't disagree between them.
-  const streams = [
-    { id: 'field-notes', label: 'Field Notes', ariaLabel: 'Field notes', notes: fieldNotes },
-    { id: 'in-progress', label: 'In Progress', ariaLabel: 'Explorations in progress', notes: logs },
-    { id: 'resolved', label: 'Resolved', ariaLabel: 'Systems and skills', notes: resolved },
-  ];
-  // NOTES_BY_DATE is sorted newest first, so the head of it is the one entry
-  // that gets the tint and the selection frame.
-  const newestSlug = NOTES_BY_DATE[0]?.slug;
+  const returning = useNavigationType() === 'POP';
+  const root = useRef<HTMLElement>(null);
   usePageMeta({
     title: 'Notes | Ryan DeBoer on craft, systems, and care',
     description:
@@ -40,139 +30,79 @@ const NotesPage: React.FC = () => {
     ogImage: `${SITE.portfolioUrl}/images/hero/ryan-deboer-og-2026.jpg`,
   }, location.key);
 
+  useLayoutEffect(() => {
+    const el = root.current;
+    // Back returns the reader to the row they left, before the art lands.
+    const y = returning ? savedScroll(location.key) : undefined;
+    if (y !== undefined) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+    const slug = arrive('index', el);
+    // PageShell moves focus to <main> on a navigation; hand it on to the link.
+    if (slug && returning) {
+      setTimeout(() => el?.isConnected && el.querySelector<HTMLElement>(`a[href$="/notes/${slug}/"]`)?.focus({ preventScroll: true }), 60);
+    }
+    return () => leave('index', el);
+    // One arrival per visit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // The note is ready before the click, so the stopwatch can go straight there.
+  useEffect(() => {
+    const idle = setTimeout(preloadNotePage, 1200);
+    return () => clearTimeout(idle);
+  }, []);
+
   return (
-    <article className="notes">
+    <article className="notes sunday" ref={root} onPointerOver={preloadNotePage} onFocus={preloadNotePage}>
       <SiteNav current="notes" />
+      <div className="sunday__page">
+        <NotesMast index />
 
-      {/* Intro is one two-column band on desktop: the page's own statement on
-          the left, the way in on the right, so the first screen carries both
-          instead of pushing Start Here below the fold. Collapses to a single
-          column at the same breakpoint the stream rails do, header first. */}
-      <div className="notes__intro">
-      <ScrollReveal className="notes__header"><header>
-        <h1 className="notes__title">Writing from the work</h1>
-      </header></ScrollReveal>
+        <div className="sunday__front">
+          <section className="sunday-lead" aria-label="The lead">
+            <div className="sunday-lead__art">
+              <div className="sunday-lead__stage" data-watch-stage>
+                <img className="sunday-lead__screen" data-desk="screen" src="/images/notes/sunday/draft-packs.webp" width="680" height="536" alt="" />
+                <span className="sunday-lead__pencil"><img data-desk="pencil" src="/images/notes/sunday/pencil.svg" width="286" height="16" alt="" /></span>
+              </div>
+              <NoteWatch />
+            </div>
+            <p className="sunday-rule">The lead</p>
+            <p className="sunday-meta"><b>{LEAD_TOPIC}</b> · <time dateTime={LEAD.dateISO}>{LEAD.date}</time> · {LEAD.read}</p>
+            <h2 className="sunday-lead__title"><Link to={`/notes/${LEAD.slug}/`} state={{ fromNotes: true }}>{LEAD.title}</Link></h2>
+            <p className="sunday-lead__dek">{LEAD_TEASER}</p>
+            <span className="sunday-lead__go" aria-hidden="true">Read the note <i>→</i></span>
+          </section>
 
-      <ScrollReveal className="notes__pinned-wrap"><section aria-label="Start here">
-        <div className="notes__pinned">
-          <span className="notes__pinned-label bracketed">Start Here</span>
-          <div className="notes__pinned-links">
-          <Link to="/notes/how-this-site-works" className="notes__pinned-link">
-            <span className="notes__pinned-kind bracketed">{KIND_LABEL.system}</span>
-            <span className="notes__pinned-title">How this site works</span>
-          </Link>
-          <Link to="/design-system" className="notes__pinned-link">
-            <span className="notes__pinned-kind bracketed">{KIND_LABEL.system}</span>
-            <span className="notes__pinned-title">The design system it runs on</span>
-          </Link>
-          <Link to="/notes/ryan-design-taste-skill" className="notes__pinned-link">
-            <span className="notes__pinned-kind bracketed">{KIND_LABEL.skill}</span>
-            <span className="notes__pinned-title">The taste skill my agents load</span>
-          </Link>
-          </div>
+          <section className="sunday__column" aria-label="Also on the front">
+            {FRONT_COLUMN.map((note) => (
+              <Link key={note.slug} to={`/notes/${note.slug}/`} state={{ fromNotes: true }} className="sunday-brief">
+                <span className="sunday-meta"><time dateTime={note.dateISO}>{note.date}</time> · {note.read}</span>
+                <h3 className="sunday-brief__title">{note.title}</h3>
+                <p className="sunday-brief__dek">{note.dek}</p>
+              </Link>
+            ))}
+          </section>
         </div>
-      </section></ScrollReveal>
+
+        <section aria-labelledby="notes-archive">
+          <h2 className="sunday-rule" id="notes-archive">Archive</h2>
+          <ul className="sunday-archive">
+            {ARCHIVE.map((note) => (
+              <li key={note.slug}>
+                <Link to={`/notes/${note.slug}/`} state={{ fromNotes: true }} className="sunday-row">
+                  <time className="sunday-meta" dateTime={note.dateISO}>{note.dateISO.slice(0, 7)}</time>
+                  <span className="sunday-row__title">{note.title}</span>
+                  <span className="sunday-meta sunday-row__read">{note.status === 'draft' ? 'Draft' : note.read}</span>
+                  <i className="sunday-row__arrow" aria-hidden="true">→</i>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-
-      {/* One quiet row to get around: the three streams and their counts, each
-          a jump to its section. The binder on the homepage is the showpiece;
-          this page only has to be easy to move through. */}
-      <nav className="notes__jump" aria-label="Note streams">
-        {streams.map((stream) => (
-          <a key={stream.id} href={`#${stream.id}`} className="notes__jump-link">
-            {stream.label}
-            <span className="notes__jump-count">{stream.notes.length}</span>
-          </a>
-        ))}
-      </nav>
-
-      <ScrollReveal className="notes__release notes__release--index"><PlayDraftLaunch context="index" /></ScrollReveal>
-
-      {/* Each stream is a rail plus its rows: the rail carries the name at
-          display scale and the count; the rows stay hairline-separated with a
-          read-time and sketch-arrow. The first stream alone takes the accent,
-          so orange still means one thing. */}
-      {streams.map((stream, i) => (
-        <NoteStream
-          key={stream.id}
-          id={stream.id}
-          label={stream.label}
-          ariaLabel={stream.ariaLabel}
-          count={stream.notes.length}
-          notes={stream.notes}
-          accent={i === 0}
-          newestSlug={newestSlug}
-          rail={i === 0 ? <LinkedInLink label="Read them as they land" surface="notes_stream" /> : undefined}
-        />
-      ))}
-
       <Footer />
     </article>
   );
 };
-
-// ── Stream section — identity rail + entry rows ─────────────────────────────
-const NoteStream: React.FC<{
-  id: string;
-  label: string;
-  ariaLabel: string;
-  count: number;
-  notes: typeof NOTES_BY_DATE;
-  rail?: React.ReactNode;
-  /** Exactly one stream carries the accent — see DESIGN.md's section-rule rule. */
-  accent?: boolean;
-  /** Slug of the newest note on the page; that row wears the selection frame. */
-  newestSlug?: string;
-}> = ({ id, label, ariaLabel, count, notes, rail, accent, newestSlug }) => (
-  <section
-    id={id}
-    className={`notes__section${accent ? ' notes__section--accent' : ''}`}
-    aria-label={ariaLabel}
-  >
-    {/* The rail delineates the stream: its name at display scale and its
-        count, against a vertical edge. Only the first stream takes the accent,
-        one section at a time. */}
-    <div className="notes__section-grid">
-      <ScrollReveal className="notes__section-rail">
-        <h2 className="notes__stream-label">{label}</h2>
-        <span className="notes__section-count">
-          {count} {count === 1 ? 'entry' : 'entries'}
-        </span>
-        {rail}
-      </ScrollReveal>
-      <div className="notes__section-rows">
-        {notes.map((note) => (
-          <ScrollReveal key={note.slug}><Link
-            to={`/notes/${note.slug}/`}
-            className={`notes__row${note.slug === newestSlug ? ' notes__row--newest' : ''}`}
-          >
-            <div className="notes__row-meta">
-              <time className="notes__row-date" dateTime={note.dateISO}>{note.date}</time>
-              <span className={`notes__row-kind notes__row-kind--${note.kind}`}>
-                <span className="bracketed">{KIND_LABEL[note.kind]}</span>{note.status === 'draft' ? ' · Draft' : ''}
-              </span>
-            </div>
-            <div className="notes__row-main">
-              <h3 className="notes__row-title">{note.title}</h3>
-              <p className="notes__row-dek">{note.dek}</p>
-            </div>
-            {/* Selection frame: Photoshop's dashed marquee, held still and in a
-                light orange. Its own element rather than a pseudo: the newest
-                row already spends ::before and ::after on corner handles. */}
-            <span className="notes__row-marquee" aria-hidden="true" />
-            <div className="notes__row-aside">
-              <span className="notes__row-read">{note.read} read</span>
-              {/* Hand-sketched arrow — the case-study CTA vocabulary, drawn in on row hover */}
-              <svg className="notes__row-arrow" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-                <path d="M6 23 C 14 19, 26 19, 37 22" fill="none" strokeLinecap="round" pathLength={1} />
-                <path d="M37 22 L29.5 15.5 M37 22 L30.5 28.5" fill="none" strokeLinecap="round" pathLength={1} />
-              </svg>
-            </div>
-          </Link></ScrollReveal>
-        ))}
-      </div>
-    </div>
-  </section>
-);
 
 export default NotesPage;

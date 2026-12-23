@@ -1,9 +1,11 @@
-import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useParams, useLocation, useNavigate, Navigate } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useState, useRef, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, useParams, useLocation, useNavigate, useNavigationType, Navigate } from 'react-router-dom';
 import PageShell from './components/PageShell';
 import { isPanelRoute } from './utils/panelRoutes';
 import { isReviewPath, REVIEW_BASE } from './utils/reviewRoutes';
 import { usePanelNavigation } from './hooks/usePanelNavigation';
+import { NotesPage, NotePage } from './utils/notePages';
+import { savedScroll, saveScroll } from './utils/scrollMemory';
 import ProjectPanel from './components/ProjectPanel';
 import NotFoundPage from './components/NotFoundPage';
 
@@ -39,8 +41,6 @@ const HomepageTargeted = lazy(() => import('./components/HomepageTargeted'));
 const SitemapPage = lazy(() => import('./components/SitemapPage'));
 const LabDemoPage = lazy(() => import('./components/LabDemoPage'));
 const TalentTreePage = lazy(() => import('./components/TalentTreePage'));
-const NotesPage = lazy(() => import('./components/NotesPage'));
-const NotePage = lazy(() => import('./components/NotePage'));
 // The author panel (its finder, the work navigator, the project data and
 // framer-motion with them) loads only once it is opened in author mode.
 const AuthorSidePanel = lazy(() => import('./components/AuthorSidePanel'));
@@ -58,6 +58,10 @@ function RouteEffects() {
   const navigate = useNavigate();
   const previousPanelBackground = useRef<string | undefined>(undefined);
   const previousPanelHasReturnScroll = useRef(false);
+  const navigationType = useNavigationType();
+  const previousPath = useRef(location.pathname);
+
+  useLayoutEffect(() => () => saveScroll(location.key, window.scrollY), [location.key]);
 
   // One-time: an old hash link like #/work/wheelrack lands on "/" — send it home to the path.
   useEffect(() => {
@@ -74,8 +78,13 @@ function RouteEffects() {
     const panelBackground = !isReviewPath() && isPanelRoute(location.pathname) ? (location.state?.backgroundLocation?.pathname || '/') : undefined;
     previousPanelBackground.current = panelBackground;
     previousPanelHasReturnScroll.current = location.state?.returnScroll !== undefined;
+    const leftNote = previousPath.current.startsWith('/notes/');
+    previousPath.current = location.pathname;
     if (location.state?.toTop) { window.scrollTo(0, 0); return; }
     if (panelBackground || (restoreScroll && returningTo === location.pathname)) return;
+    // Back out of a note returns to the place it was opened from.
+    const place = leftNote && navigationType === 'POP' ? savedScroll(location.key) : undefined;
+    if (place !== undefined) { window.scrollTo({ top: place, behavior: 'instant' as ScrollBehavior }); return; }
     if (location.hash && location.hash !== '#main-content') {
       // The work section's deep links carry a selection after the anchor
       // (#projects/aem, #projects/client/personal); the element is still
@@ -87,6 +96,8 @@ function RouteEffects() {
     } else {
       window.scrollTo(0, 0);
     }
+    // The key and navigation type describe the same move as the path.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, location.hash, location.state?.backgroundLocation?.pathname, location.state?.returnScroll, location.state?.toTop]);
 
   return null;
@@ -241,7 +252,7 @@ function AppRoutes() {
   useEffect(() => {
     if (!(window as Window & { __PORTFOLIO_PRERENDER__?: boolean }).__PORTFOLIO_PRERENDER__) setReadingReady(true);
   }, []);
-  const background = !isReviewPath() && isPanelRoute(location.pathname) ? ((readingReady && location.state?.backgroundLocation) || { pathname: location.pathname.startsWith('/notes/') ? '/notes' : '/', search: '', hash: '', state: null, key: 'reading-background' }) : undefined;
+  const background = !isReviewPath() && isPanelRoute(location.pathname) ? ((readingReady && location.state?.backgroundLocation) || { pathname: '/', search: '', hash: '', state: null, key: 'reading-background' }) : undefined;
   return (
     <>
       <RouteEffects />
@@ -295,7 +306,6 @@ function AppRoutes() {
       {background && <ProjectPanel fromNavigation={readingReady} overlay={<UnlockChrome />}><Routes key={location.pathname} location={location}>
         <Route path="/work/tire-rack-winter" element={<Navigate to="/work/seasonal-content-system" replace />} />
         <Route path="/work/:slug" element={<PanelCaseStudy />} />
-        <Route path="/notes/:slug" element={<NotePage />} />
       </Routes></ProjectPanel>}
     </>
   );

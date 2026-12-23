@@ -619,6 +619,33 @@
         "Hero",
         "HeroNotebook"
       ]
+    },
+    "NoteWatch": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #87",
+      "path": "src/components/notes/NoteWatch.tsx",
+      "blocks": [
+        "note-watch"
+      ],
+      "relatives": [
+        "NotePage"
+      ]
+    },
+    "NotesMast": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #87",
+      "path": "src/components/notes/NotesMast.tsx",
+      "blocks": [
+        "sunday-mast"
+      ],
+      "relatives": [
+        "NotesPage",
+        "DeskNotes"
+      ]
     }
   },
   "patterns": {
@@ -754,6 +781,61 @@
       "status": "proposed",
       "introduced": "PR #86",
       "stylesheet": "src/styles/components/_about-channel.scss"
+    },
+    "note-watch": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-archive": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-back": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-brief": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-lead": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-mast": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-meta": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-note": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-row": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "sunday-rule": {
+      "status": "proposed",
+      "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
     }
   }
 }

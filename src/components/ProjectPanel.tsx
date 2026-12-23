@@ -21,7 +21,6 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
   const navigate = useNavigate();
   const { dismissPrompt } = useUnlock();
   const location = useLocation();
-  const article = location.pathname.startsWith('/notes/');
   const [stateReady, setStateReady] = useState(fromNavigation);
   const panelState = stateReady ? location.state : null;
   // Mid-slide the panel is not a target for the pointer: the second click of
@@ -40,7 +39,7 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
       finishExit.current = null;
       clearTimeout(exitTimer.current);
       if (location.state?.backgroundLocation) navigate(-((location.state?.readingDepth ?? 0) + 1));
-      else navigate(location.state?.readingOrigin ?? (article ? '/notes' : '/#projects'), { replace: true });
+      else navigate(location.state?.readingOrigin ?? '/#projects', { replace: true });
     };
     finishExit.current = finish;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
@@ -191,13 +190,11 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
-  // Same rule the header button uses to decide between "All notes" and "All work".
-  const notesExit = panelState?.readingOrigin === '/notes' || (!panelState?.readingOrigin && article);
-  return <dialog open={initialDirect.current} onKeyDown={trapFocus} ref={dialog} className="project-panel" data-phase={phase} onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === 'transform' && closing.current) finishExit.current?.(); }} aria-label={article ? 'Article' : 'Project case study'} onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left) closeByPointer(); } }}>
+  return <dialog open={initialDirect.current} onKeyDown={trapFocus} ref={dialog} className="project-panel" data-phase={phase} onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === 'transform' && closing.current) finishExit.current?.(); }} aria-label="Project case study" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left) closeByPointer(); } }}>
     {/* First in DOM order because it sits first visually, left of everything. The
         backdrop click above stays as the fallback below 850px, where the strip
         button is not shown, and during the slide in or out. */}
-    <DismissStrip label={notesExit ? 'All notes' : 'Back to all work'} open={phase === 'open'} onDismiss={closeByPointer} width="var(--panel-width)">
+    <DismissStrip label="Back to all work" open={phase === 'open'} onDismiss={closeByPointer} width="var(--panel-width)">
       <span className="project-panel__peel" aria-hidden="true">
         <span className="project-panel__peel-shadow"><span /></span>
         <span className="project-panel__peel-flap">
@@ -211,10 +208,10 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
         <Link to={getHomeHref()} state={HOME_TOP_STATE} className="project-panel__name">Ryan DeBoer</Link>
         {panelState?.previousReading && <button className="project-panel__back" onClick={() => navigate(-1)}>← Previous {panelState.previousReading}</button>}
       </div>
-      <button type="button" className="project-panel__close" onClick={close} aria-label={panelState?.backgroundLocation ? (article ? 'Close article' : 'Close case study') : (notesExit ? 'All notes' : 'All work')}>{panelState?.backgroundLocation ? 'Close' : (notesExit ? 'All notes' : 'All work')} <span aria-hidden="true">×</span></button>
+      <button type="button" className="project-panel__close" onClick={close} aria-label={panelState?.backgroundLocation ? 'Close case study' : 'All work'}>{panelState?.backgroundLocation ? 'Close' : 'All work'} <span aria-hidden="true">×</span></button>
     </header>
     <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
-    <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">Loading {article ? 'article' : 'case study'}…</p>}><div key={location.pathname} className="project-panel__content">{children}</div></Suspense></ReadingErrorBoundary></div>
+    <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">Loading case study…</p>}><div key={location.pathname} className="project-panel__content">{children}</div></Suspense></ReadingErrorBoundary></div>
     {overlay}
   </dialog>;
 }
