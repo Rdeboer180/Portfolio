@@ -41,8 +41,8 @@ export function usePanelNavigation(enabled = true) {
       const state = isPanelRoute(location.pathname) ? {
         ...location.state,
         readingDepth: (location.state?.readingDepth ?? 0) + 1,
-        previousReading: location.pathname.startsWith('/notes/') ? 'article' : 'project',
-        readingOrigin: location.state?.readingOrigin ?? (location.pathname.startsWith('/notes/') ? '/notes' : '/#projects'),
+        previousReading: 'project',
+        readingOrigin: location.state?.readingOrigin ?? '/#projects',
       } : {
         readingDepth: 0,
         // the homepage binder asked for this study (CaseStudyBinder): its top is the binder's
