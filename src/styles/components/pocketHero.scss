@@ -637,12 +637,6 @@
     .cards {
       z-index: 1;
     }
-    .dcard {
-      background: var(--foil);
-      box-shadow:
-        0 2px 4px rgb(27 27 27/0.14),
-        0 16px 32px rgb(27 27 27/0.17);
-    }
     .dcard .in {
       border-radius: 11px;
     }
@@ -692,7 +686,7 @@
       outline-offset: 3px;
     }
     .cards.ready .dcard {
-      cursor: pointer;
+      cursor: default;
       pointer-events: auto;
     }
     .cards.switching .dcard {
@@ -826,9 +820,6 @@
     }
     .dcard[data-side='1'] svg {
       margin-right: -5px;
-    }
-    .cards.ready .dcard:is(:hover, :focus-visible) {
-      translate: 0 -9px;
     }
     .packstage.unwrapped .caption {
       bottom: 59px;
@@ -1295,6 +1286,7 @@
   }
   #cards #cardStudies a {
     display: flex;
+    cursor: inherit;
     min-height: 37px;
     justify-content: space-between;
     color: inherit;
@@ -1314,7 +1306,6 @@
     text-underline-offset: 3px;
   }
   #cards .dcard[data-side='0'] {
-    cursor: default;
     translate: 0;
   }
   #cards .dcard[data-side='0']:hover {
@@ -1553,8 +1544,21 @@
       padding-inline: 3px;
     }
   }
+  // Keep the deal, focus and click target on the slot. The printed card
+  // above it is free to rise without moving the boundary between cards.
   #cards .dcard {
+    padding: 0;
+    overflow: visible;
+    perspective: 950px;
+    border-radius: 11px;
+  }
+  #cards [data-foil-card] {
+    position: absolute;
+    inset: 0;
     padding: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgb(27 27 27 / .14), 0 16px 32px rgb(27 27 27 / .17);
+    transition: transform .32s cubic-bezier(.2,.8,0,1), rotate .15s ease-out;
     background: linear-gradient(
       125deg,
       var(--rd-steel-dark),
@@ -1565,6 +1569,35 @@
       var(--rd-steel-dark)
     );
     border-radius: 11px;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .newPack #cards.ready .dcard:not([data-side='0']) {
+      pointer-events: none;
+      // Only the exposed half of a side card takes the pointer, even when
+      // that card is temporarily in front of the middle one's links.
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 52% 0 0;
+        pointer-events: auto;
+      }
+      &[data-side='1']::before { inset: 0 0 0 52%; }
+      &:hover::before { top: -18%; }
+      &:has([data-lit]) {
+        z-index: 4 !important;
+        strong { max-width: none; font-size: 30px; }
+        p { display: block; visibility: visible; opacity: .92; max-width: none; }
+        .tenure { display: inline; }
+        .in { text-align: left; align-items: stretch; }
+        .row:first-child { flex-direction: row; }
+        svg { margin-inline: 0; }
+      }
+    }
+    #cards.ready [data-foil-card][data-lit] { transform: translateY(-17%) scale(1.055); }
+    #cards.ready [data-side='0'] [data-lit] { transform: translateY(-10%) scale(1.035); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cards [data-foil-card] { transition: none; }
   }
   #cards .dcard .in {
     border: 0;

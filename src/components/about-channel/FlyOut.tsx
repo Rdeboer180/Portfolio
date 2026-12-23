@@ -6,8 +6,9 @@ import WheelRackFitmentPrototype from '../WheelRackFitmentPrototype';
 import PlayDraftClockPrototype from '../PlayDraftClockPrototype';
 import { FIT_SAMPLE, SnapLayout } from './careerLive';
 import { ORDER, PICKS, type PickId } from './careerPicks';
+import { EarlyWorkGallery } from './EarlyWork';
 
-export type OpenFrom = { id: PickId; from: DOMRect | null };
+export type OpenFrom = { id: PickId; from: DOMRect | null; card?: number };
 
 const SAFE = '/assets/portfolio-safe';
 const Shot = ({ src, alt, children }: { src: string; alt: string; children?: React.ReactNode }) => (
@@ -15,7 +16,7 @@ const Shot = ({ src, alt, children }: { src: string; alt: string; children?: Rea
 );
 const Go = ({ href, children }: { href: string; children: React.ReactNode }) => <a className="text-link" href={href}>{children} <i aria-hidden="true">→</i></a>;
 
-const BODY: Record<PickId, (jump: (id: PickId) => void) => React.ReactNode> = {
+const BODY: Record<PickId, (jump: (id: PickId) => void, card?: number) => React.ReactNode> = {
   p01: () => (
     <div className="fly__two">
       <SnapLayout />
@@ -27,6 +28,7 @@ const BODY: Record<PickId, (jump: (id: PickId) => void) => React.ReactNode> = {
       </ol>
     </div>
   ),
+  'early-work': (_, card) => <EarlyWorkGallery initialCard={card} />,
   p02: () => (
     <div className="fly__pair">
       <Shot src="/images/about-channel/baxter-building.webp" alt="The Baxter Building playset box and tower">The four heroes in comic panels, and the tower cut away to its labelled floors.</Shot>
@@ -74,12 +76,6 @@ const BODY: Record<PickId, (jump: (id: PickId) => void) => React.ReactNode> = {
       <p className="fly__say">Command Taste keeps what I copy and turns the pieces I like into rules for my agents. The Mac app is live and the iPhone app is on TestFlight.</p>
       <div className="fly__links"><Go href="/work/command-taste/">See Command Taste</Go><Go href="/notes/ryan-design-taste-skill/">Read the skill note</Go></div>
     </>
-  ),
-  p10: () => (
-    <div className="fly__pair">
-      <Shot src="/images/about-channel/baking.webp" alt="Ryan holding the mixing bowl while his little helper fills a muffin tin">Sous chef.</Shot>
-      <Shot src="/images/about-channel/fetch.webp" alt="Marvel bringing a toy back for another throw">Marvel. One more throw?</Shot>
-    </div>
   ),
   video: () => (
     // eslint-disable-next-line jsx-a11y/media-has-caption -- the captions are burned into the film
@@ -139,7 +135,7 @@ export default function FlyOut({ open, onMove, onClose }: { open: OpenFrom; onMo
           </nav>
         </header>
         <div className="fly__body" key={open.id}>
-          {BODY[open.id]((id) => { box.current?.close(); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })); })}
+          {BODY[open.id]((id) => { box.current?.close(); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })); }, open.card)}
         </div>
       </div>
     </dialog>

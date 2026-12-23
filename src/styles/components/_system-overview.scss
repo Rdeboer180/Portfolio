@@ -8,6 +8,12 @@
 @import '../variables';
 
 .sysx {
+  &__examples {
+    max-width: 100%;
+    flex-wrap: wrap;
+    margin-bottom: $spacing-md;
+  }
+
   &__lede {
     max-width: $container-text-width;
     font-size: $font-size-body-lg;

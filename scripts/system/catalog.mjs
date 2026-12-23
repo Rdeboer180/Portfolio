@@ -41,7 +41,7 @@ export function buildCatalog(root) {
   const exportsIn = (tsx) => {
     const names = new Set();
     for (const m of tsx.matchAll(/export\s+(?:const|function|class|interface|type|enum)\s+([A-Za-z0-9_]+)/g)) names.add(m[1]);
-    const fallback = tsx.match(/export\s+default\s+([A-Za-z0-9_]+)/);
+    const fallback = tsx.match(/export\s+default\s+(?:function\s+)?([A-Za-z0-9_]+)/);
     if (fallback) names.add(fallback[1]);
     return [...names].sort();
   };

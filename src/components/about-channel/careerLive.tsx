@@ -42,7 +42,7 @@ const Wheel = ({ axle, finish, dia, label }: { axle: string; finish: string; dia
 );
 // Opens on a 21-inch rear that Gloss Silver does not come in, so the size visibly drops an inch.
 export const FIT_SAMPLE = { startRear: 'r3', missing: { silver: ['f2', 'r3', 's2'] } };
-/** 1.04: the prototype from the WheelRack note, with the wheel it is configuring. */
+/** 1.05: the prototype from the WheelRack note, with the wheel it is configuring. */
 export function WheelFit() {
   const [fit, setFit] = useState<Fit>({ finish: 'black', front: { dia: 19, label: '19x9.5' }, rear: { dia: 21, label: '21x11' } });
   return (
@@ -58,7 +58,7 @@ export function WheelFit() {
 
 const RULE = 30, SENT = 120;
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-/** 1.07: the notification beside the room it was sent from. The room is the live one. */
+/** 1.08: the notification beside the room it was sent from. The room is the live one. */
 export function ClockStory() {
   const [run, setRun] = useState(0);
   const [seen, setSeen] = useState({ state: 'lobby', clock: RULE });
@@ -87,7 +87,7 @@ export function ClockStory() {
   );
 }
 
-/** 1.09: one card, before and after the skill, swapped by a wipe. */
+/** 1.10: one card, before and after the skill, swapped by a wipe. */
 export function TasteWipe() {
   const [skill, setSkill] = useState(false);
   return (

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import type { OpenFrom } from './FlyOut';
 import { ClockStory, SnapLayout, TasteWipe, WheelFit } from './careerLive';
-import { PICKS, type PickId } from './careerPicks';
+import { ORDER, PICKS, type PickId } from './careerPicks';
+import { EarlyWorkHand } from './EarlyWork';
 
 const loadFlyOut = () => import('./FlyOut');
 const FlyOut = React.lazy(loadFlyOut);
@@ -40,28 +41,29 @@ const LIVE: Partial<Record<PickId, React.ReactNode>> = {
   ),
 };
 
-const ROWS: PickId[][] = [['p01', 'p02', 'p03'], ['p04', 'p05'], ['p06', 'p07'], ['p08', 'p09', 'p10'], ['video', 'next']];
+const ROWS = [ORDER.slice(0, 3), ORDER.slice(3, 5), ORDER.slice(5, 7), ORDER.slice(7, 9), ORDER.slice(9)];
 
 export default function CareerGrid() {
   const [open, setOpen] = useState<OpenFrom | null>(null);
-  const show = (id: PickId) => (e: React.MouseEvent<HTMLElement>) => {
+  const show = (id: PickId, card?: number) => (e: React.MouseEvent<HTMLElement>) => {
     const tile = e.currentTarget.closest('article');
-    if (tile) setOpen({ id, from: tile.getBoundingClientRect() });
+    if (tile) setOpen({ id, from: tile.getBoundingClientRect(), card });
   };
   return (
     <section className="picks" id="picks">
       <header className="picks__head">
         <h2>Ten picks. One still on the clock.</h2>
-        <p className="lead">From art school to Sunday dinner, the ten things that shaped how I work.</p>
+        <p className="lead">From art school to building my own tools, ten things that shaped how I work.</p>
       </header>
       {ROWS.map((row, r) => (
         <div className={`pickRow pickRow--${r + 1}`} key={row[0]}>
           {row.map((id) => {
             const p = PICKS[id];
+            const demo = id === 'early-work' ? <EarlyWorkHand onOpen={(i) => show(id, i)} /> : LIVE[id];
             return (
-              <article className={`pick${LIVE[id] ? ' pick--live' : ''}`} id={id} key={id}>
+              <article className={`pick${demo ? ' pick--live' : ''}`} id={id} key={id}>
                 <div className="pick__art" style={p.focus ? { ['--focus' as string]: p.focus } : undefined}>
-                  {LIVE[id] ?? <img src={p.image} alt={p.alt} loading="lazy" />}
+                  {demo ?? <img src={p.image} alt={p.alt} loading="lazy" />}
                 </div>
                 <div className="pick__copy">
                   <p className="tag">{p.tag}</p>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { attachCardLight } from '../utils/cardLight';
 import { rememberSealKeyFor } from '../utils/sealedMedia';
 import { BINDER_VERSION } from '../data/binderVersion';
 import { useNavigate } from 'react-router-dom';
@@ -65,6 +66,12 @@ const VERSION = `?v=${BINDER_VERSION}`;
 const NOTE = 'pick one, it flies out';
 
 let host: HTMLDivElement | null = null;
+let detachLight: (() => void) | undefined;
+function lightPockets(el: HTMLDivElement) {
+  const grid = el.shadowRoot?.querySelector<HTMLElement>('#pockets');
+  if (!grid || !el.isConnected) return;
+  detachLight = attachCardLight(grid, { selector: '.pocket--raised:not(.is-flying, .is-open) .face--front' });
+}
 
 // once a visit: a returning homepage (or a strict-mode remount) reuses it
 let scriptLoad: Promise<void> | null = null;
@@ -121,6 +128,7 @@ const build = (el: HTMLDivElement, attempt = 0) => {
       },
     });
     window.mountBinder?.(doc);
+    lightPockets(el);
     // Reading a study locks the page's scroll, which the script asks of its
     // root element; the site's own page is the one that scrolls.
     new MutationObserver(() => {
@@ -170,6 +178,7 @@ const CaseStudyBinder: React.FC = () => {
       }
       at.appendChild(host);
       if (fresh) build(host);
+      else lightPockets(host);
     };
     // Built once it is about to be seen (a screen early), so the hero and the
     // page's first paint never wait on it; at once when it is already built,
@@ -184,7 +193,7 @@ const CaseStudyBinder: React.FC = () => {
       }, { rootMargin: '100% 0px' });
       watch.observe(at);
     }
-    return () => { watch?.disconnect(); host?.remove(); };
+    return () => { watch?.disconnect(); detachLight?.(); host?.remove(); };
   }, []);
   return (
     <section id="projects" className="case-binder" aria-labelledby="case-binder-title">

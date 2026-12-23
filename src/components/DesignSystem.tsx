@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import PrototypeFrame from './PrototypeFrame';
+import React, { useState, useEffect } from 'react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import Tabs from './Tabs';
 import SectionBadge from './SectionBadge';
@@ -466,6 +467,7 @@ const moleculeTabs = [
   { label: 'Buttons', value: 'buttons' },
   { label: 'Navigation', value: 'navigation' },
   { label: 'Cards', value: 'cards' },
+  { label: 'About', value: 'about' },
 ];
 
 // --- SVG Icons for SectionBadge demos ---
@@ -885,8 +887,40 @@ const CardsContent: React.FC = () => (
   </>
 );
 
-const MoleculesContent: React.FC = () => {
-  const [activeMoleculeTab, setActiveMoleculeTab] = useState('buttons');
+const aboutExamples = [
+  { name: 'AboutChannelPage', label: 'Carousel', anchor: 'opening',
+    note: 'The photos come first. Only the eight lists get a number. Try TV series, eject the tape and push it back in. Back to photos returns to the start.' },
+  { name: 'CareerGrid', label: 'Grid', anchor: 'picks',
+    note: 'Cards share a height within each row. Their widths follow the work. On phones the notebook disappears, but all ten career picks stay in the grid.' },
+  { name: 'EarlyWork', label: 'Early work', anchor: 'early-work',
+    note: 'Move across the four cards to see the light on the paper. Open one to see the original artwork.' },
+  { name: 'careerLive', label: 'Demos', anchor: 'p04',
+    note: 'Change the wheel finish and watch the size. The grid also runs the layout comparison, the PlayDraft clock and the design taste comparison.' },
+  { name: 'FlyOut', label: 'Dialog', anchor: 'p02',
+    note: 'Open the packaging story. Move between picks inside the dialog, then press Escape to return to the card you started from.' },
+];
+
+function AboutExamples({ initial }: { initial?: string }) {
+  const [example, select] = useState(aboutExamples.find(item => item.name === initial) ?? aboutExamples[0]);
+  return (
+    <section className="ds__section sysx">
+      <h2 className="ds__section-title">About</h2>
+      <div className="segmented sysx__examples" role="group" aria-label="About examples">
+        {aboutExamples.map(item => (
+          <button key={item.name} type="button" aria-pressed={item === example} onClick={() => {
+            select(item);
+            window.history.replaceState(window.history.state, '', '?component=' + item.name);
+          }}>{item.label}</button>
+        ))}
+      </div>
+      <p className="sysx__lede"><code>{example.name}</code> {example.note}</p>
+      <PrototypeFrame key={example.name} startOpen src={'/about/#' + example.anchor} title={'About page, ' + example.label} />
+    </section>
+  );
+}
+
+const MoleculesContent: React.FC<{ initial?: string }> = ({ initial }) => {
+  const [activeMoleculeTab, setActiveMoleculeTab] = useState(initial ? 'about' : 'buttons');
 
   return (
     <>
@@ -895,6 +929,7 @@ const MoleculesContent: React.FC = () => {
       </div>
       {activeMoleculeTab === 'buttons' && <ButtonsSection />}
       {activeMoleculeTab === 'navigation' && <NavigationContent />}
+      {activeMoleculeTab === 'about' && <AboutExamples initial={initial} />}
       {activeMoleculeTab === 'cards' && <CardsContent />}
     </>
   );
@@ -937,6 +972,14 @@ const DesignSystem: React.FC = () => {
     canonical: 'https://www.rdeboerdesigns.com/design-system/',
   });
   const [activeSection, setActiveSection] = useState('how');
+  const [initial, setInitial] = useState<string>();
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get('component');
+    if (name && aboutExamples.some(item => item.name === name)) {
+      setInitial(name);
+      setActiveSection('molecules');
+    }
+  }, []);
 
   return (
     <>
@@ -964,7 +1007,7 @@ const DesignSystem: React.FC = () => {
 
       {activeSection === 'how' && <SystemOverview onOpenCatalog={() => setActiveSection('catalog')} />}
       {activeSection === 'atoms' && <AtomsContent />}
-      {activeSection === 'molecules' && <MoleculesContent />}
+      {activeSection === 'molecules' && <MoleculesContent initial={initial} />}
       {activeSection === 'catalog' && <SystemCatalogExplorer />}
     </div>
     </>

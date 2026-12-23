@@ -9,6 +9,7 @@ interface PrototypeFrameProps {
   src: string;
   title: string;
   caption?: string;
+  startOpen?: boolean;
   /** Where a phone reader goes instead, when the prototype needs a wide screen. */
   phoneAlt?: { label: string; href: string };
 }
@@ -18,8 +19,8 @@ interface PrototypeFrameProps {
  * only when the reader asks (the demo is a full app), and the page still has
  * a plain link that opens it on its own.
  */
-const PrototypeFrame: React.FC<PrototypeFrameProps> = ({ src, title, caption, phoneAlt }) => {
-  const [on, setOn] = useState(false);
+const PrototypeFrame: React.FC<PrototypeFrameProps> = ({ src, title, caption, phoneAlt, startOpen = false }) => {
+  const [on, setOn] = useState(startOpen);
   const [w, setW] = useState(0);
   const [narrow, setNarrow] = useState(false);
   const box = useRef<HTMLDivElement>(null);

@@ -71,6 +71,7 @@ window.mountBinder = function (document) {
     <div class="face face--front">
       <div class="face__holo"></div>
       <div class="face__glint"></div>
+      ${ON_HOME ? '<span class="card-light" aria-hidden="true"></span>' : ''}
       <div class="face__foil"></div>
       <header class="cf-head">
         <span class="cf-index">${c.index}</span>
@@ -103,7 +104,7 @@ window.mountBinder = function (document) {
   const statsOf = (c) => c.stats.map((x) => `${esc(x.primary)}${x.secondary ? ` (${esc(x.secondary)})` : ''}: ${valueHTML(x.value, c.locked, 'locked')}.`).join(' ');
 
   grid.innerHTML = CARDS.map((c, i) => `
-    <div class="pocket${c.locked ? ' pocket--locked' : ''}${c.theme.tone === 'dark' ? ' pocket--dark' : ''}" data-i="${i}" data-slug="${c.slug}" style="--h:${c.theme.h};--s:${c.theme.s}">
+    <div class="pocket${c.locked ? ' pocket--locked' : ''}${c.theme.tone === 'dark' ? ' pocket--dark' : ''}" data-card-slot data-i="${i}" data-slug="${c.slug}" style="--h:${c.theme.h};--s:${c.theme.s}">
       <div class="pocket__well"></div>
       <div class="card" tabindex="0" role="button" aria-label="${esc(cardLabel(c))}" aria-describedby="${i === 0 ? 'card-help ' : ''}card-stats-${i}">
         <div class="card__body">
@@ -259,6 +260,7 @@ window.mountBinder = function (document) {
   const MASK_STEP = 3;
   let drawn = '';
   const buildMasks = () => {
+    if (ON_HOME) return; // the local reflection is clipped by the card itself
     // The shader cuts its own sleeves and the raised card out of the light, every
     // frame, so its sheet carries no mask: a new SVG mask takes the browser a frame
     // to decode, and the glare blinked each time a card rose or sank (Ryan,
@@ -388,7 +390,7 @@ window.mountBinder = function (document) {
         p.homing = setTimeout(() => { p.homing = 0; lifted.delete(p); buildMasks(); }, D_LIFT + 40);
       }
     });
-    if (!moved) return;
+    if (!moved || ON_HOME) return;
     followUntil = performance.now() + D_LIFT + 40;
     if (!following) following = requestAnimationFrame(follow);
   }).observe(grid, { subtree: true, attributes: true, attributeFilter: ['class'] });
@@ -450,7 +452,9 @@ window.mountBinder = function (document) {
     if (on) { if (!swayAsked) { swayAsked = true; syncSway(); } return; }
     swayLetGo = setTimeout(() => { swayAsked = !window.BINDER_SHARE; syncSway(); }, 900);
   };
-  const swayHeld = () => t.light.checked || reduced();
+  // At home the sleeve is still. Only the card under the pointer reflects
+  // the light (CaseStudyBinder). The standalone bench keeps its page lamp.
+  const swayHeld = () => ON_HOME || t.light.checked || reduced();
   let readyReturn = null;
   let leaf = null;   // the page turning, if one is
   function syncSway() {
@@ -722,7 +726,7 @@ void main(){
   const flairWanted = (() => {
     try { return (new URLSearchParams(window.location.search).get('light') ?? window.BINDER_LIGHT ?? 'shader') === 'shader'; } catch { return false; }
   })();
-  if (flairWanted) { flair = makeFlair(); flair?.sync(false); }
+  if (!ON_HOME && flairWanted) { flair = makeFlair(); flair?.sync(false); }
 
   function readLamp() {
     if (flair) { ro.light.textContent = `${lx.toFixed(2)}, ${ly.toFixed(2)}`; return; }
@@ -748,7 +752,7 @@ void main(){
   window.addEventListener('scroll', forgetBox, { passive: true, capture: true });
   window.addEventListener('resize', forgetBox);
   let tiltFrame = 0, tiltRest = 0;
-  window.addEventListener('pointermove', (e) => {
+  if (!ON_HOME) window.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
     const r = binderBox ?? (binderBox = binder.getBoundingClientRect());
     const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -951,7 +955,7 @@ void main(){
         }
       }
       // The turning sheet has its own reverse. Only the front art is visible.
-      child.querySelectorAll('.face--back, .card__edge, .face__holo, .face__glint, .card__select, .sr-only').forEach((node) => node.remove());
+      child.querySelectorAll('.face--back, .card__edge, .face__holo, .face__glint, .card-light, .card__select, .sr-only').forEach((node) => node.remove());
       copy.append(child);
     });
     copy.removeAttribute('id');
