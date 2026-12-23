@@ -7,7 +7,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 
-interface Component { name: string; path: string; blocks: string[]; hex: string[] }
+interface Component { exports: string[]; name: string; path: string; blocks: string[]; hex: string[] }
 interface Catalog { commit: string | null; components: Component[]; tokens: Record<string, string> }
 interface Drift { path: string; colours: { hex: string; token: string; value: string; verdict: 'exact' | 'close' | 'none' }[] }
 
@@ -39,7 +39,7 @@ const SystemCatalogExplorer: React.FC = () => {
     const q = query.trim().toLowerCase();
     return catalog.components.filter((c) =>
       (!onlyDrift || c.hex.length) &&
-      (!q || c.name.toLowerCase().includes(q) || c.blocks.some((b) => b.includes(q))));
+      (!q || [c.path, ...c.exports, ...c.blocks].some((term) => term.toLowerCase().includes(q))));
   }, [catalog, query, onlyDrift]);
 
   if (failed) return <p className="sysx__note">The catalog didn&rsquo;t load. It lives at <a href="/system/catalog.json">/system/catalog.json</a>.</p>;
@@ -77,6 +77,7 @@ const SystemCatalogExplorer: React.FC = () => {
               </button>
               {isOpen && (
                 <div className="sysx__row-body">
+                  {c.path.includes('/about-channel/') && <a href={'?component=' + c.name}>Try the About example</a>}
                   <p className="sysx__row-label">Blocks</p>
                   <p className="sysx__blocks">{c.blocks.length ? c.blocks.map((b) => <code key={b}>.{b}</code>) : 'None'}</p>
                   {d && (

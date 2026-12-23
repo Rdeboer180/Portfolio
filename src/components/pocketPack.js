@@ -1,3 +1,4 @@
+import { attachCardLight } from '../utils/cardLight';
 import { mountHeroNotebook } from './heroNotebookMotion';
 // Keep the foil and card transforms on a single animation clock. React owns
 // the static content, and this controller lives only as long as its hero.
@@ -175,6 +176,7 @@ export function mountPocketPack(root) {
   const stage = $('stage'),
     caption = q('.caption'),
     deck = $('cards');
+  const detachLight = attachCardLight(deck, { selector: '[data-foil-card]', hand: true });
   let peel = false;
   const inkStyle = getComputedStyle(pack);
   const [paper, ink, steel, grey, orange, deep, mist] = [
@@ -494,12 +496,7 @@ export function mountPocketPack(root) {
     }
   });
   listen($('stage'), 'pointermove', (e) => {
-    if (drag || reduce || busy) return;
-    if (live.o >= 0) {
-      const bounds = stage.getBoundingClientRect();
-      deck.style.setProperty('--shine', 100 * (1 - (e.clientX - bounds.left) / bounds.width) + '%');
-      return;
-    }
+    if (drag || reduce || busy || live.o >= 0) return;
     const r = pack.getBoundingClientRect();
     const x = cl((e.clientX - r.left) / r.width),
       y = cl((e.clientY - r.top) / r.height);
@@ -597,6 +594,7 @@ export function mountPocketPack(root) {
   render();
   return () => {
     events.abort();
+    detachLight();
     stopFolds();
     clearTimeout(clickTimer);
     stopFlip();

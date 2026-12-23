@@ -227,6 +227,23 @@
         "ScrollReveal"
       ]
     },
+    "EarlyWork": {
+      "size": "production",
+      "documented": "/design-system/?component=EarlyWork",
+      "introduced": "this branch",
+      "path": "src/components/about-channel/EarlyWork.tsx",
+      "blocks": [
+        "card-light",
+        "early-work",
+        "fly",
+        "segmented"
+      ],
+      "relatives": [
+        "SelectedWork",
+        "WorkNavigator",
+        "DesignSystem"
+      ]
+    },
     "SealedReel": {
       "size": "playground",
       "documented": null,
@@ -552,9 +569,8 @@
       ]
     },
     "AboutChannelPage": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
+      "size": "production",
+      "documented": "/design-system/?component=AboutChannelPage",
       "introduced": "PR #86",
       "path": "src/components/about-channel/AboutChannelPage.tsx",
       "blocks": [
@@ -567,9 +583,8 @@
       ]
     },
     "CareerGrid": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
+      "size": "production",
+      "documented": "/design-system/?component=CareerGrid",
       "introduced": "PR #86",
       "path": "src/components/about-channel/CareerGrid.tsx",
       "blocks": [
@@ -586,9 +601,8 @@
       ]
     },
     "FlyOut": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
+      "size": "production",
+      "documented": "/design-system/?component=FlyOut",
       "introduced": "PR #86",
       "path": "src/components/about-channel/FlyOut.tsx",
       "blocks": [
@@ -603,9 +617,8 @@
       ]
     },
     "careerLive": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
+      "size": "production",
+      "documented": "/design-system/?component=careerLive",
       "introduced": "PR #86",
       "path": "src/components/about-channel/careerLive.tsx",
       "blocks": [
@@ -707,6 +720,12 @@
       "introduced": "PR #20",
       "stylesheet": "src/styles/components/_holo-sticker.scss"
     },
+    "card-light": {
+      "size": "production",
+      "documented": "/design-system/?component=EarlyWork",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_card-light.scss"
+    },
     "why-me": {
       "status": "proposed",
       "introduced": "PR #20",
@@ -778,9 +797,10 @@
       "documented": "/notes/designing-by-dictation/"
     },
     "about-channel": {
-      "status": "proposed",
       "introduced": "PR #86",
-      "stylesheet": "src/styles/components/_about-channel.scss"
+      "stylesheet": "src/styles/components/_about-channel.scss",
+      "size": "production",
+      "documented": "/design-system/?component=AboutChannelPage"
     },
     "note-watch": {
       "status": "proposed",

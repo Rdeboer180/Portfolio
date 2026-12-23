@@ -247,6 +247,17 @@ Flat foil stickers (a trial for review, 11 November 2026; simplified the same da
 ### Sticker icons
 `HoloSticker` draws a talent glyph as a die-cut foil sticker: a steel kiss-cut edge, the white die-cut following the shape (interiors filled), the brand orange foil, a gloss from the upper left and the 1.8 ink line on top, with a drop shadow down and right. Decorative by default; pass `label` where it stands alone. A wrapper with `.holo-sticker-host` makes it answer hover.
 
+### About page
+
+See [Components → About](/design-system/?component=AboutChannelPage) for the live examples.
+
+- **AboutChannelPage** starts on photos and a notebook. Number only the eight lists. Keep Back to photos available on every list. Stack the hero at 900px and hide only the notebook at 640px. Reduced motion goes straight to usable controls.
+- **CareerGrid** keeps equal heights within a row and varies widths by content. Keep the career stories and direct case study links on phones.
+- **[EarlyWork](/design-system/?component=EarlyWork)** uses a matte finish on four archive cards. Keep the highlight neutral and the lift, tilt and gloss at half strength. The Home hero and case studies keep the foil and sparkles. Use the arrow cursor across all three sets.
+- **careerLive** supplies SnapLayout, WheelFit, ClockStory and TasteWipe. Keep controls inside the example separate from the button that opens the story.
+- **FlyOut** opens a named dialog from a card. Previous and next change the story in place. Escape closes it and restores focus.
+- Keep the CRT, Illustrator, computer and demo colours in the artwork section of _variables.scss. Use the site palette for navigation and copy.
+
 ### Hero portrait intro: the fidelity pass
 On load the portrait goes through a design file's stages in about two seconds (trial, 11 November 2026; F1 on the Hero motion canvas). Pencil sketch, 0–700ms: a grid, the crosshair and the circle each drawn in two passes, a head-and-shoulders figure, crop marks snapping in one after another. Wireframe, 700ms: the pencil fades and an image placeholder takes its place (Cool Paper disc, Steel hairline and diagonals, the word "image" in Menlo). Greyscale, 1100ms: the photo wipes down over it in greyscale. Final, 1500ms: colour arrives as the Signal Orange ring draws from the top, then the dotted orbit and handles simply appear. The Roles panel comes in as the ring draws (1500ms), dragged in by a drawn hand in the familiar cursor style (white, black outline, cursor-sized; never the real cursor): the pointing finger lands on its title bar, turns to a gripping hand and throws the panel in from the upper right with a 2.5° tilt on the house curve, then turns back to the pointer as it lets go and fades, settled at about 2.2s. Every move is 200–500ms on the house curve; the end state has no animation of its own. On a phone the same stages run shorter, without the panel. Reduced motion shows the finished portrait at once.
 

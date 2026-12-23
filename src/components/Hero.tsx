@@ -171,66 +171,75 @@ const Hero: React.FC = () => {
                 <div className="ripLight"></div>
               </div>
               <div className="cards" id="cards">
-                <div className="dcard" role="button" tabIndex={-1}>
-                  <div className="in">
-                    <div className="row">
-                      <span>Card 01</span>
-                      <span className="tenure">16 years</span>
-                      <b>RD</b>
+                <div className="dcard" role="button" tabIndex={-1} data-card-slot="">
+                  <div data-foil-card="">
+                    <div className="in">
+                      <div className="row">
+                        <span>Card 01</span>
+                        <span className="tenure">16 years</span>
+                        <b>RD</b>
+                      </div>
+                      <svg viewBox="0 0 64 64">
+                        <path d="M14 50 40 24l6 6-26 26H14z" />
+                        <path d="m40 24 6-6 6 6-6 6" />
+                        <circle cx="22" cy="18" r="7" />
+                      </svg>
+                      <div>
+                        <strong>Product design</strong>
+                        <p>
+                          I redesigned Tire Categories so drivers could compare their options side by side.
+                        </p>
+                      </div>
+                      <div className="studySlot"></div>
+                      <i className="scan"></i>
                     </div>
-                    <svg viewBox="0 0 64 64">
-                      <path d="M14 50 40 24l6 6-26 26H14z" />
-                      <path d="m40 24 6-6 6 6-6 6" />
-                      <circle cx="22" cy="18" r="7" />
-                    </svg>
-                    <div>
-                      <strong>Product design</strong>
-                      <p>
-                        I redesigned Tire Categories so drivers could compare their options side by side.
-                      </p>
-                    </div>
-                    <div className="studySlot"></div>
-                    <i className="scan"></i>
+                    <span className="card-light" aria-hidden="true" />
                   </div>
                 </div>
-                <div className="dcard" role="button" tabIndex={-1}>
-                  <div className="in">
-                    <div className="row">
-                      <span>Card 02</span>
-                      <b>RD</b>
+                <div className="dcard" role="button" tabIndex={-1} data-card-slot="">
+                  <div data-foil-card="">
+                    <div className="in">
+                      <div className="row">
+                        <span>Card 02</span>
+                        <b>RD</b>
+                      </div>
+                      <svg viewBox="0 0 64 64">
+                        <rect x="8" y="8" width="20" height="20" rx="3" />
+                        <rect x="36" y="8" width="20" height="20" rx="3" />
+                        <rect x="8" y="36" width="20" height="20" rx="3" />
+                        <rect x="36" y="36" width="20" height="20" rx="10" />
+                      </svg>
+                      <div>
+                        <strong>Systems</strong>
+                        <p>
+                          I designed WheelRack’s purchase controls to handle different front and rear wheel sizes.
+                        </p>
+                      </div>
+                      <div className="studySlot"></div>
+                      <i className="scan"></i>
                     </div>
-                    <svg viewBox="0 0 64 64">
-                      <rect x="8" y="8" width="20" height="20" rx="3" />
-                      <rect x="36" y="8" width="20" height="20" rx="3" />
-                      <rect x="8" y="36" width="20" height="20" rx="3" />
-                      <rect x="36" y="36" width="20" height="20" rx="10" />
-                    </svg>
-                    <div>
-                      <strong>Systems</strong>
-                      <p>
-                        I designed WheelRack’s purchase controls to handle different front and rear wheel sizes.
-                      </p>
-                    </div>
-                    <div className="studySlot"></div>
-                    <i className="scan"></i>
+                    <span className="card-light" aria-hidden="true" />
                   </div>
                 </div>
-                <div className="dcard" role="button" tabIndex={-1}>
-                  <div className="in">
-                    <div className="row">
-                      <span>Card 03</span>
-                      <span className="tenure">12+ years</span>
-                      <b>RD</b>
+                <div className="dcard" role="button" tabIndex={-1} data-card-slot="">
+                  <div data-foil-card="">
+                    <div className="in">
+                      <div className="row">
+                        <span>Card 03</span>
+                        <span className="tenure">12+ years</span>
+                        <b>RD</b>
+                      </div>
+                      <svg viewBox="0 0 64 64">
+                        <path d="M22 18 8 32l14 14M42 18l14 14-14 14M36 12 28 52" />
+                      </svg>
+                      <div>
+                        <strong>Code</strong>
+                        <p>I measured our AEM components from phone to desktop and wrote the Sass to fix layout bugs.</p>
+                      </div>
+                      <div className="studySlot"></div>
+                      <i className="scan"></i>
                     </div>
-                    <svg viewBox="0 0 64 64">
-                      <path d="M22 18 8 32l14 14M42 18l14 14-14 14M36 12 28 52" />
-                    </svg>
-                    <div>
-                      <strong>Code</strong>
-                      <p>I measured our AEM components from phone to desktop and wrote the Sass to fix layout bugs.</p>
-                    </div>
-                    <div className="studySlot"></div>
-                    <i className="scan"></i>
+                    <span className="card-light" aria-hidden="true" />
                   </div>
                 </div>
               </div>

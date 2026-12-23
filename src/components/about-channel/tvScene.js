@@ -88,13 +88,16 @@ export function mountTv(room, { K, motion, tune, replay }) {
   const play = (node, frames, duration, delay = 0, easing = 'linear') => {
     const a = node.animate(frames, { duration, delay, easing, fill: 'backwards' });
     anims.push(a);
+    a.onfinish = () => { anims = anims.filter((item) => item !== a); };
     return a;
   };
 
   const has = (yes) => {
     loaded = yes;
     tv.classList.toggle('noTape', !yes);
-    picture.inert = !yes; tape.inert = yes; eject.disabled = !yes;
+    picture.inert = !yes || tv.classList.contains('off');
+    tape.inert = yes; eject.disabled = slot.disabled = !yes;
+    room.querySelectorAll('.keyUp, .keyDown, .dialDim').forEach((b) => { b.disabled = picture.inert; });
   };
 
   // the ball has the tape at the catch: the motor takes it the rest of the way
@@ -116,25 +119,40 @@ export function mountTv(room, { K, motion, tune, replay }) {
   }
 
   // A tape goes in two moves: your push to the catch, then the motor takes it.
-  function load() {
-    if (loaded) return;
+  function load(rewind = false) {
+    if (loaded && !rewind) return;
+    stop();
+    tv.classList.remove('off');
+    power.setAttribute('aria-label', 'Power off');
     const held = document.activeElement === tape;
     has(true);
     if (held) eject.focus({ preventScroll: true });
     if (!motion) return;
     const z = (n, y = 0) => `translate3d(0,${y}cqw,${n}cqw)`;
-    play(tape, [{ transform: z(OUT), easing: 'cubic-bezier(.3,0,.4,1)' }, { transform: z(5.5), offset: 0.36 }, { transform: z(5.5), offset: 0.5, easing: 'cubic-bezier(.4,0,.6,1)' }, { transform: z(0.2), offset: 0.84 }, { transform: z(0.2, 0.7) }], 760);
-    play(slot, [{ '--flap': 1 }, { '--flap': 1, offset: 0.84 }, { '--flap': 0 }], 760);
-    play(set, [{ translate: '0 0' }, { translate: '0 0', offset: 0.3 }, { translate: '0 -.35cqw', offset: 0.5 }, { translate: '0 0' }], 560);
-    track(640);
+    // When the cassette is already inside, show the deck presenting it first.
+    const lead = rewind ? 460 : 0;
+    const duration = lead + 760;
+    const at = (fraction) => (lead + fraction * 760) / duration;
+    play(tape, [
+      ...(rewind ? [{ visibility: 'visible', transform: z(0.2, 0.7), easing: HOUSE }] : []),
+      { visibility: 'visible', transform: z(OUT), offset: at(0), easing: 'cubic-bezier(.3,0,.4,1)' },
+      { transform: z(5.5), offset: at(0.36) },
+      { transform: z(5.5), offset: at(0.5), easing: 'cubic-bezier(.4,0,.6,1)' },
+      { transform: z(0.2), offset: at(0.84) },
+      { visibility: 'visible', transform: z(0.2, 0.7) },
+    ], duration);
+    play(slot, [{ '--flap': 1 }, { '--flap': 1, offset: at(0.84) }, { '--flap': 0 }], duration);
+    play(set, [{ translate: '0 0' }, { translate: '0 0', offset: 0.3 }, { translate: '0 -.35cqw', offset: 0.5 }, { translate: '0 0' }], 560, lead);
+    track(lead + 640);
   }
   function unload() {
     if (!loaded) return;
+    stop();
     has(false);
     tv.classList.add('byHand');
+    tape.focus({ preventScroll: true });
     if (!motion) return;
     play(tape, [{ transform: 'translate3d(0,.7cqw,.2cqw)' }, { transform: 'translate3d(0,0,.2cqw)', offset: 0.2, easing: HOUSE }, { transform: `translate3d(0,0,${OUT}cqw)` }], 620);
-    tape.focus({ preventScroll: true });
   }
 
   // the tube itself: a line, then the whole screen
@@ -190,15 +208,24 @@ export function mountTv(room, { K, motion, tune, replay }) {
     tick();
   }
 
-  // a press during the shot jumps to the end of it
-  room.addEventListener('pointerdown', (e) => { if (running()) { finish(); room.skipped = true; e.preventDefault(); } }, true);
-  room.addEventListener('click', (e) => { if (room.skipped) { room.skipped = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  // Finish the opening shot without consuming the first control press.
+  room.addEventListener('click', (e) => {
+    if (!running()) return;
+    const pushing = tape.contains(e.target);
+    finish();
+    if (pushing) {
+      e.stopPropagation();
+      load(true);
+    }
+  }, true);
 
+  slot.onclick = () => load(true);
   orb.onclick = replay;
-  tape.onclick = load; eject.onclick = unload;
+  tape.onclick = () => load();
+  eject.onclick = unload;
   power.onclick = () => {
-    if (tv.classList.contains('off')) { tv.classList.remove('off'); power.setAttribute('aria-label', 'Power off'); if (motion) switchOn(0); return; }
-    stop(); stage(END); tv.classList.add('off'); power.setAttribute('aria-label', 'Power on');
+    if (tv.classList.contains('off')) { tv.classList.remove('off'); power.setAttribute('aria-label', 'Power off'); has(loaded); if (motion) switchOn(0); return; }
+    stop(); stage(END); tv.classList.add('off'); has(loaded); power.setAttribute('aria-label', 'Power on');
   };
   has(true); stage(END);
 

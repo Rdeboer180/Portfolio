@@ -68,6 +68,9 @@ const AboutChannelPage: React.FC = () => {
     // mount, already carries what the engine added.
     el.innerHTML = channelMarkup;
     const stop = startChannel(KIT);
+    // A lazy route can mount after the browser has already tried the fragment.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && window.self !== window.top) window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
     return () => { stop(); };
   }, []);
 

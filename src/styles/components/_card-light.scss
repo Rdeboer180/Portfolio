@@ -1,0 +1,68 @@
+/* Shared by the page and the binder shadow root. Keep this valid CSS.
+   The two oversized reflections are painted once, then translated as a pair.
+   The second, narrower line breaks up the broad reflection of the laminate. */
+.card-light {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  contain: strict;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 175ms ease-out, visibility 0s linear 175ms;
+}
+[data-lit] > .card-light {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 90ms ease-out;
+}
+.card-light::before, .card-light::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  opacity: .76;
+  transform: translate3d(calc(var(--light-x, 0%) * .5), calc(var(--light-y, 0%) * .5), 0);
+}
+.card-light::before {
+  background:
+    radial-gradient(ellipse 28% 22%, rgb(255 255 255 / .13), rgb(255 255 255 / .055) 46%, transparent 100%),
+    linear-gradient(137deg, transparent 38%, rgb(255 255 255 / .02) 41%, rgb(255 255 255 / .13) 47%,
+      rgb(255 255 255 / .18) 49.5%, rgb(27 27 27 / .075) 51%, transparent 52.1%,
+      rgb(255 255 255 / .155) 52.8%, transparent 54.5%, rgb(255 255 255 / .04) 56%, transparent 61%);
+  mask-image: radial-gradient(ellipse 34% 29%, black 9%, transparent 100%);
+}
+.card-light::after {
+  background:
+    linear-gradient(137deg, transparent 40%, hsl(183 91% 74% / .14) 44%, hsl(215 100% 68% / .16) 47%,
+      hsl(296 98% 78% / .10) 49%, transparent 51%, hsl(42 100% 72% / .19) 53%,
+      hsl(157 79% 69% / .13) 55%, transparent 59%),
+    var(--print-grain) repeat 0 0 / 130px;
+  mask-image: radial-gradient(ellipse 27% 24%, black, transparent 100%);
+  transform: translate3d(calc(var(--light-x, 0%) * .39), calc(var(--light-y, 0%) * .39), 0);
+}
+.card-light > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.card-light > .card-light__right { left: 100%; }
+.card-light > .card-light__bottom { top: 100%; }
+.card-light > .card-light__star {
+  z-index: 1;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: var(--rd-paper, white);
+  clip-path: polygon(50% 0, 61% 31%, 70% 40%, 100% 50%, 70% 60%, 61% 69%, 50% 100%, 39% 69%, 30% 60%, 0 50%, 30% 40%, 39% 31%);
+  opacity: 0;
+  transition: opacity 95ms ease-out, transform 140ms cubic-bezier(.2,.8,0,1);
+}
+[data-foil-card] { transition: rotate 150ms cubic-bezier(.2,.8,0,1); }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .card-light { display: none; }
+  [data-foil-card] { transition: none; }
+}

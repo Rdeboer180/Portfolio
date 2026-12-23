@@ -3,6 +3,7 @@
 // note, the work on its own.
 //
 //   node docs/explorations/binder-specimen/build-home.mjs public/binder-home
+//   Append --keep-art to use the checked-in WebP images for a code-only change.
 //
 // The page goes in three parts that src/components/CaseStudyBinder.tsx mounts
 // in a shadow root, so the specimen's styles and the site's never meet:
@@ -23,7 +24,10 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = resolve(process.argv[2] ?? '');
 if (basename(out) !== 'binder-home') throw new Error('build-home: writes only to a folder named binder-home');
-rmSync(out, { recursive: true, force: true });
+// Style/interaction changes can rebuild from the public card art alone.
+// The original full-resolution artwork is private and outside Git.
+const keepArt = process.argv.includes('--keep-art');
+if (!keepArt) rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'heroes'), { recursive: true });
 // the baked noise fields (bake-textures.mjs), asked for by the site's own path
 cpSync(join(here, 'textures'), join(out, 'textures'), { recursive: true });
@@ -44,6 +48,8 @@ for (const c of cards) {
 
 const HOME_CSS = `
 /* ---------- on the homepage: the binder alone, open under the hero ---------- */
+${readFileSync(join(here, '../../../src/styles/components/_card-light.scss'), 'utf8')}
+.binder__glare, .binder__hand, .pocket.is-flying .card-light, .pocket.is-open .card-light { display: none; }
 .top, .panel, .notes, .home-hero, .flyout, .scrim { display: none !important; }
 :host { background: transparent; }
 .lab { padding-block: 0 72px; }
@@ -61,8 +67,10 @@ const WEBP = 'import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).co
 for (const c of cards) {
   const name = c.hero.replace(/\.(png|jpe?g)$/i, '.webp');
   // run from the output folder, which holds no Python, so nothing local shadows Pillow
-  const run = spawnSync('python3', ['-c', WEBP, join(here, c.hero), join(out, name), '800'], { encoding: 'utf8', cwd: out });
-  if (run.status !== 0) throw new Error(`build-home: could not make ${name}: ${run.stderr}`);
+  if (!keepArt) {
+    const run = spawnSync('python3', ['-c', WEBP, join(here, c.hero), join(out, name), '800'], { encoding: 'utf8', cwd: out });
+    if (run.status !== 0) throw new Error(`build-home: could not make ${name}: ${run.stderr}`);
+  }
   // The server keeps images for a year, and a new picture keeps its file name. The query
   // carries the picture's own hash, so a changed hero is fetched and the rest stay cached.
   const seen = createHash('sha256').update(readFileSync(join(out, name))).digest('hex').slice(0, 8);

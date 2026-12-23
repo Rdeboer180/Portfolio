@@ -2,9 +2,9 @@
 @use '../variables' as *;
 
 // PlayDraft's own colours, as _clock-prototype.scss has them
-$pd-elevated: #1d3052;
+$pd-elevated: $career-pd-elevated;
 $pd-canvas: color.scale($pd-elevated, $lightness: -55%);
-$pd-gold: #fbbf24;
+$pd-gold: $career-pd-gold;
 
 // The career top 10: justified rows. One height per row, varied widths, both
 // edges flush. Pictures share the top track and words the bottom one, so
@@ -16,11 +16,11 @@ $pd-gold: #fbbf24;
   .picks__head .lead { margin-top: 10px; }
 
   .pickRow { display: grid; gap: 0 20px; margin-bottom: 20px; grid-template-columns: var(--cols); grid-template-rows: minmax(var(--h, 330px), 1fr) auto; }
-  .pickRow--1 { --cols: 1.02fr 1.12fr 1.3fr; }
-  .pickRow--2 { --cols: 2.6fr 1fr; }
-  .pickRow--3 { --cols: 1fr 2.3fr; }
-  .pickRow--4 { --cols: 1.3fr 1.2fr .86fr; }
-  .pickRow--5 { --cols: 1.75fr 1fr; }
+  .pickRow--1 { --cols: 1.02fr 1.3fr 1.12fr; }
+  .pickRow--2 { --cols: 1fr 2.6fr; }
+  .pickRow--3 { --cols: 1fr 1.18fr; }
+  .pickRow--4 { --cols: 2.3fr 1fr; }
+  .pickRow--5 { --cols: 1.25fr 1.4fr .95fr; }
 
   .picks .pick { position: relative; border: 1px solid var(--rd-border); transition: border-color .4s cubic-bezier(.2, .8, 0, 1); display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; background: var(--rd-paper); scroll-margin: 90px; }
   .picks .pick:is(:hover, :focus-within, :target) { border-color: var(--rd-signal); }
@@ -68,7 +68,56 @@ $pd-gold: #fbbf24;
     > i { opacity: 1; }
   }
 
-  // ---- 1.04 and 1.07: the site's own prototypes, without their inspectors
+  // ---- 1.02. The four hit areas stay put as the card fronts move over them.
+  .early-work { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; isolation: isolate; }
+  .early-work__fan {
+    --card-width: min(32cqw, 44cqh);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    width: calc(2.88 * var(--card-width));
+    height: calc(2.1 * var(--card-width));
+  }
+  .early-work [data-card-slot] {
+    position: relative;
+    &:first-child { --hand-angle: -22deg; --hand-x: 75%; --hand-y: 57%; }
+    &:nth-child(2) { --hand-angle: -7deg; }
+    &:nth-child(3) { --hand-angle: 7deg; }
+    &:last-child { --hand-angle: 22deg; --hand-x: 25%; --hand-y: 57%; }
+  }
+  .early-work button {
+    position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: transparent; cursor: default;
+    // The focus ring traces the selected card, not the invisible hit area.
+    &:focus-visible { outline: none; }
+    &:focus-visible + .early-work__pose { outline: 3px solid var(--rd-signal); outline-offset: 3px; }
+  }
+  .early-work__pose {
+    position: absolute; z-index: 0; top: var(--hand-y, 52%); left: var(--hand-x, 50%); width: var(--card-width);
+    transform: translate(-50%, -50%) rotate(var(--hand-angle)); perspective: 750px; pointer-events: none;
+    border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+    transition: transform .32s var(--ease-out), z-index .18s linear;
+  }
+  .early-work [data-foil-card] { position: relative; border-radius: inherit; }
+  // Uncoated paper catches a broad, neutral highlight at half strength.
+  .card-light--matte::before {
+    opacity: .38;
+    background: radial-gradient(ellipse 32% 27%, rgb(255 255 255 / .28), transparent 100%);
+  }
+  .card-light--matte::after { content: none; }
+  .early-work .pocket--archive { --cw: var(--card-width); }
+  .early-work .card { inset: 0; transform: none; }
+  .early-work .card__shadow { display: none; }
+  @mixin raise-card {
+    z-index: 10; box-shadow: var(--shadow-lg); transition-duration: .24s, 0s;
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translate(-50%, -60.5%) rotate(var(--hand-angle)) scale(1.04);
+    }
+  }
+  .early-work button:is(:focus-visible, :active) + .early-work__pose { @include raise-card; }
+  @media (hover: hover) {
+    .early-work button:hover + .early-work__pose { @include raise-card; }
+  }
+
+  // ---- 1.05 and 1.08: the site's own prototypes, without their inspectors
   .pickRow .note-embed { display: block; margin: 0; padding: 0; border: 0; background: none; width: auto; max-width: none; }
   .pickRow :is(.fp-inspector, .pdp-inspector, .pdp-panel) { display: none; }
   .fitLive { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 24px; align-items: center; height: 100%; padding: 24px; }
@@ -96,15 +145,15 @@ $pd-gold: #fbbf24;
   .clockStory small { color: rgb(255 255 255 / .7); font: 12px/1.4 var(--rd-body); }
   .clockStory .pdp-sample { display: none; }
 
-  // ---- 1.09
+  // ---- 1.10
   .wipe { display: grid; grid-template-rows: 1fr auto; gap: 16px; height: 100%; padding: 22px; }
   .wipe__stage { display: grid; min-height: 230px; }
   .wipe__stage > div { grid-area: 1 / 1; display: grid; align-content: center; gap: 8px; min-width: 0; overflow: hidden; transition: clip-path .4s cubic-bezier(.2, .8, 0, 1); }
-  .wipe__a { justify-items: center; padding: 20px; text-align: center; color: $color-white; border-radius: 24px; background: linear-gradient(135deg, #7a4fc9, #c79bff 58%, #e8317e); clip-path: inset(0); }
+  .wipe__a { justify-items: center; padding: 20px; text-align: center; color: $color-white; border-radius: 24px; background: linear-gradient(135deg, $wipe-violet, $wipe-lilac 58%, $wipe-pink); clip-path: inset(0); }
   .wipe__a span { padding: 6px 12px; border-radius: 99px; background: rgb(255 255 255 / .22); font: 600 12px/1 var(--rd-body); }
   .wipe__a b { font: 700 26px/1.1 var(--rd-body); }
   .wipe__a em { font: 14px/1.45 var(--rd-body); }
-  .wipe__a i { padding: 9px 20px; border-radius: 99px; background: $color-white; color: #7a4fc9; font: 600 13px/1 var(--rd-body); }
+  .wipe__a i { padding: 9px 20px; border-radius: 99px; background: $color-white; color: $wipe-violet; font: 600 13px/1 var(--rd-body); }
   .wipe__b { align-content: start !important; padding-bottom: 14px; background: var(--rd-paper); border: 1px solid var(--rd-border); clip-path: inset(0 100% 0 0); }
   .wipe__b img { width: 100%; height: 118px; object-fit: cover; }
   .wipe__b > :not(img) { margin: 0 16px; }
@@ -132,6 +181,7 @@ $pd-gold: #fbbf24;
   .fly :is(button, a, video):focus-visible { outline: 3px solid var(--rd-signal); outline-offset: 2px; }
   .fly__body { display: grid; gap: 16px; animation: fly-in .4s cubic-bezier(.2, .8, 0, 1); }
   .fly__body > .text-link { justify-self: start; }
+  .fly__body > .segmented { justify-self: center; }
   .fly__body video { display: block; width: 100%; height: auto; max-height: 62dvh; object-fit: contain; background: var(--rd-cool); }
   .fly__film { background: var(--rd-ink) !important; }
   .fly__say { max-width: 62ch; margin: 0; font: 17px/1.55 var(--rd-body); color: var(--rd-slate); text-wrap: pretty; }
@@ -160,7 +210,7 @@ $pd-gold: #fbbf24;
   @media (max-width: 1100px) {
     .pickRow { row-gap: 20px; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
     .picks .pick { grid-template-rows: minmax(var(--h, 320px), 1fr) auto; }
-    .pickRow--1 .pick:last-child, .pickRow--4 .pick:first-child, :is(.pickRow--2, .pickRow--3) .pick { grid-column: 1 / -1; }
+    .pickRow--1 .pick:last-child, .pickRow--5 .pick:first-child, :is(.pickRow--2, .pickRow--4) .pick { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
     .picks { width: calc(100% - 32px); padding: 56px 0 64px; }
@@ -172,6 +222,7 @@ $pd-gold: #fbbf24;
     .clockStory { grid-template-columns: minmax(0, 1fr); padding: 20px 14px; }
     .fly { width: 100vw; max-height: 100dvh; height: 100dvh; border: 0; }
     .fly__in { padding: 0 16px 24px; }
+    .fly__body > .segmented { display: grid; grid-template-columns: repeat(2, 1fr); }
     .fly header { margin-inline: -16px; padding: 14px 16px 10px; }
     .fly__pair, .fly__two { grid-template-columns: minmax(0, 1fr); }
     .fly__pair img { height: 260px; }
@@ -182,6 +233,7 @@ $pd-gold: #fbbf24;
     .fly__board .is-open small { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .early-work__pose { transition: none; }
     .pick__art > img, .pick__open svg, .snapLay__page > *, .wipe__stage > div, .fitWheel__rim { transition: none !important; }
     .fitWheel b, .is-run .pushNote, .fly__body, .fly::backdrop { animation: none; }
   }
