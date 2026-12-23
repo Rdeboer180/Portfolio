@@ -115,7 +115,19 @@ const SizeRow: React.FC<{
   );
 };
 
-export default function WheelRackFitmentPrototype() {
+type Shown = { dia: number; label: string };
+export type Fit = { finish: string; front: Shown; rear: Shown };
+
+interface FitmentProps {
+  /** tells a host what is configured, so it can draw the wheels beside it */
+  onFit?: (fit: Fit) => void;
+  /** which rear size opens selected */
+  startRear?: string;
+  /** sample availability, by finish id, in place of the note's */
+  missing?: Record<string, string[]>;
+}
+
+export default function WheelRackFitmentPrototype({ onFit, startRear = 'r2', missing }: FitmentProps = {}) {
   const systemReduced = useReducedMotion();
   const [forceReduced, setForceReduced] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -126,14 +138,15 @@ export default function WheelRackFitmentPrototype() {
   const [staggered, setStaggered] = useState(true);
   const [quote, setQuote] = useState(false);
   const [front, setFront] = useState('f3');
-  const [rear, setRear] = useState('r2');
+  const [rear, setRear] = useState(startRear);
   const [square, setSquare] = useState('s2');
   const [fq, setFq] = useState(2), [rq, setRq] = useState(2), [sq, setSq] = useState(4);
   const [changed, setChanged] = useState<string[]>([]);
   const [changeKey, setChangeKey] = useState(0);
   const [announce, setAnnounce] = useState('');
 
-  const pickFinish = (f: Finish) => {
+  const pickFinish = (chosen: Finish) => {
+    const f = missing?.[chosen.id] ? { ...chosen, missing: missing[chosen.id] } : chosen;
     setFinish(f);
     const moved: string[] = [];
     const fix = (axle: string, current: string, list: Size[], set: (id: string) => void) => {
@@ -157,6 +170,12 @@ export default function WheelRackFitmentPrototype() {
     ? FRONT.find((s) => s.id === front)!.each * fq + REAR.find((s) => s.id === rear)!.each * rq
     : SQUARE.find((s) => s.id === square)!.each * sq;
   const count = staggered ? fq + rq : sq;
+
+  useEffect(() => {
+    const f = staggered ? FRONT.find((s) => s.id === front)! : SQUARE.find((s) => s.id === square)!;
+    const r = staggered ? REAR.find((s) => s.id === rear)! : f;
+    onFit?.({ finish: finish.id, front: { dia: f.dia, label: f.label }, rear: { dia: r.dia, label: r.label } });
+  }, [onFit, finish, front, rear, square, staggered]);
 
   const style = useMemo(() => ({
     ['--fp-k' as string]: reduced ? 0 : k,

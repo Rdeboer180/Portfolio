@@ -33,6 +33,7 @@ import templateContent from './data/homepage-template';
 const DesignSystem = lazy(() => import('./components/DesignSystem'));
 const CaseStudyPage = lazy(() => import('./components/CaseStudyPage'));
 const AboutDeskPage = lazy(() => import('./components/about-desk/AboutDeskPage'));
+const AboutChannelPage = lazy(() => import('./components/about-channel/AboutChannelPage'));
 const ResumePage = lazy(() => import('./components/ResumePage'));
 const HomepageTargeted = lazy(() => import('./components/HomepageTargeted'));
 const SitemapPage = lazy(() => import('./components/SitemapPage'));
@@ -249,9 +250,10 @@ function AppRoutes() {
         <Route path="/" element={<HomeRoute />} />
         {/* About is the canvas (1 Nov 2026): the page as an artboard, the desk's things scattered in its margins.
             The editorial About it replaces (AboutPage.tsx) is parked, not deleted. The /about-desk drafts redirect here. */}
-        <Route path="/about" element={<PageShell><AboutDeskPage key="about" variant="hybrid" flavor="c" /></PageShell>} />
+        {/* 22 Dec 2026, on trial: About as a set of drafts. The desk page stays at /about-desk to compare. */}
+        <Route path="/about" element={<PageShell><AboutChannelPage /></PageShell>} />
+        <Route path="/about-desk" element={<PageShell><AboutDeskPage key="about" variant="hybrid" flavor="c" /></PageShell>} />
         <Route path="/about-desk/*" element={<Navigate to="/about" replace />} />
-        <Route path="/about-desk" element={<Navigate to="/about" replace />} />
         <Route path="/resume" element={<PageShell><ResumePage /></PageShell>} />
         {/* Preserve the case-study URLs linked from the approved resume PDF. */}
         <Route path="/wheelrack" element={<Navigate to="/work/wheelrack/" replace />} />

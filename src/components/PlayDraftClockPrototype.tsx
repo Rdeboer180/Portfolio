@@ -60,7 +60,17 @@ export const pickFromQueue = (queue: readonly string[], drafted: Set<string>) =>
 type Pick = { id: string; seat: number; how: 'pick' | 'auto' | 'bot' };
 type Rule = 'queue' | 'visible';
 
-export default function PlayDraftClockPrototype() {
+interface ClockProps {
+  /** how long a turn lasts */
+  seconds?: number;
+  /** how long each of those seconds takes to play */
+  tickMs?: number;
+  /** a new number restarts the room from a host's own button */
+  runKey?: number;
+  onTick?: (state: string, clock: number) => void;
+}
+
+export default function PlayDraftClockPrototype({ seconds = DEMO_CLOCK, tickMs = 1000, runKey = 0, onTick }: ClockProps = {}) {
   const systemReduced = useReducedMotion();
   const [forceReduced, setForceReduced] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -74,7 +84,7 @@ export default function PlayDraftClockPrototype() {
   const [search, setSearch] = useState('');
   const [cat, setCat] = useState<string | null>(null);
   const [tab, setTab] = useState<'available' | 'queue'>('available');
-  const [clock, setClock] = useState(DEMO_CLOCK);
+  const [clock, setClock] = useState(seconds);
   const [expired, setExpired] = useState(false);
   const [why, setWhy] = useState('');
   const [announce, setAnnounce] = useState('');
@@ -115,17 +125,17 @@ export default function PlayDraftClockPrototype() {
   // your turn: the clock resets, ticks, and drafts for you at zero
   useEffect(() => {
     if (!started || done || !mine) return undefined;
-    setClock(DEMO_CLOCK);
+    setClock(seconds);
     setExpired(false);
-    setAnnounce(`You’re on the clock, pick ${pickLabel(pickIndex)}${doublePick ? ', then you pick again' : ''}. ${DEMO_CLOCK} seconds.`);
+    setAnnounce(`You’re on the clock, pick ${pickLabel(pickIndex)}${doublePick ? ', then you pick again' : ''}. ${seconds} seconds.`);
     return undefined;
-  }, [started, done, mine, pickIndex, doublePick]);
+  }, [started, done, mine, pickIndex, doublePick, seconds]);
 
   useEffect(() => {
     if (!started || done || !mine || expired) return undefined;
-    const t = window.setInterval(() => setClock((c) => Math.max(0, c - 1)), 1000);
+    const t = window.setInterval(() => setClock((c) => Math.max(0, c - 1)), tickMs);
     return () => window.clearInterval(t);
-  }, [started, done, mine, expired, pickIndex]);
+  }, [started, done, mine, expired, pickIndex, tickMs]);
 
   useEffect(() => {
     if (!mine || !started || done) return;
@@ -157,7 +167,7 @@ export default function PlayDraftClockPrototype() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [expired]);
 
-  const reset = () => { setPicks([]); setStarted(false); setExpired(false); setClock(DEMO_CLOCK); setWhy(''); setSearch(''); setCat(null); setQueue(['reeses', 'twix', 'warheads']); setAnnounce('The room is reset.'); };
+  const reset = () => { setPicks([]); setStarted(false); setExpired(false); setClock(seconds); setWhy(''); setSearch(''); setCat(null); setQueue(['reeses', 'twix', 'warheads']); setAnnounce('The room is reset.'); };
   const tryBug = () => {
     reset();
     setSearch('sour');
@@ -172,6 +182,17 @@ export default function PlayDraftClockPrototype() {
   });
 
   const state = !started ? 'lobby' : done ? 'done' : expired ? 'expired' : mine ? (clock <= 10 ? 'urgent' : 'mine') : 'waiting';
+  // held in a ref, so a host can pass a plain function without restarting the effect
+  const tell = useRef(onTick);
+  tell.current = onTick;
+  useEffect(() => { tell.current?.(state, clock); }, [state, clock]);
+  useEffect(() => {
+    if (!runKey) return;
+    reset();
+    setStarted(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [runKey]);
+
   const STATES: { key: string; name: string; what: string }[] = [
     { key: 'lobby', name: 'Lobby', what: 'Three seats, snake order. Your queue is already ranked: Reese’s, Twix, Warheads.' },
     { key: 'waiting', name: 'Someone else is up', what: 'A bot takes the most popular item left, 650ms into its turn. The pick lands on the board.' },
@@ -188,7 +209,7 @@ export default function PlayDraftClockPrototype() {
 
   return (
     <div className={`note-embed pdp${reduced ? ' is-reduced' : ''}`} style={{ ['--pd-k' as string]: reduced ? 0 : k }}>
-      <div className="pdp-room" aria-label="Prototype: a PlayDraft draft room with sample players and a 20-second clock">
+      <div className="pdp-room" aria-label="Prototype: a PlayDraft draft room with sample players">
         <div className={`pdp-strip pdp-strip--${state}`}>
           <span className="pdp-strip__avatar" aria-hidden="true">{seat >= 0 ? SEATS[seat].name.charAt(0) : '✓'}</span>
           <span className="pdp-strip__body">
@@ -273,7 +294,7 @@ export default function PlayDraftClockPrototype() {
           )}
         </div>
         <p className="sr-only" role="status" aria-live="polite">{announce}</p>
-        <p className="pdp-sample">Sample room and a 20-second demo clock. The rules are the app’s.</p>
+        <p className="pdp-sample">Sample room and a {seconds}-second demo clock. The rules are the app’s.</p>
       </div>
 
       <aside className="pdp-inspector" aria-label="Prototype inspector">
