@@ -106,6 +106,16 @@ const llms = `# Ryan DeBoer — design engineer
 
 Snapshot: commit ${catalog.commit}, ${catalog.components.length} components, ${Object.keys(catalog.tokens).length} colour tokens, ${rawTotal} raw colours still outside the tokens.
 
+## About Ryan DeBoer
+- [About Ryan](${site}/about/): product design engineer in South Bend, Indiana. Design systems at Tire Rack, personal projects and how he works.
+- [Resume](${site}/resume/): roles and experience
+- [WheelRack](${site}/notes/prototyping-wheelrack-fitment/): prototyping wheel fitment in code
+- [Figma governance](${site}/work/figma-template-governance/): one template and four internal plugins
+- [PlayDraft](${site}/work/playdraft/): building a drafting app
+- [Command Taste](${site}/work/command-taste/): design judgment for coding agents
+- [Writing a design skill](${site}/notes/ryan-design-taste-skill/): how Ryan uses his design preferences with agents
+- [Eight wrong first drafts](${site}/notes/eight-wrong-first-drafts/): lessons from prototyping PlayDraft
+
 ## The design system
 - [Design system](${site}/design-system/): how the system works, the foundations and the components, for people
 - [DESIGN.md](${site}/system/design.md): visual rules, tokens and named rules (markdown)
