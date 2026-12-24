@@ -546,6 +546,8 @@
   .pad8 li:nth-child(3n+2) span { rotate: -.6deg; }
   .pad8 li:nth-child(3n) span { rotate: .5deg; }
   .pad8 li b { color: var(--rd-deep); }
+}
+.about-channel :is(#opening, [data-channel-lists]) {
   .channel-reading { color: var(--rd-ink); text-align: left; }
   .channel-reading h3 { font: 800 20px/1.2 var(--rd-heading); margin: 0 0 12px; letter-spacing: -.03em; }
   .channel-reading ol { margin: 0; padding: 0; list-style: none; }
@@ -562,6 +564,13 @@
   .channel-reading button:focus-visible { outline: 2px solid var(--rd-deep); }
   .channel-reading [hidden], .channel-reading[hidden] { display: none; }
   > .channel-reading { display: grid; max-width: 1186px; width: 89%; margin: 0 auto 32px; grid-template-columns: repeat(auto-fit,minmax(min(340px,100%),1fr)); gap: 32px; }
+}
+.about-channel [data-channel-lists] {
+  // Keep the unhydrated transcript readable without adding a layout box.
+  display: contents;
+  .channel-reading button { font: inherit; background: none; }
+}
+.about-channel #opening {
   .machine .channel-reading { display: none; }
   @media (min-width: 901px) {
     // The caption rail has fixed-height buttons even when the artwork scales down.

@@ -39,6 +39,7 @@ const title = 'About Ryan DeBoer | Product Design Engineer';
 const description = 'Ryan DeBoer is a product design engineer in South Bend, Indiana. Explore his work on design systems at Tire Rack, WheelRack, Figma plugins and PlayDraft.';
 
 const AboutChannelPage: React.FC = () => {
+  const lists = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
 
   usePageMeta({
@@ -63,11 +64,13 @@ const AboutChannelPage: React.FC = () => {
 
   useEffect(() => {
     const el = host.current;
-    if (!el) return undefined;
+    const archive = lists.current;
+    if (!el || !archive) return undefined;
     // Start from the clean markup every time: a prerendered page, or a second
     // mount, already carries what the engine added.
     el.innerHTML = channelMarkup;
-    const stop = startChannel(KIT);
+    archive.replaceChildren();
+    const stop = startChannel(KIT, archive);
     // A lazy route can mount after the browser has already tried the fragment.
     const target = document.getElementById(window.location.hash.slice(1));
     if (target && window.self !== window.top) window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
@@ -79,6 +82,8 @@ const AboutChannelPage: React.FC = () => {
       <SiteNav current="about" />
       <div ref={host} dangerouslySetInnerHTML={{ __html: channelMarkup }} />
       <CareerGrid />
+      {/* The engine owns the list markup here just as it owns the hero. */}
+      <div ref={lists} data-channel-lists="" dangerouslySetInnerHTML={{ __html: '' }} />
       <Footer />
     </div>
   );

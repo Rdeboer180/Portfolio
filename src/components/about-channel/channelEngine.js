@@ -11,7 +11,7 @@ import { imac } from './imacScene';
 import { mountFootballScene } from './footballScene';
 import { mountGameBoy } from './gameScene';
 
-export function startChannel(K){
+export function startChannel(K,archive){
 const ease='cubic-bezier(.2,.8,0,1)';
 const visited=new Set();
 const D=document,$=K.$;
@@ -517,9 +517,11 @@ const pages=lists.map((list,i)=>{
  reader.append(section);
  return section;
 });
-if(motion)machine.append(reader);
-else root.append(reader);
 function updateReading(){
+ // Keep the full transcript after the career stories on the photo stop.
+ // Active lists and reduced-motion controls stay in their original tab order.
+ const parent=motion?(playing?machine:archive):root;
+ if(reader.parentNode!==parent)parent.append(reader);
  pages.forEach((el,i)=>el.hidden=motion&&(!playing||i!==n));
  reader.hidden=motion&&!playing;
 }
