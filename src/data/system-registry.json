@@ -601,6 +601,53 @@
         "NotesPage",
         "DeskNotes"
       ]
+    },
+    "NoteIdeas": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #89",
+      "path": "src/components/notes/NoteIdeas.tsx",
+      "blocks": [
+        "note-art",
+        "note-ideas"
+      ],
+      "relatives": [
+        "NotePage",
+        "NoteWatch"
+      ]
+    },
+    "noteArt": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #89",
+      "path": "src/components/notes/noteArt.tsx",
+      "blocks": [
+        "sunday-lead"
+      ],
+      "relatives": [
+        "NotePage",
+        "NoteWatch",
+        "NotesPage"
+      ]
+    },
+    "SkillHistory": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #89",
+      "path": "src/components/talent/SkillHistory.tsx",
+      "blocks": [
+        "btn",
+        "skill-history",
+        "text-link"
+      ],
+      "relatives": [
+        "SkillMastery",
+        "SkillTreeCanvas",
+        "DesignSystem"
+      ]
     }
   },
   "patterns": {
@@ -767,6 +814,16 @@
     "sunday-rule": {
       "status": "proposed",
       "introduced": "PR #87",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "skill-history": {
+      "status": "proposed",
+      "introduced": "PR #89",
+      "stylesheet": "src/styles/components/_skill-history.scss"
+    },
+    "note-ideas": {
+      "status": "proposed",
+      "introduced": "PR #89",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
     }
   }
