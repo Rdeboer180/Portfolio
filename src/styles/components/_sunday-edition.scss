@@ -120,12 +120,30 @@
     box-shadow: 0 12px 20px rgba($color-neutral-dark, 0.14);
   }
 
+  // What was said to get the sheet: the prompt above it, the picks below.
+  &__slip {
+    position: absolute;
+    left: 3%;
+    top: 7%;
+    margin: 0;
+    padding: $spacing-sm $spacing-md;
+    font: #{$font-size-caption}/1.4 $font-family-mono;
+    color: $color-neutral-dark;
+    background: $color-white;
+    box-shadow: 0 2px 5px rgba($color-neutral-dark, 0.13);
+    transform: rotate(-3deg);
+
+    &--reply { top: auto; bottom: 7%; transform: rotate(2deg); }
+  }
+
   &__pencil {
     position: absolute;
-    right: 4%;
-    bottom: 13%;
+    right: 3%;
+    bottom: 12px;
     width: min(260px, 40%);
-    transform: rotate(-12deg);
+    // turned about its point, so the lead stays in the panel at every width
+    transform: rotate(-7deg);
+    transform-origin: 0 50%;
 
     img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 2px rgba($color-neutral-dark, 0.28)); }
   }
@@ -157,10 +175,13 @@
     i { display: inline-block; font-style: normal; transition: transform 200ms $ease-out; }
   }
 
-  .note-watch { transition: transform 400ms $ease-out; }
+  .note-art { transition: transform 400ms $ease-out; }
+  // clear of the two slips, and never so big it covers the pencil
+  .note-ideas { --sheet: min(384px, 33vw); margin-left: 84px; }
 
   @media (hover: hover) {
     &:hover .note-watch { transform: rotate(4deg) translateY(-4px); }
+    &:hover .note-ideas { transform: rotate(-1deg) translateY(-4px); }
     &:hover &__go i { transform: translateX(3px); }
   }
 }
@@ -238,6 +259,8 @@
 
   &__side { position: relative; z-index: 2; }
   .note-watch { margin: $spacing-3xl 0 $spacing-3xl $spacing-md; }
+  .note-ideas { --sheet: 268px; margin: $spacing-xl 0 $spacing-2xl; }
+  .note-ideas__rest { opacity: 0.3; }
   &:not(&--art) &__side .sunday-meta { margin-top: $spacing-lg; }
   &__artifact { margin-top: $spacing-xl; font-size: 15px; }
   &__piece { min-width: 0; max-width: 780px; }
@@ -273,6 +296,25 @@
       &::before { content: none; }
     }
   }
+}
+
+// ── The ten concepts ────────────────────────────────────────────────────────
+.note-ideas {
+  --sheet: 384px;
+  position: relative;
+  z-index: 2;
+  width: var(--sheet);
+  aspect-ratio: 340 / 226;
+  transform: rotate(-4deg);
+
+  &__cast { position: absolute; inset: 5% 2% -4%; background: rgba($color-neutral-dark, 0.24); filter: blur(10px); }
+  &__sheet { position: relative; display: block; width: 100%; height: auto; background: $color-white; box-shadow: 0 0 0 1px rgba($color-neutral-dark, 0.06); }
+  &__board { fill: $color-white; stroke: var(--color-secondary-muted); }
+  .is-ink { fill: $color-neutral-dark; }
+  .is-steel { fill: $color-secondary; }
+  .is-light { fill: var(--color-secondary-muted); }
+  text { font: 10px $font-family-mono; fill: $color-neutral-standard; }
+  &__star { fill: none; stroke: $color-primary; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 }
 
 // ── The stopwatch ───────────────────────────────────────────────────────────
@@ -382,6 +424,7 @@
     &--art .sunday-meta > * { display: block; }
     &--art .sunday-meta__dot { display: none; }
     .note-watch { --watch: 0.62; margin: $spacing-lg 0 $spacing-xl $spacing-sm; }
+    .note-ideas { --sheet: 200px; margin: $spacing-md 0 $spacing-lg $spacing-xs; }
     &__artifact { flex-basis: 100%; min-height: 44px; margin-top: 0; align-items: center; }
     &__piece { max-width: none; }
   }
@@ -406,8 +449,11 @@
   .sunday-lead {
     &__art { height: 246px; }
     &__screen { width: min(270px, 74%); }
-    &__pencil { bottom: 8%; width: 46%; }
+    &__slip { top: 4%; left: 3%; }
+    &__slip--reply { top: auto; bottom: 3%; }
+    &__pencil { width: min(260px, 42%); }
     .note-watch { --watch: 0.78; }
+    .note-ideas { --sheet: min(226px, 68vw); margin-left: 0; }
   }
 
   .sunday-row {
@@ -431,11 +477,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sunday-lead .note-watch,
+  .sunday-lead .note-art,
   .sunday-lead__go i,
   .sunday-row__arrow,
   .sunday-back i { transition: none; }
   .sunday-lead:hover .note-watch { transform: rotate(9deg); }
+  .sunday-lead:hover .note-ideas { transform: rotate(-4deg); }
   .sunday-lead:hover .sunday-lead__go i,
   .sunday-row:hover .sunday-row__arrow,
   .sunday-back:hover i { transform: none; }
