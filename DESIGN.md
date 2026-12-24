@@ -253,7 +253,7 @@ See [Components → About](/design-system/?component=AboutChannelPage) for the l
 
 - **AboutChannelPage** starts on photos and a notebook. Number only the eight lists. Keep Back to photos available on every list. Stack the hero at 900px and hide only the notebook at 640px. Reduced motion goes straight to usable controls.
 - **CareerGrid** keeps equal heights within a row and varies widths by content. Keep the career stories and direct case study links on phones.
-- **[EarlyWork](/design-system/?component=EarlyWork)** uses a matte finish on four archive cards. Keep the highlight neutral and the lift, tilt and gloss at half strength. The Home hero and case studies keep the foil and sparkles. Use the arrow cursor across all three sets.
+- **[EarlyWork](/design-system/?component=EarlyWork)** uses a matte finish on four archive cards. Keep the highlight neutral and the lift, tilt and gloss at half strength. The Home hero and case studies keep the foil and sparkles. Every card that opens something shows the pointer (Ryan, 23 December 2026); the sealed hero pack too, going to the grabbing hand only while it is dragged.
 - **careerLive** supplies SnapLayout, WheelFit, ClockStory and TasteWipe. Keep controls inside the example separate from the button that opens the story.
 - **FlyOut** opens a named dialog from a card. Previous and next change the story in place. Escape closes it and restores focus.
 - Keep the CRT, Illustrator, computer and demo colours in the artwork section of _variables.scss. Use the site palette for navigation and copy.
