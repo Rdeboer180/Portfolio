@@ -82,9 +82,9 @@ export const RYAN_ALLOCATION: Allocation = {
 };
 
 /**
- * Ryan's own word on a skill, printed in the skill tree's panel when the skill is
+ * Ryan's own word on a skill, printed under the skill tree when the skill is
  * hovered or picked. `agent` marks code agents write while he directs and
- * reads it; the node draws a dashed ring for it, the homepage's directed key.
+ * reads it; the caption opens with "Agent-built" for it.
  */
 export const RYAN_NODE_NOTES: Record<string, { note: string; agent?: boolean }> = {
   research: { note: 'I work with our research team on A/B tests and user studies for real customer feedback: building the questions, then tracking the feedback all the way through the build.' },
@@ -98,7 +98,7 @@ export const RYAN_NODE_NOTES: Record<string, { note: string; agent?: boolean }> 
 };
 
 /**
- * Where a skill shipped: the work a visitor can open from the skill's panel,
+ * Where a skill shipped: the work a visitor can open from the skill's caption,
  * with one fact from that study's own copy. Drafted from projects.ts on
  * 9 November 2026 for Ryan to confirm; ryan.test.ts holds every link to a
  * real, visible page. A skill with nothing here prints nothing.
@@ -147,20 +147,6 @@ export const RYAN_ABILITY_PROOF: Record<string, { to: string; label: string }> =
   'guardrail-architect': { to: '/work/landing-pages/', label: 'See the governed AEM templates' },
   'system-memory': { to: '/work/figma-template-governance/', label: 'See the Figma starter kit' },
   'agent-wrangler': { to: '/work/design-enablement/', label: 'See the internal tools' },
-};
-
-/**
- * The v5 allocation (2026-09-12), kept as history: the skill tree's Dev mode prints
- * the v5 to v7 diff beside each node. It names the two nodes v7 retired, so
- * read it with that in mind; it is never scored.
- */
-export const RYAN_V5_ALLOCATION: Allocation = {
-  typography: 5, layout: 3, interaction: 2, motion: 0, tokens: 5, components: 3,
-  accessibility: 4, governance: 3, research: 0, 'information-architecture': 0,
-  figma: 5, prototyping: 1, storybook: 3, documentation: 3, handoff: 3, 'state-modeling': 1,
-  cms: 3, 'qa-and-analytics': 2, 'ai-tools': 4, 'agent-context': 1,
-  html: 5, css: 3, git: 0, automation: 0, javascript: 0, performance: 0,
-  typescript: 2, react: 0, 'react-native': 2, 'production-ownership': 0,
 };
 
 /** The two authored card lines. Everyone else gets their primary ability's. */

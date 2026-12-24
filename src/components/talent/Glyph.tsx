@@ -41,14 +41,36 @@ interface GlyphProps {
   name: string;
   size?: number;
   className?: string;
+  /** Class for the mark's last stroke, so one part can carry the accent. */
+  accent?: string;
 }
+
+/** The mark's shapes alone, for a drawing that already has its own <svg>. */
+export const GlyphShapes: React.FC<Pick<GlyphProps, 'name' | 'accent'>> = ({ name, accent }) => {
+  const shapes = parse(name).slice();
+  const last = shapes[shapes.length - 1];
+  // A path that lifts the pen gives up only its final stroke.
+  const cut = accent && last && last.tag === 'path' ? last.attrs.d.lastIndexOf('M') : 0;
+  if (cut > 0) {
+    shapes.splice(-1, 1,
+      { tag: 'path', attrs: { ...last.attrs, d: last.attrs.d.slice(0, cut) } },
+      { tag: 'path', attrs: { ...last.attrs, d: last.attrs.d.slice(cut) } });
+  }
+  return (
+    <>
+      {shapes.map((s, i) => React.createElement(s.tag, {
+        key: i, ...s.attrs, ...(accent && i === shapes.length - 1 ? { className: accent } : {}),
+      }))}
+    </>
+  );
+};
 
 /**
  * The renderer contract from glyphs.ts: a 24 viewBox, no fill, currentColor
  * stroke at 1.8 with round caps and joins. Decorative on every host, so it is
  * hidden from AT here once rather than at each call site.
  */
-const Glyph: React.FC<GlyphProps> = ({ name, size = 22, className }) => (
+const Glyph: React.FC<GlyphProps> = ({ name, size = 22, className, accent }) => (
   <svg
     className={className}
     viewBox="0 0 24 24"
@@ -62,9 +84,7 @@ const Glyph: React.FC<GlyphProps> = ({ name, size = 22, className }) => (
     aria-hidden="true"
     focusable="false"
   >
-    {parse(name).map((s, i) =>
-      React.createElement(s.tag, { key: i, ...s.attrs }),
-    )}
+    <GlyphShapes name={name} accent={accent} />
   </svg>
 );
 

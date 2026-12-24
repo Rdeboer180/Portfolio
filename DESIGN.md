@@ -165,7 +165,7 @@ A near-monochrome bench (ink on paper, cool off-whites for depth) with a single 
 
 ### Named Rules
 **The Signal Orange Rule.** Orange is the only chromatic voice on the page. It may carry both emphasis and state, but it is the sole accent: never introduce a second hue to compete with it, and never let a screen turn orange-heavy. When orange appears, it should mean something (a link, an action, an active section, a selection).
-On the talent tree's Ink panel, orange is spent only on earned state: the ramp a node climbs as points land, the fill and glow at 5 / 5, the lit paths between them, and the one primary action per surface.
+On the skill tree (/talent-tree/), orange is spent only on what the chosen version added, plus the one Play button. Points already there are Steel, and mastered is Ink with a foil edge, so the orange always answers one question: what was new then.
 
 **The No-Categorical-Palette Rule.** When a diagram or module needs its parts told apart, distinguish them with icon, label, border weight, and the selection frame — not with a palette of category tints. A pastel surface per category is the most common way this system gets diluted, and it was explicitly considered and rejected for the How I work ecosystem board (homepage section 03): the two working surfaces there use the existing Orange Tint and Cool Paper families, the hub earns its weight from the selection frame, and the remaining five nodes are deliberately identical paper cards. Identical is the point — it is what makes them read as equally legitimate rather than decorative.
 
@@ -282,8 +282,19 @@ Anatomy is fixed across all three: icon, title (Hubot Sans Bold, 17px; hub 19px)
 
 The idea the component exists to carry: **the system is not owned by Figma or by code. Both are working surfaces that read from and feed back into shared product knowledge** — which also has to reach documentation, agent workflows, QA, the team, and governance.
 
+### Skill tree (version history)
+
+`/talent-tree/` since 24 December 2026 (`SkillHistory`, `historyTree.ts`, `historyMotion.ts`). The career as a file's version history: seven saved versions beside the tree they built. It replaced the three-lane canvas.
+
+- **The drawing:** three white isometric sheets, one stack per skill, one chip per point. Every position is worked out from the skill data in `historyTree.ts`; nothing is placed by hand. A phone gets its own narrower drawing. Both are in the page and CSS shows one, so the saved HTML is right at every width.
+- **Chips:** Steel for points already there, Signal Orange for the ones this version added, Ink with a foil edge for the fifth. An empty skill is a flat outline.
+- **Mastered cards:** the home pack's foil edge at 3px on Paper, Ink and Orange Tint faces, with one stroke of the icon in orange. They stay on screen under the nav on phones.
+- **Motion:** a point leaves its own square in the history and lands on its skill in 720ms on `$ease-out`; a fifth point sends the card to the rack. Nothing fades in, so a point is always in one place. Any press interrupts any other. "Watch it grow" runs all seven in 18 seconds. Reduced motion jumps.
+- **Data:** `src/data/talent/history.ts` holds what each version added, and its test keeps the seven equal to `RYAN_ALLOCATION`. How the points split between versions is an estimate; the totals are not.
+- **Use this, not that:** to change a level, edit `RYAN_ALLOCATION` and the version that earned it. Never type a count into the page.
+
 ### Talent Node (on Ink)
-The node of the talent tree (/talent-tree, and the miniature in homepage section 05). The one dark surface in the system: the tree sits on an Ink (#1b1b1b) panel with a 12px radius, hairlines at 8% white, Cool Paper labels (Inter 12 to 13px), Steel meta (Menlo 10px), and the section rule's 7px Steel selection handles on the panel corners. A node is a circle carrying the skill glyph (24 grid, 1.8 stroke, round caps; glyph and ring always take the same value): 44px with a 22px glyph on the page, 40px / 20px on the mobile sheet, 20px / 11px in the miniature and the hero chip.
+The node of the miniature in homepage section 05. (The skill tree's own page left Ink in November 2026 and is described above.) The one dark surface in the system: the tree sits on an Ink (#1b1b1b) panel with a 12px radius, hairlines at 8% white, Cool Paper labels (Inter 12 to 13px), Steel meta (Menlo 10px), and the section rule's 7px Steel selection handles on the panel corners. A node is a circle carrying the skill glyph (24 grid, 1.8 stroke, round caps; glyph and ring always take the same value): 44px with a 22px glyph on the page, 40px / 20px on the mobile sheet, 20px / 11px in the miniature and the hero chip.
 - **Unspent (0):** ring 1px white at 14%, glyph Steel at 55%, no fill.
 - **Locked crown** (its foundation holds fewer than 3): ring 1px dashed white at 14%, glyph Steel at 30%.
 - **Levels 1 to 4:** ring 1.5px (1px at 20px) and glyph in Signal Orange at 40% / 55% / 70% / 85%.
@@ -339,7 +350,7 @@ How Ryan's own prompts appear anywhere the site or a prototype shows the convers
 
 ### Talent Atlas v2 — retired (November 8, 2026)
 
-The Atlas's scoped territory exception (muted blue, orange and sage, September 14) is retired with the Atlas. `/talent-tree/` is the three-lane skill tree again, on the v7 tree, and the `--talent-design-*`, `--talent-technical-*` and `--talent-code-*` families are gone from `_tokens.scss` and `/design-system/`. The no-categorical-palette rule applies to the skill tree again. The build-your-own path went with it (also 8 November): `/talent-tree/build/` and every older share link now land on Ryan's tree, which is read only. `references/core-ui-elements/patterns/talent-atlas.md` is history, not a spec.
+The Atlas's scoped territory exception (muted blue, orange and sage, September 14) is retired with the Atlas. `/talent-tree/` went back to the three-lane skill tree on the v7 tree (and on 24 December 2026 to the version history above), and the `--talent-design-*`, `--talent-technical-*` and `--talent-code-*` families are gone from `_tokens.scss` and `/design-system/`. The no-categorical-palette rule applies to the skill tree again. The build-your-own path went with it (also 8 November): `/talent-tree/build/` and every older share link now land on Ryan's tree, which is read only. `references/core-ui-elements/patterns/talent-atlas.md` is history, not a spec.
 
 ### Homepage spacing study — September 2026
 

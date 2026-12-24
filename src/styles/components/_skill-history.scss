@@ -1,0 +1,672 @@
+@import '../variables';
+
+// ============================================
+// The skill tree as a version history (SkillHistory.tsx, historyMotion.ts)
+// The canvas ground, white sheets and Steel chips; Signal Orange is spent only
+// on what the chosen version added and on the one Play button. Mastered cards
+// carry the home pack's foil edge. Layout: one column, two from 1024px, three
+// from 1280px. Text inside the drawing is sized in the drawing's own units.
+// ============================================
+
+$sh-line: var(--rd-steel-light);
+// The home pack's card edge (pocketHero.scss, --foil), its two ends in Steel so
+// the edge holds against white.
+$sh-foil: linear-gradient(117deg, var(--rd-steel), var(--rd-paper) 20%, var(--rd-orange-soft) 38%, var(--rd-steel-light) 60%, var(--rd-paper) 82%, var(--rd-steel));
+
+@mixin sh-heading($size, $tracking: -0.03em, $line: 1.25) {
+  font-family: $font-family-heading;
+  font-size: $size;
+  font-weight: $font-weight-extrabold;
+  line-height: $line;
+  letter-spacing: $tracking;
+}
+
+@mixin sh-mono {
+  font-family: $font-family-mono;
+  font-size: 12px;
+  font-weight: $font-weight-regular;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--rd-steel-dark);
+}
+
+.skill-history {
+  // The site nav's height, which the rack sticks under, and its side edge.
+  --sh-nav: 65px;
+  --sh-edge: var(--gutter);
+  overflow-x: clip;
+  color: var(--rd-ink);
+  background-color: var(--rd-cool-paper);
+  background-image: radial-gradient(rgba(143, 157, 175, 0.45) 1px, transparent 1px);
+  background-size: 20px 20px;
+  font-family: $font-family-primary;
+  font-size: 15px;
+  line-height: 1.45;
+
+  button:not(:where(.btn)) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: 3px solid var(--rd-signal-orange);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  h2 {
+    @include sh-heading(18px, -0.03em, 1.2);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  p { margin: 0; }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 22px var(--sh-edge) $spacing-3xl;
+  }
+
+  // ---- the headline and the six -------------------------------------------
+
+  // Its box goes on phones so the rack can stay on screen for the whole page.
+  &__lead { display: contents; }
+
+  &__intro {
+    h1 {
+      @include sh-heading(46px, -0.055em, 0.96);
+      margin: 0;
+      white-space: nowrap;
+
+      > span { display: block; color: var(--rd-signal-orange); font-variant-numeric: tabular-nums; }
+    }
+
+    p {
+      margin-top: 10px;
+      font: #{$font-weight-bold} 15px/1.3 $font-family-heading;
+      letter-spacing: -0.02em;
+      color: var(--rd-slate);
+    }
+
+    a {
+      color: var(--rd-orange-deep);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+
+      &:hover { color: var(--rd-ink); }
+    }
+  }
+
+  &__mastered {
+    position: sticky;
+    top: var(--sh-nav);
+    z-index: 6;
+    margin: 14px calc(var(--sh-edge) * -1) 0;
+    padding: 8px var(--sh-edge) 10px;
+    background: var(--rd-cool-paper);
+
+    h2 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 15px;
+
+      span { @include sh-mono; }
+    }
+
+    ol {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    li {
+      position: relative;
+      height: 58px;
+      border: 1px solid $sh-line;
+      border-radius: 7px;
+      background: rgb(255 255 255 / 0.45);
+
+      > svg {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 24px;
+        height: 24px;
+        color: var(--rd-steel);
+        opacity: 0.55;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    svg { stroke-width: 1.5; }
+  }
+
+  &__card {
+    position: absolute;
+    inset: -1px;
+    z-index: 4;
+    padding: 2.5px;
+    border-radius: 7px;
+    background: $sh-foil;
+    box-shadow: 0 1px 3px rgb(27 27 27 / 0.14), 0 10px 20px rgb(27 27 27 / 0.13);
+  }
+
+  &__face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--rd-paper);
+    color: var(--rd-ink);
+
+    svg { width: 26px; height: 26px; }
+
+    strong {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    li:nth-child(2n):not(:last-child) > div > & { background: var(--rd-ink); color: var(--rd-paper); }
+    li:nth-child(3) > div > &,
+    li:nth-child(5) > div > & { background: var(--rd-orange-tint); }
+  }
+
+  &__accent { stroke: var(--rd-signal-orange); }
+
+  // ---- the version bar, below 1024px --------------------------------------
+
+  &__bar {
+    scroll-margin-top: calc(var(--sh-nav) + 13px);   // with scroll-padding-top (96px): clear of the pinned rack
+    margin-top: 14px;
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 48px;
+    }
+
+    // Seven 44px targets need 308px; the narrowest phones borrow the gutter.
+    ol {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin: 4px min(0px, (100% - 308px) / 2) 0;
+    }
+
+    li button {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 44px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 19px;
+        height: 6px;
+        border-radius: 2px;
+        background: $sh-line;
+      }
+
+      &.is-saved::before { background: var(--rd-steel); }
+      &[aria-current='true']::before { top: 16px; height: 12px; background: var(--rd-signal-orange); }
+    }
+  }
+
+  &__now {
+    min-height: 122px;
+    margin-top: 4px;
+
+    b {
+      @include sh-heading(17px, -0.03em, 1.3);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      color: var(--rd-orange-deep);
+    }
+
+    strong {
+      @include sh-heading(30px, -0.05em, 1.02);
+      display: block;
+      margin: 4px 0 6px;
+      text-wrap: balance;
+    }
+
+    p { font-size: 15px; color: var(--rd-slate); }
+  }
+
+  // ---- the tree -----------------------------------------------------------
+
+  &__stage { position: relative; z-index: 3; min-width: 0; }
+
+  &__tree {
+    position: relative;
+    margin: 0 auto;
+
+    &--small { max-width: 560px; }
+    &--wide { display: none; max-width: 760px; }
+  }
+
+  &__art {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  button.skill-history__node {
+    position: absolute;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    scroll-margin: 176px 0 210px;   // clear of the rack and an open caption
+    transform: translate(-50%, -50%);
+
+    &:focus-visible { border-radius: 8px; }
+  }
+
+  &__sheet { fill: var(--rd-paper); stroke: $sh-line; stroke-width: 1; }
+  &__sheet-edge { fill: $sh-line; }
+  &__sheet-name {
+    font: #{$font-weight-bold} 13px $font-family-heading;
+    letter-spacing: -0.02em;
+    fill: var(--rd-ink);
+  }
+  &__sheet-count { font: 400 12px $font-family-mono; letter-spacing: 0; fill: var(--rd-steel-dark); }
+
+  &__stack { transition: opacity 300ms $ease-out; }
+  .is-dim &__stack:not(.is-in) { opacity: 0.22; }
+
+  &__foot { fill: var(--rd-cool-paper); stroke: $sh-line; stroke-width: 1; }
+  &__shadow { fill: var(--rd-ink); }
+
+  &__chip-top { fill: $sh-line; transition: fill 300ms $ease-out; }
+  &__chip-side { fill: var(--rd-steel); transition: fill 300ms $ease-out; }
+  &__chip-foil { fill: none; stroke-width: 2.4; visibility: hidden; }
+  &__chip.is-new &__chip-top { fill: var(--rd-signal-orange); }
+  &__chip.is-new &__chip-side { fill: var(--rd-orange-deep); }
+  &__chip.is-mastered &__chip-top { fill: var(--rd-ink); }
+  &__chip.is-mastered &__chip-side { fill: var(--rd-slate); }
+  &__chip.is-mastered &__chip-foil { visibility: inherit; }
+
+  &__glyph {
+    fill: none;
+    stroke: var(--rd-steel);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 300ms $ease-out;
+
+    &.is-on { stroke: var(--rd-ink); }
+    &.is-new, &.is-mastered { stroke: var(--rd-paper); }
+  }
+
+  // Thirty names do not fit a phone: it shows the version's own and the picked.
+  &__name {
+    visibility: hidden;
+    font: #{$font-weight-medium} 10.5px $font-family-primary;
+    text-anchor: middle;
+    fill: var(--rd-slate);
+
+    &.is-empty { fill: var(--rd-graphite); }
+    &.is-new { visibility: visible; font-weight: $font-weight-bold; fill: var(--rd-ink); }
+    &.is-picked { visibility: visible; }
+  }
+
+  &__arm {
+    stroke: var(--rd-ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+
+    &.is-short { stroke: var(--rd-steel); stroke-dasharray: 1 7; }
+  }
+  &__pin { fill: var(--rd-paper); stroke: var(--rd-ink); stroke-width: 2.4; }
+  &__ring { fill: none; stroke: var(--rd-ink); stroke-width: 2; }
+
+  &__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: flex-start;
+    gap: 8px 16px;
+    min-height: 58px;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid $sh-line;
+    font-size: 14px;
+    color: var(--rd-slate);
+
+    strong { @include sh-heading(32px, -0.05em, 1.1); display: none; flex: 0 0 100%; color: var(--rd-ink); }
+    b { @include sh-heading(16px, -0.025em, 1.3); color: var(--rd-ink); }
+    p { flex: 0 0 100%; max-width: 62ch; line-height: 1.5; }
+    em { font-style: normal; font-weight: $font-weight-semibold; color: var(--rd-ink); }
+
+    // Something is picked: its caption stays on screen while the tree is.
+    &.is-open {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      margin-inline: calc(var(--sh-edge) * -1);
+      padding: 14px var(--sh-edge) 16px;
+      background: var(--rd-cool-paper);
+    }
+  }
+
+  &__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: var(--rd-steel); }
+    &--new::before { background: var(--rd-signal-orange); }
+    &--mastered::before { background: var(--rd-ink); box-shadow: 0 0 0 1.5px var(--rd-paper), 0 0 0 2.5px var(--rd-steel); }
+  }
+
+  &__work {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+
+    // 44px to press, in a line of 20
+    .text-link { position: relative; white-space: nowrap; }
+    .text-link::after { content: ''; position: absolute; inset: -12px -6px; }
+  }
+  &__lock { @include sh-mono; font-size: 11px; }
+
+  // ---- what the points unlock ----------------------------------------------
+
+  &__unlocks {
+    margin-top: 26px;
+
+    ul { margin-top: 6px; }
+    li { border-top: 1px solid $sh-line; }
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 44px;
+      font-weight: $font-weight-medium;
+
+      &::before {
+        content: '';
+        flex: none;
+        width: 9px;
+        height: 9px;
+        border: 1.5px solid var(--rd-steel);
+        border-radius: 2px;
+      }
+      &.is-open::before { background: var(--rd-ink); border-color: var(--rd-ink); }
+      &[aria-pressed='true']::before { background: var(--rd-signal-orange); border-color: var(--rd-signal-orange); }
+
+      &:hover span,
+      &[aria-pressed='true'] span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+      i { @include sh-mono; margin-left: auto; font-style: normal; }
+    }
+  }
+
+  // ---- the history ---------------------------------------------------------
+
+  &__play { flex: none; min-width: 92px; justify-content: center; gap: 9px; white-space: nowrap; }
+  &__time { @include sh-mono; color: inherit; }
+
+  &__versions {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+
+    header { display: none; }
+
+    li { border-top: 1px solid $sh-line; }
+    li:last-child { border-bottom: 1px solid $sh-line; }
+
+    li button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 11px 0 13px;
+
+      &[aria-current='true'] .skill-history__title > span:first-child { color: var(--rd-orange-deep); }
+      &[aria-current='true'] .skill-history__cells .is-saved { background: var(--rd-signal-orange); box-shadow: none; }
+    }
+  }
+
+  &__next {
+    padding: 10px 0 12px;
+
+    // two classes, over the rule above every other row
+    .skill-history__versions & { border-top: 1px dashed var(--rd-steel); }
+    p { font-size: 14.5px; line-height: 1.4; color: var(--rd-slate); }
+  }
+
+  &__title {
+    @include sh-heading(17px);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  &__date { @include sh-mono; }
+
+  &__what {
+    display: block;
+    margin: 1px 0 8px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--rd-slate);
+  }
+
+  &__cells {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+
+    i { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--rd-steel); }
+    .is-saved { background: var(--rd-steel); }
+  }
+
+  &__see {
+    @include sh-heading(17px, -0.025em, 1.3);
+    display: table;
+    position: relative;
+    margin: 22px 0 0 auto;
+
+    &::after { content: ''; position: absolute; inset: -11px -8px; }
+  }
+
+  @media (max-width: $breakpoint-2xs - 1px) {
+    &__time { display: none; }
+    &__intro h1 { font-size: 42px; }
+  }
+
+  // ---- tablets: room for all thirty names, and the taller nav ---------------
+
+  @media (min-width: $breakpoint-sm) and (max-width: $breakpoint-lg - 1px) {
+    &__name { visibility: inherit; font-size: 7.6px; }
+    &__name.is-new, &__name.is-picked { visibility: inherit; }
+    &__sheet-name, &__sheet-count { font-size: 10px; }
+  }
+  @media (min-width: $breakpoint-md + 1px) {
+    --sh-nav: 89px;
+    --sh-edge: 48px;
+  }
+
+  // ---- two columns ---------------------------------------------------------
+
+  @media (min-width: $breakpoint-lg) {
+    &__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 336px;
+      grid-template-rows: auto auto 1fr;
+      column-gap: 28px;
+      padding: 28px var(--sh-edge) 40px;
+    }
+
+    &__lead {
+      position: relative;
+      z-index: 4;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto minmax(0, 560px);
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 26px;
+    }
+    &__bar { display: none; }
+
+    &__intro h1 { font-size: 50px; }
+    &__intro p { margin-top: 14px; font-size: 16px; white-space: nowrap; }
+
+    &__mastered {
+      position: static;
+      margin: 0;
+      padding: 0;
+      background: none;
+
+      h2 { font-size: 18px; }
+      ol { gap: 8px; margin-top: 10px; }
+      li { height: 104px; border-radius: 9px; }
+      li > svg { left: 5px; top: 26px; width: 28px; height: 28px; transform: none; }
+    }
+
+    &__card { padding: 3px; border-radius: 9px; }
+    &__face {
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 0 3px 9px 6px;
+      border-radius: 6px;
+
+      svg { width: 28px; height: 28px; margin-bottom: auto; transform: translateY(23px); }
+
+      strong {
+        @include sh-heading(10px, -0.045em, 1);
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+
+        &::after { content: '.'; color: var(--rd-signal-orange); }
+      }
+    }
+
+    &__stage { grid-area: 2 / 1; margin-top: 0; }
+    &__tree--small { display: none; }
+    &__tree--wide { display: block; }
+    &__sheet-name { font-size: 14px; text-anchor: end; }
+    &__name { visibility: inherit; font-size: 13px; }
+    &__name.is-new, &__name.is-picked { visibility: inherit; }
+
+    &__caption { min-height: 92px; }
+    &__caption.is-open { margin-inline: 0; padding-inline: 0; }
+    &__caption strong { display: block; }
+
+    &__unlocks {
+      grid-area: 3 / 1;
+      ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    }
+
+    &__versions {
+      grid-area: 2 / 2 / 4 / 3;
+      margin-top: 0;
+
+      header { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 10px; }
+
+      li button {
+        padding: 10px 16px 12px;
+
+        &:hover { background: rgb(255 255 255 / 0.6); }
+        &[aria-current='true'] { background: var(--rd-paper); }
+
+        // the selection handles from the section rule
+        &::before, &::after {
+          content: '';
+          position: absolute;
+          top: -3px;
+          display: none;
+          width: 5px;
+          height: 5px;
+          background: var(--rd-steel);
+        }
+        &::before { left: 0; }
+        &::after { right: 0; }
+        &[aria-current='true']::before, &[aria-current='true']::after { display: block; }
+      }
+    }
+    &__next { padding: 10px 16px 12px; }
+    &__next p, &__what { font-size: 13.5px; }
+  }
+
+  // ---- three columns -------------------------------------------------------
+
+  @media (min-width: $breakpoint-xl) {
+    &__inner {
+      grid-template-columns: 284px minmax(0, 1fr) 336px;
+      grid-template-rows: auto 1fr;
+      column-gap: 20px;
+      padding-top: 30px;
+    }
+
+    &__lead { grid-area: 1 / 1; display: block; margin: 0; }
+    &__intro p { font-size: 15px; }
+    &__mastered {
+      margin-top: 34px;
+
+      ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      li { height: 118px; }
+      li > svg { left: 12px; }
+    }
+    &__face { padding: 0 6px 9px 9px; }
+    &__face strong { font-size: 11px; }
+
+    &__stage { grid-area: 1 / 2 / 3 / 3; }
+    // As tall as the window allows with the caption under it.
+    &__tree--wide { max-width: clamp(520px, (100vh - 240px) * 0.96, 760px); }
+    &__unlocks {
+      grid-area: 2 / 1;
+      position: relative;
+      z-index: 4;
+      margin-top: 30px;
+
+      ul { display: block; }
+    }
+    &__versions { grid-area: 1 / 3 / 3 / 4; }
+  }
+
+  @media (min-width: 1400px) {
+    &__inner { grid-template-columns: 302px minmax(0, 1fr) 344px; column-gap: 22px; }
+    &__intro h1 { font-size: 54px; }
+    &__intro p { font-size: 16px; }
+    &__face strong { font-size: 11.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__stack, &__chip-top, &__chip-side, &__glyph { transition: none; }
+  }
+}

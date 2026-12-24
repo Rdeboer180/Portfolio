@@ -1,11 +1,10 @@
 // ============================================
 // TalentTreePage — /talent-tree/
-// Ryan's skill tree, read only, in board 25's look (SkillTreeCanvas). The
+// Ryan's skill tree, read only, as a version history (SkillHistory). The
 // build-your-own route was retired on 8 November 2026: /talent-tree/build/ and
 // every older share link now land here, on Ryan's tree, with no state.
 //
-// Everything shown is computed by src/data/talent; SkillTreeCanvas holds the page
-// state. This file owns the route: the head metadata, the nav and the footer.
+// This file owns the route: the head metadata, the nav and the footer.
 // ============================================
 
 import React from 'react';
@@ -13,26 +12,24 @@ import Footer from './Footer';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { RYAN_CLASS_LABEL } from '../data/talent/ryan';
-import SkillTreeCanvas, { FRONT_ROUTE } from './talent/SkillTreeCanvas';
+import SkillHistory from './talent/SkillHistory';
 import '../styles/styles.scss';
 // the skill tree's own styles, loaded with its page rather than with every page
-import '../styles/components/_skill-tree.scss';
+import '../styles/components/_skill-history.scss';
 import SiteNav from './SiteNav';
 
 const TalentTreePage: React.FC = () => {
   usePageMeta({
     title: 'Skill tree | Ryan DeBoer',
     description: `I could never pick one title, so I built a skill tree and put sixteen years of points where they went. ${RYAN_CLASS_LABEL}, Lv 16.`,
-    canonical: `${SITE.portfolioUrl}${FRONT_ROUTE}`,
+    canonical: `${SITE.portfolioUrl}/talent-tree/`,
     ogType: 'website',
   });
 
   return (
-    <article className="fc-page">
+    <article>
       <SiteNav />
-      <div className="fc-page__body">
-        <SkillTreeCanvas />
-      </div>
+      <SkillHistory />
       <Footer />
     </article>
   );
