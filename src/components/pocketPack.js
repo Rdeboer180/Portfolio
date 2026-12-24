@@ -1,4 +1,5 @@
 import { attachCardLight } from '../utils/cardLight';
+import { PROTECTED_WORK } from '../data/protectedWork';
 import { mountHeroNotebook } from './heroNotebookMotion';
 // Keep the foil and card transforms on a single animation clock. React owns
 // the static content, and this controller lives only as long as its hero.
@@ -143,7 +144,12 @@ export function mountPocketPack(root) {
   }
   function focusCard(i) {
     if (live.o < 2.17 || busy) return;
-    if (i === active) return;
+    // The front card is already up: a click on it opens its study, an unlocked one if it has one.
+    if (i === active) {
+      const links = [...studyRow.querySelectorAll('a')];
+      (links.find((a) => !PROTECTED_WORK.has(a.pathname.split('/')[2])) ?? links[0])?.click();
+      return;
+    }
     $('cards').classList.add('switching');
     stopFlip();
     previous = Number(panel.dataset.line);

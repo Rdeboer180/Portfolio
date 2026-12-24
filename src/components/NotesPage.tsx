@@ -2,14 +2,14 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { ARCHIVE, FRONT_COLUMN, LEAD, LEAD_TOPIC, LEAD_TEASER } from '../data/notes';
+import { ARCHIVE, FRONT_COLUMN, KIND_LABEL, LEAD } from '../data/notes';
 import { preloadNotePage } from '../utils/notePages';
 import { savedScroll } from '../utils/scrollMemory';
 import Footer from './Footer';
 import SiteNav from './SiteNav';
 import NotesMast from './notes/NotesMast';
-import NoteWatch from './notes/NoteWatch';
-import { arrive, leave } from './notes/watchTravel';
+import { NOTE_ART } from './notes/noteArt';
+import { arrive, leave } from './notes/artTravel';
 import '../styles/styles.scss';
 
 // ============================================
@@ -17,6 +17,8 @@ import '../styles/styles.scss';
 // with its art, a column of three, then every other note as a dated line.
 // Which notes run on the front is set in data/notes.tsx.
 // ============================================
+
+const Lead = NOTE_ART[LEAD.slug]?.art;
 
 const NotesPage: React.FC = () => {
   const location = useLocation();
@@ -45,7 +47,7 @@ const NotesPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The note is ready before the click, so the stopwatch can go straight there.
+  // The note is ready before the click, so the art can go straight there.
   useEffect(() => {
     const idle = setTimeout(preloadNotePage, 1200);
     return () => clearTimeout(idle);
@@ -60,16 +62,16 @@ const NotesPage: React.FC = () => {
         <div className="sunday__front">
           <section className="sunday-lead" aria-label="The lead">
             <div className="sunday-lead__art">
-              <div className="sunday-lead__stage" data-watch-stage>
-                <img className="sunday-lead__screen" data-desk="screen" src="/images/notes/sunday/draft-packs.webp" width="680" height="536" alt="" />
+              <div className="sunday-lead__stage" data-art-stage aria-hidden="true">
+                {NOTE_ART[LEAD.slug]?.desk}
                 <span className="sunday-lead__pencil"><img data-desk="pencil" src="/images/notes/sunday/pencil.svg" width="286" height="16" alt="" /></span>
               </div>
-              <NoteWatch />
+              {Lead && <Lead />}
             </div>
             <p className="sunday-rule">The lead</p>
-            <p className="sunday-meta"><b>{LEAD_TOPIC}</b> · <time dateTime={LEAD.dateISO}>{LEAD.date}</time> · {LEAD.read}</p>
+            <p className="sunday-meta"><b>{NOTE_ART[LEAD.slug]?.topic ?? KIND_LABEL[LEAD.kind]}</b> · <time dateTime={LEAD.dateISO}>{LEAD.date}</time> · {LEAD.read}</p>
             <h2 className="sunday-lead__title"><Link to={`/notes/${LEAD.slug}/`} state={{ fromNotes: true }}>{LEAD.title}</Link></h2>
-            <p className="sunday-lead__dek">{LEAD_TEASER}</p>
+            <p className="sunday-lead__dek">{LEAD.dek}</p>
             <span className="sunday-lead__go" aria-hidden="true">Read the note <i>→</i></span>
           </section>
 

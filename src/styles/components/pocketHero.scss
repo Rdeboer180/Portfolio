@@ -686,7 +686,7 @@
       outline-offset: 3px;
     }
     .cards.ready .dcard {
-      cursor: default;
+      cursor: pointer;
       pointer-events: auto;
     }
     .cards.switching .dcard {
@@ -769,7 +769,7 @@
     .packwrap {
       contain: none;
       touch-action: pan-x pinch-zoom;
-      cursor: grab;
+      cursor: pointer;
       transform-origin: 50% 52%;
     }
     .packwrap:active {

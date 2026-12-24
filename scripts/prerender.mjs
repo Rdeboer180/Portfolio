@@ -243,6 +243,17 @@ async function main() {
         );
       });
 
+      // The reduced-motion capture expands all eight personal lists in the
+      // hero. Keep them once, after the career stories, in static reading order.
+      const archive = clone.querySelector('[data-channel-lists]');
+      if (archive) {
+        const lists = clone.querySelector('#opening > .channel-reading');
+        if (!lists || lists.querySelectorAll('ol > li').length !== 80) {
+          throw new Error('Incomplete About list transcript');
+        }
+        archive.append(lists);
+      }
+
       const root = clone.querySelector('#root');
       if (root) {
         // ── Put back what DOM serialization loses ──────────────────────────

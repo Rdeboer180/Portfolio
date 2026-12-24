@@ -405,24 +405,22 @@ export const getNote = (slug: string): Note | undefined =>
   NOTES.find((n) => n.slug === slug);
 
 // ── The front page ──────────────────────────────────────────────────────────
-// The Sunday edition's editorial picks: the lead (its art is the stopwatch,
-// which travels into the note) and the column beside it. Everything else is
+// The Sunday edition's editorial picks: the lead (its art, set in
+// components/notes/noteArt.tsx, travels into the note) and the column beside it. Everything else is
 // the archive, newest first.
 const pick = (slug: string) => getNote(slug) as Note;
 
-export const LEAD = pick('playdraft-pick-on-the-clock');
-export const LEAD_TOPIC = 'PlayDraft';
-export const LEAD_TEASER = 'I queued a pick, searched for something else and let the clock run out. PlayDraft took the search result.';
+export const LEAD = pick('designing-by-dictation');
 export const FRONT_COLUMN = [
-  'designing-by-dictation',
   'my-discernment-deployed-as-an-agent',
   'a-design-system-in-more-than-one-size',
+  'playdraft-pick-on-the-clock',
 ].map(pick);
 export const ARCHIVE = NOTES_BY_DATE.filter((n) => n !== LEAD && !FRONT_COLUMN.includes(n));
 
-/** What to read next: PlayDraft's other story after the lead, else the next older finished note. */
+/** What to read next: PlayDraft's other story after the clock, else the next older finished note. */
 export function nextNote(note: Note): Note {
-  if (note === LEAD) return pick('simplifying-playdraft-without-losing-the-game');
+  if (note.slug === 'playdraft-pick-on-the-clock') return pick('simplifying-playdraft-without-losing-the-game');
   const finished = NOTES_BY_DATE.filter((n) => n.status !== 'draft' || n === note);
   return finished[(finished.indexOf(note) + 1) % finished.length];
 }

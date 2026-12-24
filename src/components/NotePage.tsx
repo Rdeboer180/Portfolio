@@ -4,14 +4,14 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-route
 import { SITE } from '../data/site';
 import { AUTHOR } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { getNote, KIND_LABEL, LEAD, LEAD_TOPIC, nextNote } from '../data/notes';
+import { getNote, KIND_LABEL, nextNote } from '../data/notes';
 import { NOTE_BODIES } from '../data/notesBodies';
 import Footer from './Footer';
 import { PlayDraftLaunch } from './PlayDraftRelease';
 import { preloadNotesPage } from '../utils/notePages';
 import NotesMast from './notes/NotesMast';
-import NoteWatch from './notes/NoteWatch';
-import { arrive, leave } from './notes/watchTravel';
+import { NOTE_ART } from './notes/noteArt';
+import { arrive, leave } from './notes/artTravel';
 import '../styles/styles.scss';
 import SiteNav from './SiteNav';
 
@@ -68,7 +68,7 @@ const NotePage: React.FC = () => {
 
   if (!note) return <Navigate to="/notes" replace />;
 
-  const isLead = note.slug === LEAD.slug;
+  const { art: Art, topic } = NOTE_ART[note.slug] ?? {};
   const next = nextNote(note);
   // Opened from the index: go back to it, so the reader keeps their place.
   const toIndex = (event: React.MouseEvent) => {
@@ -83,12 +83,12 @@ const NotePage: React.FC = () => {
       <SiteNav current="notes" />
       <div className="sunday__page">
         <NotesMast />
-        <div className={`sunday-note${isLead ? ' sunday-note--art' : ''}`}>
+        <div className={`sunday-note${Art ? ' sunday-note--art' : ''}`}>
           <aside className="sunday-note__side" aria-label="About this note">
             {allNotes}
-            {isLead && <NoteWatch />}
+            {Art && <Art />}
             <p className="sunday-meta" data-arrives>
-              <b>{isLead ? LEAD_TOPIC : KIND_LABEL[note.kind]}</b>{dot}
+              <b>{topic ?? KIND_LABEL[note.kind]}</b>{dot}
               <time dateTime={note.dateISO}>{note.date}</time>{dot}
               <span>{note.status === 'draft' ? 'Draft' : note.read}</span>
               {note.inProgress && <>{dot}<span>In progress</span></>}
