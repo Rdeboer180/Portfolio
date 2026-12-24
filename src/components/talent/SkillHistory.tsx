@@ -20,7 +20,7 @@ import { ClassLabel } from './ClassName';
 import Glyph, { GlyphShapes } from './Glyph';
 import { FILM_SECONDS, HistoryMotion, createHistoryMotion } from './historyMotion';
 import {
-  ABILITY_ROWS, DRAWING, LATEST, MASTERED, Mode, PAINT_ORDER, POINTS, SKILLS, Skill, VERSION_POINTS,
+  ABILITY_ROWS, DRAWING, LATEST, MASTERED, Mode, PAINT_ORDER, SKILLS, Skill, VERSION_POINTS,
   nameLines, r2, rankAt, sheetCount, sheetTotal, skillLabel, stackPose, totalAt,
 } from './historyTree';
 
