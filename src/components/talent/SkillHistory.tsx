@@ -11,7 +11,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HISTORY, NEXT_VERSION } from '../../data/talent/history';
+import { DIVE_CHANNEL, DIVE_STORY, HISTORY, NEXT_VERSION } from '../../data/talent/history';
 import { PROTECTED_WORK } from '../../data/protectedWork';
 import { RYAN_CLASS_LABEL, RYAN_NODE_NOTES, RYAN_NODE_PROOF } from '../../data/talent/ryan';
 import { TREES } from '../../data/talent/trees';
@@ -331,9 +331,22 @@ const SkillHistory: React.FC = () => {
               ))}
             </ol>
             <div className="skill-history__now" aria-live="polite">
-              {at
-                ? <><b>{at.name} <span className="skill-history__date">{at.date}</span></b><strong>{at.how}</strong><p>{at.what}</p></>
-                : <b>Before any of it</b>}
+              {at ? (
+                <>
+                  <b>{at.name} <span className="skill-history__date">{at.date}</span></b>
+                  <strong>{at.how}</strong>
+                  <p>
+                    {at.id === 'dive-club' ? (
+                      <>
+                        {DIVE_STORY}{' '}
+                        <a className="text-link" href={DIVE_CHANNEL} target="_blank" rel="noopener noreferrer">
+                          Dive Club on YouTube ↗
+                        </a>
+                      </>
+                    ) : at.what}
+                  </p>
+                </>
+              ) : <b>Before any of it</b>}
             </div>
           </div>
         </div>

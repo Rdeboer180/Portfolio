@@ -4,22 +4,42 @@ import PlayDraftClockPrototype from '../PlayDraftClockPrototype';
 
 // The tiles that do something. Each one runs at the size it is shown.
 
-/** 1.01: the same six parts, placed by eye and then on the grid. */
-export function SnapLayout() {
-  const [designed, setDesigned] = useState(false);
+const layouts = {
+  assembled: 'Assembled',
+  designed: 'Designed',
+  taste: 'Use my design taste',
+} as const;
+export type Layout = keyof typeof layouts;
+export type SnapProps = { layout: Layout; onChange: (layout: Layout) => void };
+
+/** 1.01: first align the pieces, then decide which ones earn their place. */
+export function SnapLayout({ layout, onChange }: SnapProps) {
+  const [throws, setThrows] = useState(0);
+  const taste = layout === 'taste';
   return (
-    <div className={`snapLay${designed ? ' is-designed' : ''}`}>
+    <div className="snapLay" data-layout={layout}>
       <div className="snapLay__page">
-        <img src="/images/about-channel/fetch.webp" alt="" loading="lazy" />
+        <img src="/images/about-channel/fetch.webp" alt="Marvel looking up, ready to play fetch" loading="lazy" />
         <b>One more throw?</b>
-        <p>Marvel has not said no yet.</p>
-        <span className="snapLay__cta">Throw it</span>
-        <small>Best before dinner</small>
-        <i aria-hidden="true" />
+        {taste ? (
+          <>
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => setThrows(count => count + 1)}>Throw it</button>
+            <small role="status">{throws ? `${throws} ${throws === 1 ? 'throw' : 'throws'} later…` : 'Best before dinner'}</small>
+            {throws > 0 && <i key={throws} aria-hidden="true" />}
+          </>
+        ) : (
+          <>
+            <p>Marvel has not said no yet.</p>
+            <span className="snapLay__cta">Throw it</span>
+            <small>Best before dinner</small>
+            <i aria-hidden="true" />
+          </>
+        )}
       </div>
       <div className="segmented" role="group" aria-label="How the layout was made">
-        <button type="button" aria-pressed={!designed} onClick={() => setDesigned(false)}>Assembled</button>
-        <button type="button" aria-pressed={designed} onClick={() => setDesigned(true)}>Designed</button>
+        {(Object.keys(layouts) as Layout[]).map(key => (
+          <button key={key} type="button" aria-pressed={key === layout} onClick={() => onChange(key)}>{layouts[key]}</button>
+        ))}
       </div>
     </div>
   );

@@ -534,7 +534,8 @@
         "pick",
         "picks",
         "sr-only",
-        "tag"
+        "tag",
+        "skill-preview"
       ],
       "relatives": [
         "LayoutGrid",
@@ -647,6 +648,29 @@
         "SkillMastery",
         "SkillTreeCanvas",
         "DesignSystem"
+      ]
+    },
+    "LevelType": {
+      "size": "production",
+      "documented": "/design-system/#level-type",
+      "introduced": "this branch",
+      "path": "src/components/LevelType.tsx",
+      "blocks": [
+        "level-type"
+      ]
+    },
+    "TalentTreePage": {
+      "size": "production",
+      "documented": "/design-system/#level-type",
+      "introduced": "this branch",
+      "path": "src/components/TalentTreePage.tsx",
+      "blocks": [
+        "tree-first",
+        "skip-link"
+      ],
+      "relatives": [
+        "LevelType",
+        "SkillHistory"
       ]
     }
   },

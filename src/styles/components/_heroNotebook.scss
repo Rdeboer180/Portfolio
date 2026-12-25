@@ -1,4 +1,7 @@
 .pocketHero {
+  // Reuse the desk's existing download at each pixel density.
+  --hero-grain: image-set(url('../../assets/desk/grain-1x.webp') 1x, url('../../assets/desk/grain-2x.webp') 2x);
+
   .packLayout .story p {
     margin: 0;
   }

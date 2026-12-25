@@ -184,28 +184,6 @@ export function mountPocketPack(root) {
     deck = $('cards');
   const detachLight = attachCardLight(deck, { selector: '[data-foil-card]', hand: true });
   let peel = false;
-  const inkStyle = getComputedStyle(pack);
-  const [paper, ink, steel, grey, orange, deep, mist] = [
-    'paper',
-    'ink',
-    'steel',
-    'steel-light',
-    'signal-orange',
-    'orange-deep',
-    'mist',
-  ].map((n) => inkStyle.getPropertyValue('--rd-' + n).trim());
-  const marks = `<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBox="0 0 442 663">
-<defs><linearGradient id="foil" x2=".14" y2="1"><stop stop-color="${mist}"/><stop offset=".54" stop-color="${mist}"/><stop offset="1" stop-color="${mist}"/></linearGradient></defs>
-<g transform="translate(75 71) rotate(2)"><rect x="-1" y="-1" width="31" height="10" fill="${mist}"/>${[ink, steel, orange].map((color, i) => '<rect width="7" height="7" x="' + i * 10 + '" fill="' + color + '"/>').join('')}</g>
-<g transform="translate(205 176) rotate(2.1)">${[grey, steel, ink, deep, orange].map((color, i) => '<rect width="35.4" height="9.5" x="' + i * 35 + '" fill="' + color + '"/>').join('')}</g>
-<g transform="translate(98 223) rotate(2)" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900">
-<rect x="-29" y="-38" width="58" height="76" fill="${paper}"/>
-<path d="M-28 -25v-12h12m32 0h12v12m0 50v12h-12m-32 0h-12v-12" fill="none" stroke="${ink}" stroke-width="2"/>
-<text x="-2" y="6" font-size="47" letter-spacing="-3" stroke="${orange}" stroke-width="2" fill="${orange}">16</text>
-<g font-size="10.6" fill="${ink}" stroke="${ink}" stroke-width=".3"><text y="19">YEARS IN</text><text y="31">DESIGN</text></g></g>
-<g transform="translate(279 563) rotate(2.25)"><rect width="88" height="18" fill="url(#foil)"/><path d="M6 9H83" stroke="${steel}" stroke-width="1" stroke-dasharray="1 3"/></g></svg>`;
-  pack.style.setProperty('--press-marks', 'url("data:image/svg+xml,' + encodeURIComponent(marks) + '")');
-
   // The tear travels across 24 independently bending segments.
   const ribs = [];
   for (let i = 0; i < 24; i++) {

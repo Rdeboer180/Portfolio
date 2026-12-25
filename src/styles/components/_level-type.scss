@@ -1,0 +1,11 @@
+// A single short line of display type, scaled by its container.
+.level-type {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 900 290px/1 var(--font-display);
+  letter-spacing: -.06em;
+  fill: var(--color-text-primary);
+
+  tspan { fill: var(--color-primary); }
+}

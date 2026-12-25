@@ -1,3 +1,4 @@
+import LevelType from './LevelType';
 import PrototypeFrame from './PrototypeFrame';
 import React, { useState, useEffect } from 'react';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -296,6 +297,15 @@ const AtomsContent: React.FC = () => (
           </h4>
           <p className="ds__type-family-role">Body &amp; UI Text</p>
         </div>
+      </div>
+      <div id="level-type">
+        <h3 className="ds__section-title">Full-width display type</h3>
+        <LevelType />
+        <p className="ds__type-family-role">
+          Hubot Sans 900, −0.06em tracking. Fit one short phrase to its container.
+          Keep the words in ink and use orange for the number. Keep the page heading and instructions in the regular type scale.
+        </p>
+        <a className="text-link" href="/talent-tree/">See the skill tree</a>
       </div>
       <div className="ds__type-scale">
         {typeScale.map((item) => (
@@ -893,9 +903,9 @@ const aboutExamples = [
   { name: 'CareerGrid', label: 'Grid', anchor: 'picks',
     note: 'Cards share a height within each row. Their widths follow the work. On phones the notebook disappears, but all ten career picks stay in the grid.' },
   { name: 'EarlyWork', label: 'Early work', anchor: 'early-work',
-    note: 'Move across the four cards to see the light on the paper. Open one to see the original artwork.' },
+    note: 'Open a card for the original artwork. Choose “See all seven cards” to explore the worn cards and moving type.' },
   { name: 'careerLive', label: 'Demos', anchor: 'p04',
-    note: 'Change the wheel finish and watch the size. The grid also runs the layout comparison, the PlayDraft clock and the design taste comparison.' },
+    note: 'Try Assembled, Designed and Use my design taste on the first card. The grid also runs the wheel selector, the PlayDraft clock and the design taste comparison.' },
   { name: 'FlyOut', label: 'Dialog', anchor: 'p02',
     note: 'Open the packaging story. Move between picks inside the dialog, then press Escape to return to the card you started from.' },
 ];
@@ -974,12 +984,22 @@ const DesignSystem: React.FC = () => {
   const [activeSection, setActiveSection] = useState('how');
   const [initial, setInitial] = useState<string>();
   useEffect(() => {
+    if (window.location.hash === '#level-type') {
+      setActiveSection('atoms');
+      return;
+    }
     const name = new URLSearchParams(window.location.search).get('component');
     if (name && aboutExamples.some(item => item.name === name)) {
       setInitial(name);
       setActiveSection('molecules');
     }
   }, []);
+
+  useEffect(() => {
+    if (activeSection === 'atoms' && window.location.hash === '#level-type') {
+      document.getElementById('level-type')?.scrollIntoView();
+    }
+  }, [activeSection]);
 
   return (
     <>
