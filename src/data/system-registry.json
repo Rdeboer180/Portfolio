@@ -175,10 +175,8 @@
       "introduced": "this branch",
       "path": "src/components/about-channel/EarlyWork.tsx",
       "blocks": [
-        "card-light",
         "early-work",
-        "fly",
-        "segmented"
+        "fly"
       ],
       "relatives": [
         "SelectedWork",
@@ -576,63 +574,6 @@
         "HeroNotebook"
       ]
     },
-    "NoteWatch": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #87",
-      "path": "src/components/notes/NoteWatch.tsx",
-      "blocks": [
-        "note-watch"
-      ],
-      "relatives": [
-        "NotePage"
-      ]
-    },
-    "NotesMast": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #87",
-      "path": "src/components/notes/NotesMast.tsx",
-      "blocks": [
-        "sunday-mast"
-      ],
-      "relatives": [
-        "NotesPage",
-        "DeskNotes"
-      ]
-    },
-    "NoteIdeas": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #89",
-      "path": "src/components/notes/NoteIdeas.tsx",
-      "blocks": [
-        "note-art",
-        "note-ideas"
-      ],
-      "relatives": [
-        "NotePage",
-        "NoteWatch"
-      ]
-    },
-    "noteArt": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #89",
-      "path": "src/components/notes/noteArt.tsx",
-      "blocks": [
-        "sunday-lead"
-      ],
-      "relatives": [
-        "NotePage",
-        "NoteWatch",
-        "NotesPage"
-      ]
-    },
     "SkillHistory": {
       "size": "playground",
       "documented": null,
@@ -671,6 +612,19 @@
       "relatives": [
         "LevelType",
         "SkillHistory"
+      ]
+    },
+    "NoteCartridge": {
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges",
+      "path": "src/components/notes/NoteCartridge.tsx",
+      "blocks": [
+        "cartridge",
+        "cartridge-slot"
+      ],
+      "relatives": [
+        "NotesPage",
+        "NotePage"
       ]
     }
   },
@@ -715,7 +669,7 @@
     },
     "card-light": {
       "size": "production",
-      "documented": "/design-system/?component=EarlyWork",
+      "documented": "/design-system/?component=SelectedWork",
       "introduced": "this branch",
       "stylesheet": "src/styles/components/_card-light.scss"
     },
@@ -795,11 +749,6 @@
       "size": "production",
       "documented": "/design-system/?component=AboutChannelPage"
     },
-    "note-watch": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
     "sunday": {
       "status": "proposed",
       "introduced": "PR #87",
@@ -811,21 +760,6 @@
       "stylesheet": "src/styles/components/_sunday-edition.scss"
     },
     "sunday-back": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
-    "sunday-brief": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
-    "sunday-lead": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
-    "sunday-mast": {
       "status": "proposed",
       "introduced": "PR #87",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
@@ -855,10 +789,30 @@
       "introduced": "PR #89",
       "stylesheet": "src/styles/components/_skill-history.scss"
     },
-    "note-ideas": {
-      "status": "proposed",
-      "introduced": "PR #89",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    "case-heading": {
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
+    },
+    "case-shelf": {
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
+    },
+    "case-next": {
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
+    },
+    "cartridge": {
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
+    },
+    "cartridge-slot": {
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
     }
   }
 }

@@ -1,13 +1,141 @@
 import React, { useState } from 'react';
 import WheelRackFitmentPrototype, { type Fit } from '../WheelRackFitmentPrototype';
-import PlayDraftClockPrototype from '../PlayDraftClockPrototype';
 
 // The tiles that do something. Each one runs at the size it is shown.
+
+const sourceExample = `<main>
+  <header>
+    <h1>Classic car tires</h1>
+    <picture>…</picture>
+  </header>
+  <section>…</section>
+</main>`;
+
+type OpenFilm = React.MouseEventHandler<HTMLInputElement>;
+
+// Mouse position scrubs the preview. Touch and keyboard use the native range.
+// Only a click (not the end of a drag) opens the film.
+function usePreview(initial: number, min: number, max: number, onOpen: OpenFilm) {
+  const [value, setValue] = useState(initial);
+  const press = React.useRef<number | null>(null);
+  const track = (event: React.PointerEvent<HTMLInputElement>) => {
+    if (event.pointerType === 'touch') return;
+    const { left, width } = event.currentTarget.getBoundingClientRect();
+    if (!width) return;
+    const x = Math.max(0, Math.min(1, (event.clientX - left) / width));
+    setValue(min === 1 ? Math.min(max, 1 + Math.floor(x * max)) : Math.round(min + x * (max - min)));
+  };
+  const input: React.InputHTMLAttributes<HTMLInputElement> = {
+    min, max, value,
+    onChange: e => setValue(e.currentTarget.valueAsNumber),
+    onPointerEnter: track,
+    onPointerMove: track,
+    onPointerLeave: e => {
+      if (e.pointerType === 'mouse' && !e.buttons) setValue(initial);
+    },
+    onPointerDown: e => { press.current = e.clientX; },
+    onPointerCancel: () => { press.current = null; },
+    onClick: e => {
+      if (press.current !== null && Math.abs(e.clientX - press.current) < 5) onOpen(e);
+      press.current = null;
+    },
+  };
+  return { value, input };
+}
+
+export function SourceToSite({ onOpen }: { onOpen: OpenFilm }) {
+  const { value, input } = usePreview(52, 5, 95, onOpen);
+  return (
+    <div className="pick__source" style={{ '--split': `${value}%` } as React.CSSProperties}>
+      <small>index.html</small>
+      <pre>{sourceExample}</pre>
+      <img
+        src="/images/work/landing-pages/supporting/landing-pages-classic-tires.jpg"
+        alt="Classic car tires landing page on a laptop and phone"
+        loading="lazy"
+      />
+      <span aria-hidden="true" />
+      <input
+        type="range"
+        {...input}
+        aria-label="Compare HTML with the finished landing page"
+        aria-valuetext={`${value}% HTML, ${100 - value}% finished page`}
+      />
+    </div>
+  );
+}
+
+const tasks = ['Attach the brief', 'Name the layers', 'Refresh the proof', 'Check the links', 'Prepare handoff'];
+
+export function ChecklistProgress({ onOpen }: { onOpen: OpenFilm }) {
+  const { value, input } = usePreview(1, 1, tasks.length, onOpen);
+  return (
+    <div className="pick__checklist">
+      <div>
+        <small>Figma　/　Sample file <span aria-hidden="true">•••</span></small>
+        <b>Project Checklist</b>
+        <strong>{value} / {tasks.length}</strong>
+        <div className="pick__meter"><i style={{ transform: `scaleX(${value / tasks.length})` }} /></div>
+        <ol>
+          {tasks.map((task, i) => (
+            <li key={task}>
+              <i aria-hidden="true">{i < value ? '✓' : null}</i>
+              {task}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <input type="range" {...input} aria-label="Preview project checklist progress" aria-valuetext={`${value} of ${tasks.length} complete, through ${tasks[value - 1]}`} />
+    </div>
+  );
+}
+
+const fundamentals = [
+  ['Ps', 'Photoshop', 'Layers', 'Move one piece without disturbing the rest.'],
+  ['Ai', 'Illustrator', 'Paths', 'Two points, two handles and a curve.'],
+  ['Id', 'InDesign', 'Type', 'Give a headline and a paragraph different jobs.'],
+  ['Dw', 'Dreamweaver', 'Structure', 'See what happens when the copy grows.'],
+  ['Fl', 'Flash', 'Timing', 'Play the same move twice. Change the easing.'],
+  ['Ae', 'After Effects', 'Motion', 'Use movement to show where to look next.'],
+];
+
+export function ToolbarDock() {
+  const [index, select] = useState(0);
+  const [, tool, lesson, tip] = fundamentals[index];
+  return (
+    <article className="pick" id="fundamentals">
+      <div className="pick__art" onPointerMove={e => {
+        if (e.pointerType !== 'mouse' || (e.target as Element).closest('button')) return;
+        const { left, width } = e.currentTarget.getBoundingClientRect();
+        select(Math.max(0, Math.min(fundamentals.length - 1, Math.floor((e.clientX - left) / width * fundamentals.length))));
+      }} onPointerLeave={e => { if (e.pointerType === 'mouse') select(0); }}>
+        <div className="pick__dock">
+          <strong>{lesson}.</strong>
+          <div role="group" aria-label="Adobe tools">
+            {fundamentals.map(([label, name], i) => (
+              <button type="button" key={name} aria-label={name} aria-pressed={i === index}
+                onPointerEnter={() => select(i)} onFocus={() => select(i)} onClick={() => select(i)}>
+                <span aria-hidden="true">{label}</span>
+              </button>
+            ))}
+          </div>
+          <small><b>{tool}</b>　/　{lesson}</small>
+        </div>
+      </div>
+      <div className="pick__copy">
+        <p className="tag">High school</p>
+        <h3>Learning the fundamentals.</h3>
+        <p>I wanted to master Photoshop and Illustrator. I was learning how to see.</p>
+        <a href="/talent-tree/" className="pick__open" aria-live="polite">{tip} →</a>
+      </div>
+    </article>
+  );
+}
 
 const layouts = {
   assembled: 'Assembled',
   designed: 'Designed',
-  taste: 'Use my design taste',
+  taste: 'Ryan’s taste',
 } as const;
 export type Layout = keyof typeof layouts;
 export type SnapProps = { layout: Layout; onChange: (layout: Layout) => void };
@@ -76,49 +204,60 @@ export function WheelFit() {
   );
 }
 
-const RULE = 30, SENT = 120;
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-/** 1.08: the notification beside the room it was sent from. The room is the live one. */
-export function ClockStory() {
-  const [run, setRun] = useState(0);
-  const [seen, setSeen] = useState({ state: 'lobby', clock: RULE });
-  const [spent, setSpent] = useState(false);
-  const mine = ['mine', 'urgent', 'expired'].includes(seen.state);
-  const left = spent || seen.state === 'expired' ? 0 : mine ? seen.clock : RULE;
+/** A five-second preview. The full draft room stays in the detail dialog. */
+export function ClockStory({ active }: { active: boolean }) {
+  const [seconds, setSeconds] = useState(5);
+  React.useEffect(() => {
+    if (!active) {
+      setSeconds(5);
+      return;
+    }
+    const start = Date.now();
+    const timer = window.setInterval(() => {
+      const left = Math.max(0, 5 - Math.floor((Date.now() - start) / 1000));
+      setSeconds(left);
+      if (!left) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [active]);
   return (
-    <div className={`clockStory${run ? ' is-run' : ''}${left === 0 ? ' is-out' : ''}`}>
-      <div className="clockStory__said">
-        <div className="pushNote" key={run}>
-          <img src="/images/work/playdraft/playdraft-app-icon-mark.png" loading="lazy" decoding="async" alt="" />
-          <p><b>You’re on the clock</b><span>You have 2 minutes to pick.</span></p>
+    <div className="clockCard clockCard--draft" data-preview={active}>
+      <img src="/binder-home/heroes/playdraft.webp" alt="" loading="lazy" />
+      <div className="clockCard__copy">
+        <small>PlayDraft / Round 01</small>
+        <div className="clockCard__roll" aria-hidden="true">
+          <strong>On deck</strong>
+          <strong>0:0{seconds}</strong>
         </div>
-        <p className="clockStory__num"><b>{mmss(left)}</b><span>{left === 0 ? 'Time’s up. The notification still says 1:30 to go.' : 'left on the real clock'}</span></p>
-        <div className="clockStory__bar" aria-hidden="true"><i style={{ width: `${((RULE - left) / SENT) * 100}%` }} /></div>
-        <button type="button" className="btn btn--primary" onClick={() => { setSpent(false); setRun((n) => n + 1); }}>{run ? 'Run it again' : 'Run the clock'}</button>
-        <small>Notification rebuilt for this page. Played at 10× speed.</small>
+        <span aria-hidden="true" />
+        <div className="clockCard__result" role="status">
+          {active && (seconds ? '5 seconds to choose' : 'Auto-pick · Reese’s Cups')}
+        </div>
       </div>
-      <PlayDraftClockPrototype
-        seconds={RULE}
-        tickMs={spent ? 1000 : 100}
-        runKey={run}
-        onTick={(state, clock) => { setSeen({ state, clock }); if (state === 'expired') setSpent(true); }}
-      />
+    </div>
+  );
+}
+
+export function Forecast() {
+  return (
+    <div className="pick__forecast" role="img" aria-label="LoopStack sample glucose. The dashed forecast overlays the recorded curve.">
+      <small>LoopStack / Sample data</small>
+      <div className="clockCard__roll"><strong>Today</strong><strong>Forecast</strong></div>
+      <svg viewBox="0 0 440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 113 Q40 15 91 84 T190 70 T300 87 T440 40" />
+        <path d="M0 113 Q48 80 91 96 T190 70 T300 112 T440 85" />
+      </svg>
     </div>
   );
 }
 
 /** 1.10: one card, before and after the skill, swapped by a wipe. */
 export function TasteWipe() {
-  const [skill, setSkill] = useState(false);
   return (
-    <div className={`wipe${skill ? ' is-skill' : ''}`}>
+    <div className="wipe">
       <div className="wipe__stage">
-        <div className="wipe__a" role="img" aria-label="A generic card: purple gradient, glow, centred text and a pill button"><span>AI-powered</span><b>WheelRack</b><em>200+ tokens and 50+ components in one library.</em><i>Learn more</i></div>
-        <div className="wipe__b" inert={!skill ? true : undefined}><img src="/binder-home/heroes/wheelrack.webp" loading="lazy" decoding="async" alt="" /><p className="tag">Design system</p><b>WheelRack</b><p>200+ tokens and 50+ components in one library.</p></div>
-      </div>
-      <div className="segmented" role="group" aria-label="How the agent was set up">
-        <button type="button" aria-pressed={!skill} onClick={() => setSkill(false)}>Prompt per task</button>
-        <button type="button" aria-pressed={skill} onClick={() => setSkill(true)}>Skill loaded</button>
+        <div className="wipe__a" role="img" aria-label="A generic card: purple gradient, glow, centred text and a pill button"><b>WheelRack</b><em>200+ tokens and 50+ components in one library.</em><i>Learn more</i></div>
+        <div className="wipe__b" aria-hidden="true"><img src="/binder-home/heroes/wheelrack.webp" loading="lazy" decoding="async" alt="" /><p className="tag">Design system</p><b>WheelRack</b><p>200+ tokens and 50+ components in one library.</p></div>
       </div>
     </div>
   );

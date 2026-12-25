@@ -2,7 +2,7 @@ import { DIVE_CHANNEL, DIVE_STORY, HISTORY } from '../../data/talent/history';
 import { MASTERED, POINTS, SKILLS } from './historyTree';
 import GL from './hubotOutlines.json';
 import { RYAN_NODE_PROOF, RYAN_ABILITY_PROOF } from '../../data/talent/ryan';
-import { levelType } from '../LevelType';
+import { levelType, stackedLevelType } from '../LevelType';
 import { treeShell } from './treeShell';
 
 // Only authored portfolio data and the local Hubot outlines enter this scene.
@@ -324,27 +324,48 @@ export function mountTree(host) {
   /* ---------- layout ---------- */
   let K = 1;
   const PHQ = window.matchMedia('(max-width:699px)');
-  // the page is drawn at two sizes, 1440 by 900 and 390 by 844; any other window gets that drawing whole, scaled to fit
+  // Keep the controls at a uniform scale. The animated type has its own
+  // drawing space so it can fill the remaining height even on tall screens.
   function fit() {
-    const de = document.documentElement,
-      vw = de.clientWidth,
-      vh = de.clientHeight,
-      dw = PHQ.matches ? 390 : 1440,
-      dh = PHQ.matches ? 844 : 900;
-    let k = vw && vh ? Math.min(vw / dw, vh / dh) : 1;
-    if (k > 1 && k <= 1.02) k = 1;
-    K = k;
-    root.style.width = dw + 'px';
-    root.style.marginLeft = (vw ? Math.round((vw - dw * k) / 2) : 0) + 'px';
-    root.style.transform = k === 1 ? 'none' : 'scale(' + Math.round(k * 1e4) / 1e4 + ')';
+    const phone = PHQ.matches;
+    const designWidth = phone ? 390 : 1440;
+    const vw = host.clientWidth || document.documentElement.clientWidth || designWidth;
+    const vh = host.clientHeight || window.innerHeight || (phone ? 844 : 900);
+    K = Math.min(vw / designWidth, vh / (phone ? 740 : 805));
+    const wide = vw / K;
+    const scH = vh / K;
+    const pad = (wide - designWidth) / 2;
+    const top = phone ? cl(scH - 690, 115, 154) : cl(180 + (scH - 900) / 2, 136, 180);
+    const nav = phone ? top - 66 : Math.max(56, top - 92);
+    const bh = phone ? 270 : 392 + cl((scH - 900) * 0.52, 0, 275);
+    const bottom = phone ? 24 : Math.min(46, scH / 23);
+    const art = scH - top - bh - (phone ? 185 : 48) - bottom;
+    const stack = phone || scH > 1370;
+    const sx = wide / (stack ? 390 : 1440);
+    const sy = (scH - top - bh - (phone ? 139 : 29)) / (stack ? 403 : 300);
+    Object.assign(L, { phone, stack, scH, wide, pad, top, bh, sx, sy });
+    pin.classList.toggle('portrait', !phone && bh > 555);
+    root.style.width = wide + 'px';
+    root.style.transform = 'scale(' + K + ')';
+    for (const [key, value] of Object.entries({ H: scH, pad, nav, top, bh, art, bottom })) {
+      root.style.setProperty('--' + key, value + 'px');
+    }
+    stage.style.transform = 'scale(' + sx + ',' + sy + ')';
+    const stackedTitle = stack && !phone;
+    if (stackedTitle !== finished.classList.contains('stacked')) {
+      finished.classList.toggle('stacked', stackedTitle);
+      finished.querySelector('svg').outerHTML = stackedTitle ? stackedLevelType : levelType;
+    }
+    L.nav = nav / sy;
   }
   function layout() {
-    const W = root.clientWidth,
-      H = root.clientHeight,
-      ph = W < 700;
+    const ph = L.stack;
+    const W = ph ? 390 : 1440;
+    const H = L.scH / L.sy;
     L.W = W;
     L.H = H;
-    L.phone = ph;
+    stage.style.width = W + 'px';
+    stage.style.height = H + 'px';
     L.m = ph ? 20 : (45 * W) / 1440;
     L.u = (W - 2 * L.m) / (ph ? 15 : 27);
     L.cap = 5 * L.u;
@@ -352,7 +373,6 @@ export function mountTree(host) {
     L.base = H - L.u;
     L.lead = ph ? 10 : 0;
     L.pip = ph ? 7 : 10;
-    L.nav = 88;
     L.ps = L.u;
     L.px = W - L.m - L.u;
     L.py = L.base - L.u;
@@ -507,8 +527,8 @@ export function mountTree(host) {
             w = lerp(s.w, P, f);
             h = lerp(s.h, P, f);
             const hidden = L.phone && p.lane !== branch,
-              dx = (hidden ? 20 + 58 + p.lane * 116 : p.dst.x) - s.x,
-              dy = (hidden ? 170 : p.dst.y) - s.y,
+              dx = (hidden ? L.pad + 20 + 58 + p.lane * 116 : p.dst.x) - s.x,
+              dy = (hidden ? L.top + 16 : p.dst.y) - s.y,
               arc = Math.min(44, Math.hypot(dx, dy) * 0.1) * Math.sin(Math.PI * f);
             x =
               lerp(s.x + s.w / 2, s.x + dx + P / 2, f) - w / 2 + (p.wob ? Math.sin(f * 9 + p.k) * p.wob * (1 - f) : 0);
@@ -654,7 +674,7 @@ export function mountTree(host) {
   const C1 = {
     build() {
       const s = L.s,
-        lines = L.phone ? ['OP', 'EN'] : ['OPEN'],
+        lines = L.stack ? ['OP', 'EN'] : ['OPEN'],
         n = lines.length;
       this.it = [];
       lines.forEach((ln, li) =>
@@ -717,7 +737,7 @@ export function mountTree(host) {
       this.nt = nt;
       setT(
         nt,
-        'translate(' + r2(O.x + L.cap * 0.5) + 'px,' + r2(top - L.cap * (L.phone ? 0.42 : 0.3)) + 'px) rotate(-4deg)'
+        'translate(' + r2(O.x + L.cap * 0.5) + 'px,' + r2(top - L.cap * (L.stack ? 0.42 : 0.3)) + 'px) rotate(-4deg)'
       );
       const ar = el(
         'div',
@@ -727,7 +747,7 @@ export function mountTree(host) {
       );
       setT(
         ar,
-        'translate(' + r2(O.x + L.cap * 0.5 - 66) + 'px,' + r2(top - L.cap * (L.phone ? 0.42 : 0.3) + 6) + 'px)'
+        'translate(' + r2(O.x + L.cap * 0.5 - 66) + 'px,' + r2(top - L.cap * (L.stack ? 0.42 : 0.3) + 6) + 'px)'
       );
       this.ar = ar;
     },
@@ -775,8 +795,8 @@ export function mountTree(host) {
       const s = L.s,
         cap = L.cap,
         k = cap / 250,
-        set = L.phone ? 'k87' : 'k75',
-        lines = L.phone ? ['DES', 'IGN', 'ED'] : ['DESIGNED'],
+        set = L.stack ? 'k87' : 'k75',
+        lines = L.stack ? ['DES', 'IGN', 'ED'] : ['DESIGNED'],
         n = lines.length;
       this.layer = el('div', '', roomIn);
       this.layer.style.transformOrigin = '0 0';
@@ -798,10 +818,10 @@ export function mountTree(host) {
           this.gaps.push({ v: 0, i, mid: (ar + bl) / 2, ig: bl - ar, y: a.y });
         } else this.gaps.push({ v: 1, i, li: a.li, y: a.y, ig: L.lead });
       });
-      const E0 = L.phone ? [9, -3, 12, 10, 3, 8, 9] : [22, -2, 34, 4, 26, -6, 27].map((v) => v * k),
+      const E0 = L.stack ? [9, -3, 12, 10, 3, 8, 9] : [22, -2, 34, 4, 26, -6, 27].map((v) => v * k),
         dl = (T.lock1 - T.lock0) / 7,
         pts = chPts(1);
-      this.eq = L.phone ? 7 : 12 * k;
+      this.eq = L.stack ? 7 : 12 * k;
       this.gaps.forEach((g, j) => {
         g.e = E0[j];
         g.t0 = T.lock0 + j * dl;
@@ -904,10 +924,10 @@ export function mountTree(host) {
     build() {
       const s = L.s,
         cap = L.cap,
-        pad = L.phone ? 5 : 25,
+        pad = L.stack ? 5 : 25,
         lets = C2.let,
         rects = [];
-      if (L.phone) {
+      if (L.stack) {
         const l = L.m - 2,
           r = L.xr + 4;
         [0, 1, 2].forEach((li) => rects.push({ x: l, y: lineY(li, 3) - cap - pad, w: r - l, h: cap + 2 * pad }));
@@ -917,9 +937,9 @@ export function mountTree(host) {
           w = (r - l) / 3;
         [0, 1, 2].forEach((i) => rects.push({ x: l + i * w, y: L.base - cap - pad, w, h: cap + 2 * pad }));
       }
-      this.kx = L.phone ? 0.1 : 0.36;
-      this.ky = L.phone ? 0.3 : 0.36;
-      this.gap = L.phone ? 7 : 12;
+      this.kx = L.stack ? 0.1 : 0.36;
+      this.ky = L.stack ? 0.3 : 0.36;
+      this.gap = L.stack ? 7 : 12;
       this.tvB = T.tum1 + 0.28;
       this.flat = rects.map((r) => {
         const f = el('div', 'flatface', null);
@@ -969,7 +989,7 @@ export function mountTree(host) {
           r2(-r.w / 2) +
           'px) rotateY(-90deg)';
         lets.forEach((it) => {
-          if (L.phone && it.li !== i) return;
+          if (L.stack && it.li !== i) return;
           xy(glyph(it.set, it.ch, f0, s), it.x - r.x - 1.5, it.y - r.y - 1.5);
         });
         const put = (f, ch) => {
@@ -995,8 +1015,8 @@ export function mountTree(host) {
       // B's two counters: the fifth point of Typography, and one for Layout
       const B = this.blk[0],
         sh = 2 * this.gap,
-        ox = B.pb.x - (L.phone ? 0 : sh),
-        oy = B.pb.y - (L.phone ? sh : 0),
+        ox = B.pb.x - (L.stack ? 0 : sh),
+        oy = B.pb.y - (L.stack ? sh : 0),
         pts = chPts(2);
       B.pb.g.h
         .map((h) => loopPts(h, ox, oy, s))
@@ -1031,9 +1051,9 @@ export function mountTree(host) {
         setT(
           B.b,
           'translate3d(' +
-            r2(r.x + r.w / 2 - (L.phone ? 0 : sh)) +
+            r2(r.x + r.w / 2 - (L.stack ? 0 : sh)) +
             'px,' +
-            r2(r.y + B.R - (L.phone ? sh : 0)) +
+            r2(r.y + B.R - (L.stack ? sh : 0)) +
             'px,0) scale3d(1,1,' +
             r2(dz * 1000) / 1000 +
             ') translateZ(' +
@@ -1052,7 +1072,7 @@ export function mountTree(host) {
     build() {
       const s = L.s,
         cap = L.cap,
-        lines = L.phone ? ['H', 'O', 'W'] : ['HOW'],
+        lines = L.stack ? ['H', 'O', 'W'] : ['HOW'],
         n = lines.length;
       this.how = [];
       lines.forEach((ln, li) =>
@@ -1066,14 +1086,14 @@ export function mountTree(host) {
         stemW = 348 * s,
         left = Math.min(...this.how.map((it) => it.x + ext(it.g)[0] * s)),
         top = lineY(0, n) - cap;
-      const m = Math.ceil((L.xr - stemL) / (L.phone ? stemW * 0.985 : 0.21 * cap)),
+      const m = Math.ceil((L.xr - stemL) / (L.stack ? stemW * 0.985 : 0.21 * cap)),
         cw = (L.xr - stemL) / m,
         k0 = Math.max(0, Math.ceil((stemL - left) / cw - 1e-6)),
         x0 = stemL - k0 * cw,
         cols = m + k0,
         fw = cols * cw;
       const fh = L.base - top,
-        rows = Math.round(fh / (cw * (L.phone ? 0.3 : 0.285))),
+        rows = Math.round(fh / (cw * (L.stack ? 0.3 : 0.285))),
         rh = fh / rows,
         sc = cw / 4725,
         by = (rh + 1000 * sc) / 2;
@@ -1146,7 +1166,7 @@ export function mountTree(host) {
         roomIn,
         '<span>Config　Config　Config　Config</span><span>Smashing　Smashing　Smashing</span><span>An Event Apart　An Event Apart</span>'
       );
-      this.talks.style.top = (L.phone ? 450 : 510) + 'px';
+      this.talks.style.top = (L.base - (L.stack ? 375 : 340)) + 'px';
       this.howG = el('div', '', roomIn);
       this.howG.style.cssText = 'left:' + r2(L.cx) + 'px;top:' + r2(L.cy) + 'px;width:0;height:0;transform-origin:0 0';
       this.how.forEach((it) => xy(glyph('k125', it.ch, this.howG, s), it.x - L.cx, it.y - L.cy));
@@ -1307,7 +1327,7 @@ export function mountTree(host) {
           E: ['111', '100', '111', '100', '111'],
           M: ['10001', '11011', '10101', '10001', '10001'],
         };
-      const lines = L.phone
+      const lines = L.stack
         ? [
             ['SYS', 2, 6],
             ['TEM', 0, 0],
@@ -1342,7 +1362,7 @@ export function mountTree(host) {
             c += 1;
           }
         });
-        if (L.phone && up === 0) add(L.m + c * u);
+        if (L.stack && up === 0) add(L.m + c * u);
       });
       const i0 = -Math.ceil(L.m / u),
         i1 = Math.ceil((L.W - L.m) / u),
@@ -1377,7 +1397,7 @@ export function mountTree(host) {
       this.d = d;
       // going under, later: bottom line first, left to right
       const n2 = this.cols.filter((c) => c.up === 0).length,
-        sd = L.phone ? 0.16 : 0.12,
+        sd = L.stack ? 0.16 : 0.12,
         st = (T.sink1 - T.sink0 - sd) / 24;
       this.cols.forEach((c, k) => {
         const p = pts[k],
@@ -1385,7 +1405,7 @@ export function mountTree(host) {
         c.t = T.bld0 + k * d;
         p.tv = T.cut0;
         p.ts = c.t + d * 0.5;
-        const si = L.phone ? (c.up === 0 ? k - (25 - n2) : n2 + k) : k;
+        const si = L.stack ? (c.up === 0 ? k - (25 - n2) : n2 + k) : k;
         c.s0 = T.sink0 + si * st;
         c.sd = sd;
         c.fall = (5 + c.up) * u + 4;
@@ -1427,7 +1447,7 @@ export function mountTree(host) {
   const C7 = {
     build() {
       const s = L.s,
-        lines = L.phone ? ['DI', 'VE'] : ['DIVE'],
+        lines = L.stack ? ['DI', 'VE'] : ['DIVE'],
         n = lines.length;
       this.half = (n * L.cap + (n - 1) * L.lead) / 2;
       this.let = [];
@@ -1442,13 +1462,13 @@ export function mountTree(host) {
         })
       );
       this.let.forEach((it, i) => {
-        it.di = L.phone ? (i + 2) % 4 : i;
+        it.di = L.stack ? (i + 2) % 4 : i;
       }); // on a phone the bottom line lands first
       const pts = chPts(6),
         P = L.pip;
       pts.forEach((p, k) => {
         p.ts = p.tv = T.pts0 + Math.pow(k / 25, 0.9) * (T.pts1 - T.pts0);
-        p.wob = L.phone ? 5 : 9;
+        p.wob = L.stack ? 5 : 9;
         const r = { x: L.px + L.ps / 2 - P / 2 + ((k % 3) - 1) * L.ps * 0.22, y: L.py + 4, w: P, h: P };
         p.src = () => r;
       });
@@ -1487,14 +1507,14 @@ export function mountTree(host) {
     raf = 0,
     last = 0,
     built = false;
-  const span = () => (RM.matches ? 0.45 * L.H : L.H); // scroll per timeline unit / per still
+  const span = () => (RM.matches ? 0.45 * L.scH : L.scH); // scroll per timeline unit / per still
   function build() {
-    const keep = built ? root.scrollTop / (track.offsetHeight - L.H || 1) : 0;
+    const keep = built ? root.scrollTop / (track.offsetHeight - L.scH || 1) : 0;
     fit();
     layout();
     positionNodes();
     showLane(branch);
-    track.style.height = r2((RM.matches ? (STOPS.length - 1) * 0.45 : T.end) * L.H + L.H) + 'px';
+    track.style.height = r2((RM.matches ? (STOPS.length - 1) * 0.45 : T.end) * L.scH + L.scH) + 'px';
     measure();
     buildStage();
     C1.build();
@@ -1504,17 +1524,17 @@ export function mountTree(host) {
     C5.build();
     C6.build();
     C7.build();
-    if (L.phone)
-      PTS.forEach((p) => {
-        const src = p.src;
-        p.src = (t) => {
-          const q = src(t);
-          return { ...q, y: L.H + (q.y - L.H) * 0.69, h: q.h * 0.69 };
-        };
-      });
+    // Transfer each point from the scaled lettering into the tree's coordinates.
+    PTS.forEach((p) => {
+      const src = p.src;
+      p.src = (t) => {
+        const q = src(t);
+        return { ...q, x: q.x * L.sx, y: q.y * L.sy, h: q.h * L.sy, w: q.w * L.sx };
+      };
+    });
     built = true;
     if (keep) {
-      root.scrollTop = keep * (track.offsetHeight - L.H);
+      root.scrollTop = keep * (track.offsetHeight - L.scH);
     }
     cur = target = root.scrollTop;
     draw();
@@ -1543,7 +1563,7 @@ export function mountTree(host) {
       const i = cl(Math.round(cur / span()), 0, STOPS.length - 1);
       render(STOPS[i], LOGIC[i]);
     } else {
-      const t = cl(cur / L.H, 0, T.end);
+      const t = cl(cur / L.scH, 0, T.end);
       render(t, t);
     }
   }
@@ -1579,7 +1599,7 @@ export function mountTree(host) {
     full = false;
     chosen = preview = null;
     root.scrollTo({
-      top: (RM.matches ? i * 0.45 : i === 5 ? 5.93 : STOPS[i]) * L.H,
+      top: (RM.matches ? i * 0.45 : i === 5 ? 5.93 : STOPS[i]) * L.scH,
       behavior: RM.matches ? 'auto' : 'smooth',
     });
     root.focus({ preventScroll: true });
@@ -1593,7 +1613,7 @@ export function mountTree(host) {
       e.altKey
     )
       return;
-    const H = L.H,
+    const H = L.scH,
       map = {
         ArrowDown: 80,
         ArrowUp: -80,
@@ -1970,7 +1990,7 @@ export function mountTree(host) {
         px = L.phone ? x * 1.58 : (x * 343) / 220,
         py = L.phone
           ? 57 + Math.floor(j < 4 ? j / 2 : j < 7 ? 2 : 3) * 60
-          : 78 + (j < 4 ? Math.floor(j / 2) : j < 7 ? 2 : 3) * 87;
+          : 78 + (j < 4 ? Math.floor(j / 2) : j < 7 ? 2 : 3) * ((L.bh - 131) / 3);
       n.x = px;
       n.y = py;
       n.btn.style.left = px - 22 + 'px';
@@ -2003,7 +2023,7 @@ export function mountTree(host) {
       lastTip = '';
       return;
     }
-    const key = n.name + n.rank + !!chosen + L.W;
+    const key = n.name + n.rank + !!chosen + L.wide + L.scH;
     if (lastTip === key) return;
     lastTip = key;
     const p = RYAN_NODE_PROOF[slug(n.name)]?.[0],
@@ -2028,8 +2048,8 @@ export function mountTree(host) {
     const r = rel(n.btn),
       w = tip.offsetWidth,
       h = tip.offsetHeight;
-    tip.style.left = (L.phone ? 45 : r.x + w + 66 < L.W ? r.x + 57 : r.x - w - 12) + 'px';
-    tip.style.top = cl(r.y - h / 2 + 22, 92, L.H - h - 10) + 'px';
+    tip.style.left = (L.phone ? L.pad + 45 : r.x + w + 66 < L.wide ? r.x + 57 : r.x - w - 12) + 'px';
+    tip.style.top = cl(r.y - h / 2 + 22, 92, L.scH - h - 10) + 'px';
     tip.querySelector('.close').onclick = () => closeTip(true);
     if (c)
       tip.querySelector('.go').onclick = () => {
@@ -2133,7 +2153,7 @@ export function mountTree(host) {
   function step(ts) {
     if (!playing) return;
     const v = Math.min(10, playFrom + (ts - playStart) / 3500);
-    cur = target = v * L.H;
+    cur = target = v * L.scH;
     root.scrollTop = cur;
     draw();
     if (v >= 10) finish();
@@ -2152,7 +2172,7 @@ export function mountTree(host) {
       jump(Math.min(8, Math.round(cur / span()) + 1));
       return;
     }
-    playFrom = cur / L.H;
+    playFrom = cur / L.scH;
     playing = true;
     playStart = performance.now();
     draw();

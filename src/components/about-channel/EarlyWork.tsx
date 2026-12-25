@@ -1,83 +1,100 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ARCHIVE_CARDS } from '../../data/archiveCards';
-import { attachCardLight } from '../../utils/cardLight';
-import ArchiveCard from '../ArchiveCard';
+import { PICKS } from './careerPicks';
 
-// The four pieces before the toy packaging, in the archive's printed order.
-const hand = ARCHIVE_CARDS.filter((card) => card.year === 'Before 2013');
+const archived = (slug: string, line: string) => ({
+  ...ARCHIVE_CARDS.find(card => card.slug === slug)!, line,
+});
 
-interface HandProps {
-  onOpen: (index: number) => React.MouseEventHandler<HTMLButtonElement>;
-}
+const projects = [
+  archived('baxter-building', 'I used comic panels and a cutaway to show what came in the playset box.'),
+  archived('vitamin-giant', 'Twelve category tiles gave the storefront its structure.'),
+  {
+    slug: 'notre-dame', title: 'Notre Dame', subtitle: 'Technology department',
+    line: PICKS['early-work'].line, hero: null, heroAlt: '',
+  },
+  archived('grand-lan', 'I folded a G and an L into a roof for event flyers and business cards.'),
+  archived('veggietales-toys', 'I laid the graphics directly on the wood grain.'),
+  archived('fusion', 'One orbit wraps the label. The color changes with the flavor.'),
+  archived('dc-lawncare', 'The lawn itself forms the letters.'),
+  archived('grandville-gremlins', 'I drew a mascot and logo for every team in our league.'),
+];
 
-export function EarlyWorkHand({ onOpen }: HandProps) {
-  const fan = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (fan.current) return attachCardLight(fan.current, { selector: '[data-foil-card]', hand: true });
-  }, []);
+const initial = projects.findIndex(project => project.slug === 'notre-dame');
+const number = (i: number) => String(i + 1).padStart(2, '0');
 
+export function EarlyWorkTile({ onOpen }: { onOpen: (index: number) => React.MouseEventHandler<HTMLButtonElement> }) {
+  const [index, select] = useState(initial);
+  const [playing, setPlaying] = useState(false);
+  const pick = PICKS['early-work'];
   return (
-    <div className="early-work">
-      <div className="early-work__fan" ref={fan} role="group" aria-label="Early work">
-        {hand.map((card, i) => (
-          <div key={card.slug} data-card-slot="">
-            {/* The button stays put while the card lifts. Overlapping edges never steal hover. */}
-            <button type="button" aria-label={`Open ${card.title}, ${card.subtitle}`} aria-haspopup="dialog" onClick={onOpen(i)} />
-            <div className="early-work__pose" aria-hidden="true">
-              <div data-foil-card="">
-                <ArchiveCard card={card} total={hand.length} />
-                <span className="card-light card-light--matte" aria-hidden="true" />
-              </div>
-            </div>
+    <article className="pick pick--live" id="early-work">
+      <div className="pick__art">
+        <div className="early-work" data-playing={playing} onMouseLeave={() => select(initial)}>
+          <div className="early-work__head">
+            <h3>Early work.</h3>
+            <button type="button" className="btn btn--secondary btn--sm" onClick={() => setPlaying(!playing)}>
+              {playing ? 'Pause' : 'Play'}<span className="sr-only"> project titles</span>
+            </button>
           </div>
-        ))}
+          <div className="early-work__rows" role="group" aria-label="Early work">
+            {projects.map(({ slug, title, subtitle, hero }, i) => (
+              <button key={slug} type="button" data-active={index === i} aria-label={`Open ${title}, ${subtitle}`} aria-haspopup="dialog"
+                onPointerEnter={() => select(i)} onFocus={() => select(i)} onClick={onOpen(i)}>
+                <b aria-hidden="true" style={hero ? { backgroundImage: `url(${hero})` } : undefined}>{(title + ' ').repeat(6)}</b>
+                {hero && <img alt="" loading="lazy" src={`/images/archive/worn/${slug}.webp`} />}
+                <small aria-hidden="true">{number(i)}</small>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+      <div className="pick__copy">
+        <p className="tag">{pick.tag}</p>
+        <p>{projects[index].line}</p>
+        <button type="button" className="pick__open" aria-haspopup="dialog" onClick={onOpen(index)}>
+          {pick.open}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+        </button>
+      </div>
+    </article>
   );
 }
 
-export function EarlyWorkGallery({ initialCard }: { initialCard?: number }) {
-  const [index, setIndex] = useState(initialCard);
-  // A direct click on a card in the hand still goes to its original artwork.
-  if (index !== undefined) {
-    const card = hand[index];
-    return (
-      <>
-        <div className="segmented" role="group" aria-label="Early projects">
-          {hand.map((item, i) => (
-            <button key={item.slug} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>{item.title}</button>
-          ))}
-        </div>
-        <figure className="fly__shot" aria-live="polite">
-          <img src={card.hero} alt={card.heroAlt} />
-          <figcaption><b>{card.title}</b> · {card.subtitle} · {card.year}</figcaption>
-        </figure>
-        <button type="button" className="text-link" onClick={() => setIndex(undefined)}>See all seven cards <i aria-hidden="true">→</i></button>
-      </>
-    );
-  }
-
-  return <WornCards />;
-}
-
-function WornCards() {
-  const list = useRef<HTMLUListElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    let stop: (() => void) | undefined;
-    let active = true;
-    import('./earlyBill').then(({ mountBill }) => {
-      if (active && list.current && toggle.current) stop = mountBill(list.current, toggle.current);
-    });
-    return () => { active = false; stop?.(); };
-  }, []);
+export function EarlyWorkGallery({ initialCard = initial }: { initialCard?: number }) {
+  const [index, select] = useState(initialCard);
+  const project = projects[index];
   return (
     <div className="fly__archive">
-      <div className="fly__links">
-        <p className="tag">Now showing</p>
-        <button ref={toggle} type="button" className="btn btn--secondary btn--md"><b>Play</b></button>
+      <div role="group" aria-label="Early projects">
+        {projects.map(({ slug, title }, i) => (
+          <button type="button" key={slug} aria-pressed={i === index}
+            onPointerMove={event => {
+              // The opening drawer can pass beneath a stationary pointer.
+              if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) select(i);
+            }}
+            onFocus={() => select(i)} onClick={() => select(i)}>
+            <small aria-hidden="true">{number(i)}</small>{title}
+          </button>
+        ))}
       </div>
-      <ul className="fly__bill" aria-label="Seven early projects" ref={list} />
+      <figure aria-live="polite">
+        {project.hero ? <img src={project.hero} alt={project.heroAlt} /> : (
+          <div className="fly__year">
+            <small>April – September</small>
+            <strong>2009</strong>
+            <small>{project.subtitle}</small>
+          </div>
+        )}
+        <figcaption>
+          <small>{number(index)} / {number(projects.length - 1)}</small>
+          <h3>{project.title}</h3>
+          <p>{project.line}</p>
+        </figcaption>
+        <nav aria-label="Early work navigation">
+          <button type="button" aria-label="Previous project" onClick={() => select((index + projects.length - 1) % projects.length)}>←</button>
+          <button type="button" aria-label="Next project" onClick={() => select((index + 1) % projects.length)}>→</button>
+        </nav>
+      </figure>
     </div>
   );
 }

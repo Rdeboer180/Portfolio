@@ -405,18 +405,14 @@ export const getNote = (slug: string): Note | undefined =>
   NOTES.find((n) => n.slug === slug);
 
 // ── The front page ──────────────────────────────────────────────────────────
-// The Sunday edition's editorial picks: the lead (its art, set in
-// components/notes/noteArt.tsx, travels into the note) and the column beside it. Everything else is
-// the archive, newest first.
 const pick = (slug: string) => getNote(slug) as Note;
 
-export const LEAD = pick('designing-by-dictation');
-export const FRONT_COLUMN = [
-  'my-discernment-deployed-as-an-agent',
-  'a-design-system-in-more-than-one-size',
-  'playdraft-pick-on-the-clock',
-].map(pick);
-export const ARCHIVE = NOTES_BY_DATE.filter((n) => n !== LEAD && !FRONT_COLUMN.includes(n));
+export const PICKS = [
+  { note: pick('playdraft-pick-on-the-clock'), image: '/images/notes/playdraft-system/home.png' },
+  { note: pick('building-the-binder'), image: '/images/notes/building-the-binder/layers-exploded.webp' },
+  { note: pick('exploring-my-portfolio-in-paper'), image: '/images/notes/paper-exploration/implemented-hero.webp' },
+];
+export const ARCHIVE = NOTES_BY_DATE.filter(n => !PICKS.some(p => p.note === n));
 
 /** What to read next: PlayDraft's other story after the clock, else the next older finished note. */
 export function nextNote(note: Note): Note {

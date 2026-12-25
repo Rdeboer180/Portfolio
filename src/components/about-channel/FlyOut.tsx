@@ -42,7 +42,7 @@ const BODY: Record<PickId, (props: DetailProps) => React.ReactNode> = {
   p02: () => (
     <div className="fly__pair">
       <Shot src="/images/about-channel/baxter-building.webp" alt="The Baxter Building playset box and tower">The four heroes in comic panels, and the tower cut away to its labelled floors.</Shot>
-      <Shot src="/images/archive/veggietales-toys.webp" alt="Three VeggieTales wooden toys on wood plinths: an alphabet block wagon, a pull-along racer and a standing nativity scene">VeggieTales, 2013–14. Art laid straight onto the grain.</Shot>
+      <Shot src="/images/archive/veggietales-toys.webp" alt="Three VeggieTales wooden toys on wood plinths: an alphabet block wagon, a pull-along racer and a standing nativity scene">VeggieTales, 2013–14. Art laid straight onto the grain. <Go href="https://poshmark.com/listing/Larryboy-LarryMobile-Wooden-Pull-Car-2013-Veggie-Tales-VeggieTales-Toy-SEE-DESCR-67a7876ce825d180b4272f2f">See photos of the 2013 LarryMobile</Go></Shot>
     </div>
   ),
   p03: () => (
@@ -110,7 +110,7 @@ const HOUSE = 'cubic-bezier(.2,.8,0,1)';
 export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom; snap: SnapProps; onMove: (id: PickId) => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const still = useReducedMotion();
-  const at = ORDER.indexOf(open.id), pick = PICKS[open.id];
+  const at = open.id === 'video' ? -1 : ORDER.indexOf(open.id), pick = PICKS[open.id];
   const go = (d: number) => onMove(ORDER[(at + d + ORDER.length) % ORDER.length]);
 
   useEffect(() => {
@@ -121,7 +121,10 @@ export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom
     document.documentElement.style.overflow = 'hidden';
     if (open.from && !still) {
       const to = el.getBoundingClientRect(), a = open.from;
-      el.animate([
+      el.animate(open.id === 'early-work' ? [
+        { transform: 'translateX(100%)' },
+        { transform: 'translateX(0)' },
+      ] : [
         { transform: `translate(${a.left + a.width / 2 - to.left - to.width / 2}px, ${a.top + a.height / 2 - to.top - to.height / 2}px) scale(${a.width / to.width}, ${a.height / to.height})`, opacity: 0.4 },
         { transform: 'none', opacity: 1 },
       ], { duration: 400, easing: HOUSE });
@@ -134,13 +137,15 @@ export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events -- Escape and the Close button do the same
-    <dialog ref={box} className="fly" aria-labelledby="fly-title" onClose={onClose} onClick={(e) => { if (e.target === box.current) box.current?.close(); }}>
+    <dialog ref={box} className="fly" data-pick={open.id} aria-labelledby="fly-title" onClose={onClose} onClick={(e) => { if (e.target === box.current) box.current?.close(); }}>
       <div className="fly__in">
         <header>
           <div><p className="tag">{pick.tag}</p><h2 id="fly-title">{pick.title}</h2></div>
           <nav aria-label="Picks">
-            <button type="button" aria-label="Previous pick" onClick={() => go(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg></button>
-            <button type="button" aria-label="Next pick" onClick={() => go(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></button>
+            {at >= 0 && <>
+              <button type="button" aria-label="Previous pick" onClick={() => go(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg></button>
+              <button type="button" aria-label="Next pick" onClick={() => go(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></button>
+            </>}
             <button type="button" aria-label="Close" onClick={() => box.current?.close()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
           </nav>
         </header>

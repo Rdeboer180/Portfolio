@@ -2,23 +2,14 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { ARCHIVE, FRONT_COLUMN, KIND_LABEL, LEAD } from '../data/notes';
+import { ARCHIVE, PICKS } from '../data/notes';
 import { preloadNotePage } from '../utils/notePages';
 import { savedScroll } from '../utils/scrollMemory';
 import Footer from './Footer';
 import SiteNav from './SiteNav';
-import NotesMast from './notes/NotesMast';
-import { NOTE_ART } from './notes/noteArt';
+import NoteCartridge from './notes/NoteCartridge';
 import { arrive, leave } from './notes/artTravel';
 import '../styles/styles.scss';
-
-// ============================================
-// Notes index, the Sunday edition (23 December 2026): a nameplate, one lead
-// with its art, a column of three, then every other note as a dated line.
-// Which notes run on the front is set in data/notes.tsx.
-// ============================================
-
-const Lead = NOTE_ART[LEAD.slug]?.art;
 
 const NotesPage: React.FC = () => {
   const location = useLocation();
@@ -57,37 +48,16 @@ const NotesPage: React.FC = () => {
     <article className="notes sunday" ref={root} onPointerOver={preloadNotePage} onFocus={preloadNotePage}>
       <SiteNav current="notes" />
       <div className="sunday__page">
-        <NotesMast index />
-
-        <div className="sunday__front">
-          <section className="sunday-lead" aria-label="The lead">
-            <div className="sunday-lead__art">
-              <div className="sunday-lead__stage" data-art-stage aria-hidden="true">
-                {NOTE_ART[LEAD.slug]?.desk}
-                <span className="sunday-lead__pencil"><img data-desk="pencil" src="/images/notes/sunday/pencil.svg" width="286" height="16" alt="" /></span>
-              </div>
-              {Lead && <Lead />}
-            </div>
-            <p className="sunday-rule">The lead</p>
-            <p className="sunday-meta"><b>{NOTE_ART[LEAD.slug]?.topic ?? KIND_LABEL[LEAD.kind]}</b> · <time dateTime={LEAD.dateISO}>{LEAD.date}</time> · {LEAD.read}</p>
-            <h2 className="sunday-lead__title"><Link to={`/notes/${LEAD.slug}/`} state={{ fromNotes: true }}>{LEAD.title}</Link></h2>
-            <p className="sunday-lead__dek">{LEAD.dek}</p>
-            <span className="sunday-lead__go" aria-hidden="true">Read the note <i>→</i></span>
-          </section>
-
-          <section className="sunday__column" aria-label="Also on the front">
-            {FRONT_COLUMN.map((note) => (
-              <Link key={note.slug} to={`/notes/${note.slug}/`} state={{ fromNotes: true }} className="sunday-brief">
-                <span className="sunday-meta"><time dateTime={note.dateISO}>{note.date}</time> · {note.read}</span>
-                <h3 className="sunday-brief__title">{note.title}</h3>
-                <p className="sunday-brief__dek">{note.dek}</p>
-              </Link>
-            ))}
-          </section>
-        </div>
+        <header className="case-heading">
+          <h1>Notes<span>.</span></h1>
+          <p>Three picks from the archive.</p>
+        </header>
+        <section className="case-shelf" aria-label="Three picks from the archive">
+          {PICKS.map(({ note }) => <NoteCartridge key={note.slug} note={note} />)}
+        </section>
 
         <section aria-labelledby="notes-archive">
-          <h2 className="sunday-rule" id="notes-archive">Archive</h2>
+          <h2 className="sunday-rule" id="notes-archive">Latest notes</h2>
           <ul className="sunday-archive">
             {ARCHIVE.map((note) => (
               <li key={note.slug}>

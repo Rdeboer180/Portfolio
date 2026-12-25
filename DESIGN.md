@@ -187,7 +187,7 @@ On the skill tree, Signal Orange connects earned skills. A solid center marks ma
 
 ### Full-width display type
 
-Use LevelType for a single short statement that doubles as artwork. The skill tree and its About preview share the same SVG text line. Hubot Display exposes the 200–900 weight and 75–125% width axes of the existing Hubot Sans file. Regular headings keep their existing scale.
+Use LevelType for a single short statement that doubles as artwork. The skill tree fits SVG text to the space below the controls. Stack the words on tall tablets. The About preview counts through the same levels in live type. Hubot Display exposes the 200–900 weight and 75–125% width axes of the existing Hubot Sans file. Regular headings keep their existing scale.
 
 - Set the line in Hubot Sans 900 at −0.06em. Use Ink for the words and Signal Orange for one large number. Give the artwork its own space.
 - Fit the line to the container using a 1350 by 256 viewBox, a 290-unit em and a 1338-unit text measure. Check counters, edges and punctuation at phone width.
@@ -265,9 +265,9 @@ Flat foil stickers (a trial for review, 11 November 2026; simplified the same da
 See [Components → About](/design-system/?component=AboutChannelPage) for the live examples.
 
 - **AboutChannelPage** starts on photos and a notebook. Number only the eight lists. Keep Back to photos available on every list. Stack the hero at 900px and hide only the notebook at 640px. Reduced motion goes straight to usable controls.
-- **CareerGrid** keeps equal heights within a row and varies widths by content. Keep the career stories and direct case study links on phones.
-- **[EarlyWork](/design-system/?component=EarlyWork)** uses a matte finish on four archive cards. Keep the highlight neutral and the lift, tilt and gloss at half strength. The Home hero and case studies keep the foil and sparkles. Every card that opens something shows the pointer (Ryan, 23 December 2026); the sealed hero pack too, going to the grabbing hand only while it is dragged.
-- **careerLive** supplies SnapLayout, WheelFit, ClockStory and TasteWipe. Keep controls inside the example separate from the button that opens the story.
+- **CareerGrid** opens with an unnumbered Adobe toolbar. Keep equal heights within a row and vary widths by content. End the numbered grid at On the clock. Separate the skill preview and film with space and a rule, without selection handles. Keep the career stories and direct case study links on phones.
+- **[EarlyWork](/design-system/?component=EarlyWork)** pairs seven worn cards with a dated Notre Dame entry. Play moves the titles under the cards. Keep the row targets still and open the selected project in the gallery. With reduced motion, hide Play and keep every row available. The Home hero and case studies keep the foil and sparkles. Every card that opens something shows the pointer (Ryan, 23 December 2026); the sealed hero pack too, going to the grabbing hand only while it is dragged.
+- **careerLive** supplies the Adobe toolbar, layout comparison, code slider, checklist, wheel selector, draft clock and design taste comparison. Carry the selected layout into the dialog. Keep controls inside the example separate from the button that opens the story.
 - **FlyOut** opens a named dialog from a card. Previous and next change the story in place. Escape closes it and restores focus.
 - Keep the CRT, Illustrator, computer and demo colours in the artwork section of _variables.scss. Use the site palette for navigation and copy.
 
@@ -295,11 +295,15 @@ Anatomy is fixed across all three: icon, title (Hubot Sans Bold, 17px; hub 19px)
 
 The idea the component exists to carry: **the system is not owned by Figma or by code. Both are working surfaces that read from and feed back into shared product knowledge** — which also has to reach documentation, agent workflows, QA, the team, and governance.
 
+### Notes cartridges
+
+Use NoteCartridge on the Notes shelf and in the reader. Keep the number, art and title consistent between them. The shelf cartridge is a link. In the reader the heading carries the title, so the repeated art stays out of the accessibility tree. Move only the selected cartridge on navigation and skip that motion when reduced motion is on.
+
 ### Skill tree
 
 The main view at /talent-tree/ starts with all 30 skills and 89 points. Three branches sit on Ink beside six mastered cards. On phones, branch buttons switch between Design, Technical and Code. Each skill opens its rank and evidence. Equipped abilities link to work from the same proof records.
 
-Watch me level up plays seven chapters in 35 seconds. Scrolling interrupts playback. With reduced motion, the same control advances one chapter at a time. Full build restores the completed tree. The About preview uses an image of the board and LevelType, so its link works without the animation.
+Watch me level up plays seven chapters in 35 seconds. Scrolling interrupts playback. With reduced motion, the same control advances one chapter at a time. Full build restores the completed tree. Fit the controls and tree together in one dynamic viewport. Scale the lettering independently and map its points back to the board as they land. On About, link the entire Level 16 preview to the tree. With reduced motion, show the finished preview immediately.
 
 ### Skill tree (version history)
 
