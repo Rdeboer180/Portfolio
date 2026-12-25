@@ -86,7 +86,16 @@ export default function CareerGrid() {
             return (
               <article className={`pick${demo ? ' pick--live' : ''}`} id={id} key={id}>
                 <div className="pick__art" style={p.focus ? { ['--focus' as string]: p.focus } : undefined}>
-                  {demo ?? <img src={p.image} alt={p.alt} loading="lazy" />}
+                  {id === 'p02' || id === 'p06' ? (
+                    <div className="pick__shelf" data-stamp={id === 'p06'}>
+                      <img src={p.image} alt={p.alt} loading="lazy" />
+                      {id === 'p02' && <>
+                        <img src="/images/archive/veggietales-toys.webp" alt="" loading="lazy" />
+                        <img src={p.image} alt="" loading="lazy" />
+                      </>}
+                      <small>{id === 'p02' ? 'Round 2 / 2013–14' : 'Grandville / Approved'}</small>
+                    </div>
+                  ) : demo ?? <img src={p.image} alt={p.alt} loading="lazy" />}
                 </div>
                 <div className="pick__copy">
                   <p className="tag">{p.tag}</p>

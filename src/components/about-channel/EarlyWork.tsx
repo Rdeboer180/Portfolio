@@ -2,31 +2,39 @@ import React, { useState } from 'react';
 import { ARCHIVE_CARDS } from '../../data/archiveCards';
 import { PICKS } from './careerPicks';
 
-const projects = [
-  ['baxter-building', 'I used comic panels and a cutaway to show what came in the playset box.'],
-  ['vitamin-giant', 'Twelve category tiles gave the storefront its structure.'],
-  ['grand-lan', PICKS['early-work'].line],
-  ['veggietales-toys', 'I laid the graphics directly on the wood grain.'],
-  ['fusion', 'One orbit wraps the label. The color changes with the flavor.'],
-  ['dc-lawncare', 'The lawn itself forms the letters.'],
-  ['grandville-gremlins', 'I drew a mascot and logo for every team in our league.'],
-].map(([slug, line]) => ({ ...ARCHIVE_CARDS.find(card => card.slug === slug)!, line }));
+const archived = (slug: string, line: string) => ({
+  ...ARCHIVE_CARDS.find(card => card.slug === slug)!, line,
+});
 
-const initial = projects.findIndex(project => project.slug === 'grand-lan');
+const projects = [
+  archived('baxter-building', 'I used comic panels and a cutaway to show what came in the playset box.'),
+  archived('vitamin-giant', 'Twelve category tiles gave the storefront its structure.'),
+  {
+    slug: 'notre-dame', title: 'Notre Dame', subtitle: 'Technology department',
+    line: PICKS['early-work'].line, hero: null, heroAlt: '',
+  },
+  archived('grand-lan', 'I folded a G and an L into a roof for event flyers and business cards.'),
+  archived('veggietales-toys', 'I laid the graphics directly on the wood grain.'),
+  archived('fusion', 'One orbit wraps the label. The color changes with the flavor.'),
+  archived('dc-lawncare', 'The lawn itself forms the letters.'),
+  archived('grandville-gremlins', 'I drew a mascot and logo for every team in our league.'),
+];
+
+const initial = projects.findIndex(project => project.slug === 'notre-dame');
 const number = (i: number) => String(i + 1).padStart(2, '0');
 
 export function EarlyWorkTile({ onOpen }: { onOpen: (index: number) => React.MouseEventHandler<HTMLButtonElement> }) {
   const [index, select] = useState(initial);
   const pick = PICKS['early-work'];
   return (
-    <article className="pick pick--live" id="early-work" onMouseLeave={() => select(initial)}>
+    <article className="pick pick--live" id="early-work">
       <div className="pick__art">
-        <div className="early-work" role="group" aria-label="Early work">
-          <div className="early-work__head"><h3>Early work.</h3><small>01 — 07</small></div>
+        <div className="early-work" role="group" aria-label="Early work" onMouseLeave={() => select(initial)}>
+          <div className="early-work__head"><h3>Early work.</h3><small>01 — {number(projects.length - 1)}</small></div>
           {projects.map(({ slug, title, subtitle, hero }, i) => (
-            <button key={slug} type="button" aria-label={`Open ${title}, ${subtitle}`} aria-haspopup="dialog"
+            <button key={slug} type="button" data-active={index === i} aria-label={`Open ${title}, ${subtitle}`} aria-haspopup="dialog"
               onPointerEnter={() => select(i)} onFocus={() => select(i)} onClick={onOpen(i)}>
-              <b aria-hidden="true" style={{ backgroundImage: `url(${hero})` }}>{(title + ' ').repeat(5)}</b>
+              <b aria-hidden="true" style={hero ? { backgroundImage: `url(${hero})` } : undefined}>{(title + ' ').repeat(5)}</b>
               <small aria-hidden="true">{number(i)}</small>
             </button>
           ))}
@@ -57,12 +65,22 @@ export function EarlyWorkGallery({ initialCard = initial }: { initialCard?: numb
         ))}
       </div>
       <figure aria-live="polite">
-        <img src={project.hero} alt={project.heroAlt} />
+        {project.hero ? <img src={project.hero} alt={project.heroAlt} /> : (
+          <div className="fly__year">
+            <small>April – September</small>
+            <strong>2009</strong>
+            <small>{project.subtitle}</small>
+          </div>
+        )}
         <figcaption>
-          <small>{number(index)} / 07</small>
+          <small>{number(index)} / {number(projects.length - 1)}</small>
           <h3>{project.title}</h3>
           <p>{project.line}</p>
         </figcaption>
+        <nav aria-label="Early work navigation">
+          <button type="button" aria-label="Previous project" onClick={() => select((index + projects.length - 1) % projects.length)}>←</button>
+          <button type="button" aria-label="Next project" onClick={() => select((index + 1) % projects.length)}>→</button>
+        </nav>
       </figure>
     </div>
   );

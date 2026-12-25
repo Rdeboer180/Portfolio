@@ -23,7 +23,7 @@ export interface Pick {
 export const FILM_LENGTH = '1:37';
 export const PICKS: Record<PickId, Pick> = {
   p01: { tag: '1.01 / Craft', title: 'Assembled or designed?', line: 'Kendall College taught me to see the difference.', open: 'See the four fixes' },
-  'early-work': { tag: '1.02 / Craft', title: 'Early work', line: 'For Grand LAN, I folded a G and an L into a roof. It went on event flyers and business cards.', open: 'See all seven projects' },
+  'early-work': { tag: '1.02 / Craft', title: 'Early work', line: 'In 2009, I designed brochures, web ads and logos for Notre Dame’s technology department.', open: 'See all 8 projects' },
   p02: { tag: '1.03 / Craft', title: 'I used to design the box.', line: 'A Fantastic Four playset, 2013–14. Then graphics printed straight onto wooden toys.', open: 'See the box and the toys', image: '/images/about-channel/baxter-building-card.webp', alt: 'The Mighty World of Marvel Fantastic Four Baxter Building playset: the box front with the four heroes in comic panels, and the tower beside it', focus: '20% 50%' },
   p03: { tag: '1.04 / Code', title: 'I started building pages.', line: '12 years of HTML, CSS and Sass in production at Tire Rack.', open: 'Watch a page scroll', image: '/binder-home/heroes/landing-pages.webp', alt: 'Tire Rack landing pages I designed and built, standing as printed boards' },
   p04: { tag: '1.05 / Systems', title: 'Changing a finish can also change a wheel’s size.', line: 'I designed that state once, for ten WheelRack partners to share. Pick Gloss Silver.', open: 'Open the full prototype' },

@@ -50,20 +50,20 @@ test('the hero film opens independently of the picks', async () => {
   window.history.replaceState(null, '', '/about/');
   const dialog = await screen.findByRole('dialog');
   expect(within(dialog).queryByLabelText('Next pick')).toBeNull();
-  const video = dialog.querySelector('video');
+  const video = within(dialog).getByText('', { selector: 'video' });
   expect(video).toHaveAttribute('poster', PICKS.video.image);
   expect(video).toHaveAttribute('src', '/videos/about/how-i-work.mp4');
 });
 
-test('a card opens its artwork, all seven projects are browsable, and Next goes to the toy box', async () => {
+test('a card opens its artwork, all eight projects are browsable, and Next goes to the toy box', async () => {
   render(<CareerGrid />);
   const fan = within(screen.getByRole('group', { name: 'Early work' }));
-  expect(fan.getAllByRole('button')).toHaveLength(7);
+  expect(fan.getAllByRole('button')).toHaveLength(8);
   fireEvent.click(fan.getByRole('button', { name: /Open Fusion/ }));
   const dialog = within(await screen.findByRole('dialog', { name: 'Early work' }));
   expect(dialog.getByRole('img')).toHaveAttribute('src', '/images/archive/fusion.webp');
   const choices = within(dialog.getByRole('group', { name: 'Early projects' }));
-  expect(choices.getAllByRole('button')).toHaveLength(7);
+  expect(choices.getAllByRole('button')).toHaveLength(8);
   fireEvent.click(choices.getByRole('button', { name: 'Grand LAN' }));
   expect(dialog.getByRole('img')).toHaveAttribute('src', '/images/archive/grand-lan.webp');
   fireEvent.click(dialog.getByRole('button', { name: 'Next pick' }));
@@ -78,7 +78,7 @@ test('the landing page comparison keeps the scrolling film available', async () 
   expect(split).toHaveAttribute('aria-valuetext', '75% HTML, 25% finished page');
   expect(screen.queryByRole('dialog')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: /Watch a page scroll/ }));
-  expect((await screen.findByRole('dialog')).querySelector('video')).toHaveAttribute(
+  expect(within(await screen.findByRole('dialog')).getByText('', { selector: 'video' })).toHaveAttribute(
     'src', expect.stringContaining('landing-pages/cover-loop-v2.mp4')
   );
 });
@@ -93,4 +93,34 @@ test('the dock and checklist update their previews and link on to the playground
   fireEvent.change(progress, { target: { value: '5' } });
   expect(progress.getAttribute('aria-valuetext')).toMatch(/^5 of 5/);
   expect(screen.getByRole('link', { name: /Try the prototypes/ })).toHaveAttribute('href', '/prototypingPlayground/');
+});
+
+test('Notre Dame leads the preview and sits immediately before Grand LAN', async () => {
+  render(<CareerGrid />);
+  const rows = within(screen.getByRole('group', { name: 'Early work' })).getAllByRole('button');
+  expect(rows[2]).toHaveAccessibleName(/Notre Dame/);
+  expect(rows[3]).toHaveAccessibleName(/Grand LAN/);
+  fireEvent.click(screen.getByRole('button', { name: 'See all 8 projects' }));
+  const gallery = within(await screen.findByRole('dialog'));
+  expect(gallery.getByText('2009')).toBeVisible();
+  expect(gallery.getByText('03 / 08')).toBeVisible();
+  fireEvent.click(gallery.getByLabelText('Next project'));
+  expect(gallery.getByRole('heading', { name: 'Grand LAN' })).toBeVisible();
+  fireEvent.click(gallery.getByLabelText('Previous project'));
+  expect(gallery.getByRole('heading', { name: 'Notre Dame' })).toBeVisible();
+});
+
+test('the shelf still opens both pieces of packaging', async () => {
+  render(<CareerGrid />);
+  fireEvent.click(screen.getByRole('button', { name: /See the box and the toys/ }));
+  const detail = within(await screen.findByRole('dialog'));
+  expect(detail.getAllByRole('img')).toHaveLength(2);
+  expect(detail.getByRole('link', { name: /LarryMobile/ })).toBeVisible();
+});
+
+test('the stamp opens the original Grandville crest and team shirt', async () => {
+  render(<CareerGrid />);
+  fireEvent.click(screen.getByRole('button', { name: /See the crest/ }));
+  const detail = within(await screen.findByRole('dialog'));
+  expect(detail.getByRole('img')).toHaveAttribute('src', '/images/about-channel/grandville-gremlins.webp');
 });
