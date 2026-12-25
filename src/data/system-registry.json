@@ -576,63 +576,6 @@
         "HeroNotebook"
       ]
     },
-    "NoteWatch": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #87",
-      "path": "src/components/notes/NoteWatch.tsx",
-      "blocks": [
-        "note-watch"
-      ],
-      "relatives": [
-        "NotePage"
-      ]
-    },
-    "NotesMast": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #87",
-      "path": "src/components/notes/NotesMast.tsx",
-      "blocks": [
-        "sunday-mast"
-      ],
-      "relatives": [
-        "NotesPage",
-        "DeskNotes"
-      ]
-    },
-    "NoteIdeas": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #89",
-      "path": "src/components/notes/NoteIdeas.tsx",
-      "blocks": [
-        "note-art",
-        "note-ideas"
-      ],
-      "relatives": [
-        "NotePage",
-        "NoteWatch"
-      ]
-    },
-    "noteArt": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "PR #89",
-      "path": "src/components/notes/noteArt.tsx",
-      "blocks": [
-        "sunday-lead"
-      ],
-      "relatives": [
-        "NotePage",
-        "NoteWatch",
-        "NotesPage"
-      ]
-    },
     "SkillHistory": {
       "size": "playground",
       "documented": null,
@@ -671,6 +614,20 @@
       "relatives": [
         "LevelType",
         "SkillHistory"
+      ]
+    },
+    "NoteCartridge": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "path": "src/components/notes/NoteCartridge.tsx",
+      "blocks": [
+        "cartridge",
+        "cartridge-slot"
+      ],
+      "relatives": [
+        "NotesPage",
+        "NotePage"
       ]
     }
   },
@@ -795,11 +752,6 @@
       "size": "production",
       "documented": "/design-system/?component=AboutChannelPage"
     },
-    "note-watch": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
     "sunday": {
       "status": "proposed",
       "introduced": "PR #87",
@@ -811,21 +763,6 @@
       "stylesheet": "src/styles/components/_sunday-edition.scss"
     },
     "sunday-back": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
-    "sunday-brief": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
-    "sunday-lead": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
-    "sunday-mast": {
       "status": "proposed",
       "introduced": "PR #87",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
@@ -855,9 +792,24 @@
       "introduced": "PR #89",
       "stylesheet": "src/styles/components/_skill-history.scss"
     },
-    "note-ideas": {
+    "case-heading": {
       "status": "proposed",
-      "introduced": "PR #89",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "case-shelf": {
+      "status": "proposed",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "case-next": {
+      "status": "proposed",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "cartridge": {
+      "status": "proposed",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "cartridge-slot": {
+      "status": "proposed",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
     }
   }
