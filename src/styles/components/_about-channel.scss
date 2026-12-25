@@ -498,6 +498,20 @@
     drop-shadow(1cqw 1.45cqw .85cqw rgb(19 23 30 / .22));
 
   .machine .snap8 img { height: auto; }
+  .machine .snap8--film {
+    color: var(--rd-ink);
+    b {
+      position: absolute; inset: 1.3cqw 1.3cqw auto; aspect-ratio: 1;
+      display: grid; place-content: center; justify-items: center; gap: 1.4cqw;
+      background: rgb(0 0 0 / .39); color: $color-white;
+      font: 600 max(11px, 2cqw) var(--rd-mono); text-transform: uppercase;
+    }
+    svg {
+      width: 8cqw; padding: 1.6cqw; border-radius: 50%; background: var(--rd-deep);
+      @media (prefers-reduced-motion: no-preference) { transition: scale .2s ease-out; }
+    }
+    &:is(:hover, :focus-visible) svg { scale: 1.12; }
+  }
   .machine .snap8, .machine .mixSheet {
     box-shadow: var(--paper-contact), var(--paper-cast);
   }

@@ -175,10 +175,8 @@
       "introduced": "this branch",
       "path": "src/components/about-channel/EarlyWork.tsx",
       "blocks": [
-        "card-light",
         "early-work",
-        "fly",
-        "segmented"
+        "fly"
       ],
       "relatives": [
         "SelectedWork",

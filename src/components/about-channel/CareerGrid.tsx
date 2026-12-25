@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import LevelType from '../LevelType';
 import type { OpenFrom } from './FlyOut';
-import { ClockStory, SnapLayout, TasteWipe, WheelFit, type Layout } from './careerLive';
-import { FILM_LENGTH, ORDER, PICKS, type PickId } from './careerPicks';
-import { EarlyWorkHand } from './EarlyWork';
+import { ChecklistProgress, ClockStory, SnapLayout, SourceToSite, TasteWipe, ToolbarDock, WheelFit, type Layout } from './careerLive';
+import { PLAYGROUND_PATH } from '../../data/playground';
+import { ORDER, PICKS, type PickId } from './careerPicks';
+import { EarlyWorkTile } from './EarlyWork';
 
 const loadFlyOut = () => import('./FlyOut');
 const FlyOut = React.lazy(loadFlyOut);
@@ -41,11 +42,26 @@ const LIVE: Partial<Record<PickId, React.ReactNode>> = {
   ),
 };
 
-const ROWS = [ORDER.slice(0, 3), ORDER.slice(3, 5), ORDER.slice(5, 7), ORDER.slice(7, 9), ORDER.slice(9)];
+const ROWS = [ORDER.slice(0, 2), ORDER.slice(2, 4), ORDER.slice(4, 6), ORDER.slice(6, 8), ORDER.slice(8)];
 
 export default function CareerGrid() {
   const [open, setOpen] = useState<OpenFrom | null>(null);
   const [layout, setLayout] = useState<Layout>('assembled');
+  React.useEffect(() => {
+    const syncFilm = () => {
+      if (window.location.hash === '#video') setOpen({ id: 'video', from: null });
+      else setOpen(current => current?.id === 'video' ? null : current);
+    };
+    syncFilm();
+    window.addEventListener('hashchange', syncFilm);
+    return () => window.removeEventListener('hashchange', syncFilm);
+  }, []);
+  const close = () => {
+    if (open?.id === 'video' && window.location.hash === '#video') {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+    setOpen(null);
+  };
   const snap = { layout, onChange: setLayout };
   const show = (id: PickId, card?: number) => (e: React.MouseEvent<HTMLElement>) => {
     const tile = e.currentTarget.closest('article');
@@ -55,26 +71,22 @@ export default function CareerGrid() {
     <section className="picks" id="picks">
       <header className="picks__head">
         <h2>Ten picks. One still on the clock.</h2>
-        <p className="lead">From art school to building my own tools, ten things that shaped how I work.</p>
+        <p className="lead">From high school to building my own tools, ten things that shaped how I work.</p>
       </header>
       {ROWS.map((row, r) => (
         <div className={`pickRow pickRow--${r + 1}`} key={row[0]}>
+          {r === 0 && <ToolbarDock />}
           {row.map((id) => {
+            if (id === 'early-work') return <EarlyWorkTile key={id} onOpen={i => show(id, i)} />;
             const p = PICKS[id];
             const taste = id === 'p01' && layout === 'taste';
             const demo = id === 'p01' ? <SnapLayout {...snap} />
-              : id === 'early-work' ? <EarlyWorkHand onOpen={(i) => show(id, i)} /> : LIVE[id];
+              : id === 'p03' ? <SourceToSite onOpen={show(id)} />
+              : id === 'p05' ? <ChecklistProgress onOpen={show(id)} /> : LIVE[id];
             return (
               <article className={`pick${demo ? ' pick--live' : ''}`} id={id} key={id}>
                 <div className="pick__art" style={p.focus ? { ['--focus' as string]: p.focus } : undefined}>
                   {demo ?? <img src={p.image} alt={p.alt} loading="lazy" />}
-                  {id === 'video' && (
-                    // The full-card Watch button below handles pointer and keyboard input.
-                    <span className="pick__play btn btn--primary btn--md" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a1 1 0 0 1 1.52-.85l9.5 6a1 1 0 0 1 0 1.7l-9.5 6A1 1 0 0 1 3 14Z" /></svg>
-                      {FILM_LENGTH}
-                    </span>
-                  )}
                 </div>
                 <div className="pick__copy">
                   <p className="tag">{p.tag}</p>
@@ -100,7 +112,14 @@ export default function CareerGrid() {
           <span className="text-link">Explore all 30 skills <i aria-hidden="true">→</i></span>
         </div>
       </a>
-      {open && <React.Suspense fallback={null}><FlyOut open={open} snap={snap} onMove={(id) => setOpen({ id, from: null })} onClose={() => setOpen(null)} /></React.Suspense>}
+      <div className="picks__playground">
+        <div>
+          <h3>Prototyping playground</h3>
+          <p>Change a wheel finish in WheelRack or make a pick in PlayDraft.</p>
+        </div>
+        <a className="text-link" href={PLAYGROUND_PATH}>Try the prototypes <i aria-hidden="true">→</i></a>
+      </div>
+      {open && <React.Suspense fallback={null}><FlyOut open={open} snap={snap} onMove={(id) => setOpen({ id, from: null })} onClose={close} /></React.Suspense>}
     </section>
   );
 }

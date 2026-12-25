@@ -20,6 +20,7 @@ $('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close(
 const root=$('#opening'),jump=[...root.querySelectorAll('.capSeg')];
 let n=0;
 document.querySelectorAll('.snap8').forEach(btn=>btn.onclick=()=>{
+if(btn.classList.contains('snap8--film')){window.location.hash='video';return}
 $('#label').textContent='At home';
 $('#title').textContent=btn.querySelector('span').textContent;
 const photo=btn.querySelector('img').cloneNode();photo.className='full8';

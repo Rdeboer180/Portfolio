@@ -38,6 +38,11 @@ const canonical = `${SITE.portfolioUrl}/about/`;
 const title = 'About Ryan DeBoer | Product Design Engineer';
 const description = 'Ryan DeBoer is a product design engineer in South Bend, Indiana. Explore his work on design systems at Tire Rack, WheelRack, Figma plugins and PlayDraft.';
 
+// Preserve the engine's notebook and event handlers across hash navigation.
+// React rewrites innerHTML if it receives a new object on each router render.
+const heroHTML = { __html: channelMarkup };
+const listHTML = { __html: '' };
+
 const AboutChannelPage: React.FC = () => {
   const lists = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
@@ -80,10 +85,10 @@ const AboutChannelPage: React.FC = () => {
   return (
     <div className="about-channel" style={ART}>
       <SiteNav current="about" />
-      <div ref={host} dangerouslySetInnerHTML={{ __html: channelMarkup }} />
+      <div ref={host} dangerouslySetInnerHTML={heroHTML} />
       <CareerGrid />
       {/* The engine owns the list markup here just as it owns the hero. */}
-      <div ref={lists} data-channel-lists="" dangerouslySetInnerHTML={{ __html: '' }} />
+      <div ref={lists} data-channel-lists="" dangerouslySetInnerHTML={listHTML} />
       <Footer />
     </div>
   );

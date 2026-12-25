@@ -38,11 +38,13 @@ $pd-gold: $career-pd-gold;
   }
 
   .pickRow { display: grid; gap: 0 20px; margin-bottom: 20px; grid-template-columns: var(--cols); grid-template-rows: minmax(var(--h, 330px), 1fr) auto; }
-  .pickRow--1 { --cols: 1.02fr 1.3fr 1.12fr; }
-  .pickRow--2 { --cols: 1fr 2.6fr; }
-  .pickRow--3 { --cols: 1fr 1.18fr; }
-  .pickRow--4 { --cols: 2.3fr 1fr; }
-  .pickRow--5 { --cols: 1.25fr 1.4fr .95fr; }
+  .pickRow--1 { --cols: .92fr 1fr 1.38fr; }
+  .pickRow--2 { --cols: 1.17fr 1fr; --h: 410px; }
+  .pickRow--3 { --cols: 1.8fr 1fr; }
+  .pickRow--4 { --cols: 1fr 2.3fr; }
+  .pickRow--5 { --cols: 1.3fr 1.1fr 1fr; }
+  .pickRow .pick__art:has(.fitLive,.clockStory) { display: grid; }
+  .pickRow .snapLay { max-width: 100%; }
 
   .picks .pick { position: relative; border: 1px solid var(--rd-border); transition: border-color .4s cubic-bezier(.2, .8, 0, 1); display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; background: var(--rd-paper); scroll-margin: 90px; }
   .picks .pick:is(:hover, :focus-within, :target) { border-color: var(--rd-signal); }
@@ -54,13 +56,6 @@ $pd-gold: $career-pd-gold;
   .pick:hover .pick__art > img { scale: 1.025; }
   // the box photo carries a white border of its own
   #p02 .pick__art > img { scale: 1.05; }
-  // Keep the floating mockups on both sides in frame. Leave the lower
-  // right corner for the play sticker, clear of Ryan and the artwork.
-  #video .pick__art { aspect-ratio: 2; min-width: 100%; width: 100%; align-self: stretch; height: auto; background: var(--rd-ink); }
-  #video .pick__art > img { object-fit: contain; scale: 1; }
-  .pick__play { position: absolute; right: 18px; bottom: 18px; gap: 8px; pointer-events: none; font-variant-numeric: tabular-nums; }
-  #video:is(:hover, :focus-within) .pick__play { --peel: var(--peel-to); }
-  #video:is(:hover, :focus-within) .pick__play::before { opacity: 1; }
   .pick__copy { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 20px 12px; }
   .pick__copy h3 { margin: 8px 0 0; font: 800 23px/1.14 var(--rd-heading); letter-spacing: -.03em; color: var(--rd-ink); text-wrap: balance; }
   .pick__copy > p:not(.tag) { margin: 6px 0 10px; font: 15px/1.5 var(--rd-body); color: var(--rd-slate); text-wrap: pretty; }
@@ -74,6 +69,63 @@ $pd-gold: $career-pd-gold;
   // words, so the demo keeps its own controls; 1.11 has none, so all of it opens.
   .pick__open::after { content: ''; position: absolute; inset: 0; }
   .pick--live:not(#next) .pick__copy { position: relative; }
+
+  // Source to site: the page and the handle share a single reveal position.
+  .pick__source {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    background: var(--rd-ink);
+    color: var(--rd-paper);
+    font-family: var(--rd-mono);
+
+    small {
+      display: block;
+      margin: clamp(16px, 6.82cqw, 42px) 0 0 clamp(16px, 6.82cqw, 42px);
+      color: var(--rd-steel-light);
+      font: 11px/1.45 var(--rd-mono);
+      letter-spacing: .05em;
+    }
+    pre {
+      margin: 1em 0 0 clamp(16px, 6.82cqw, 42px);
+      font: clamp(11px, 3.6cqw, 16px)/1.8 var(--rd-mono);
+      color: var(--rd-tint);
+    }
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--rd-paper);
+      object-fit: contain;
+      clip-path: inset(0 0 0 var(--split));
+    }
+    > span {
+      position: absolute;
+      inset: 0 auto 0 var(--split);
+      width: 2px;
+      display: grid;
+      place-content: center;
+      background: var(--rd-signal);
+      color: var(--rd-deep);
+      &::before {
+        content: '↔';
+        display: grid;
+        place-items: center;
+        font: 15px/1 var(--rd-body);
+        width: 35px;
+        height: 35px;
+        background: var(--rd-paper);
+        border-radius: 50%;
+        box-shadow: 0 3px 9px rgba($color-neutral-dark, .2);
+      }
+    }
+    &:has(input:focus-visible) > span::before { outline: 3px solid var(--rd-signal); }
+    @container (aspect-ratio < 6 / 5) {
+      img { object-fit: cover; object-position: 62% center; }
+      small { margin-top: 22cqh; }
+    }
+  }
 
   .picks .segmented { justify-self: center; height: auto; }
   .picks .segmented button { min-height: 40px; }
@@ -119,53 +171,98 @@ $pd-gold: $career-pd-gold;
     100% { transform: scale(.5); opacity: 0; }
   }
 
-  // ---- 1.02. The four hit areas stay put as the card fronts move over them.
-  .early-work { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; isolation: isolate; }
-  .early-work__fan {
-    --card-width: min(32cqw, 44cqh);
+  .pick__source, .pick__checklist {
+    > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+    &:has(input:focus-visible) { outline: 3px solid var(--rd-signal); outline-offset: -4px; }
+  }
+  .pick__dock, .pick__checklist {
+    background: radial-gradient(var(--rd-steel-light) 1px, transparent 1px) center / 16px 16px, var(--rd-cool);
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 2fr;
-    width: calc(2.88 * var(--card-width));
-    height: calc(2.1 * var(--card-width));
+    place-items: center;
   }
-  .early-work [data-card-slot] {
-    position: relative;
-    &:first-child { --hand-angle: -22deg; --hand-x: 75%; --hand-y: 57%; }
-    &:nth-child(2) { --hand-angle: -7deg; }
-    &:nth-child(3) { --hand-angle: 7deg; }
-    &:last-child { --hand-angle: 22deg; --hand-x: 25%; --hand-y: 57%; }
-  }
-  .early-work button {
-    position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: transparent; cursor: pointer;
-    // The focus ring traces the selected card, not the invisible hit area.
-    &:focus-visible { outline: none; }
-    &:focus-visible + .early-work__pose { outline: 3px solid var(--rd-signal); outline-offset: 3px; }
-  }
-  .early-work__pose {
-    position: absolute; z-index: 0; top: var(--hand-y, 52%); left: var(--hand-x, 50%); width: var(--card-width);
-    transform: translate(-50%, -50%) rotate(var(--hand-angle)); perspective: 750px; pointer-events: none;
-    border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
-    transition: transform .32s var(--ease-out), z-index .18s linear;
-  }
-  .early-work [data-foil-card] { position: relative; border-radius: inherit; }
-  // Uncoated paper catches a broad, neutral highlight at half strength.
-  .card-light--matte::before {
-    opacity: .38;
-    background: radial-gradient(ellipse 32% 27%, rgb(255 255 255 / .28), transparent 100%);
-  }
-  .card-light--matte::after { content: none; }
-  .early-work .pocket--archive { --cw: var(--card-width); }
-  .early-work .card { inset: 0; transform: none; }
-  .early-work .card__shadow { display: none; }
-  @mixin raise-card {
-    z-index: 10; box-shadow: var(--shadow-lg); transition-duration: .24s, 0s;
-    @media (prefers-reduced-motion: no-preference) {
-      transform: translate(-50%, -60.5%) rotate(var(--hand-angle)) scale(1.04);
+  .pick__dock {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    strong { font: 800 min(15cqw, 19cqh)/1 var(--rd-heading); letter-spacing: -.07em; translate: 0 -15cqh; }
+    > div { position: absolute; bottom: 20%; display: flex; }
+    button {
+      width: 14cqw; min-height: 44px; display: grid; place-items: center; padding: 0;
+      border: none; background: transparent; cursor: pointer;
     }
+    span {
+      width: min(12cqw, 20cqh);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font: 600 min(6cqw, 10cqh)/1 var(--rd-body);
+      letter-spacing: -.075em;
+      color: var(--rd-paper);
+      border-radius: 4%;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--app), white 30%), var(--app) 55%, color-mix(in srgb, var(--app), black 25%));
+      box-shadow: inset 1px 1px 1px rgba(white,.55), 0 2px color-mix(in srgb,var(--app),black 50%), 3px 6px 9px rgba(black,.2);
+      transition: transform .28s var(--rd-ease), filter .2s;
+      pointer-events: none;
+    }
+    @each $color in $career-tool-colors {
+      button:nth-child(#{index($career-tool-colors, $color)}) { --app: #{$color}; }
+    }
+    button:nth-child(3) span { rotate: 6deg; }
+    button:nth-child(4) span { rotate: -4deg; }
+    button[aria-pressed=true] span { transform: translateY(-5px) rotate(-9deg) scale(1.13); }
+    &:is(:hover,:focus-within) button[aria-pressed=true] span { transform: translateY(-13px) rotate(-7deg) scale(1.27); }
+    &:is(:hover,:focus-within) button[aria-pressed=false] span { filter: saturate(.55); }
+    small { position: absolute; bottom: 7%; font: 13px var(--rd-mono); color: var(--rd-steel-dark); background: var(--rd-cool); }
+    b { color: var(--rd-ink); }
   }
-  .early-work button:is(:focus-visible, :active) + .early-work__pose { @include raise-card; }
-  @media (hover: hover) {
-    .early-work button:hover + .early-work__pose { @include raise-card; }
+  #fundamentals .pick__copy > p:last-child { color: var(--rd-deep); min-height: 3em; margin: auto 0 0; }
+  .pick__checklist {
+    position: relative;
+    height: 100%;
+    min-height: 544px;
+    padding-block: 24px;
+    > div { width: min(80%, 420px); padding: 22px; background: var(--rd-paper); border-radius: 12px; box-shadow: 0 12px 36px rgba(black,.13), 0 1px 3px rgba(black,.13); }
+    small { display: flex; align-items: center; justify-content: space-between; font: 11px/1.45 var(--rd-mono); letter-spacing: .05em; border-bottom: 1px solid var(--rd-steel-light); padding-bottom: 16px; }
+    b { display: block; font: 700 28px/1.1 var(--rd-heading); letter-spacing: -.035em; margin: 12px 0 18px; }
+    strong { font: 800 38px var(--rd-heading); letter-spacing: -.035em; }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--rd-steel-light); padding: 14px 0; font: 15px/1.5 var(--rd-body); }
+    li i { width: 22px; height: 22px; display: grid; place-items: center; font-style: normal; border: 1px solid var(--rd-steel-light); border-radius: 5px; transition: background .2s; }
+    li i:not(:empty) { background: var(--rd-deep); color: var(--rd-paper); }
+  }
+  .pick__meter {
+    height: 6px; background: var(--rd-steel-light); margin: 16px 0;
+    i { display: block; height: 100%; background: var(--rd-signal); transform-origin: left; transition: transform .28s var(--rd-ease); }
+  }
+  .early-work {
+    position: absolute; inset: 0; display: grid; grid-template-rows: auto repeat(7, minmax(0, 1fr));
+    container-type: size; background: var(--rd-paper);
+    &__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+    h3 { margin: 0; font: 800 24px/1.1 var(--rd-heading); letter-spacing: -.035em; }
+    small { font: 11px/1.45 var(--rd-mono); color: var(--rd-steel-dark); }
+    button { position: relative; display: flex; align-items: center; min-width: 0; overflow: hidden; padding: 0; cursor: pointer; border: 0; background: var(--rd-paper); text-align: left; transition: background .2s; }
+    b {
+      flex: none; white-space: nowrap; font: 900 min(9cqw,12cqh)/1 var(--rd-heading); letter-spacing: -.07em;
+      background: var(--rd-ink) 50% 45% / 92cqw auto repeat-x;
+      background-clip: text; color: transparent; filter: grayscale(1) contrast(1.5);
+      transition: transform .36s var(--rd-ease), filter .25s;
+    }
+    button small { position: absolute; right: 12px; background: var(--rd-ink); color: var(--rd-paper); padding: 4px 8px; opacity: 0; }
+    button:is(:hover,:focus-visible) {
+      background: var(--rd-ink);
+      b { transform: translateX(-8%); filter: none; background-color: var(--rd-paper); }
+      small { opacity: 1; }
+    }
+    button:focus-visible { outline: 3px solid var(--rd-signal); outline-offset: -3px; }
+    @media (forced-colors: active) { b { color: ButtonText; } }
+  }
+  #early-work .pick__art { min-height: 403px; }
+  #early-work .pick__copy > p:not(.tag) { min-height: 3em; }
+  .picks__playground {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
+    padding: 32px 0; margin: 32px 0 0; border-top: 1px solid var(--rd-steel-light);
+    h3 { font: 800 26px/1.15 var(--rd-heading); margin: 0 0 8px; letter-spacing: -.03em; }
+    p { margin: 0; color: var(--rd-slate); }
   }
 
   // ---- 1.05 and 1.08: the site's own prototypes, without their inspectors
@@ -245,164 +342,30 @@ $pd-gold: $career-pd-gold;
   .fly__two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
   .fly__two .snapLay { padding: 28px 14px; background: var(--rd-cool); }
   .fly__two .fly__links { row-gap: 16px; }
-  .fly__archive { container-type: inline-size; min-width: 0; }
-  .fly__archive .fly__links { align-items: center; gap: 12px; margin-bottom: 20px; }
-  .fly__archive .fly__links p { margin-right: auto; }
-  .fly__bill {
-    isolation: isolate;
-    overflow-x: clip;
-    --rd-gutter: 40px;
-    position: relative;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    touch-action: pan-y;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-    .rule {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 1px;
-      background: var(--rd-hairline);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .rule::before,
-    .rule::after {
-      content: "";
-      position: absolute;
-      top: -2px;
-      width: 5px;
-      height: 5px;
-      background: var(--rd-steel);
-    }
-    .rule::before {
-      left: var(--rd-gutter);
-    }
-    .rule::after {
-      right: var(--rd-gutter);
-    }
-    .row {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 0;
-    }
-    .track,
-    .cast {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 0;
-      height: 0;
-      transform-origin: 0 0;
-      pointer-events: none;
-    }
-    .track.back {
-      z-index: 1;
-    }
-    .track.front {
-      z-index: 3;
-    }
-    .lt {
-      position: absolute;
-      left: 0;
-      top: 0;
-      white-space: pre;
-      font-family: var(--rd-heading);
-      font-weight: 800;
-      color: var(--rd-ink);
-    }
-    .cast {
-      width: 100%;
-      z-index: 3;
-    }
-    .cast .lt {
-      color: transparent;
-    }
-    .billCard {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 0;
-      height: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .billCard img {
-      position: absolute;
-      display: block;
-      max-width: none;
-    }
-    .facts {
-      position: absolute;
-      left: 0;
-      top: 0;
-      z-index: 2;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .facts strong {
-      display: block;
-      font: 500 22px/1.3 var(--rd-body);
-      letter-spacing: -0.01em;
-    }
-    .facts em {
-      display: block;
-      font: 400 12px/1.4 var(--rd-mono);
-      text-transform: uppercase;
-      color: var(--rd-slate);
-      margin-top: 8px;
-    }
-    .hit {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      z-index: 0;
-      border: 0;
-      padding: 0;
-      background: none;
-      cursor: pointer;
-      touch-action: pan-y;
-      color: transparent;
-      font-size: 1px;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .hit:focus {
-      outline: none;
-    }
-    .hit:focus-visible {
-      outline: 3px solid var(--rd-signal);
-      outline-offset: -3px;
-    }
-    @container (max-width:700px) {
-      & {
-        --rd-gutter: 20px;
-      }
-      .facts {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
-      }
-      .facts strong {
-        font-size: 15px;
-      }
-      .facts em {
-        margin: 0;
-        white-space: nowrap;
-      }
-    }
+  .fly[data-pick="early-work"] {
+    width: min(880px, 100vw); height: 100dvh; max-height: 100dvh;
+    margin: 0 0 0 auto; border: 0; border-left: 2px solid var(--rd-signal);
+    header { border-bottom: 1px solid var(--rd-steel-light); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .fly__archive .btn {
-      display: none;
+  .fly__archive {
+    display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 28px;
+    button {
+      display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 12px 2px;
+      border: 0; border-bottom: 1px solid var(--rd-steel-light); background: none; text-align: left;
+      color: var(--rd-ink); font: 650 15px var(--rd-body); cursor: pointer;
+    }
+    button[aria-pressed=true] { color: var(--rd-deep); border-color: var(--rd-signal); }
+    small { font: 12px var(--rd-mono); }
+    figure { margin: 0; }
+    figure small { color: var(--rd-deep); }
+    img { width: 100%; aspect-ratio: 1.4; object-fit: contain; display: block; margin-bottom: 18px; }
+    h3 { font: 800 34px/1.1 var(--rd-heading); margin: 8px 0; letter-spacing: -.035em; }
+    p { margin: 0; }
+    @media(max-width: 760px) {
+      grid-template-columns: 1fr; gap: 16px;
+      > div { display: flex; flex-wrap: wrap; gap: 0 14px; }
+      button { width: auto; min-height: 44px; padding: 8px 0; font-size: 14px; }
+      button small { display: none; }
     }
   }
 
@@ -426,6 +389,13 @@ $pd-gold: $career-pd-gold;
     .pickRow--1 .pick:last-child, .pickRow--5 .pick:first-child, :is(.pickRow--2, .pickRow--4) .pick { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
+    .picks__playground { grid-template-columns: 1fr; }
+    .pick__checklist { min-height: 0; padding: 20px 0; }
+    .pick__checklist > div { width: 90%; padding: 16px; }
+    .pick__checklist li { padding: 9px 0; }
+    .pick__checklist b { font-size: 23px; }
+    #early-work .pick__art { min-height: 366px; }
+    .early-work b { font-size: 11cqw; }
     .picks { width: calc(100% - 32px); padding: 56px 0 64px; }
     .pickRow { grid-template-columns: minmax(0, 1fr); --h: 250px; }
     .picks .pick { grid-column: 1 !important; }
@@ -446,7 +416,8 @@ $pd-gold: $career-pd-gold;
     .fly__board .is-open small { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .early-work__pose { transition: none; }
+    .early-work button, .early-work b, .pick__dock span, .pick__checklist i { transition: none; }
+    .early-work button:is(:hover,:focus-visible) b { transform: none; }
     .pick__art > img, .pick__open svg, .snapLay__page > *, .wipe__stage > div, .fitWheel__rim { transition: none !important; }
     .fitWheel b, .is-run .pushNote, .fly__body, .fly::backdrop { animation: none; }
   }
