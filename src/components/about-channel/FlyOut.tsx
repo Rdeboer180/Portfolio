@@ -4,7 +4,7 @@ import LoopVideo from '../LoopVideo';
 import PrototypeFrame from '../PrototypeFrame';
 import WheelRackFitmentPrototype from '../WheelRackFitmentPrototype';
 import PlayDraftClockPrototype from '../PlayDraftClockPrototype';
-import { FIT_SAMPLE, SnapLayout } from './careerLive';
+import { FIT_SAMPLE, SnapLayout, type SnapProps } from './careerLive';
 import { ORDER, PICKS, type PickId } from './careerPicks';
 import { EarlyWorkGallery } from './EarlyWork';
 
@@ -16,19 +16,29 @@ const Shot = ({ src, alt, children }: { src: string; alt: string; children?: Rea
 );
 const Go = ({ href, children }: { href: string; children: React.ReactNode }) => <a className="text-link" href={href}>{children} <i aria-hidden="true">→</i></a>;
 
-const BODY: Record<PickId, (jump: (id: PickId) => void, card?: number) => React.ReactNode> = {
-  p01: () => (
+interface DetailProps { jump: (id: PickId) => void; card?: number; snap: SnapProps }
+
+const BODY: Record<PickId, (props: DetailProps) => React.ReactNode> = {
+  p01: ({ snap }) => (
     <div className="fly__two">
-      <SnapLayout />
-      <ol className="fly__calls">
-        <li><b>One left edge.</b> Four things started in four places.</li>
-        <li><b>One gap.</b> Every space is now the same size.</li>
-        <li><b>One loud line.</b> The headline leads and the rest steps back.</li>
-        <li><b>One thing to press.</b> It is the only orange.</li>
-      </ol>
+      <SnapLayout {...snap} />
+      {snap.layout === 'taste' ? (
+        <div className="fly__links">
+          <p className="fly__say">I wrote the feedback I kept giving my AI agents into a Markdown file. They load it as a skill before they design. It tells them how much to show, when to use motion and which parts of my design system to reuse.</p>
+          <p className="fly__say">I make the last call in the browser. Here I cut “Marvel has not said no yet.” Look at his face. You know his answer.</p>
+          <Go href="/notes/ryan-design-taste-skill/">Read my design taste rules</Go>
+        </div>
+      ) : (
+        <ol className="fly__calls">
+          <li><b>One left edge.</b> Four things started in four places.</li>
+          <li><b>One gap.</b> Every space is now the same size.</li>
+          <li><b>One loud line.</b> The headline leads and the rest steps back.</li>
+          <li><b>One thing to press.</b> It is the only orange.</li>
+        </ol>
+      )}
     </div>
   ),
-  'early-work': (_, card) => <EarlyWorkGallery initialCard={card} />,
+  'early-work': ({ card }) => <EarlyWorkGallery initialCard={card} />,
   p02: () => (
     <div className="fly__pair">
       <Shot src="/images/about-channel/baxter-building.webp" alt="The Baxter Building playset box and tower">The four heroes in comic panels, and the tower cut away to its labelled floors.</Shot>
@@ -79,9 +89,9 @@ const BODY: Record<PickId, (jump: (id: PickId) => void, card?: number) => React.
   ),
   video: () => (
     // eslint-disable-next-line jsx-a11y/media-has-caption -- the captions are burned into the film
-    <video className="fly__film" src="/videos/about/how-i-work.mp4" poster="/images/about-channel/work.jpg" controls autoPlay playsInline />
+    <video className="fly__film" src="/videos/about/how-i-work.mp4" poster={PICKS.video.image} controls autoPlay playsInline />
   ),
-  next: (jump) => (
+  next: ({ jump }) => (
     <>
       <ol className="fly__board">
         {ORDER.slice(0, 10).map((id) => (
@@ -97,7 +107,7 @@ const BODY: Record<PickId, (jump: (id: PickId) => void, card?: number) => React.
 const HOUSE = 'cubic-bezier(.2,.8,0,1)';
 
 /** One dialog for every tile. It grows out of the tile that opened it. */
-export default function FlyOut({ open, onMove, onClose }: { open: OpenFrom; onMove: (id: PickId) => void; onClose: () => void }) {
+export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom; snap: SnapProps; onMove: (id: PickId) => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const still = useReducedMotion();
   const at = ORDER.indexOf(open.id), pick = PICKS[open.id];
@@ -135,7 +145,7 @@ export default function FlyOut({ open, onMove, onClose }: { open: OpenFrom; onMo
           </nav>
         </header>
         <div className="fly__body" key={open.id}>
-          {BODY[open.id]((id) => { box.current?.close(); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })); }, open.card)}
+          {BODY[open.id]({ card: open.card, snap, jump: (id) => { box.current?.close(); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })); } })}
         </div>
       </div>
     </dialog>

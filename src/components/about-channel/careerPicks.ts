@@ -20,9 +20,10 @@ export interface Pick {
   focus?: string;
 }
 
+export const FILM_LENGTH = '1:37';
 export const PICKS: Record<PickId, Pick> = {
   p01: { tag: '1.01 / Craft', title: 'Assembled or designed?', line: 'Kendall College taught me to see the difference.', open: 'See the four fixes' },
-  'early-work': { tag: '1.02 / Craft', title: 'Early work', line: 'For Grand LAN, I folded a G and an L into a roof. It went on event flyers and business cards.', open: 'See all four projects' },
+  'early-work': { tag: '1.02 / Craft', title: 'Early work', line: 'For Grand LAN, I folded a G and an L into a roof. It went on event flyers and business cards.', open: 'See all seven cards' },
   p02: { tag: '1.03 / Craft', title: 'I used to design the box.', line: 'A Fantastic Four playset, 2013–14. Then graphics printed straight onto wooden toys.', open: 'See the box and the toys', image: '/images/about-channel/baxter-building-card.webp', alt: 'The Mighty World of Marvel Fantastic Four Baxter Building playset: the box front with the four heroes in comic panels, and the tower beside it', focus: '20% 50%' },
   p03: { tag: '1.04 / Code', title: 'I started building pages.', line: '12 years of HTML, CSS and Sass in production at Tire Rack.', open: 'Watch a page scroll', image: '/binder-home/heroes/landing-pages.webp', alt: 'Tire Rack landing pages I designed and built, standing as printed boards' },
   p04: { tag: '1.05 / Systems', title: 'Changing a finish can also change a wheel’s size.', line: 'I designed that state once, for ten WheelRack partners to share. Pick Gloss Silver.', open: 'Open the full prototype' },
@@ -31,6 +32,6 @@ export const PICKS: Record<PickId, Pick> = {
   p07: { tag: '1.08 / After hours', title: 'The clock was 30 seconds. My notification said two minutes.', line: 'I built PlayDraft with Claude, from brand sketch to TestFlight in twelve weeks. Then I shipped the wrong number.', open: 'Take a seat in the draft' },
   p08: { tag: '1.09 / After hours', title: 'My own data was sitting right there.', line: 'I have Type 1 diabetes. LoopStack compares what Loop predicted with what happened. Sample patient shown.', open: 'Try LoopStack', image: '/binder-home/heroes/loopstack.webp', alt: 'LoopStack’s dashboard with a sample patient’s data' },
   p09: { tag: '1.10 / Systems', title: 'An agent kept reaching for purple gradients.', line: 'So I wrote my judgment down once, as a skill it loads first.', open: 'See what it became' },
-  video: { tag: 'How I work', title: 'I design in the build.', line: 'How I work through a finish that changes the size, in code.', open: 'Watch, 1:37', image: '/images/about-channel/work.jpg', alt: '', focus: '50% 42%' },
+  video: { tag: 'How I work', title: 'I design in the build.', line: 'How I work through a finish that changes the size, in code.', open: `Watch, ${FILM_LENGTH}`, image: '/images/about-channel/work.webp', alt: 'Ryan pointing to the interface mockups around him' },
   next: { tag: '1.11 / On the clock', title: 'What I’d draft next.', line: 'A brand system to create or evolve, or product design with engineers in the PR, the prototype and the build.', open: 'See the whole board' },
 };

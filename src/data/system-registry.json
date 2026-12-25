@@ -534,7 +534,8 @@
         "pick",
         "picks",
         "sr-only",
-        "tag"
+        "tag",
+        "skill-preview"
       ],
       "relatives": [
         "LayoutGrid",
@@ -648,9 +649,42 @@
         "SkillTreeCanvas",
         "DesignSystem"
       ]
+    },
+    "LevelType": {
+      "size": "production",
+      "documented": "/design-system/#level-type",
+      "introduced": "this branch",
+      "path": "src/components/LevelType.tsx",
+      "blocks": [
+        "level-type"
+      ]
+    },
+    "TalentTreePage": {
+      "size": "production",
+      "documented": "/design-system/#level-type",
+      "introduced": "this branch",
+      "path": "src/components/TalentTreePage.tsx",
+      "blocks": [
+        "tree-first",
+        "skip-link"
+      ],
+      "relatives": [
+        "LevelType",
+        "SkillHistory"
+      ]
     }
   },
   "patterns": {
+    "level-type": {
+      "size": "production",
+      "stylesheet": "src/styles/components/_level-type.scss",
+      "documented": "/design-system/#level-type"
+    },
+    "tree-first": {
+      "size": "production",
+      "stylesheet": "src/styles/components/_tree-first.scss",
+      "documented": "DESIGN.md (Skill tree)"
+    },
     "sysx": {
       "stylesheet": "src/styles/components/_system-overview.scss",
       "documented": "/design-system (How it works, Catalog)"

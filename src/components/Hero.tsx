@@ -7,6 +7,11 @@ import HeroNotebook from './HeroNotebook';
 import '../styles/components/pocketHero.scss';
 import '../styles/components/_heroNotebook.scss';
 
+// The sealed pack, torn edges and folds all sample this same texture.
+const PACK_ART = '/images/press/hero-pack.webp';
+// The phone layout scales the 442px wrapper to at most 204 CSS pixels.
+const PHONE_PACK_ART = '/images/press/hero-pack-624.webp';
+
 const Hero: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -23,11 +28,15 @@ const Hero: React.FC = () => {
       id="intro"
       className="hero pocketHero"
       style={{
-        '--hero-grain': 'url(/lab/playground/a/2.webp)',
         '--hero-desk': 'url(/images/playdraft/heroDesk.svg)',
-        '--pack-image': 'url(/images/playdraft/heroPack.jpg)',
+        '--pack-image': `url(${PACK_ART})`,
+        '--phone-pack-image': `url(${PHONE_PACK_ART})`,
       } as React.CSSProperties}
     >
+      {/* React hoists these into the prerendered head. Match the .newPack breakpoint
+          so the browser requests only the texture it will paint. */}
+      <link rel="preload" as="image" href={PHONE_PACK_ART} media="(max-width: 799px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={PACK_ART} media="not all and (max-width: 799px)" fetchPriority="high" />
       <nav className="hero__nav" aria-label="Primary">
         <div className="hero__nav-logo">Ryan DeBoer</div>
         <div className="hero__nav-links">

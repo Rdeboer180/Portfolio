@@ -46,7 +46,11 @@ beforeEach(() => {
 });
 afterEach(() => { jest.restoreAllMocks(); });
 
-const mount = () => render(<MemoryRouter initialEntries={['/talent-tree/']}><TalentTreePage /></MemoryRouter>);
+const mountTree = () => render(<MemoryRouter initialEntries={['/talent-tree/']}><TalentTreePage /></MemoryRouter>);
+const mount = () => {
+  mountTree();
+  fireEvent.click(screen.getByRole('button', { name: 'Read the version history' }));
+};
 const box = (s: string) => document.querySelector(s) as HTMLElement;
 const total = () => Number(box('[data-total]').textContent);
 const wide = () => within(box('[data-tree="wide"]'));
@@ -56,6 +60,47 @@ const version = (name: string) => list().getByRole('button', { name: new RegExp(
 const chips = (state = '') => document.querySelectorAll(`[data-tree="wide"] .skill-history__chip${state}`).length;
 
 describe('the skill tree, /talent-tree/', () => {
+  it('starts on Level 16 and connects skills and abilities to their proof', () => {
+    mountTree();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('My skill tree.');
+    expect(box('#finish')).toHaveTextContent('LEVEL 16.');
+    expect(document.querySelectorAll('#board .node')).toHaveLength(30);
+    expect(document.querySelectorAll('#board .maxed')).toHaveLength(6);
+    expect(box('#rackText')).toHaveTextContent('89 points');
+    expect(document.querySelectorAll('#equipped a')).toHaveLength(4);
+    fireEvent.click(box('#board .node'));
+    expect(box('#tip a')).toHaveAttribute('href', '/work/heatherwood/');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(box('#tip')).toHaveAttribute('hidden');
+    fireEvent.click(box('#advance'));
+    expect(box('#advance')).toHaveTextContent('Pause');
+    fireEvent.click(box('#advance'));
+    expect(box('#advance')).toHaveTextContent('Resume');
+    fireEvent.click(box('#now button'));
+    expect(box('#advance')).toHaveTextContent('Watch me level up');
+  });
+
+  it('shows the listening story and channel on the final chapter without motion', () => {
+    reduced = true;
+    // jsdom has no layout or element scrolling. Deliver each chapter's scroll event.
+    jest.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(844);
+    jest.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(390);
+    mountTree();
+    const scroller = box('#levelRoot');
+    scroller.scrollTo = (options?: ScrollToOptions | number, y?: number) => {
+      scroller.scrollTop = (typeof options === 'number' ? y : options?.top) ?? 0;
+      fireEvent.scroll(scroller);
+    };
+    for (let i = 0; i < HISTORY.length; i += 1) {
+      fireEvent.click(box('#advance'));
+      run(0.2);
+    }
+    expect(box('#now')).toHaveTextContent('150+ hours into Dive Club and Dive Radio');
+    expect(box('#now')).toHaveTextContent('I haven’t missed a Dive Radio episode');
+    expect(within(box('#now')).getByRole('link', { name: 'Dive Club on YouTube' }))
+      .toHaveAttribute('href', 'https://www.youtube.com/@joindiveclub');
+  });
+
   it('opens finished: 89 points, six mastered, four abilities, seven versions', () => {
     mount();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('My skill tree, 89 points in.');

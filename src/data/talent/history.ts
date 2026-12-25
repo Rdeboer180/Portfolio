@@ -11,6 +11,9 @@
 
 import type { Allocation } from './types';
 
+export const DIVE_CHANNEL = 'https://www.youtube.com/@joindiveclub';
+export const DIVE_STORY = 'I’m 150+ hours into Dive Club and Dive Radio. I haven’t missed a Dive Radio episode. I found a whole community of designers who build the way I do.';
+
 export interface Version {
   id: string;
   name: string;
@@ -82,7 +85,7 @@ export const HISTORY: Version[] = [
     id: 'dive-club',
     name: 'Dive Club',
     date: '2025–26',
-    what: 'Hit an impasse. Found designers deep in AI.',
+    what: '150+ hours of Dive Club and Dive Radio.',
     how: 'What does better look like?',
     points: {
       prototyping: 3, 'ai-tools': 3, 'skills-and-plugins': 4, 'internal-tools': 4, typescript: 3,
