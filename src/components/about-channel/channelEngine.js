@@ -1,4 +1,5 @@
 import { CAREER } from './careerPicks';
+import { observeLayout } from '../../utils/observeLayout';
 import { mountCase } from './earbudScene';
 /* The About hero: eight ranked lists, each on the object it belongs to.
    Ported from the RD Channel frame. The TV and the iMac have scenes of their own. */
@@ -532,8 +533,9 @@ function measureDesk(){
  const preview=capText.querySelector('small');
  preview.style.visibility=preview.scrollWidth>preview.clientWidth?'hidden':'';
 }
-const sizeWatcher=new ResizeObserver(measureDesk);
-[reader,prop,capText,capText.querySelector('small')].forEach(el=>sizeWatcher.observe(el));
+// The notebook's height affects the observed layout. Defer writes until
+// WebKit has finished reporting the current frame's sizes.
+const stopMeasuring=observeLayout([reader,prop,capText,capText.querySelector('small')],measureDesk);
 const pressed=new MutationObserver(()=>{
  if(!playing||!actions[n])return;
  const buttons=pages[n].querySelectorAll('button');
@@ -577,7 +579,7 @@ root.scenes={get tv(){return tvScene},get studio(){return studio},get football()
 return ()=>{
  cancelScroll();
  for(const type of ['pointerdown','wheel','keydown'])window.removeEventListener(type,cancelScroll);
- sizeWatcher.disconnect();pressed.disconnect();
+ stopMeasuring();pressed.disconnect();
  narrow.removeEventListener('change',placeProp);
  tvScene?.stop();studio?.stop();football?.stop();ipod?.hide();buds?.stop();timers.forEach(clearTimeout);active8.forEach(a=>a.cancel());K.halt()};
 }
