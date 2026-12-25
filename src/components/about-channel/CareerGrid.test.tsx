@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import CareerGrid from './CareerGrid';
 import { CAREER, PICKS, type PickId } from './careerPicks';
 
@@ -29,14 +29,14 @@ test('the design taste choice carries into the detail view and explains the edit
   const choose = (name: string) => fireEvent.click(controls.getByRole('button', { name }));
   choose('Designed');
   expect(screen.getByText('Marvel has not said no yet.')).toBeVisible();
-  choose('Use my design taste');
-  expect(controls.getByRole('button', { pressed: true })).toHaveTextContent('Use my design taste');
+  choose('Ryan’s taste');
+  expect(controls.getByRole('button', { pressed: true })).toHaveTextContent('Ryan’s taste');
   expect(screen.queryByText('Marvel has not said no yet.')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Throw it' }));
   expect(screen.getByText('1 throw later…')).toHaveAttribute('role', 'status');
   fireEvent.click(screen.getByRole('button', { name: /How I use the skill/ }));
   const dialog = within(await screen.findByRole('dialog'));
-  expect(dialog.getByRole('button', { name: 'Use my design taste', pressed: true })).toBeVisible();
+  expect(dialog.getByRole('button', { name: 'Ryan’s taste', pressed: true })).toBeVisible();
   expect(dialog.getByText(/Markdown file/)).toBeVisible();
   expect(dialog.getByRole('link', { name: /Read my design taste rules/ })).toHaveAttribute('href', '/notes/ryan-design-taste-skill/');
   fireEvent.click(dialog.getByRole('button', { name: 'Assembled' }));
@@ -89,10 +89,22 @@ test('the dock and checklist update their previews and link on to the playground
   fireEvent.focus(tool);
   expect(tool).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByText('Paths.')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'InDesign' }));
+  expect(screen.getByText('Type.')).toBeVisible();
   const progress = screen.getByRole('slider', { name: /Preview project checklist/ });
   fireEvent.change(progress, { target: { value: '5' } });
   expect(progress.getAttribute('aria-valuetext')).toMatch(/^5 of 5/);
   expect(screen.getByRole('link', { name: /Try the prototypes/ })).toHaveAttribute('href', '/prototypingPlayground/');
+});
+
+test('the marquee moves only the titles and keeps seven cards and one dated entry', () => {
+  render(<CareerGrid />);
+  const rows = screen.getByRole('group', { name: 'Early work' });
+  expect(within(rows).getAllByAltText('')).toHaveLength(7);
+  fireEvent.click(screen.getByRole('button', { name: 'Play project titles' }));
+  expect(screen.getByRole('button', { name: 'Pause project titles' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Pause project titles' }));
+  expect(screen.getByRole('button', { name: 'Play project titles' })).toBeVisible();
 });
 
 test('Notre Dame leads the preview and sits immediately before Grand LAN', async () => {
@@ -102,6 +114,7 @@ test('Notre Dame leads the preview and sits immediately before Grand LAN', async
   expect(rows[3]).toHaveAccessibleName(/Grand LAN/);
   fireEvent.click(screen.getByRole('button', { name: 'See all 8 projects' }));
   const gallery = within(await screen.findByRole('dialog'));
+  fireEvent.pointerEnter(gallery.getByRole('button', { name: 'Fusion' }));
   expect(gallery.getByText('2009')).toBeVisible();
   expect(gallery.getByText('03 / 08')).toBeVisible();
   fireEvent.click(gallery.getByLabelText('Next project'));
@@ -118,9 +131,38 @@ test('the shelf still opens both pieces of packaging', async () => {
   expect(detail.getByRole('link', { name: /LarryMobile/ })).toBeVisible();
 });
 
-test('the stamp opens the original Grandville crest and team shirt', async () => {
+test('the matching shirts preview opens the original Grandville crest', async () => {
   render(<CareerGrid />);
   fireEvent.click(screen.getByRole('button', { name: /See the crest/ }));
   const detail = within(await screen.findByRole('dialog'));
   expect(detail.getByRole('img')).toHaveAttribute('src', '/images/about-channel/grandville-gremlins.webp');
+});
+
+test('Front Office previews the build and keeps the full board available', async () => {
+  render(<CareerGrid />);
+  expect(screen.getByText('In the build')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /See the whole board/ }));
+  const board = within(await screen.findByRole('dialog'));
+  expect(board.getAllByRole('listitem')).toHaveLength(11);
+  expect(board.getByText('Open to remote roles (US)')).toBeVisible();
+});
+
+test('the clock expires once and the skill tree unlocks all sixteen levels', () => {
+  jest.useFakeTimers();
+  window.matchMedia = jest.fn().mockReturnValue(Object.assign(new EventTarget(), { matches: false }));
+  try {
+    render(<CareerGrid />);
+    fireEvent.mouseOver(screen.getByText('On deck'));
+    fireEvent.mouseOver(screen.getByRole('link', { name: /My skill tree/ }));
+    expect(screen.getByText('0:05')).toBeInTheDocument();
+    expect(screen.getByText('1', { selector: 'strong' })).toBeInTheDocument();
+    act(() => { jest.advanceTimersByTime(5000); });
+    expect(screen.getByText('16', { selector: 'strong' })).toBeInTheDocument();
+    expect(screen.getByText('0:00')).toBeInTheDocument();
+    expect(screen.getByText(/Auto-pick/)).toBeVisible();
+    fireEvent.mouseOut(screen.getByText('On deck'));
+    expect(screen.getByText('0:05')).toBeInTheDocument();
+  } finally {
+    jest.useRealTimers();
+  }
 });

@@ -615,9 +615,8 @@
       ]
     },
     "NoteCartridge": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges",
       "path": "src/components/notes/NoteCartridge.tsx",
       "blocks": [
         "cartridge",
@@ -670,7 +669,7 @@
     },
     "card-light": {
       "size": "production",
-      "documented": "/design-system/?component=EarlyWork",
+      "documented": "/design-system/?component=SelectedWork",
       "introduced": "this branch",
       "stylesheet": "src/styles/components/_card-light.scss"
     },
@@ -791,24 +790,29 @@
       "stylesheet": "src/styles/components/_skill-history.scss"
     },
     "case-heading": {
-      "status": "proposed",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
     },
     "case-shelf": {
-      "status": "proposed",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
     },
     "case-next": {
-      "status": "proposed",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
     },
     "cartridge": {
-      "status": "proposed",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
     },
     "cartridge-slot": {
-      "status": "proposed",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
+      "stylesheet": "src/styles/components/_sunday-edition.scss",
+      "size": "production",
+      "documented": "DESIGN.md#notes-cartridges"
     }
   }
 }

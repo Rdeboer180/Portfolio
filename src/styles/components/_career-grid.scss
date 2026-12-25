@@ -1,4 +1,5 @@
 @use 'sass:color';
+@use 'sass:list';
 @use '../variables' as *;
 
 // PlayDraft's own colours, as _clock-prototype.scss has them
@@ -15,54 +16,25 @@ $pd-gold: $career-pd-gold;
   .picks__head h2 { margin: 0; font: 800 clamp(28px, 2.8vw, 40px)/1.08 var(--rd-heading); letter-spacing: -.035em; color: var(--rd-ink); text-wrap: balance; }
   .picks__head .lead { margin-top: 10px; }
 
-  .skill-preview {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 64px);
-    align-items: center;
-    padding: clamp(16px, 2.2vw, 32px);
-    color: var(--rd-ink);
-    text-decoration: none;
-    border: 1px solid var(--rd-border);
-    scroll-margin-top: 96px;
-
-    img { width: 100%; height: auto; }
-    .level-type { margin: clamp(12px, 1.6vw, 22px) 0; }
-    &:is(:hover, :focus-visible) { border-color: var(--rd-signal); }
-    &:is(:hover, :focus-visible) .text-link { color: var(--rd-deep); }
-
-    @media (max-width: 700px) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-    }
-  }
-
   .pickRow { display: grid; gap: 0 20px; margin-bottom: 20px; grid-template-columns: var(--cols); grid-template-rows: minmax(var(--h, 330px), 1fr) auto; }
   .pickRow--1 { --cols: .92fr 1fr 1.38fr; }
   .pickRow--2 { --cols: 1.17fr 1fr; --h: 410px; }
   .pickRow--3 { --cols: 1.8fr 1fr; }
   .pickRow--4 { --cols: 1fr 2.3fr; }
   .pickRow--5 { --cols: 1.3fr 1.1fr 1fr; }
-  .pickRow .pick__art:has(.fitLive,.clockStory) { display: grid; }
+  .pickRow .pick__art:has(.fitLive) { display: grid; }
   .pickRow .snapLay { max-width: 100%; }
 
   .picks .pick { position: relative; border: 1px solid var(--rd-border); transition: border-color .4s cubic-bezier(.2, .8, 0, 1); display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; background: var(--rd-paper); scroll-margin: 90px; }
-  .picks .pick:is(:hover, :focus-within, :target) { border-color: var(--rd-signal); }
-  .picks .pick::before { content: ''; position: absolute; pointer-events: none; z-index: 1; inset: -4px; color: var(--rd-steel); background: linear-gradient(currentColor 0 0) 0 0 / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 100% 0 / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / 7px 7px no-repeat; }
-  .picks .pick:is(:hover, :focus-within, :target)::before { color: var(--rd-signal); }
+  .pickRow .pick:is(:hover, :focus-within, :target) { border-color: var(--rd-signal); }
+  .pickRow .pick::before { content: ''; position: absolute; pointer-events: none; z-index: 1; inset: -4px; color: var(--rd-steel); background: linear-gradient(currentColor 0 0) 0 0 / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 100% 0 / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / 7px 7px no-repeat; }
+  .pickRow .pick:is(:hover, :focus-within, :target)::before { color: var(--rd-signal); }
 
   .pick__art { position: relative; min-width: 0; overflow: hidden; background: var(--rd-cool); }
   .pick__art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); transition: scale .4s cubic-bezier(.2, .8, 0, 1); }
   .pick:hover .pick__art > img { scale: 1.025; }
   .pick__shelf {
     position: absolute; inset: 0; isolation: isolate; pointer-events: none;
-    &[data-stamp=true] {
-      background: $pd-canvas;
-      &::before {
-        content: ''; position: absolute; inset: 4% 19%; border: 5px double $career-stamp-ring;
-        border-radius: 50%; scale: 1.7; opacity: 0; transform: translateY(20px);
-      }
-    }
     img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       scale: .46;
@@ -79,7 +51,6 @@ $pd-gold: $career-pd-gold;
   }
   .pick:is(:hover, :focus-within) .pick__shelf {
     @media (prefers-reduced-motion: no-preference) { &::before, img, small { transition-duration: .48s; } }
-    &[data-stamp=true]::before { opacity: 1; scale: 1; transform: none; }
     img:first-child { scale: .58; transform: rotate(-9deg); }
     img:nth-child(2) { transform: translateX(-77.6%) rotate(-6deg); }
     img:nth-child(3) { transform: translateX(77.6%) rotate(6deg); }
@@ -97,7 +68,7 @@ $pd-gold: $career-pd-gold;
   // A tile opens from anywhere on it. One that runs a demo opens from its
   // words, so the demo keeps its own controls; 1.11 has none, so all of it opens.
   .pick__open::after { content: ''; position: absolute; inset: 0; }
-  .pick--live:not(#next) .pick__copy { position: relative; }
+  :is(#fundamentals,#early-work,#p01,#p03,#p04,#p05) .pick__copy { position: relative; }
 
   // Source to site: the page and the handle share a single reveal position.
   .pick__source {
@@ -234,7 +205,7 @@ $pd-gold: $career-pd-gold;
       pointer-events: none;
     }
     @each $color in $career-tool-colors {
-      button:nth-child(#{index($career-tool-colors, $color)}) { --app: #{$color}; }
+      button:nth-child(#{list.index($career-tool-colors, $color)}) { --app: #{$color}; }
     }
     button:nth-child(3) span { rotate: 6deg; }
     button:nth-child(4) span { rotate: -4deg; }
@@ -244,7 +215,7 @@ $pd-gold: $career-pd-gold;
     small { position: absolute; bottom: 7%; font: 13px var(--rd-mono); color: var(--rd-steel-dark); background: var(--rd-cool); }
     b { color: var(--rd-ink); }
   }
-  #fundamentals .pick__copy > p:last-child { color: var(--rd-deep); min-height: 3em; margin: auto 0 0; }
+  #fundamentals .pick__open { color: var(--rd-deep); min-height: 3em; margin: auto 0 0; }
   .pick__checklist {
     position: relative;
     height: 100%;
@@ -263,29 +234,52 @@ $pd-gold: $career-pd-gold;
     height: 6px; background: var(--rd-steel-light); margin: 16px 0;
     i { display: block; height: 100%; background: var(--rd-signal); transform-origin: left; transition: transform .28s var(--rd-ease); }
   }
+  // The row stays still as type passes behind the worn card. Notre Dame
+  // has a dated record in the archive instead of an illustrated card.
   .early-work {
-    position: absolute; inset: 0; display: grid; grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr);
+    position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr;
     container-type: size; background: var(--rd-paper);
-    &__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+    &__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
     h3 { margin: 0; font: 800 24px/1.1 var(--rd-heading); letter-spacing: -.035em; }
-    small { font: 11px/1.45 var(--rd-mono); color: var(--rd-steel-dark); }
-    button { position: relative; display: flex; align-items: center; min-width: 0; overflow: hidden; padding: 0; cursor: pointer; border: 0; background: var(--rd-paper); text-align: left; transition: background .2s; }
-    b {
-      flex: none; white-space: nowrap; font: 900 min(9cqw,12cqh)/1 var(--rd-heading); letter-spacing: -.07em;
-      background: var(--rd-ink) $career-gold-ink 50% 45% / 92cqw auto repeat-x;
-      background-clip: text; color: transparent; filter: grayscale(1) contrast(1.5);
-      transition: transform .36s var(--rd-ease), filter .25s;
+    &__rows { display: grid; grid-auto-rows: 1fr; overflow: hidden; padding-bottom: 8px; }
+    &__rows button {
+      position: relative; display: flex; align-items: center; min-width: 0; padding: 0;
+      cursor: pointer; border: 0; border-top: 1px solid var(--rd-border); background: var(--rd-paper);
+      text-align: left; transition: background .2s;
     }
-    button small { position: absolute; right: 12px; background: var(--rd-ink); color: var(--rd-paper); padding: 4px 8px; opacity: 0; }
+    b {
+      flex: none; white-space: pre; word-spacing: .08em; font: 900 min(10cqw,10cqh)/1 var(--rd-heading); letter-spacing: -.065em;
+      background: var(--rd-ink) $career-gold-ink 50% 45% / 92cqw auto repeat-x;
+      background-clip: text; color: transparent; filter: brightness(0);
+    }
+    img {
+      position: absolute; z-index: 1; height: 115%; width: auto; pointer-events: none;
+      filter: drop-shadow(2px 3px 2px rgb(27 27 27 / .35));
+    }
+    @each $row, $x, $angle in (1, 42%, 5deg), (2, 76%, -4deg), (4, 17%, 6deg), (5, 58%, -6deg),
+        (6, 78%, 4deg), (7, 44%, -7deg), (8, 21%, 6deg) {
+      button:nth-child(#{$row}) img { left: $x; rotate: $angle; }
+    }
+    small {
+      position: absolute; right: 8px; background: var(--rd-ink); color: var(--rd-paper);
+      font: 11px/1.45 var(--rd-mono); padding: 4px 8px; opacity: 0;
+    }
     button[data-active=true] {
       background: var(--rd-ink);
-      b { transform: translateX(-1cqw); filter: none; background-color: var(--rd-paper); }
+      b { filter: none; background-color: var(--rd-paper); -webkit-text-stroke: .5px var(--rd-paper); }
       small { opacity: 1; }
     }
-    button:focus-visible { outline: 3px solid var(--rd-signal); outline-offset: -3px; }
-    @media (forced-colors: active) { b { color: ButtonText; } }
+    &__rows button:focus-visible { outline: 3px solid var(--rd-signal); outline-offset: -3px; z-index: 2; }
+    @media (prefers-reduced-motion: no-preference) {
+      b { animation: project-titles 18s linear infinite paused; }
+      button:nth-child(even) b { animation-direction: reverse; }
+      &[data-playing=true] b { animation-play-state: running; }
+    }
+    @media (prefers-reduced-motion: reduce) { &__head button { display: none; } }
+    @media (forced-colors: active) { b { color: ButtonText; filter: none; } }
   }
-  #early-work .pick__art { min-height: 403px; }
+  @keyframes project-titles { to { transform: translateX(-50%); } }
+  #early-work .pick__art { min-height: 420px; }
   #early-work .pick__copy > p:not(.tag) { min-height: 3em; }
   .picks__playground {
     display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
@@ -306,28 +300,10 @@ $pd-gold: $career-pd-gold;
   .fitWheel figcaption { margin-top: 6px; text-align: center; font: 13px/1.4 var(--rd-mono); color: var(--rd-steel-dark); }
   .fitWheel b { padding: 1px 4px; color: var(--rd-ink); animation: fit-mark .9s ease-out; }
 
-  .clockStory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: center; height: 100%; padding: 28px; background: radial-gradient(ellipse at 20% 0, $pd-elevated, $pd-canvas 70%); color: $color-white; }
-  .clockStory__said { display: grid; gap: 16px; justify-items: start; }
-  .pushNote { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 12px 14px; border-radius: 18px; background: rgb(255 255 255 / .94); color: var(--rd-ink); box-shadow: 0 12px 28px rgb(0 0 0 / .35); }
-  .pushNote img { width: 40px; height: 40px; border-radius: 9px; object-fit: contain; }
-  .pushNote p { display: grid; margin: 0; font: 15px/1.35 var(--rd-body); }
-  .pushNote b { font-weight: 700; }
-  .is-run .pushNote { animation: note-drop .5s cubic-bezier(.2, .8, 0, 1) .65s backwards; }
-  .clockStory__num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-height: 5.4em; margin: 0; font: 14px/1.4 var(--rd-body); color: rgb(255 255 255 / .82); }
-  .clockStory__num b { font: 700 60px/1 Rajdhani, var(--rd-heading); font-variant-numeric: tabular-nums; color: $color-white; }
-  .is-out .clockStory__num b { color: var(--rd-muted); }
-  // the whole bar is what the notification promised; the solid quarter is what there was
-  .clockStory__bar { position: relative; width: 100%; height: 12px; overflow: hidden; border-radius: 3px; background: linear-gradient(90deg, rgb(255 255 255 / .34) 25%, transparent 25%), repeating-linear-gradient(-45deg, rgb(240 118 84 / .75) 0 2px, transparent 2px 7px); }
-  .clockStory__bar i { position: absolute; inset: 0 auto 0 0; background: $color-white; transition: width .1s linear; }
-  .clockStory small { color: rgb(255 255 255 / .7); font: 12px/1.4 var(--rd-body); }
-  .clockStory .pdp-sample { display: none; }
-
-  // ---- 1.10
-  .wipe { display: grid; grid-template-rows: 1fr auto; gap: 16px; height: 100%; padding: 22px; }
+  .wipe { display: grid; grid-template-rows: 1fr; gap: 16px; height: 100%; padding: 22px; }
   .wipe__stage { display: grid; min-height: 230px; }
   .wipe__stage > div { grid-area: 1 / 1; display: grid; align-content: center; gap: 8px; min-width: 0; overflow: hidden; transition: clip-path .4s cubic-bezier(.2, .8, 0, 1); }
   .wipe__a { justify-items: center; padding: 20px; text-align: center; color: $color-white; border-radius: 24px; background: linear-gradient(135deg, $wipe-violet, $wipe-lilac 58%, $wipe-pink); clip-path: inset(0); }
-  .wipe__a span { padding: 6px 12px; border-radius: 99px; background: rgb(255 255 255 / .22); font: 600 12px/1 var(--rd-body); }
   .wipe__a b { font: 700 26px/1.1 var(--rd-body); }
   .wipe__a em { font: 14px/1.45 var(--rd-body); }
   .wipe__a i { padding: 9px 20px; border-radius: 99px; background: $color-white; color: $wipe-violet; font: 600 13px/1 var(--rd-body); }
@@ -336,14 +312,151 @@ $pd-gold: $career-pd-gold;
   .wipe__b > :not(img) { margin: 0 16px; }
   .wipe__b b { font: 800 24px/1.1 var(--rd-heading); letter-spacing: -.03em; }
   .wipe__b > p:last-child { font: 14px/1.45 var(--rd-body); color: var(--rd-slate); }
-  .is-skill .wipe__a { clip-path: inset(0 0 0 100%); }
-  .is-skill .wipe__b { clip-path: inset(0); }
+  .pick:is(:hover,:focus-within) .wipe__a { clip-path: inset(0 0 0 100%); }
+  .pick:is(:hover,:focus-within) .wipe__b { clip-path: inset(0); }
 
   // ---- 1.11
-  .clockCard { display: grid; align-content: center; justify-items: start; gap: 8px; height: 100%; padding: 28px; background: $pd-canvas; color: $color-white; }
-  .clockCard span { font: 700 84px/.9 Rajdhani, var(--rd-heading); font-variant-numeric: tabular-nums; }
-  .clockCard b { font: 700 30px/1 Rajdhani, var(--rd-heading); text-transform: uppercase; color: $pd-gold; }
-  .clockCard small { font: 15px/1.4 var(--rd-body); color: rgb(255 255 255 / .8); }
+  .clockCard {
+    position: absolute; inset: 0; isolation: isolate; container-type: size;
+    display: grid; align-content: center; overflow: hidden;
+    background: $pd-canvas; color: $color-white;
+    font: 15px/1.44 var(--rd-body);
+    img {
+      position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1.4);
+    }
+    small {
+      font: 13px var(--rd-mono); text-transform: uppercase; letter-spacing: .07em;
+      color: $career-clock-gold;
+    }
+    &__roll {
+      overflow: hidden; height: 1.15em;
+      font: 850 min(52px, 13cqw)/1.15 var(--rd-heading); letter-spacing: -.055em;
+      strong { display: block; text-align: center; font-weight: inherit; }
+    }
+    span { height: 3px; background: $career-clock-gold; transform: scaleX(0); transform-origin: left; }
+    @media (prefers-reduced-motion: no-preference) {
+      img, strong, span {
+        transition-property: transform, opacity;
+        transition-duration: .26s;
+        transition-timing-function: cubic-bezier(.333, 1, .667, 1);
+      }
+    }
+  }
+  .clockCard__copy {
+    display: grid; gap: min(22px, 6.32cqh); padding-inline: min(34px, 6.56cqw);
+    font-size: min(15px, 5cqw);
+  }
+  @mixin clock-preview {
+    img { opacity: .17; transform: none; }
+    strong { transform: translateY(-100%); }
+    span { transform: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      img, strong, span { transition-duration: .48s; }
+    }
+  }
+  @media (hover: hover) {
+    #next:hover .clockCard { @include clock-preview; }
+  }
+  #next:has(.pick__open:focus-visible) .clockCard,
+  .clockCard[data-preview=true] { @include clock-preview; }
+
+  .picks :is(.pick,.skill-preview), .picks :is(.pick,.skill-preview) * { cursor: pointer; }
+  #fundamentals .pick__open { text-wrap: pretty; }
+  .picks__closing {
+    margin-top: clamp(52px, 7vw, 104px);
+    padding-top: 32px;
+    border-top: 1px solid var(--rd-steel-light);
+    display:grid; gap:20px; grid-template-columns:minmax(0,1fr) minmax(0, 520px); }
+  .picks .pick--film, .skill-preview {
+    display:grid; grid-row:auto; grid-template-rows:auto 1fr; position:relative;
+    text-decoration:none; color:var(--rd-ink); border:0;
+    .pick__copy { padding-inline:0; }
+  }
+  .picks .pick--film .pick__art { aspect-ratio:16/9; width:100%; img { object-fit:contain; scale:1; } }
+  .pick--film code, .pick__runtime {
+    position:absolute; background:var(--rd-ink); color:$color-white; padding:9px 14px; font:14px var(--rd-mono);
+  }
+  .pick--film code { left:0; top:0; opacity:0; span {color:$career-clock-gold;} }
+  .pick__runtime { bottom:14%; right:16px; border-radius:30px; background:var(--rd-deep); }
+  .pick--film .pick__open { text-decoration:none; }
+  .pick--film:focus-within, .skill-preview:focus-visible { outline: 3px solid var(--rd-deep); outline-offset: 4px; }
+  .skill-preview {
+    min-width:0;
+    .pick__copy { display:grid; grid-template-columns:auto auto; align-content:center; align-items:center; }
+    .tag {grid-column:1/-1;}
+    .text-link {justify-self:end;}
+    .pick__copy h3 { font:900 clamp(44px,5vw,74px)/1 var(--rd-heading); letter-spacing:-.055em; text-transform:uppercase; }
+    strong { display:inline-block; color:var(--rd-signal); min-width:1.24em; position:relative; }
+  }
+  .skill-preview__tree {
+    min-height:291px; display:grid; grid-template-columns:repeat(3,1fr); padding:18px 0; color:$color-white;
+    background:radial-gradient(rgb(255 255 255 / .12) 1px, transparent 1px) 0 0/14px 14px,var(--rd-ink);
+    > div {display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:auto repeat(3,1fr); gap:12px 0; padding:0 6%; }
+    > div + div {border-left:1px solid rgb(255 255 255 / .16);}
+    b {grid-column:1/-1; font:750 15px var(--rd-heading);}
+    span {display:grid; justify-items:center; align-content:center; gap:5px; position:relative; font:11px var(--rd-body); opacity:.45;}
+    span:nth-child(n+4)::before {content:''; position:absolute; width:1px; background:currentColor; height:14px; top:-14px; opacity:.6;}
+    svg {box-sizing:content-box; padding:8px; background:var(--rd-ink); border:1px solid var(--rd-signal); border-radius:50%;}
+    [data-lit=true] {opacity:1; svg {background:var(--rd-deep);}}
+    &[data-elite=true] [data-lit=true] svg {border-color:$career-clock-gold; box-shadow:0 0 12px rgba($career-stamp-ring,.36);}
+  }
+  .pick__team {
+    position:absolute; inset:0; background:$pd-canvas; overflow:hidden;
+    img,svg {position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+    img + img {opacity:0; transform:translate(-115%, -127%) scale(4.85);}
+    svg {scale:-1 1; fill:none; stroke:$color-white; stroke-width:2; stroke-linecap:round; filter:drop-shadow(0 2px 2px rgb(0 0 0 / .5));}
+    path {stroke-dasharray:1; stroke-dashoffset:1;}
+    path:nth-child(2) {stroke:$career-clock-gold;}
+  }
+  .pick:is(:hover,:focus-within) .pick__team {
+    img + img {opacity:1; transform:none;}
+    path {stroke-dashoffset:0;}
+  }
+  .clockCard--draft {
+    img {opacity:.46; transform:none;}
+    &::before {content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,$pd-canvas,transparent);}
+    .clockCard__copy {width:min(100%,550px);}
+    &[data-preview=true] img {opacity:.5; transform:translateX(70px);}
+    .clockCard__result {min-height:22px;}
+  }
+  .pick__forecast {
+    position:absolute; inset:24px; background:var(--rd-paper); padding:22px; border-radius:14px; box-shadow:0 8px 24px rgb(0 0 0 / .08);
+    small {font:12px var(--rd-mono); color:$career-trace; text-transform:uppercase;}
+    .clockCard__roll {font-size:34px; margin-top:6px; strong {text-align:left;}}
+    svg {position:absolute; left:7%; bottom:10%; width:86%; height:calc(100% - 120px); transform:scale(.96); background:repeating-linear-gradient(transparent 0 31px,var(--rd-hairline) 31px 32px);}
+    path {fill:none;stroke:$career-trace;stroke-width:4;}
+    path + path {stroke:$career-projection; stroke-dasharray:7 5; stroke-width:3; opacity:0; transform:translateY(20px);}
+  }
+  .pick:is(:hover,:focus-within) .pick__forecast {
+    strong {transform:translateY(-100%);}
+    svg,path + path {transform:none; opacity:1;}
+  }
+  @media (max-width:1100px) { .picks__closing {grid-template-columns:1fr;} }
+  @media (max-width:620px) {
+    .skill-preview .pick__copy {grid-template-columns:1fr; gap:8px;}
+    .skill-preview .text-link {justify-self:start;}
+    .skill-preview__tree { > div {padding:0 3px;} b {text-align:center; font-size:13px;} span {font-size:0;} }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .pick__forecast :is(svg,path,strong) {transition:transform .48s ease-out, opacity .48s ease-out;}
+    .pick__team img + img {transition:opacity .18s, transform .74s cubic-bezier(.2,.8,.2,1);}
+    .pick:is(:hover,:focus-within) .pick__team path {
+      transition:stroke-dashoffset .36s ease-out .46s;
+      &:nth-child(2) {transition-delay:.77s;}
+      &:last-child {transition-delay:1s;}
+    }
+    .skill-preview:is(:hover,:focus-visible) {
+      [data-lit=true] svg {animation:skill-unlock .44s ease-out;}
+      strong {animation:skill-shine .22s ease-out;}
+      strong::after {content:''; position:absolute; inset:-10%; background:linear-gradient(115deg, transparent 42%, $career-clock-gold 50%, transparent 58%) 0 0/300% 100%; animation:skill-glint .2s linear both;}
+    }
+    .pick--film:is(:hover,:focus-within) {
+      code { animation:film-rule 2.2s; }
+      h3 {animation:film-type 1s step-end;}
+      .pick__runtime {animation:film-label 1.7s step-end;}
+    }
+  }
 
   // ---- the fly-out
   .fly { width: min(1040px, 100vw - 32px); max-width: none; max-height: min(880px, 100dvh - 32px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--rd-signal); background: var(--rd-paper); color: var(--rd-ink); }
@@ -423,7 +536,7 @@ $pd-gold: $career-pd-gold;
 
   @media (max-width: 1100px) {
     .pickRow { row-gap: 20px; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
-    .picks .pick { grid-template-rows: minmax(var(--h, 320px), 1fr) auto; }
+    .pickRow .pick { grid-template-rows: minmax(var(--h, 320px), 1fr) auto; }
     .pickRow--1 .pick:last-child, .pickRow--5 .pick:first-child, :is(.pickRow--2, .pickRow--4) .pick { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
@@ -432,15 +545,13 @@ $pd-gold: $career-pd-gold;
     .pick__checklist > div { width: 90%; padding: 16px; }
     .pick__checklist li { padding: 9px 0; }
     .pick__checklist b { font-size: 23px; }
-    #early-work .pick__art { min-height: 366px; }
-    .early-work b { font-size: 11cqw; }
+
     .picks { width: calc(100% - 32px); padding: 56px 0 64px; }
     .pickRow { grid-template-columns: minmax(0, 1fr); --h: 250px; }
     .picks .pick { grid-column: 1 !important; }
     .pick__copy { padding-inline: 16px; }
     .fitLive { grid-template-columns: minmax(0, 1fr); padding: 14px; }
     .fitLive__wheels { grid-template-columns: 1fr 1fr; }
-    .clockStory { grid-template-columns: minmax(0, 1fr); padding: 20px 14px; }
     .fly { width: 100vw; max-height: 100dvh; height: 100dvh; border: 0; }
     .fly__in { padding: 0 16px 24px; }
     .fly__body > .segmented { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -455,13 +566,18 @@ $pd-gold: $career-pd-gold;
   }
   @media (prefers-reduced-motion: reduce) {
     .early-work button, .early-work b, .pick__dock span, .pick__checklist i { transition: none; }
-    .early-work button:is(:hover,:focus-visible) b { transform: none; }
+
     .pick__art > img, .pick__open svg, .snapLay__page > *, .wipe__stage > div, .fitWheel__rim { transition: none !important; }
-    .fitWheel b, .is-run .pushNote, .fly__body, .fly::backdrop { animation: none; }
+    .fitWheel b, .fly__body, .fly::backdrop { animation: none; }
   }
 }
 
 @keyframes fit-mark { from { background: var(--rd-soft); } }
-@keyframes note-drop { from { opacity: 0; transform: translateY(-34px) scale(.96); } }
 @keyframes fly-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes fly-dim { from { opacity: 0; } }
+@keyframes skill-unlock { from { transform:scale(.7); box-shadow:0 0 24px $career-clock-gold; } 45% {transform:scale(1.12);} }
+@keyframes skill-shine { from {transform:scale(1.08);text-shadow:0 0 calc(24px * var(--power)) $career-stamp-ring;} }
+@keyframes skill-glint { from {background-position:100% 0;opacity:var(--power);} to {background-position:0 0;opacity:0;} }
+@keyframes film-rule { 0%,85% {opacity:1;} 100% {opacity:0;} }
+@keyframes film-type { 0%,70% {font-family:serif;letter-spacing:normal;font-weight:400;} 71% {outline:1px solid var(--rd-signal);} }
+@keyframes film-label { 0%,70% {background:var(--rd-ink);border-radius:0;} 71% {outline:2px solid var(--rd-signal);} }

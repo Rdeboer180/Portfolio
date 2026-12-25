@@ -27,7 +27,7 @@ const run = (seconds: number) => act(() => {
     now += 40;
     const due = frames;
     frames = [];
-    due.forEach((f) => f(now));
+    for (const frame of due) frame(now);
   }
 });
 
@@ -51,23 +51,27 @@ const mount = () => {
   mountTree();
   fireEvent.click(screen.getByRole('button', { name: 'Read the version history' }));
 };
-const box = (s: string) => document.querySelector(s) as HTMLElement;
+// These checks also count decorative SVG layers and hidden branches of the
+// drawing. They intentionally have no accessible name or role.
+// eslint-disable-next-line testing-library/no-node-access
+const layers = (selector: string) => document.querySelectorAll<HTMLElement>(selector);
+const box = (s: string) => layers(s)[0];
 const total = () => Number(box('[data-total]').textContent);
 const wide = () => within(box('[data-tree="wide"]'));
 const list = () => within(box('.skill-history__versions'));
 const caption = () => box('.skill-history__caption');
 const version = (name: string) => list().getByRole('button', { name: new RegExp(`^${name}`) });
-const chips = (state = '') => document.querySelectorAll(`[data-tree="wide"] .skill-history__chip${state}`).length;
+const chips = (state = '') => layers(`[data-tree="wide"] .skill-history__chip${state}`).length;
 
 describe('the skill tree, /talent-tree/', () => {
   it('starts on Level 16 and connects skills and abilities to their proof', () => {
     mountTree();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('My skill tree.');
     expect(box('#finish')).toHaveTextContent('LEVEL 16.');
-    expect(document.querySelectorAll('#board .node')).toHaveLength(30);
-    expect(document.querySelectorAll('#board .maxed')).toHaveLength(6);
+    expect(layers('#board .node')).toHaveLength(30);
+    expect(layers('#board .maxed')).toHaveLength(6);
     expect(box('#rackText')).toHaveTextContent('89 points');
-    expect(document.querySelectorAll('#equipped a')).toHaveLength(4);
+    expect(layers('#equipped a')).toHaveLength(4);
     fireEvent.click(box('#board .node'));
     expect(box('#tip a')).toHaveAttribute('href', '/work/heatherwood/');
     fireEvent.keyDown(document, { key: 'Escape' });
@@ -78,6 +82,18 @@ describe('the skill tree, /talent-tree/', () => {
     expect(box('#advance')).toHaveTextContent('Resume');
     fireEvent.click(box('#now button'));
     expect(box('#advance')).toHaveTextContent('Watch me level up');
+  });
+
+  it('fits the full scroll scene to a portrait tablet and keeps all the mastered cards', () => {
+    jest.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(820);
+    jest.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(1180);
+    mountTree();
+    const scroller = box('#levelRoot');
+    const height = parseFloat(scroller.style.getPropertyValue('--H'));
+    expect(height * 820 / 1440).toBeCloseTo(1180);
+    expect(box('#pin')).toHaveClass('portrait');
+    expect(layers('#finish text')).toHaveLength(2);
+    expect(layers('#fly .skillCard')).toHaveLength(6);
   });
 
   it('shows the listening story and channel on the final chapter without motion', () => {
@@ -105,9 +121,9 @@ describe('the skill tree, /talent-tree/', () => {
     mount();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('My skill tree, 89 points in.');
     expect(screen.getByRole('link', { name: 'Visual Problem Solver' }).getAttribute('href')).toBe('/notes/visual-problem-solver/');
-    expect(document.querySelectorAll('[data-slot] strong').length).toBe(6);
-    expect(document.querySelectorAll('.skill-history__unlocks .is-open').length).toBe(4);
-    expect(document.querySelectorAll('.skill-history__versions [data-version]').length).toBe(7);
+    expect(layers('[data-slot] strong').length).toBe(6);
+    expect(layers('.skill-history__unlocks .is-open').length).toBe(4);
+    expect(layers('.skill-history__versions [data-version]').length).toBe(7);
     expect(version('Dive Club').getAttribute('aria-current')).toBe('true');
     expect(caption().textContent).toContain('What does better look like?');
     expect([chips(), chips('.is-mastered'), chips('.is-new')]).toEqual([89, 6, 25]);
@@ -149,8 +165,13 @@ describe('the skill tree, /talent-tree/', () => {
 
   it('walks the versions with the arrow keys and stops at both ends', () => {
     mount();
-    HISTORY.forEach(() => fireEvent.keyDown(document.activeElement === document.body ? version('Dive Club') : document.activeElement!, { key: 'ArrowDown' }));
-    expect(document.activeElement).toBe(version('High school'));
+    const versions = HISTORY.slice().reverse().map(v => version(v.name));
+    fireEvent.keyDown(versions[0], { key: 'ArrowDown' });
+    versions.slice(1).forEach(button => {
+      expect(button).toHaveFocus();
+      fireEvent.keyDown(button, { key: 'ArrowDown' });
+    });
+    expect(version('High school')).toHaveFocus();
     run(3);
     expect(total()).toBe(2);
   });
@@ -197,10 +218,12 @@ describe('the skill tree, /talent-tree/', () => {
     const stops = () => wide().getAllByRole('button').filter((b) => b.tabIndex === 0);
     expect(stops().map((b) => b.getAttribute('aria-label'))).toEqual(['Typography, 5 of 5']);
     fireEvent.keyDown(stops()[0], { key: 'ArrowRight' });
-    expect(document.activeElement!.getAttribute('aria-label')).toBe('Interaction, 3 of 5');
-    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
-    expect(document.activeElement!.getAttribute('aria-label')).toBe('Motion, 1 of 5');
-    expect(stops()).toEqual([document.activeElement]);
+    const interaction = wide().getByRole('button', { name: 'Interaction, 3 of 5' });
+    expect(interaction).toHaveFocus();
+    fireEvent.keyDown(interaction, { key: 'ArrowUp' });
+    const motion = wide().getByRole('button', { name: 'Motion, 1 of 5' });
+    expect(motion).toHaveFocus();
+    expect(stops()).toEqual([motion]);
   });
 
   it('draws an ability through its skills and links its proof, once it is open', () => {
@@ -209,7 +232,7 @@ describe('the skill tree, /talent-tree/', () => {
     fireEvent.click(row());
     run(1);
     expect(row().getAttribute('aria-pressed')).toBe('true');
-    expect(document.querySelectorAll('[data-tree="wide"] .skill-history__pin').length).toBe(3);
+    expect(layers('[data-tree="wide"] .skill-history__pin').length).toBe(3);
     expect(within(caption()).getByRole('link').getAttribute('href')).toBe(RYAN_ABILITY_PROOF['system-memory'].to);
     fireEvent.click(version('Kendall'));
     run(3);
@@ -218,7 +241,7 @@ describe('the skill tree, /talent-tree/', () => {
     expect(within(caption()).queryByRole('link')).toBeNull();
     fireEvent.click(row());
     run(0.2);
-    expect(document.querySelectorAll('.skill-history__pin').length).toBe(0);
+    expect(layers('.skill-history__pin').length).toBe(0);
   });
 
   it('is Ryan’s tree only: nothing to build, nothing in the address', () => {

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import WheelRackFitmentPrototype, { type Fit } from '../WheelRackFitmentPrototype';
-import PlayDraftClockPrototype from '../PlayDraftClockPrototype';
 
 // The tiles that do something. Each one runs at the size it is shown.
 
@@ -127,7 +126,7 @@ export function ToolbarDock() {
         <p className="tag">High school</p>
         <h3>Learning the fundamentals.</h3>
         <p>I wanted to master Photoshop and Illustrator. I was learning how to see.</p>
-        <p aria-live="polite">{tip}</p>
+        <a href="/talent-tree/" className="pick__open" aria-live="polite">{tip} →</a>
       </div>
     </article>
   );
@@ -136,7 +135,7 @@ export function ToolbarDock() {
 const layouts = {
   assembled: 'Assembled',
   designed: 'Designed',
-  taste: 'Use my design taste',
+  taste: 'Ryan’s taste',
 } as const;
 export type Layout = keyof typeof layouts;
 export type SnapProps = { layout: Layout; onChange: (layout: Layout) => void };
@@ -205,49 +204,60 @@ export function WheelFit() {
   );
 }
 
-const RULE = 30, SENT = 120;
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-/** 1.08: the notification beside the room it was sent from. The room is the live one. */
-export function ClockStory() {
-  const [run, setRun] = useState(0);
-  const [seen, setSeen] = useState({ state: 'lobby', clock: RULE });
-  const [spent, setSpent] = useState(false);
-  const mine = ['mine', 'urgent', 'expired'].includes(seen.state);
-  const left = spent || seen.state === 'expired' ? 0 : mine ? seen.clock : RULE;
+/** A five-second preview. The full draft room stays in the detail dialog. */
+export function ClockStory({ active }: { active: boolean }) {
+  const [seconds, setSeconds] = useState(5);
+  React.useEffect(() => {
+    if (!active) {
+      setSeconds(5);
+      return;
+    }
+    const start = Date.now();
+    const timer = window.setInterval(() => {
+      const left = Math.max(0, 5 - Math.floor((Date.now() - start) / 1000));
+      setSeconds(left);
+      if (!left) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [active]);
   return (
-    <div className={`clockStory${run ? ' is-run' : ''}${left === 0 ? ' is-out' : ''}`}>
-      <div className="clockStory__said">
-        <div className="pushNote" key={run}>
-          <img src="/images/work/playdraft/playdraft-app-icon-mark.png" loading="lazy" decoding="async" alt="" />
-          <p><b>You’re on the clock</b><span>You have 2 minutes to pick.</span></p>
+    <div className="clockCard clockCard--draft" data-preview={active}>
+      <img src="/binder-home/heroes/playdraft.webp" alt="" loading="lazy" />
+      <div className="clockCard__copy">
+        <small>PlayDraft / Round 01</small>
+        <div className="clockCard__roll" aria-hidden="true">
+          <strong>On deck</strong>
+          <strong>0:0{seconds}</strong>
         </div>
-        <p className="clockStory__num"><b>{mmss(left)}</b><span>{left === 0 ? 'Time’s up. The notification still says 1:30 to go.' : 'left on the real clock'}</span></p>
-        <div className="clockStory__bar" aria-hidden="true"><i style={{ width: `${((RULE - left) / SENT) * 100}%` }} /></div>
-        <button type="button" className="btn btn--primary" onClick={() => { setSpent(false); setRun((n) => n + 1); }}>{run ? 'Run it again' : 'Run the clock'}</button>
-        <small>Notification rebuilt for this page. Played at 10× speed.</small>
+        <span aria-hidden="true" />
+        <div className="clockCard__result" role="status">
+          {active && (seconds ? '5 seconds to choose' : 'Auto-pick · Reese’s Cups')}
+        </div>
       </div>
-      <PlayDraftClockPrototype
-        seconds={RULE}
-        tickMs={spent ? 1000 : 100}
-        runKey={run}
-        onTick={(state, clock) => { setSeen({ state, clock }); if (state === 'expired') setSpent(true); }}
-      />
+    </div>
+  );
+}
+
+export function Forecast() {
+  return (
+    <div className="pick__forecast" role="img" aria-label="LoopStack sample glucose. The dashed forecast overlays the recorded curve.">
+      <small>LoopStack / Sample data</small>
+      <div className="clockCard__roll"><strong>Today</strong><strong>Forecast</strong></div>
+      <svg viewBox="0 0 440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 113 Q40 15 91 84 T190 70 T300 87 T440 40" />
+        <path d="M0 113 Q48 80 91 96 T190 70 T300 112 T440 85" />
+      </svg>
     </div>
   );
 }
 
 /** 1.10: one card, before and after the skill, swapped by a wipe. */
 export function TasteWipe() {
-  const [skill, setSkill] = useState(false);
   return (
-    <div className={`wipe${skill ? ' is-skill' : ''}`}>
+    <div className="wipe">
       <div className="wipe__stage">
-        <div className="wipe__a" role="img" aria-label="A generic card: purple gradient, glow, centred text and a pill button"><span>AI-powered</span><b>WheelRack</b><em>200+ tokens and 50+ components in one library.</em><i>Learn more</i></div>
-        <div className="wipe__b" inert={!skill ? true : undefined}><img src="/binder-home/heroes/wheelrack.webp" loading="lazy" decoding="async" alt="" /><p className="tag">Design system</p><b>WheelRack</b><p>200+ tokens and 50+ components in one library.</p></div>
-      </div>
-      <div className="segmented" role="group" aria-label="How the agent was set up">
-        <button type="button" aria-pressed={!skill} onClick={() => setSkill(false)}>Prompt per task</button>
-        <button type="button" aria-pressed={skill} onClick={() => setSkill(true)}>Skill loaded</button>
+        <div className="wipe__a" role="img" aria-label="A generic card: purple gradient, glow, centred text and a pill button"><b>WheelRack</b><em>200+ tokens and 50+ components in one library.</em><i>Learn more</i></div>
+        <div className="wipe__b" aria-hidden="true"><img src="/binder-home/heroes/wheelrack.webp" loading="lazy" decoding="async" alt="" /><p className="tag">Design system</p><b>WheelRack</b><p>200+ tokens and 50+ components in one library.</p></div>
       </div>
     </div>
   );
