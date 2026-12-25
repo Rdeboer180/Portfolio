@@ -675,6 +675,16 @@
     }
   },
   "patterns": {
+    "level-type": {
+      "size": "production",
+      "stylesheet": "src/styles/components/_level-type.scss",
+      "documented": "/design-system/#level-type"
+    },
+    "tree-first": {
+      "size": "production",
+      "stylesheet": "src/styles/components/_tree-first.scss",
+      "documented": "DESIGN.md (Skill tree)"
+    },
     "sysx": {
       "stylesheet": "src/styles/components/_system-overview.scss",
       "documented": "/design-system (How it works, Catalog)"
