@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import Glyph from '../talent/Glyph';
-import { NODES } from '../../data/talent/trees';
+import SkillCharacter from '../talent/SkillCharacter';
 import type { OpenFrom } from './FlyOut';
 import { ChecklistProgress, ClockStory, Forecast, SnapLayout, SourceToSite, TasteWipe, ToolbarDock, WheelFit, type Layout } from './careerLive';
 import { PLAYGROUND_PATH } from '../../data/playground';
@@ -40,47 +39,18 @@ function FrontOffice() {
 
 const ROWS = [ORDER.slice(0, 2), ORDER.slice(2, 4), ORDER.slice(4, 6), ORDER.slice(6, 8), ORDER.slice(8)];
 
-// Read down each pair of branches, one unlock per level.
-const lanes = [
-  ['Design', ['typography', 'interaction', 'layout', 'motion', 'tokens', 'components']],
-  ['Technical', ['figma', 'handoff', 'prototyping', 'storybook', 'ai-tools']],
-  ['Code', ['html', 'git', 'css', 'automation', 'javascript']],
-] as const;
-
 function SkillPreview() {
-  const [level, setLevel] = useState(16);
-  const timer = React.useRef<number | undefined>(undefined);
-  const stop = () => window.clearInterval(timer.current);
-  React.useEffect(() => stop, []);
-  const play = () => {
-    stop();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let current = 1;
-    setLevel(current);
-    timer.current = window.setInterval(() => {
-      setLevel(++current);
-      if (current === 16) stop();
-    }, 200);
-  };
-  const finish = () => { stop(); setLevel(16); };
   return (
-    <a className="skill-preview" href="/talent-tree/" aria-label="My skill tree Level 16 Explore all 30 skills"
-      onMouseEnter={play} onMouseLeave={finish} onFocus={play} onBlur={finish}>
-      <div className="skill-preview__tree" aria-hidden="true" data-elite={level >= 12}>
-        {lanes.map(([name, ids], lane) => (
-          <div key={name}>
-            <b>{name}</b>
-            {ids.map((id, row) => (
-              <span key={id} data-lit={row * 3 + lane < level}>
-                <Glyph name={NODES[id].glyph} size={20} />{NODES[id].name}
-              </span>
-            ))}
-          </div>
-        ))}
+    <a className="skill-preview" href="/talent-tree/">
+      <div className="skill-preview__tree" role="img" aria-label="Ryan with a pencil at level 1 and in orange armor at level 16">
+        <SkillCharacter level={1} />
+        <span>→</span>
+        <SkillCharacter level={16} />
       </div>
       <div className="pick__copy">
         <p className="tag">My skill tree</p>
-        <h3 aria-hidden="true">Level <strong key={level} style={{ '--power': level / 16 } as React.CSSProperties}>{level}</strong></h3>
+        <h3>Sixteen years in seven chapters</h3>
+        <p>Follow the jump from packaging to front-end code and design systems.</p>
         <span className="text-link">Explore all 30 skills <i aria-hidden="true">→</i></span>
       </div>
     </a>
@@ -188,8 +158,8 @@ export default function CareerGrid() {
           <div className="pick__copy">
             <p className="tag">{PICKS.video.tag}</p>
             <h3>{PICKS.video.title}</h3>
-            <p>{PICKS.video.line}</p>
-            <a className="pick__open" href="#video" aria-haspopup="dialog" onFocus={loadFlyOut} onPointerEnter={loadFlyOut}>Watch, {FILM_LENGTH} ↗</a>
+            <p>Watch what happens when changing a wheel’s finish rules out the size a dealer picked.</p>
+            <a className="pick__open" href="#video" aria-haspopup="dialog" onFocus={loadFlyOut} onPointerEnter={loadFlyOut}>Watch how I work ↗</a>
           </div>
         </div>
       </section>

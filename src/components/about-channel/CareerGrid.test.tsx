@@ -17,7 +17,7 @@ test('the ten notebook links match the displayed picks and retain existing proje
   render(<CareerGrid />);
   const ids = Object.keys(CAREER) as PickId[];
   expect(ids).toHaveLength(10);
-  expect(screen.getByRole('link', { name: /My skill tree Level 16 Explore all 30 skills/ })).toHaveAttribute('href', '/talent-tree/');
+  expect(screen.getByRole('link', { name: /My skill tree Sixteen years in seven chapters.*Explore all 30 skills/ })).toHaveAttribute('href', '/talent-tree/');
   expect(ids.slice(0, 3)).toEqual(['p01', 'early-work', 'p02']);
   expect(screen.getAllByRole('article').map(tile => tile.id)).toEqual(['fundamentals', ...ids, 'next']);
   ids.forEach((id, i) => expect(PICKS[id].tag).toMatch(`1.${String(i + 1).padStart(2, '0')} /`));
@@ -147,17 +147,14 @@ test('Front Office previews the build and keeps the full board available', async
   expect(board.getByText('Open to remote roles (US)')).toBeVisible();
 });
 
-test('the clock expires once and the skill tree unlocks all sixteen levels', () => {
+test('the clock expires once', () => {
   jest.useFakeTimers();
   window.matchMedia = jest.fn().mockReturnValue(Object.assign(new EventTarget(), { matches: false }));
   try {
     render(<CareerGrid />);
     fireEvent.mouseOver(screen.getByText('On deck'));
-    fireEvent.mouseOver(screen.getByRole('link', { name: /My skill tree/ }));
     expect(screen.getByText('0:05')).toBeInTheDocument();
-    expect(screen.getByText('1', { selector: 'strong' })).toBeInTheDocument();
     act(() => { jest.advanceTimersByTime(5000); });
-    expect(screen.getByText('16', { selector: 'strong' })).toBeInTheDocument();
     expect(screen.getByText('0:00')).toBeInTheDocument();
     expect(screen.getByText(/Auto-pick/)).toBeVisible();
     fireEvent.mouseOut(screen.getByText('On deck'));
@@ -165,4 +162,11 @@ test('the clock expires once and the skill tree unlocks all sixteen levels', () 
   } finally {
     jest.useRealTimers();
   }
+});
+
+test('the skill tree shows both career endpoints without a timer', () => {
+  render(<CareerGrid />);
+  const preview = screen.getByRole('link', { name: /Sixteen years in seven chapters/ });
+  expect(within(preview).getByRole('img', { name: /pencil at level 1.*armor at level 16/ })).toBeVisible();
+  expect(screen.getByRole('link', { name: /Watch how I work/ })).toHaveAttribute('href', '#video');
 });
