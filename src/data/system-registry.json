@@ -670,6 +670,20 @@
         "LevelType",
         "SkillHistory"
       ]
+    },
+    "SkillCharacter": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #93",
+      "path": "src/components/talent/SkillCharacter.tsx",
+      "blocks": [
+        "skill-character"
+      ],
+      "relatives": [
+        "SkillMastery",
+        "SkillHistory"
+      ]
     }
   },
   "patterns": {
@@ -857,6 +871,11 @@
       "status": "proposed",
       "introduced": "PR #89",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "skill-character": {
+      "status": "proposed",
+      "introduced": "PR #93",
+      "stylesheet": "src/styles/components/_skill-character.scss"
     }
   }
 }
