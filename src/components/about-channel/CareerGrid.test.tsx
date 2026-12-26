@@ -190,3 +190,10 @@ test('the skill tree shows both career endpoints without a timer', () => {
   expect(within(preview).getByRole('img', { name: /pencil at level 1.*armor at level 16/ })).toBeVisible();
   expect(screen.getByRole('link', { name: /Watch how I work/ })).toHaveAttribute('href', '#video');
 });
+
+test('the page closes with the skill tree and the film in one named section', () => {
+  render(<CareerGrid />);
+  const closer = screen.getByRole('region', { name: 'Learn more about me' });
+  expect(closer).toHaveAttribute('id', 'how-i-work');
+  expect(within(closer).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual(['/talent-tree/', '#video']);
+});
