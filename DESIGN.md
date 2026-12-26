@@ -295,10 +295,6 @@ Anatomy is fixed across all three: icon, title (Hubot Sans Bold, 17px; hub 19px)
 
 The idea the component exists to carry: **the system is not owned by Figma or by code. Both are working surfaces that read from and feed back into shared product knowledge** — which also has to reach documentation, agent workflows, QA, the team, and governance.
 
-### Notes cartridges
-
-Use NoteCartridge on the Notes shelf and in the reader. Keep the number, art and title consistent between them. The shelf cartridge is a link. In the reader the heading carries the title, so the repeated art stays out of the accessibility tree. Move only the selected cartridge on navigation and skip that motion when reduced motion is on.
-
 ### Skill tree
 
 The main view at /talent-tree/ starts with all 30 skills and 89 points. Three branches sit on Ink beside six mastered cards. On phones, branch buttons switch between Design, Technical and Code. Each skill opens its rank and evidence. Equipped abilities link to work from the same proof records.

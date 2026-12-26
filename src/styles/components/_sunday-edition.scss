@@ -1,50 +1,75 @@
+// ============================================
+// Notes, the Sunday edition (23 December 2026): the index and the note page.
+// A nameplate between two ink rules, hairline columns, dated lines, and one
+// object, the stopwatch, which travels from the lead into its note
+// (components/notes/watchTravel.ts).
+// ============================================
+
 @import '../variables';
 
-.notes.sunday {
-  background: $color-secondary-lightest;
-  a:focus-visible { outline: 2px solid $color-primary-dark; outline-offset: 4px; }
-}
-.sunday__page { width: min(90%, 1104px); margin: 0 auto; padding-bottom: $spacing-4xl; }
-.case-heading {
-  display:flex; align-items:center; justify-content:space-between; padding:45px 0;
-  h1 { margin:0; font:800 64px/1.09 $font-family-heading; letter-spacing:-.035em; }
-  span { color:$color-primary-dark; }
-  p { color:$color-neutral-standard; margin:16px 0 22px; }
-}
-.case-shelf { display:flex; justify-content:space-around; padding:24px 0 50px; gap:24px; }
-.cartridge-slot { width:305px; max-width:100%; min-width:0; display:block; color:$color-neutral-dark; }
-.cartridge {
-  position:relative; display:block; padding:16px 23px 28px; border-radius:9px;
-  background:linear-gradient(125deg,$color-secondary-light,$color-secondary);
-  --edge: #{$color-secondary-dark};
-  box-shadow: inset 2px 3px 3px rgba(white,var(--highlight, .6)), inset -3px -4px 4px rgba(black,.27),0 4px var(--edge),0 14px 20px rgba(black,.13);
-  transition:transform 250ms $ease-out;
-  .case-shelf .cartridge-slot:first-child &, .sunday-note & {
-    background:linear-gradient(130deg,$color-primary-muted,$color-primary);
-    --edge: #{$color-primary-dark}; --highlight: .467;
-    transform:rotate(-4deg);
+.sunday {
+  a:focus-visible { outline: 2px solid $color-primary; outline-offset: 4px; border-radius: 2px; }
+
+  &__page {
+    width: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: $spacing-lg $container-padding-x $spacing-4xl;
   }
-  .case-shelf .cartridge-slot:last-child & { transform:rotate(3deg); }
-  .case-shelf .cartridge-slot:is(:hover,:focus-visible) & { transform:translateY(-9px); color:$color-primary-dark; }
-  &::after { content:''; position:absolute; left:46%; bottom:-3px; border:13px solid transparent; border-top:9px solid rgba(black,.2); }
-  &__ridge {
-    display:block; text-align:center; height:38px; font:850 17px/24px $font-family-heading; padding:7px; border-radius:22px;
-    margin-bottom:16px; color:rgba(black,.33); text-shadow:0 1px rgba(white,.4);
-    box-shadow:inset 1px 2px 5px rgba(black,.27),0 1px rgba(white,.6);
+
+  &__front {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    column-gap: $spacing-3xl;
+    align-items: start;
   }
-  &__label {
-    display:block; min-height:244px; padding-bottom:8px; border-radius:6px; overflow:hidden;
-    background:$color-white; box-shadow:0 0 0 4px rgba(black,.13),inset 1px 1px 4px rgba(black,.2);
-    img { display:block; width:100%; height:120px; object-fit:cover; margin-bottom:12px; }
-    .sunday-meta,strong { display:block; margin:5px 12px; }
-    strong { font:700 19px/1.09 $font-family-heading; letter-spacing:-.035em; }
-  }
-  &__type {
-    display:grid; place-items:center; height:120px; color:$color-white;
-    background:repeating-radial-gradient(circle at 100% 110%, transparent 0 12px,rgba(white,.13) 13px 14px),$color-neutral-dark;
-    font:800 28px/1.1 $font-family-heading;
+
+  &__column {
+    align-self: stretch;
+    padding-left: $spacing-2xl + $spacing-xs;
+    border-left: 1px solid $color-secondary-light;
   }
 }
+
+// ── Nameplate ───────────────────────────────────────────────────────────────
+.sunday-mast {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-2xl + $spacing-xs;
+  padding: $spacing-lg 0;
+  border-block: 2px solid $color-neutral-dark;
+
+  &__name {
+    margin: 0;
+    font-family: $font-family-heading;
+    font-size: clamp(38px, 7.2vw, 80px);
+    font-weight: $font-weight-extrabold;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+    color: $color-neutral-dark;
+
+    &:is(a):hover { color: $color-neutral-dark; }
+  }
+
+  &__stop { color: $color-primary-dark; }
+
+  &__ear {
+    margin: 0;
+    font: #{$font-size-caption}/1.5 $font-family-mono;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-neutral-standard;
+
+    a { color: inherit; }
+    a:hover { color: $color-primary-dark; }
+    &--right { justify-self: end; }
+  }
+}
+
+// ── Shared small type ───────────────────────────────────────────────────────
 .sunday-meta {
   margin: 0;
   font: #{$font-size-caption}/1.5 $font-family-mono;
@@ -69,6 +94,119 @@
 
   &::before { content: ''; flex: 0 0 24px; height: 3px; background: $color-primary; }
   &::after { content: ''; flex: 1; height: 1px; background: $color-secondary-light; }
+}
+
+// ── The lead ────────────────────────────────────────────────────────────────
+.sunday-lead {
+  position: relative;
+
+  &__art { position: relative; display: grid; place-items: center; height: clamp(250px, 29vw, 340px); }
+
+  &__stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: $color-secondary-lightest radial-gradient($color-secondary-light 1px, transparent 1px) 0 0 / 15px 15px;
+  }
+
+  &__screen {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(340px, 58%);
+    height: auto;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(-9deg);
+    box-shadow: 0 12px 20px rgba($color-neutral-dark, 0.14);
+  }
+
+  // What was said to get the sheet: the prompt above it, the picks below.
+  &__slip {
+    position: absolute;
+    left: 3%;
+    top: 7%;
+    margin: 0;
+    padding: $spacing-sm $spacing-md;
+    font: #{$font-size-caption}/1.4 $font-family-mono;
+    color: $color-neutral-dark;
+    background: $color-white;
+    box-shadow: 0 2px 5px rgba($color-neutral-dark, 0.13);
+    transform: rotate(-3deg);
+
+    &--reply { top: auto; bottom: 7%; transform: rotate(2deg); }
+  }
+
+  &__pencil {
+    position: absolute;
+    right: 3%;
+    bottom: 12px;
+    width: min(260px, 40%);
+    // turned about its point, so the lead stays in the panel at every width
+    transform: rotate(-7deg);
+    transform-origin: 0 50%;
+
+    img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 2px rgba($color-neutral-dark, 0.28)); }
+  }
+
+  &__title {
+    margin: $spacing-md 0 0;
+    font-family: $font-family-heading;
+    font-size: clamp(28px, 3.3vw, 40px);
+    font-weight: $font-weight-bold;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+
+    a { color: $color-neutral-dark; }
+    // The whole lead opens the note: art, title and all.
+    a::after { content: ''; position: absolute; inset: 0; z-index: 3; }
+    a:focus-visible { outline: 0; }
+    a:focus-visible::after { outline: 2px solid $color-primary; outline-offset: 6px; border-radius: 2px; }
+  }
+
+  &__dek { margin: $spacing-lg 0 $spacing-xl; color: $color-neutral-standard; }
+
+  &__go {
+    font-family: $font-family-heading;
+    font-size: 17px;
+    font-weight: $font-weight-bold;
+    color: $color-primary-dark;
+
+    i { display: inline-block; font-style: normal; transition: transform 200ms $ease-out; }
+  }
+
+  .note-art { transition: transform 400ms $ease-out; }
+  // clear of the two slips, and never so big it covers the pencil
+  .note-ideas { --sheet: min(384px, 33vw); margin-left: 84px; }
+
+  @media (hover: hover) {
+    &:hover .note-watch { transform: rotate(4deg) translateY(-4px); }
+    &:hover .note-ideas { transform: rotate(-1deg) translateY(-4px); }
+    &:hover &__go i { transform: translateX(3px); }
+  }
+}
+
+// ── The column ──────────────────────────────────────────────────────────────
+.sunday-brief {
+  display: block;
+  padding: $spacing-xl 0;
+  border-bottom: 1px solid $color-secondary-light;
+
+  &:first-child { padding-top: 0; }
+
+  &__title {
+    margin: $spacing-sm 0 0;
+    font-family: $font-family-heading;
+    font-size: 23px;
+    font-weight: $font-weight-bold;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-neutral-dark;
+    transition: color $transition-fast;
+  }
+
+  &__dek { margin: $spacing-md 0 0; font-size: 15px; line-height: 1.6; color: $color-neutral-standard; }
+  &:hover &__title { color: $color-primary-dark; }
 }
 
 // ── The archive ─────────────────────────────────────────────────────────────
@@ -105,7 +243,7 @@
   display: inline-flex;
   align-items: center;
   gap: $spacing-xs;
-  min-height: 58px;
+  min-height: 44px;
   font-weight: $font-weight-semibold;
   color: $color-neutral-dark;
 
@@ -114,10 +252,16 @@
 }
 
 .sunday-note {
-  display:grid; grid-template-columns:34% minmax(0,1fr); gap:64px; align-items:start; margin:50px 0;
-  &__side { position:sticky; top:24px; }
-  .cartridge-slot { margin:32px auto 56px; }
-  &__piece > .sunday-meta { margin-bottom:14px; }
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  column-gap: $spacing-4xl;
+  align-items: start;
+
+  &__side { position: relative; z-index: 2; }
+  .note-watch { margin: $spacing-3xl 0 $spacing-3xl $spacing-md; }
+  .note-ideas { --sheet: 268px; margin: $spacing-xl 0 $spacing-2xl; }
+  .note-ideas__rest { opacity: 0.3; }
+  &:not(&--art) &__side .sunday-meta { margin-top: $spacing-lg; }
   &__artifact { margin-top: $spacing-xl; font-size: 15px; }
   &__piece { min-width: 0; max-width: 780px; }
 
@@ -153,16 +297,165 @@
     }
   }
 }
-@media (max-width: 980px) {
-  .case-shelf { flex-direction:column; align-items:center; gap:40px; }
-  .case-heading { display:block; padding:20px 0; h1 { font-size:35px; } }
-  .sunday-note {
-    display:block; margin:18px 0;
-    &__side { position:static; margin-bottom:16px; }
-    .cartridge-slot,.case-next { display:none; }
+
+// ── The ten concepts ────────────────────────────────────────────────────────
+.note-ideas {
+  --sheet: 384px;
+  position: relative;
+  z-index: 2;
+  width: var(--sheet);
+  aspect-ratio: 340 / 226;
+  transform: rotate(-4deg);
+
+  &__cast { position: absolute; inset: 5% 2% -4%; background: rgba($color-neutral-dark, 0.24); filter: blur(10px); }
+  &__sheet { position: relative; display: block; width: 100%; height: auto; background: $color-white; box-shadow: 0 0 0 1px rgba($color-neutral-dark, 0.06); }
+  &__board { fill: $color-white; stroke: var(--color-secondary-muted); }
+  .is-ink { fill: $color-neutral-dark; }
+  .is-steel { fill: $color-secondary; }
+  .is-light { fill: var(--color-secondary-muted); }
+  text { font: 10px $font-family-mono; fill: $color-neutral-standard; }
+  &__star { fill: none; stroke: $color-primary; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+// ── The stopwatch ───────────────────────────────────────────────────────────
+// Drawn at 212px and sized with --watch, so its shadow and type scale with it.
+.note-watch {
+  --watch: 1;
+  position: relative;
+  z-index: 2;
+  width: calc(212px * var(--watch));
+  height: calc(193px * var(--watch));
+  transform: rotate(9deg);
+
+  &__cast,
+  &__case {
+    position: absolute;
+    inset: 0;
+    border-radius: 45% 45% 47% 47%;
+  }
+
+  // A filled, blurred shape, not a box-shadow: it stays whole when the watch lifts off it.
+  &__cast {
+    inset: calc(14px * var(--watch)) calc(4px * var(--watch)) calc(-20px * var(--watch));
+    background: rgba($color-neutral-dark, 0.34);
+    filter: blur(calc(13px * var(--watch)));
+  }
+
+  &__case {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, $color-primary-md, $color-primary 19%, $color-primary-dark);
+    box-shadow: inset 0 2px 3px rgba($color-white, 0.6), inset -3px -6px 6px rgba($color-neutral-dark, 0.34), 0 calc(5px * var(--watch)) $color-primary-dark;
+
+    // the two ribbed shoulders
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: calc(-5px * var(--watch));
+      left: calc(14px * var(--watch));
+      width: calc(48px * var(--watch));
+      height: calc(21px * var(--watch));
+      border-radius: calc(6px * var(--watch));
+      background: repeating-linear-gradient(90deg, $color-neutral-dark 0 3px, $color-neutral-standard 4px);
+      transform: rotate(-28deg);
+    }
+
+    &::after { left: auto; right: calc(14px * var(--watch)); transform: rotate(28deg); }
+  }
+
+  &__crown {
+    position: absolute;
+    top: calc(-19px * var(--watch));
+    left: calc(50% - 11.5px * var(--watch));
+    z-index: -1;
+    width: calc(23px * var(--watch));
+    height: calc(24px * var(--watch));
+    border-radius: calc(4px * var(--watch));
+    background: $color-neutral-dark;
+    box-shadow: inset 0 3px $color-neutral-standard;
+  }
+
+  &__dial {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: calc(182px * var(--watch));
+    height: calc(158px * var(--watch));
+    border-radius: 44%;
+    background: linear-gradient(155deg, $color-neutral-standard, $color-neutral-dark 54%);
+    box-shadow: 0 2px 1px rgba($color-white, 0.4), inset 0 2px 5px rgba($color-neutral-dark, 0.6);
+    font: #{$font-weight-bold} calc(10px * var(--watch))/1.5 $font-family-mono;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    color: $color-white;
+  }
+
+  &__lcd {
+    margin: calc(10px * var(--watch)) 0;
+    padding: calc(4px * var(--watch)) calc(13px * var(--watch));
+    border-radius: calc(9px * var(--watch));
+    background: linear-gradient(150deg, $color-secondary-light, $color-secondary);
+    box-shadow: inset 1px 3px 6px rgba($color-neutral-dark, 0.45);
+    font-size: calc(48px * var(--watch));
+    line-height: 1.3;
+    letter-spacing: -0.07em;
+    text-indent: -0.03em;
+    color: $color-neutral-dark;
   }
 }
-@media (max-width: 640px) {
+
+// ── Tablet: one column, the art beside the date line ────────────────────────
+@media (max-width: #{$breakpoint-lg - 1}) {
+  .sunday {
+    &__front { grid-template-columns: minmax(0, 1fr); row-gap: $spacing-3xl; }
+    &__column { padding: $spacing-xl 0 0; border-left: 0; border-top: 1px solid $color-secondary-light; }
+  }
+
+  .sunday-note {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: $spacing-xl;
+
+    &__side { display: flex; flex-wrap: wrap; align-items: center; column-gap: $spacing-2xl; }
+    .sunday-back { flex-basis: 100%; }
+    &--art .sunday-meta { flex: 1; }
+    &:not(&--art) &__side .sunday-meta { margin-top: $spacing-sm; }
+    &--art .sunday-meta > * { display: block; }
+    &--art .sunday-meta__dot { display: none; }
+    .note-watch { --watch: 0.62; margin: $spacing-lg 0 $spacing-xl $spacing-sm; }
+    .note-ideas { --sheet: 200px; margin: $spacing-md 0 $spacing-lg $spacing-xs; }
+    &__artifact { flex-basis: 100%; min-height: 44px; margin-top: 0; align-items: center; }
+    &__piece { max-width: none; }
+  }
+}
+
+// ── Phone ───────────────────────────────────────────────────────────────────
+@media (max-width: #{$breakpoint-md - 1}) {
+  .sunday__page { padding-top: $spacing-sm; padding-bottom: $spacing-3xl; }
+
+  // The nameplate takes the full width, its two ears share the line under it.
+  .sunday-mast {
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-xl;
+    padding: $spacing-md 0;
+
+    &__name { grid-column: 1 / -1; grid-row: 1; justify-self: center; font-size: clamp(38px, 13.4vw, 88px); }
+    &__ear { font-size: 11px; letter-spacing: 0.03em; }
+    &__ear--right { text-align: right; }
+  }
+
+  .sunday-lead {
+    &__art { height: 246px; }
+    &__screen { width: min(270px, 74%); }
+    &__slip { top: 4%; left: 3%; }
+    &__slip--reply { top: auto; bottom: 3%; }
+    &__pencil { width: min(260px, 42%); }
+    .note-watch { --watch: 0.78; }
+    .note-ideas { --sheet: min(226px, 68vw); margin-left: 0; }
+  }
+
   .sunday-row {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: $spacing-xs;
@@ -182,10 +475,15 @@
     > ol li:where(:not(.note-embed *)) { font-size: 17px; }
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .cartridge { transition:none; }
+  .sunday-lead .note-art,
+  .sunday-lead__go i,
   .sunday-row__arrow,
   .sunday-back i { transition: none; }
+  .sunday-lead:hover .note-watch { transform: rotate(9deg); }
+  .sunday-lead:hover .note-ideas { transform: rotate(-4deg); }
+  .sunday-lead:hover .sunday-lead__go i,
   .sunday-row:hover .sunday-row__arrow,
   .sunday-back:hover i { transform: none; }
 }

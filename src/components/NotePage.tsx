@@ -9,10 +9,16 @@ import { NOTE_BODIES } from '../data/notesBodies';
 import Footer from './Footer';
 import { PlayDraftLaunch } from './PlayDraftRelease';
 import { preloadNotesPage } from '../utils/notePages';
-import NoteCartridge from './notes/NoteCartridge';
+import NotesMast from './notes/NotesMast';
+import { NOTE_ART } from './notes/noteArt';
 import { arrive, leave } from './notes/artTravel';
 import '../styles/styles.scss';
 import SiteNav from './SiteNav';
+
+// ============================================
+// Single note, the Sunday edition: the shared nameplate, a side column (the way
+// back, the art, the date line, any artifact) and the piece beside it.
+// ============================================
 
 const dot = <span className="sunday-meta__dot"> · </span>;
 
@@ -62,7 +68,7 @@ const NotePage: React.FC = () => {
 
   if (!note) return <Navigate to="/notes" replace />;
 
-  const topic = note.relatedProject === 'playdraft' ? 'PlayDraft' : KIND_LABEL[note.kind];
+  const { art: Art, topic } = NOTE_ART[note.slug] ?? {};
   const next = nextNote(note);
   // Opened from the index: go back to it, so the reader keeps their place.
   const toIndex = (event: React.MouseEvent) => {
@@ -76,22 +82,13 @@ const NotePage: React.FC = () => {
     <article className="notes notes--single sunday" ref={root} key={note.slug} onPointerOver={preloadNotesPage}>
       <SiteNav current="notes" />
       <div className="sunday__page">
-        <div className="sunday-note">
-          <aside className="sunday-note__side" aria-label="More notes">
+        <NotesMast />
+        <div className={`sunday-note${Art ? ' sunday-note--art' : ''}`}>
+          <aside className="sunday-note__side" aria-label="About this note">
             {allNotes}
-            <NoteCartridge note={note} reader />
-            <div className="case-next">
-              <p className="sunday-rule">Up next</p>
-              <Link to={`/notes/${next.slug}/`} className="sunday-row sunday-row--next">
-                <span className="sunday-row__title">{next.title}</span>
-                <span className="sunday-meta sunday-row__read">{next.read}</span>
-                <i className="sunday-row__arrow" aria-hidden="true">↗</i>
-              </Link>
-            </div>
-          </aside>
-          <div className="sunday-note__piece" data-arrives>
+            {Art && <Art />}
             <p className="sunday-meta" data-arrives>
-              <b>{topic}</b>{dot}
+              <b>{topic ?? KIND_LABEL[note.kind]}</b>{dot}
               <time dateTime={note.dateISO}>{note.date}</time>{dot}
               <span>{note.status === 'draft' ? 'Draft' : note.read}</span>
               {note.inProgress && <>{dot}<span>In progress</span></>}
@@ -103,6 +100,9 @@ const NotePage: React.FC = () => {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
+          </aside>
+
+          <div className="sunday-note__piece" data-arrives>
             <h1 className="sunday-note__title">{note.title}</h1>
             <div className="notes__body">{NOTE_BODIES[note.slug]}</div>
             {note.relatedProject === 'playdraft' && (
