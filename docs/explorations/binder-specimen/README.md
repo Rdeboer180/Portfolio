@@ -18,6 +18,8 @@ After the performance and accessibility reviews (21 October): the four SVG noise
 
 Also on 21 October: `/binder-demo/` came off main (efe1111) and the two shared Artifacts were deleted. Each card's top-right badge now names its project type (`TYPE` in `build-cards.mjs`: Web keeps the cursor, Mobile app a phone, AEM a stack, Internal tools sliders) instead of its discipline group; the spine still files by discipline. An unlocked card shows an open lock where the "Password protected" pill was. On the homepage a locked card asks in this page's own lock dialog, not the site's prompt: a wrong password is just wrong, a link under the buttons opens the study's public overview, and a right one unlocks the site too (`window.__binderUnlocked`). The site's own prompt (`PasswordModal`) now follows this dialog's design and names the study that raised it.
 
+26 December: two stickers on the inside cover link to the skill tree and the playground (1180px and wider; a turned page covers them). The skill tree one is baked from the site's own character art by `bake-sticker.mjs` into `stickers/`; the tire is inline SVG. `CaseStudyBinder` sends their clicks through the router and keeps their addresses inside `/dive`.
+
 ## Run it
 
 From the repo root:

@@ -429,6 +429,58 @@ button, select { font: inherit; }
   .stage--open .spine__foot { margin-top: 18px; }
   .stage--open .rings { left: calc(var(--spine-w) - var(--hinge-w) / 2 - 10px); }
 }
+/* Two stickers on the inside cover, beside the seam (26 December 2026): the
+   playground's tire and the skill tree's level 16, each a link. Vinyl on
+   leather, so they lie flat under a turned page and go out of reach with it.
+   Each moves like itself: the tire spins and changes its finish, which is what
+   the playground lets you do; the character catches the binder's foil. */
+.binder__stickers { display: none; }
+@media (min-width: 1180px) {
+  .stage--open .binder__stickers {
+    display: block; position: absolute; z-index: 1; container-type: size;
+    left: calc(var(--spine-w) - var(--hinge-w) - var(--index-w) - 32px); width: calc(var(--index-w) + 24px);
+    top: 436px; bottom: 26px;
+  }
+  .binder:has(.leaf__landed) .binder__stickers { visibility: hidden; }
+}
+.sticker {
+  position: absolute; display: block; rotate: var(--lie); cursor: pointer; border-radius: 20px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.4));
+  transition: translate 400ms var(--e-out);
+}
+.sticker:focus-visible { outline: 2px solid var(--signal); outline-offset: 6px; }
+.sticker--tree { --lie: -5deg; left: 0; top: 0; height: clamp(136px, 47cqh, 184px); aspect-ratio: 400 / 440; }
+.sticker--play { --lie: 9deg; right: 0; bottom: 0; height: clamp(122px, 40cqh, 154px); aspect-ratio: 1; border-radius: 50%; }
+.sticker > :is(img, svg) { display: block; width: 100%; height: 100%; }
+.sticker__foil {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0; mix-blend-mode: color-dodge; transition: opacity 260ms ease-out;
+  -webkit-mask: url("/binder-home/stickers/skill-tree.webp?v=15c21184") 0 0 / 100% 100%; mask: url("/binder-home/stickers/skill-tree.webp?v=15c21184") 0 0 / 100% 100%;
+}
+.sticker__foil::before {
+  content: ''; position: absolute; inset: 0 -100%; transform: translateX(-34%);
+  background: linear-gradient(117deg, transparent 38%, hsl(42 90% 44% / .6) 43%, hsl(20 90% 46% / .6) 46%, hsl(344 70% 46% / .55) 48%, rgb(255 255 255 / .5) 50%, hsl(201 80% 44% / .65) 53%, hsl(160 60% 40% / .55) 56%, transparent 61%);
+}
+.tire__name { font: 900 21px var(--font-heading); letter-spacing: .02em; fill: #fff; text-anchor: middle; }
+.tire__wheel { transform-origin: 100px 100px; }
+.tire__finish { opacity: 0; transition: opacity 400ms ease-out; }
+@media (hover: hover) {
+  .sticker:hover { translate: 0 -4px; }
+  .sticker:hover .sticker__foil { opacity: 1; }
+  .sticker:hover .tire__finish { opacity: 1; }
+}
+.sticker:focus-visible :is(.sticker__foil, .tire__finish) { opacity: 1; }
+.sticker:active { translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tire__wheel { transition: transform 900ms var(--e-out); }
+  .sticker__foil::before { transition: transform 900ms var(--e-out); }
+  .sticker:is(:hover, :focus-visible) .tire__wheel { transform: rotate(144deg); }
+  .sticker:is(:hover, :focus-visible) .sticker__foil::before { transform: translateX(34%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .sticker__foil, .tire__finish { transition: none; }
+  .sticker:hover { translate: none; }
+  .sticker__foil::before { transform: none; }
+}
 /* the homepage's hero above it, simplified to its words for the mock */
 :host(.binder-open) .home-hero { display: block; padding-block: 64px 48px; }
 .home-hero__note { margin: 0 0 18px; font: 600 12px/1.4 var(--font-mono); color: var(--graphite); }

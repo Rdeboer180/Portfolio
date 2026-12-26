@@ -4,7 +4,7 @@ import { rememberSealKeyFor } from '../utils/sealedMedia';
 import { BINDER_VERSION } from '../data/binderVersion';
 import { useNavigate } from 'react-router-dom';
 import { useUnlock } from '../context/UnlockContext';
-import { isReviewPath } from '../utils/reviewRoutes';
+import { isReviewPath, reviewHref } from '../utils/reviewRoutes';
 import { EMAIL_HREF } from '../data/site';
 
 // The case studies as the collectible binder, lying open under the hero
@@ -73,6 +73,14 @@ function lightPockets(el: HTMLDivElement) {
   detachLight = attachCardLight(grid, { selector: '.pocket--raised:not(.is-flying, .is-open) .face--front' });
 }
 
+// The inside cover's stickers are site links. A click goes through the router;
+// the address itself keeps a new tab inside /dive too.
+const pointStickers = (el: HTMLDivElement) => {
+  el.shadowRoot?.querySelectorAll<HTMLAnchorElement>('a[data-route]').forEach((link) => {
+    link.setAttribute('href', reviewHref(link.dataset.route || '/'));
+  });
+};
+
 // once a visit: a returning homepage (or a strict-mode remount) reuses it
 let scriptLoad: Promise<void> | null = null;
 const loadScript = () => {
@@ -129,6 +137,16 @@ const build = (el: HTMLDivElement, attempt = 0) => {
     });
     window.mountBinder?.(doc);
     lightPockets(el);
+    root.querySelectorAll<HTMLAnchorElement>('a[data-route]').forEach((link) => {
+      const to = link.getAttribute('href') ?? '/';
+      link.dataset.route = to;
+      link.addEventListener('click', (e) => {
+        if (!routerNavigate || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        routerNavigate(to);
+      });
+    });
+    pointStickers(el);
     // Reading a study locks the page's scroll, which the script asks of its
     // root element; the site's own page is the one that scrolls.
     new MutationObserver(() => {
@@ -178,7 +196,7 @@ const CaseStudyBinder: React.FC = () => {
       }
       at.appendChild(host);
       if (fresh) build(host);
-      else lightPockets(host);
+      else { lightPockets(host); pointStickers(host); }
     };
     // Built once it is about to be seen (a screen early), so the hero and the
     // page's first paint never wait on it; at once when it is already built,

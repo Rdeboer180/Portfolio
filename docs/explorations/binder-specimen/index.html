@@ -443,6 +443,58 @@ button, select { font: inherit; }
   .stage--open .spine__foot { margin-top: 18px; }
   .stage--open .rings { left: calc(var(--spine-w) - var(--hinge-w) / 2 - 10px); }
 }
+/* Two stickers on the inside cover, beside the seam (26 December 2026): the
+   playground's tire and the skill tree's level 16, each a link. Vinyl on
+   leather, so they lie flat under a turned page and go out of reach with it.
+   Each moves like itself: the tire spins and changes its finish, which is what
+   the playground lets you do; the character catches the binder's foil. */
+.binder__stickers { display: none; }
+@media (min-width: 1180px) {
+  .stage--open .binder__stickers {
+    display: block; position: absolute; z-index: 1; container-type: size;
+    left: calc(var(--spine-w) - var(--hinge-w) - var(--index-w) - 32px); width: calc(var(--index-w) + 24px);
+    top: 436px; bottom: 26px;
+  }
+  .binder:has(.leaf__landed) .binder__stickers { visibility: hidden; }
+}
+.sticker {
+  position: absolute; display: block; rotate: var(--lie); cursor: pointer; border-radius: 20px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.4));
+  transition: translate 400ms var(--e-out);
+}
+.sticker:focus-visible { outline: 2px solid var(--signal); outline-offset: 6px; }
+.sticker--tree { --lie: -5deg; left: 0; top: 0; height: clamp(136px, 47cqh, 184px); aspect-ratio: 400 / 440; }
+.sticker--play { --lie: 9deg; right: 0; bottom: 0; height: clamp(122px, 40cqh, 154px); aspect-ratio: 1; border-radius: 50%; }
+.sticker > :is(img, svg) { display: block; width: 100%; height: 100%; }
+.sticker__foil {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0; mix-blend-mode: color-dodge; transition: opacity 260ms ease-out;
+  -webkit-mask: url("stickers/skill-tree.webp") 0 0 / 100% 100%; mask: url("stickers/skill-tree.webp") 0 0 / 100% 100%;
+}
+.sticker__foil::before {
+  content: ''; position: absolute; inset: 0 -100%; transform: translateX(-34%);
+  background: linear-gradient(117deg, transparent 38%, hsl(42 90% 44% / .6) 43%, hsl(20 90% 46% / .6) 46%, hsl(344 70% 46% / .55) 48%, rgb(255 255 255 / .5) 50%, hsl(201 80% 44% / .65) 53%, hsl(160 60% 40% / .55) 56%, transparent 61%);
+}
+.tire__name { font: 900 21px var(--font-heading); letter-spacing: .02em; fill: #fff; text-anchor: middle; }
+.tire__wheel { transform-origin: 100px 100px; }
+.tire__finish { opacity: 0; transition: opacity 400ms ease-out; }
+@media (hover: hover) {
+  .sticker:hover { translate: 0 -4px; }
+  .sticker:hover .sticker__foil { opacity: 1; }
+  .sticker:hover .tire__finish { opacity: 1; }
+}
+.sticker:focus-visible :is(.sticker__foil, .tire__finish) { opacity: 1; }
+.sticker:active { translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tire__wheel { transition: transform 900ms var(--e-out); }
+  .sticker__foil::before { transition: transform 900ms var(--e-out); }
+  .sticker:is(:hover, :focus-visible) .tire__wheel { transform: rotate(144deg); }
+  .sticker:is(:hover, :focus-visible) .sticker__foil::before { transform: translateX(34%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .sticker__foil, .tire__finish { transition: none; }
+  .sticker:hover { translate: none; }
+  .sticker__foil::before { transform: none; }
+}
 /* the homepage's hero above it, simplified to its words for the mock */
 html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
 .home-hero__note { margin: 0 0 18px; font: 600 12px/1.4 var(--font-mono); color: var(--graphite); }
@@ -1566,6 +1618,34 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
         <p class="spine__group" aria-hidden="true">Layers</p>
         <ul class="spine__tabs" id="spineTabs"></ul>
         <p class="spine__foot" id="spineFoot"></p>
+      </nav>
+      <nav class="binder__stickers" aria-label="Playground and skill tree">
+        <a class="sticker sticker--tree" href="/talent-tree/" data-route aria-label="My skill tree">
+          <img src="stickers/skill-tree.webp" alt="" width="400" height="440" draggable="false">
+          <span class="sticker__foil" aria-hidden="true"></span>
+        </a>
+        <a class="sticker sticker--play" href="/prototypingPlayground/" data-route aria-label="My prototyping playground">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="tireSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#d6dce4"/><stop offset="1" stop-color="#8f9daf"/></linearGradient>
+              <linearGradient id="tireSignal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9521"/><stop offset=".45" stop-color="#f03d01"/><stop offset="1" stop-color="#b02c01"/></linearGradient>
+              <path id="tireTop" d="M31.5 100a68.5 68.5 0 0 1 137 0"/><path id="tireFoot" d="M16.5 100a83.5 83.5 0 0 0 167 0"/>
+            </defs>
+            <circle cx="100" cy="100" r="99" fill="#fff"/>
+            <circle cx="100" cy="100" r="90" fill="#1b1b1b"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-dasharray="7 2.425"/>
+            <circle cx="100" cy="100" r="61" fill="#2f353d" stroke="#8f9daf" stroke-width="2"/>
+            <circle cx="100" cy="100" r="37" fill="#66707c" stroke="#1b1b1b" stroke-width="2.5"/>
+            <path d="M125 66a42 42 0 0 1 17 30l-15 2a27 27 0 0 0-11-19Z" transform="rotate(-25 100 100)" fill="#c23001" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round"/>
+            <g class="tire__wheel" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round">
+              <g transform="translate(100 100)" fill="url(#tireSilver)"><g transform="rotate(0)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(72)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(144)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(216)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(288)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><circle r="13"/></g>
+              <g class="tire__finish" transform="translate(100 100)" fill="url(#tireSignal)"><g transform="rotate(0)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(72)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(144)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(216)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(288)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><circle r="13"/></g>
+            </g>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="url(#tireSilver)" stroke-width="5"/>
+            <text class="tire__name"><textPath href="#tireTop" startOffset="50%">PLAYGROUND</textPath></text>
+            <text class="tire__name"><textPath href="#tireFoot" startOffset="50%">PROTOTYPES</textPath></text>
+          </svg>
+        </a>
       </nav>
       <div class="binder__select" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="binder__layer"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18M3 7h18M3 17h18"/></svg><span id="layerName"></span></span></div>
       <div class="binder__cover" aria-hidden="true"></div>

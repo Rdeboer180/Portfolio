@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import SkillCharacter from '../talent/SkillCharacter';
 import type { OpenFrom } from './FlyOut';
 import { ChecklistProgress, ClockStory, Forecast, SnapLayout, SourceToSite, TasteWipe, ToolbarDock, WheelFit, type Layout } from './careerLive';
 import { PLAYGROUND_PATH } from '../../data/playground';
 import { FILM_LENGTH, ORDER, PICKS, type PickId } from './careerPicks';
 import { EarlyWorkTile } from './EarlyWork';
+import { useHoloLight } from './useHoloLight';
 
 const loadFlyOut = () => import('./FlyOut');
 const FlyOut = React.lazy(loadFlyOut);
@@ -39,21 +40,49 @@ function FrontOffice() {
 
 const ROWS = [ORDER.slice(0, 2), ORDER.slice(2, 4), ORDER.slice(4, 6), ORDER.slice(6, 8), ORDER.slice(8)];
 
-function SkillPreview() {
+// The binder's own foil grain. Sass would try to bundle a public path.
+const GRAIN = { '--print-grain': 'url(/binder-home/textures/glint.webp)' } as React.CSSProperties;
+
+// The row that closes the grid: two cards on holo stock, lit by one lamp.
+function HoloRow() {
+  const row = useRef<HTMLElement>(null);
+  useHoloLight(row);
   return (
-    <a className="skill-preview" href="/talent-tree/">
-      <div className="skill-preview__tree" role="img" aria-label="Ryan with a pencil at level 1 and in orange armor at level 16">
-        <SkillCharacter level={1} />
-        <span>→</span>
-        <SkillCharacter level={16} />
+    <section className="pickRow pickRow--6 holo-row" id="how-i-work" aria-label="My skills and how I work" ref={row}
+      style={GRAIN}>
+      <a className="pick holo skill-preview" href="/talent-tree/">
+        <span className="holo__sheet" aria-hidden="true"><i /></span>
+        <div className="pick__art skill-preview__tree" role="img" aria-label="Ryan with a pencil at level 1 and in orange armor at level 16">
+          <SkillCharacter level={1} />
+          <span>→</span>
+          <SkillCharacter level={16} />
+        </div>
+        <div className="pick__copy">
+          <p className="tag">My skill tree</p>
+          <h3>Sixteen years in seven chapters</h3>
+          <p>Follow the jump from packaging to front-end code and design systems.</p>
+          <span className="pick__open">Explore all 30 skills <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <div className="pick holo pick--film">
+        <span className="holo__sheet" aria-hidden="true"><i /></span>
+        <div className="pick__art">
+          <img src={PICKS.video.image} alt={PICKS.video.alt} loading="lazy" />
+          <span className="holo__gloss" aria-hidden="true" />
+          <code aria-hidden="true"><span>img</span> {'{ width: 100% }'}</code>
+          <span className="pick__runtime" aria-hidden="true">▶ {FILM_LENGTH}</span>
+        </div>
+        <div className="pick__copy">
+          <p className="tag">{PICKS.video.tag}</p>
+          <h3>{PICKS.video.title}</h3>
+          <p>Watch what happens when changing a wheel’s finish rules out the size a dealer picked.</p>
+          <a className="pick__open" href="#video" aria-haspopup="dialog" onFocus={loadFlyOut} onPointerEnter={loadFlyOut}>
+            Watch how I work
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </a>
+        </div>
       </div>
-      <div className="pick__copy">
-        <p className="tag">My skill tree</p>
-        <h3>Sixteen years in seven chapters</h3>
-        <p>Follow the jump from packaging to front-end code and design systems.</p>
-        <span className="text-link">Explore all 30 skills <i aria-hidden="true">→</i></span>
-      </div>
-    </a>
+    </section>
   );
 }
 
@@ -147,22 +176,7 @@ export default function CareerGrid() {
           })}
         </div>
       ))}
-      <section className="picks__closing" aria-label="My skills and how I work" id="how-i-work">
-        <SkillPreview />
-        <div className="pick pick--film">
-          <div className="pick__art">
-            <img src={PICKS.video.image} alt={PICKS.video.alt} loading="lazy" />
-            <code aria-hidden="true"><span>img</span> {'{ width: 100% }'}</code>
-            <span className="pick__runtime" aria-hidden="true">▶ {FILM_LENGTH}</span>
-          </div>
-          <div className="pick__copy">
-            <p className="tag">{PICKS.video.tag}</p>
-            <h3>{PICKS.video.title}</h3>
-            <p>Watch what happens when changing a wheel’s finish rules out the size a dealer picked.</p>
-            <a className="pick__open" href="#video" aria-haspopup="dialog" onFocus={loadFlyOut} onPointerEnter={loadFlyOut}>Watch how I work ↗</a>
-          </div>
-        </div>
-      </section>
+      <HoloRow />
       <div className="picks__playground">
         <div>
           <h3>Prototyping playground</h3>

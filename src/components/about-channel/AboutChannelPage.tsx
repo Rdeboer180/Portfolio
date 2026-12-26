@@ -12,6 +12,7 @@ import '../../styles/styles.scss';
 import './aboutChannel.css';
 import '../../styles/components/_about-channel.scss';
 import '../../styles/components/_career-grid.scss';
+import '../../styles/components/_holo-stock.scss';
 import '../../styles/components/_coaster.scss';
 
 // About as a set of drafts: the hero, eight top 10s on the objects they belong
