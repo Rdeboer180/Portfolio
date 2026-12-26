@@ -55,19 +55,39 @@ test('the hero film opens independently of the picks', async () => {
   expect(video).toHaveAttribute('src', '/videos/about/how-i-work.mp4');
 });
 
-test('a card opens its artwork, all eight projects are browsable, and Next goes to the toy box', async () => {
+test('early work flies out with its own arrows, and all eight projects are browsable', async () => {
   render(<CareerGrid />);
   const fan = within(screen.getByRole('group', { name: 'Early work' }));
   expect(fan.getAllByRole('button')).toHaveLength(8);
   fireEvent.click(fan.getByRole('button', { name: /Open Fusion/ }));
-  const dialog = within(await screen.findByRole('dialog', { name: 'Early work' }));
+  const box = await screen.findByRole('dialog', { name: 'Early work' });
+  expect(box).toHaveClass('fly--out');
+  const dialog = within(box);
   expect(dialog.getByRole('img')).toHaveAttribute('src', '/images/archive/fusion.webp');
   const choices = within(dialog.getByRole('group', { name: 'Early projects' }));
   expect(choices.getAllByRole('button')).toHaveLength(8);
   fireEvent.click(choices.getByRole('button', { name: 'Grand LAN' }));
   expect(dialog.getByRole('img')).toHaveAttribute('src', '/images/archive/grand-lan.webp');
+  // one set of arrows, and it moves between projects
+  expect(dialog.queryByRole('button', { name: 'Next pick' })).toBeNull();
+  fireEvent.click(dialog.getByRole('button', { name: 'Next project' }));
+  expect(choices.getByRole('button', { pressed: true })).not.toHaveTextContent('Grand LAN');
+  // the page beside it is a way back, and so is Escape
+  expect(dialog.getByRole('button', { name: 'Back to About' })).toBeInTheDocument();
+});
+
+test('a modal pick starts on its title, and its arrows stay between modals', async () => {
+  render(<CareerGrid />);
+  fireEvent.click(screen.getByRole('button', { name: (name) => name.endsWith(`: ${PICKS.p01.title}`) }));
+  const box = await screen.findByRole('dialog');
+  const dialog = within(box);
+  expect(box).not.toHaveClass('fly--out');
+  expect(dialog.getByRole('heading', { level: 2 })).toHaveFocus();
+  // Early work sits between Kendall and the toy box in the grid; it is a fly out, so the arrow passes it
   fireEvent.click(dialog.getByRole('button', { name: 'Next pick' }));
-  expect(dialog.getByRole('heading')).toHaveTextContent('I used to design the box.');
+  expect(dialog.getByRole('heading', { level: 2 })).toHaveTextContent('I used to design the box.');
+  fireEvent.click(dialog.getByRole('button', { name: 'Previous pick' }));
+  expect(dialog.getByRole('heading', { level: 2 })).toHaveTextContent(PICKS.p01.title);
 });
 
 test('the landing page comparison keeps the scrolling film available', async () => {

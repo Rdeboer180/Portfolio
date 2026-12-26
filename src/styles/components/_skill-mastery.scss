@@ -137,7 +137,7 @@ $sm-label: 12px/1.5 $font-family-mono;
   }
 
   &__talent.is-open &__talent-btn,
-  &__talent-btn:hover { background: $color-neutral-lightest; }
+  &__talent-btn:hover { background: $color-secondary-lightest; }
 
   &__talent-name { font-size: $font-size-body-sm; font-weight: $font-weight-medium; line-height: 1.2; color: $color-neutral-dark; }
   &__talent-score { font: $sm-label; color: $color-neutral-muted; }

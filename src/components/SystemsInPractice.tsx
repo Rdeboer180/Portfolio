@@ -26,6 +26,7 @@ import { observeLayout } from '../utils/observeLayout';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SystemSource } from './SystemSizes';
+import OverlayButton from './OverlayButton';
 import { useReveal } from '../hooks/useReveal';
 import { useHighlightSweep } from '../hooks/useHighlightSweep';
 
@@ -999,11 +1000,7 @@ const SystemsInPractice: React.FC = () => {
           playsInline
           preload="none"
         />
-        <button type="button" className="sip-video__close" onClick={closeVideo} aria-label="Close video">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-        </button>
+        <OverlayButton glyph="close" label="Close video" className="sip-video__close" onClick={closeVideo} />
       </dialog>
     </section>
   );

@@ -1,4 +1,4 @@
-// The skill tree sticker on the binder's inside cover: the level 16 character
+// The skill tree sticker on the sheet under the binder: the level 16 character
 // from the talent tree, cut out as vinyl. Baked, because the white die-cut is a
 // filter over a clipped sprite, and Safari would redraw that on every hover.
 //

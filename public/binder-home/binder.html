@@ -26,6 +26,34 @@
 
 <div class="wrap lab">
   <section class="stage stage--holo" id="stage" aria-label="Binder">
+    <nav class="sticker-sheet" aria-label="Playground and skill tree">
+      <a class="sticker sticker--tree" href="/talent-tree/" data-route aria-label="My skill tree">
+        <img src="/binder-home/stickers/skill-tree.webp?v=15c21184" alt="" width="400" height="440" draggable="false">
+        <span class="sticker__foil" aria-hidden="true"></span>
+      </a>
+      <a class="sticker sticker--play" href="/prototypingPlayground/" data-route aria-label="My prototyping playground">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="tireSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#d6dce4"/><stop offset="1" stop-color="#8f9daf"/></linearGradient>
+            <linearGradient id="tireSignal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9521"/><stop offset=".45" stop-color="#f03d01"/><stop offset="1" stop-color="#b02c01"/></linearGradient>
+            <path id="tireTop" d="M31.5 100a68.5 68.5 0 0 1 137 0"/><path id="tireFoot" d="M16.5 100a83.5 83.5 0 0 0 167 0"/>
+          </defs>
+          <circle cx="100" cy="100" r="99" fill="#fff"/>
+          <circle cx="100" cy="100" r="90" fill="#1b1b1b"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-dasharray="7 2.425"/>
+          <circle cx="100" cy="100" r="61" fill="#2f353d" stroke="#8f9daf" stroke-width="2"/>
+          <circle cx="100" cy="100" r="37" fill="#66707c" stroke="#1b1b1b" stroke-width="2.5"/>
+          <path d="M125 66a42 42 0 0 1 17 30l-15 2a27 27 0 0 0-11-19Z" transform="rotate(-25 100 100)" fill="#c23001" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round"/>
+          <g class="tire__wheel" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round">
+            <g transform="translate(100 100)" fill="url(#tireSilver)"><g transform="rotate(0)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(72)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(144)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(216)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(288)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><circle r="13"/></g>
+            <g class="tire__finish" transform="translate(100 100)" fill="url(#tireSignal)"><g transform="rotate(0)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(72)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(144)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(216)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(288)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><circle r="13"/></g>
+          </g>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="url(#tireSilver)" stroke-width="5"/>
+          <text class="tire__name"><textPath href="#tireTop" startOffset="50%">PLAYGROUND</textPath></text>
+          <text class="tire__name"><textPath href="#tireFoot" startOffset="50%">PROTOTYPES</textPath></text>
+        </svg>
+      </a>
+    </nav>
     <div class="binder" id="binder">
       <nav class="binder__spine" id="spine" aria-label="Case studies by discipline">
         <p class="spine__mark" aria-hidden="true">RDB</p>
@@ -34,34 +62,6 @@
         <p class="spine__group" aria-hidden="true">Layers</p>
         <ul class="spine__tabs" id="spineTabs"></ul>
         <p class="spine__foot" id="spineFoot"></p>
-      </nav>
-      <nav class="binder__stickers" aria-label="Playground and skill tree">
-        <a class="sticker sticker--tree" href="/talent-tree/" data-route aria-label="My skill tree">
-          <img src="/binder-home/stickers/skill-tree.webp?v=15c21184" alt="" width="400" height="440" draggable="false">
-          <span class="sticker__foil" aria-hidden="true"></span>
-        </a>
-        <a class="sticker sticker--play" href="/prototypingPlayground/" data-route aria-label="My prototyping playground">
-          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="tireSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#d6dce4"/><stop offset="1" stop-color="#8f9daf"/></linearGradient>
-              <linearGradient id="tireSignal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9521"/><stop offset=".45" stop-color="#f03d01"/><stop offset="1" stop-color="#b02c01"/></linearGradient>
-              <path id="tireTop" d="M31.5 100a68.5 68.5 0 0 1 137 0"/><path id="tireFoot" d="M16.5 100a83.5 83.5 0 0 0 167 0"/>
-            </defs>
-            <circle cx="100" cy="100" r="99" fill="#fff"/>
-            <circle cx="100" cy="100" r="90" fill="#1b1b1b"/>
-            <circle cx="100" cy="100" r="90" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-dasharray="7 2.425"/>
-            <circle cx="100" cy="100" r="61" fill="#2f353d" stroke="#8f9daf" stroke-width="2"/>
-            <circle cx="100" cy="100" r="37" fill="#66707c" stroke="#1b1b1b" stroke-width="2.5"/>
-            <path d="M125 66a42 42 0 0 1 17 30l-15 2a27 27 0 0 0-11-19Z" transform="rotate(-25 100 100)" fill="#c23001" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round"/>
-            <g class="tire__wheel" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round">
-              <g transform="translate(100 100)" fill="url(#tireSilver)"><g transform="rotate(0)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(72)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(144)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(216)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(288)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><circle r="13"/></g>
-              <g class="tire__finish" transform="translate(100 100)" fill="url(#tireSignal)"><g transform="rotate(0)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(72)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(144)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(216)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><g transform="rotate(288)"><path d="M-6-10-4.5-29-17-53-8-56.5 0-37 8-56.5 17-53 4.5-29 6-10Z"/></g><circle r="13"/></g>
-            </g>
-            <circle cx="100" cy="100" r="58" fill="none" stroke="url(#tireSilver)" stroke-width="5"/>
-            <text class="tire__name"><textPath href="#tireTop" startOffset="50%">PLAYGROUND</textPath></text>
-            <text class="tire__name"><textPath href="#tireFoot" startOffset="50%">PROTOTYPES</textPath></text>
-          </svg>
-        </a>
       </nav>
       <div class="binder__select" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="binder__layer"><svg viewBox="0 0 24 24"><path d="M7 3v18M17 3v18M3 7h18M3 17h18"/></svg><span id="layerName"></span></span></div>
       <div class="binder__cover" aria-hidden="true"></div>
@@ -179,6 +179,7 @@
     <p class="lock-dialog__note" id="lockNote" role="status" hidden>Incorrect password for this demo. <a id="lockSite" href="https://www.rdeboerdesigns.com/" target="_blank" rel="noopener">Unlock it on rdeboerdesigns.com ↗</a></p>
   </form>
   <p class="lock-dialog__alt" id="lockAlt" hidden><span id="lockAskLine" hidden>No password? <a id="lockAskRyan" href="mailto:">Ask Ryan for it</a></span><button type="button" id="lockOverview">Read the overview without the screens</button></p>
+  <button type="button" class="overlay-button overlay-button--corner" id="lockClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </dialog>
 
 <section class="wrap notes">

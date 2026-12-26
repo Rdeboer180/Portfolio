@@ -11,7 +11,6 @@ colors:
   slate: "#4a4a4a"
   graphite: "#707070"
   hairline: "#e5e5e5"
-  mist: "#f5f5f5"
   paper: "#ffffff"
   cool-paper: "#f4f6f7"
   steel: "#8f9daf"
@@ -162,9 +161,8 @@ A near-monochrome bench (ink on paper, cool off-whites for depth) with a single 
 ### Neutral
 - **Ink** (#1b1b1b): Primary text and the strongest UI ink. Doubles as the "inverse" surface (dark buttons, dark bands).
 - **Slate** (#4a4a4a): Secondary body text and standard prose.
-- **Graphite** (#707070): Tertiary/muted text. AA-compliant on white (4.95:1) and on #f5f5f5 (4.54:1); do not use it smaller or lighter.
+- **Graphite** (#707070): Tertiary/muted text. AA-compliant on white (4.95:1) and on Cool Paper (4.57:1); do not use it smaller or lighter.
 - **Hairline** (#e5e5e5): Divider and rule lines.
-- **Mist** (#f5f5f5): The lightest neutral fill for subtle grounds.
 - **Paper** (#ffffff): The default surface.
 - **Border Hairline** (rgba(27,27,27,0.1)): The default card/element border. A 10%-ink line, not a solid gray, so it reads as structure without weight.
 
@@ -251,7 +249,7 @@ Flat foil stickers (a trial for review, 11 November 2026; simplified the same da
 - **Sizes:** `--lg` 48px, `--md` 40px, `--sm` 32px. lg is the hero's pair only; md is every other CTA (a section's link-out, a dialog's actions, the playground's controls); sm is a tag or a control inside a dense figure. A page never resizes a sticker (the About compact nav's 36px and the skill tree's 12px padding were removed, 16 December 2026).
 - **Primary or secondary:** one primary per section, for the action the section exists for (See the work, Read the overview, Brake again). Everything else is secondary. The playground's preview buttons are secondary, so the page has no orange until something runs.
 - **Pager:** `.pager`, the count (mono) then two square stickers. The notebook and the binder both page with it; the binder's squares carry its sketched arrows (Ryan, 22 October).
-- **Binder stickers:** two die-cut stickers on the binder's inside cover (desktop, 1180px and wider), one to the skill tree and one to the playground. Each moves like itself on hover: foil sweeps the skill tree, the tire rolls.
+- **Binder stickers:** two die-cut stickers on one sheet, slid under the binder's top right corner beside the handwritten note (desktop, 1180px and wider), one to the skill tree and one to the playground. The note's arrow points left, at the cards. On hover a sticker lifts off the sheet and moves like itself: foil sweeps the skill tree, the tire rolls. The inside cover stays clear, so nothing competes with the work (Ryan, 26 December 2026).
 - **Segmented control:** `.segmented`, for a choice shown in place (Reuse / Add style, a door placard, a reader): a cool-paper track, the chosen option filled Ink, Hubot Sans 700 / 13px at 26px inside a 32px track, `aria-pressed` on each. A sticker is an action; a segment is a state, so a row of toggles is never a row of `.btn`.
 - **CTA language (16 December 2026):** one contact label, "Email me". Verbs: Open (something you use), Read (writing), Watch (video, with its length from data), See (this page, with ↓). Arrows: → for another page on this site, ↗ only for a new tab or another site, none inside a sentence or on mailto. Two to four words on a sticker. One link per destination per section.
 - **Text link:** `.text-link` (proposed, 16 December 2026) is the one standalone link that is not a button: Inter 600, Ink, a 1px underline 3px under, Orange Deep on hover, the arrow nudging 2px over 200ms on the house curve. A link inside a sentence keeps the page's inline style.
@@ -269,14 +267,36 @@ See [Components → About](/design-system/?component=AboutChannelPage) for the l
 - **CareerGrid** opens with an unnumbered Adobe toolbar. Keep equal heights within a row and vary widths by content. End the numbered grid at On the clock. Close with the skill tree and the film as a sixth row, same width, border, handles and gap, printed on holo stock (`_holo-stock.scss`): silver at rest, with colour and glitter only where the row's one lamp falls. The lamp follows a mouse, or the scroll on a touch screen. Words stay on Paper, and over a photograph the foil passes behind the person. Holo stock is for these two cards; using it on the numbered picks would make it a finish instead of a signal. Keep the career stories and direct case study links on phones.
 - **[EarlyWork](/design-system/?component=EarlyWork)** pairs seven worn cards with a dated Notre Dame entry. Play moves the titles under the cards. Keep the row targets still and open the selected project in the gallery. With reduced motion, hide Play and keep every row available. The Home hero and case studies keep the foil and sparkles. Every card that opens something shows the pointer (Ryan, 23 December 2026); the sealed hero pack too, going to the grabbing hand only while it is dragged.
 - **careerLive** supplies the Adobe toolbar, layout comparison, code slider, checklist, wheel selector, draft clock and design taste comparison. Carry the selected layout into the dialog. Keep controls inside the example separate from the button that opens the story.
-- **FlyOut** opens a named dialog from a card. Previous and next change the story in place. Escape closes it and restores focus.
+- **FlyOut** opens a named dialog from a card. Early work is a shelf to browse, so it flies out from the right with its own arrows. Every other pick is a modal, and Previous and next move between the modals in place. Escape closes it and restores focus. The shape follows the Overlays rules.
 - Keep the CRT, Illustrator, computer and demo colours in the artwork section of _variables.scss. Use the site palette for navigation and copy.
 
 ### Hero portrait intro: the fidelity pass
 On load the portrait goes through a design file's stages in about two seconds (trial, 11 November 2026; F1 on the Hero motion canvas). Pencil sketch, 0–700ms: a grid, the crosshair and the circle each drawn in two passes, a head-and-shoulders figure, crop marks snapping in one after another. Wireframe, 700ms: the pencil fades and an image placeholder takes its place (Cool Paper disc, Steel hairline and diagonals, the word "image" in Menlo). Greyscale, 1100ms: the photo wipes down over it in greyscale. Final, 1500ms: colour arrives as the Signal Orange ring draws from the top, then the dotted orbit and handles simply appear. The Roles panel comes in as the ring draws (1500ms), dragged in by a drawn hand in the familiar cursor style (white, black outline, cursor-sized; never the real cursor): the pointing finger lands on its title bar, turns to a gripping hand and throws the panel in from the upper right with a 2.5° tilt on the house curve, then turns back to the pointer as it lets go and fades, settled at about 2.2s. Every move is 200–500ms on the house curve; the end state has no animation of its own. On a phone the same stages run shorter, without the panel. Reduced motion shows the finished portrait at once.
 
 ### The way back from a case study
-Beside an open case study, the page left of the panel is the exit. Over it the pointer becomes the exit arrow as a die-cut sticker (`HoloSticker` drawing the plain 24-grid arrow at 42px, its weights fattened to read small: kiss-cut 9.6, die-cut 8.6, foil 3.6, ink 2.5), its centre the hotspot, with the exit's name ("Back to all work" / "All notes") on a label sticker hanging below, from the arrow's left edge: white with a 1px orange foil kiss-cut line, a 3px white die-cut and steel edge, turned −3°. Both arrive over 180ms; touch and hoverless devices keep the native pointer, and the panel's top-left corner peels back like a page: the corner is cut out of the panel (clip-path), so the homepage behind shows through, and the folded-over paper carries a plain black arrow (the standard 24-grid arrow, 2.2 stroke, Ink). It grows from the corner to 96px over 400ms on the house curve (`--ease-out`) and lays flat again as the pointer leaves; keyboard focus on the exit peels it too, and reduced motion turns the corner without the motion. The flap's shadow is nothing at the fold and deepest past its tip; the panel drops its own edge shadow while peeled, so no box shows round the gap; and the backdrop keeps its one .48 veil throughout (it no longer lightens on hover). This retired Ryan's notched return chevron, as cursor and mark, from the case-study exit (11 November 2026: hard to read). The About desk fly-outs share the sticker cursor and .48 veil. Their label reads “Back to the desk” and the arrow points toward the exposed desk. The desk’s close button retains its notched chevron.
+Beside an open case study, the page left of the panel is the exit. Over it the pointer becomes the exit arrow as a die-cut sticker (`HoloSticker` drawing the plain 24-grid arrow at 42px, its weights fattened to read small: kiss-cut 9.6, die-cut 8.6, foil 3.6, ink 2.5), its centre the hotspot, with the exit's name ("Back to all work" / "All notes") on a label sticker hanging below, from the arrow's left edge: white with a 1px orange foil kiss-cut line, a 3px white die-cut and steel edge, turned −3°. Both arrive over 180ms; touch and hoverless devices keep the native pointer, and the panel's top-left corner peels back like a page: the corner is cut out of the panel (clip-path), so the homepage behind shows through, and the folded-over paper carries a plain black arrow (the standard 24-grid arrow, 2.2 stroke, Ink). It grows from the corner to 96px over 400ms on the house curve (`--ease-out`) and lays flat again as the pointer leaves; keyboard focus on the exit peels it too, and reduced motion turns the corner without the motion. The flap's shadow is nothing at the fold and deepest past its tip; the panel drops its own edge shadow while peeled, so no box shows round the gap; and the backdrop keeps the one overlay dim throughout (it no longer lightens on hover). This retired Ryan's notched return chevron, as cursor and mark, from the case-study exit (11 November 2026: hard to read). Early work and the About desk fly-outs share the sticker cursor and the dim. Their label reads “Back to the desk” and the arrow points toward the exposed desk. The desk’s close button retains its notched chevron.
+
+### Overlays
+Anything that opens over the page (26 December 2026). Two shapes; what is inside picks the shape.
+
+**The Fly Out or Modal Rule.** If you read it or browse it, it flies out from the right. If it is one thing to look at or one question to answer, it opens in the middle.
+
+| | Fly out | Modal |
+|---|---|---|
+| For | Case studies, notes, Early work | A career pick, the film, a photo, a skill card, a password |
+| Place | Right edge, full height, square | Centered, 16px corners, 1px hairline |
+| Edge | `$shadow-drawer` | Shadow LG |
+| Arrives | Slides in | Rises, or grows out of what opened it |
+| Leaves | Slides out | Goes at once; a locked card flies back to its sleeve |
+| Also closes on | The page strip beside it | |
+
+- **Shared by both:** one dim, `$color-overlay-dim` (Ink at 55%, no blur). It arrives over `$overlay-in` (400ms) on the house curve; a fly out leaves over `$overlay-out` (200ms). The page behind holds still.
+- **Three ways out, always:** the close button at the top right, Escape, and a click outside. Each closes the top layer only. Focus starts on the title or the first control and returns to what opened it.
+- **One round control:** `OverlayButton` (44px, Paper, hairline) is every close, previous and next. A case study opened by its own address has no page behind it, so it says "All work" instead.
+- **An arrow never changes the shape.** One set of arrows per overlay, and it moves between things of the same kind.
+- **On a phone** a fly out and a career pick fill the screen. A photo, a skill card and a password keep their margins.
+- **Exceptions:** the image viewer in a case study dims to 92%, because the picture is all there is to see. The skill card keeps its foil edge and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
+- **Use this, not that:** a new overlay takes the tokens and `OverlayButton`; it never picks its own dim, blur or close. OVL001 in the steel curtain blocks a backdrop with its own colour or a blur.
 
 ### Cards / Containers
 - **Corner Style:** 12px (standard) or 16px (feature) radius.
@@ -337,7 +357,7 @@ The hero's inspector chip (`class / Guardrail Architect · Lv 16`) is the same c
 
 ### Prompt display
 How Ryan's own prompts appear anywhere the site or a prototype shows the conversation behind the work (prompt timelines, process notes, "what I asked for" moments). Use it every time a prompt is quoted; don't fall back to an indented blockquote.
-- **Anatomy:** a 44px Ink circle avatar with "RD" (Hubot Sans 800, white), then a bubble: Mist (#f5f5f5) fill, 16px radius, 14px/18px padding, no border. Inside, a header line with "Ryan" (Inter 600, 16px, Ink) and the time or message id in Menlo 13px Graphite, then the prompt in Inter 400, 17px, line-height 1.55, Ink.
+- **Anatomy:** a 44px Ink circle avatar with "RD" (Hubot Sans 800, white), then a bubble: Cool Paper (#f4f6f7) fill, 16px radius, 14px/18px padding, no border. Inside, a header line with "Ryan" (Inter 600, 16px, Ink) and the time or message id in Menlo 13px Graphite, then the prompt in Inter 400, 17px, line-height 1.55, Ink.
 - **What changed:** directly under the bubble, a Menlo 12.5px uppercase label with 0.1em tracking in Graphite ("What changed"), then the outcome as body copy in Slate. The label is the only device; no bold lead-in.
 - **Quote rules:** the prompt is copied exactly as typed, typos kept; trims use an ellipsis. The bubble is a `<blockquote>`; the avatar is `aria-hidden`.
 - **Compact:** in narrow cards and side panels the avatar drops to 32px and the prompt to 15px. Below 520px wide every prompt uses the compact size.

@@ -12,10 +12,6 @@
 $color-primary-light: #fdede9;
 $color-primary-md: #f9c4b0;
 $color-primary-muted: #f07654;
-// Signal Orange softened for quiet hover states: lighter and less saturated
-// than the dark text orange, still 3.6:1 on white for large bold type and
-// for a focus outline.
-$color-primary-soft: #d9653f;
 $color-primary: #f03d01;
 $color-primary-dark: #c23001;
 
@@ -27,17 +23,14 @@ $color-primary-dark: #c23001;
 $color-primary-text: $color-primary-dark;
 
 // Neutral Colors
-$color-neutral-lightest: #f5f5f5;
 $color-neutral-light: #e5e5e5;
-$color-neutral-muted: #707070; // AA-compliant on white (4.95:1) and #f5f5f5 (4.54:1)
+$color-neutral-muted: #707070; // AA-compliant on white (4.95:1) and Cool Paper (4.57:1)
 $color-neutral-standard: #4a4a4a;
 $color-neutral-dark: #1b1b1b;
 $color-white: #ffffff;
 
 // Legacy aliases (used in existing component styles)
 $color-black: $color-neutral-dark;
-$color-black-light: $color-neutral-standard;
-$color-black-lighter: $color-neutral-muted;
 
 // Secondary Colors (Blue-Gray)
 $color-secondary-lightest: #f4f6f7;
@@ -49,7 +42,8 @@ $color-secondary-dark: #5e6c7c;
 $color-notebook-paper: #f4f0e4;
 $color-notebook-paper-light: #f7f4ea;
 $color-notebook-rule: #d9d2bf;
-$color-drawer-scrim: rgba(0, 0, 0, .48);
+// Behind every overlay, one dim (DESIGN.md, Overlays): solid ink, no blur.
+$color-overlay-dim: rgba(27, 27, 27, .55);
 $color-text-primary: $color-neutral-dark;
 $color-text-secondary: $color-neutral-standard;
 $color-text-tertiary: $color-neutral-muted;
@@ -92,7 +86,6 @@ $line-height-body-lg: 28px;
 $line-height-body: 24px;
 $line-height-body-relaxed: 26px;
 $line-height-body-sm: 20px;
-$line-height-caption: 16px;
 
 // Font Weights
 $font-weight-regular: 400;
@@ -115,8 +108,6 @@ $spacing-xl: $spacing-unit * 3;     // 24px
 $spacing-2xl: $spacing-unit * 4;    // 32px
 $spacing-3xl: $spacing-unit * 6;    // 48px
 $spacing-4xl: $spacing-unit * 8;    // 64px
-$spacing-5xl: $spacing-unit * 10;   // 80px
-$spacing-6xl: $spacing-unit * 12;   // 96px, the same as $section-pad-y
 
 // ============================================
 // BORDER RADIUS
@@ -141,8 +132,6 @@ $button-padding-x-lg: 32px;
 $button-padding-x-md: 24px;
 $button-padding-x-sm: 16px;
 
-$button-padding-y-lg: 10px;
-$button-padding-y-md: 8px;
 $button-padding-y-sm: 6px;
 
 $button-radius: 10px;
@@ -153,12 +142,6 @@ $button-radius: 10px;
 
 $icon-size-sm: 16px;
 $icon-size-md: 24px;
-$icon-size-lg: 32px;
-$icon-size-xl: 48px;
-
-$icon-container-sm: 32px;
-$icon-container-md: 48px;
-$icon-container-lg: 64px;
 
 // ============================================
 // CARDS
@@ -169,7 +152,6 @@ $card-padding-lg: $spacing-2xl;
 $card-border-radius: $radius-xl;
 $card-border-radius-lg: $radius-2xl;
 $card-background: $color-white;
-$card-background-alt: $color-secondary-lightest;
 $card-border: 1px solid $color-border-default;
 
 // ============================================
@@ -187,10 +169,6 @@ $measure: var(--measure);
 $container-padding-x: var(--gutter);
 // Uniform vertical rhythm for homepage sections (Layer 3 of the rhythm plan)
 $section-pad-y: 96px;
-
-$grid-columns: 12;
-$grid-gutter: $spacing-xl;
-$grid-gutter-lg: $spacing-2xl;
 
 // ============================================
 // BREAKPOINTS
@@ -213,13 +191,10 @@ $breakpoint-2xl: 1536px;
 // Z-INDEX SCALE
 // ============================================
 
-$z-index-dropdown: 1000;
 $z-index-sticky: 1020;
 $z-index-fixed: 1030;
 $z-index-modal-backdrop: 1040;
 $z-index-modal: 1050;
-$z-index-popover: 1060;
-$z-index-tooltip: 1070;
 
 // ============================================
 // TRANSITIONS
@@ -230,6 +205,9 @@ $transition-base: 250ms ease-in-out;
 $transition-slow: 350ms ease-in-out;
 // The site's motion curve (also --ease-out). New motion uses this, not a local copy.
 $ease-out: cubic-bezier(0.2, 0.8, 0, 1);
+// An overlay arrives and leaves on these two, on that curve.
+$overlay-in: 400ms;
+$overlay-out: 200ms;
 
 // ============================================
 // SHADOWS
@@ -239,6 +217,7 @@ $shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
 $shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
 $shadow-lg: 0 6px 8px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.25);
 $shadow-xl: 0 8px 10px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+$shadow-drawer: -8px 0 40px rgba(0, 0, 0, .12); // a fly out's left edge
 
 // Room light: a floating panel lit from the upper left. Apply to a wrapper
 // that sits exactly around the panel (the panel itself may clip its children):
@@ -377,7 +356,6 @@ $career-pd-elevated: #1d3052;
 $career-clock-gold: #ffd057;
 $career-pd-gold: #fbbf24;
 // The six application marks in the About page's high-school toolbar.
-$career-stamp-ring: #ffa500;
 $career-gold-ink: linear-gradient(115deg, #fff2cc, #c59a4b 38%, #fff0c6 65%, #b18b4c);
 $career-tool-colors: #015094, #bc5100, #a61e57, #287843, #bf1d22, #553b96;
 $wipe-violet: #7a4fc9;

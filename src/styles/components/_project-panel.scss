@@ -18,22 +18,21 @@
   overscroll-behavior: contain;
   background: $color-white;
   color: $color-text-primary;
-  box-shadow: -8px 0 40px rgba(0, 0, 0, .12);
+  box-shadow: $shadow-drawer;
   transform: translateX(100%);
   // Nothing positional may ride on transform once open: any transform on the
   // dialog makes it the containing block for its fixed children, so the
   // strip button would be pulled into the dialog's box and clipped by its
   // `overflow: clip`. (At 1024px and up the transition is restated with the
   // peel's clip-path, below.)
-  transition: transform 250ms $ease-out;
+  transition: transform $overlay-in $ease-out;
   &[data-phase='open'] { transform: none; }
-  &[data-phase='closing'] { transition-duration: 200ms; }
-  &::backdrop { opacity: 0; transition: opacity 250ms $ease-out, background-color 250ms $ease-out; }
+  &[data-phase='closing'] { transition-duration: $overlay-out; }
+  &::backdrop { opacity: 0; transition: opacity $overlay-in $ease-out; }
   &[data-phase='open']::backdrop { opacity: 1; }
-  &[data-phase='closing']::backdrop { transition-duration: 200ms; }
+  &[data-phase='closing']::backdrop { transition-duration: $overlay-out; }
   &__article { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
-  // twice the veil it had (31 Oct): the page behind reads as set aside
-  &::backdrop { background: $color-drawer-scrim; }
+  &::backdrop { background: $color-overlay-dim; }
   --panel-header-height: 68px;
   &__header {
     position: relative;
@@ -56,21 +55,6 @@
     text-decoration: none;
     &:focus-visible { outline: 2px solid $color-primary-text; outline-offset: 3px; }
   }
-  &__close {
-    display: block;
-    margin: 0;
-    min-height: 48px;
-    min-width: 88px;
-    touch-action: manipulation;
-    padding: $spacing-sm $spacing-lg;
-    border: 1px solid $color-border-default;
-    border-radius: var(--radius-full);
-    background: $color-white;
-    color: $color-text-primary;
-    font: inherit;
-    cursor: pointer;
-    &:focus-visible { outline: 2px solid $color-primary-text; outline-offset: 3px; }
-  }
   &__loading { padding: $spacing-3xl; }
 }
 @media (prefers-reduced-motion: reduce) { .project-panel { transform: none; transition: none; &::backdrop { transition: none; } } }
@@ -90,12 +74,12 @@
 .project-panel__peel { display: none; }
 
 @media (min-width: $breakpoint-lg) {
-  // The slide keeps its own 250ms (200ms closing); the cut adds 400ms.
+  // The slide and the cut share the overlay's 400ms; closing, the slide goes in 200ms.
   .project-panel[data-phase] {
     clip-path: polygon(-100vw 0, 0 0, 0 0, 0 0, 100% 0, 100% 100%, -100vw 100%);
-    transition: transform 250ms $ease-out, clip-path 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
+    transition: transform $overlay-in $ease-out, clip-path 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
   }
-  .project-panel[data-phase='closing'] { transition-duration: 200ms, 400ms, 400ms; }
+  .project-panel[data-phase='closing'] { transition-duration: $overlay-out, 400ms, 400ms; }
   // The panel's own edge shadow is drawn round its whole rectangle, cut or not,
   // so with the corner turned it showed as a hard box round the gap: it goes
   // while the corner is peeled (the backdrop carries the depth there).

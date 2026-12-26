@@ -45,9 +45,9 @@
   // The tools, read back against the skill tree: one quiet link under the list.
   &__tree { display: inline-block; margin-top: $spacing-md; font-size: $font-size-caption; font-weight: 600; color: $color-primary-dark; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
   &__body { min-width: 0; }
-  &__opening img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: $color-neutral-lightest; }
+  &__opening img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: $color-secondary-lightest; }
   &__opening video, &__decision video { display: block; width: 100%; max-height: 620px; background: $color-neutral-dark; }
-  &__crop { display: block; position: relative; overflow: hidden; width: 100%; background: $color-neutral-lightest; }
+  &__crop { display: block; position: relative; overflow: hidden; width: 100%; background: $color-secondary-lightest; }
   &__crop img { position: absolute; max-height: none; }
   &__decision--text { grid-template-columns: 1fr !important; }
   &__reel video { display: block; width: 100%; aspect-ratio: 16 / 9; background: $color-neutral-dark; object-fit: contain; }
@@ -78,7 +78,7 @@
     h3 { font-size: $font-size-h5; margin: $spacing-md 0; }
     p { margin: 0; }
     figure { background: $color-white; }
-    img { display: block; width: 100%; height: 340px; object-fit: contain; background: $color-neutral-lightest; }
+    img { display: block; width: 100%; height: 340px; object-fit: contain; background: $color-secondary-lightest; }
   }
   &__decision--comparison { grid-template-columns: 1fr; }
   &__comparison {
@@ -156,7 +156,7 @@
 .project-overview__preview {
   margin-bottom: $spacing-2xl !important;
   // The loop keeps its own ratio (4:3 for the newer loops, 16:10 for the rest), capped at 620px tall.
-  video { display: block; width: 100%; height: auto; max-height: 620px; aspect-ratio: auto; object-fit: contain; background: $color-neutral-lightest; border-radius: $radius-lg; }
+  video { display: block; width: 100%; height: auto; max-height: 620px; aspect-ratio: auto; object-fit: contain; background: $color-secondary-lightest; border-radius: $radius-lg; }
 }
 .project-overview__body > section > .wr-tour { margin: $spacing-2xl 0; }
 
@@ -188,7 +188,7 @@
   figcaption { margin-top: $spacing-sm; font-size: $font-size-caption; color: $color-text-secondary; }
 }
 .project-overview__code {
-  margin: 0; min-width: 0; border: 1px solid $color-border-default; border-radius: 8px; overflow: hidden; background: $color-neutral-lightest;
+  margin: 0; min-width: 0; border: 1px solid $color-border-default; border-radius: 8px; overflow: hidden; background: $color-secondary-lightest;
   pre { margin: 0; padding: $spacing-md $spacing-lg; max-height: 320px; overflow: auto; font: 12.5px/1.6 $font-family-mono; color: $color-neutral-dark; }
   figcaption { padding: $spacing-sm $spacing-lg; border-top: 1px solid $color-border-default; font-size: $font-size-caption; color: $color-text-secondary; background: $color-white; }
 }

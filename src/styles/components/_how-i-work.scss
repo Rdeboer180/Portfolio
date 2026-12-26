@@ -111,7 +111,7 @@
     margin-left: auto;
     font-family: $font-family-mono;
     font-size: 10px;
-    color: $color-neutral-lightest;
+    color: $color-secondary-lightest;
   }
 
   // ==========================================
@@ -236,7 +236,7 @@
     height: 26px;
     border-radius: $radius-sm;
     border: 1px solid $color-neutral-light;
-    background: $color-neutral-lightest;
+    background: $color-secondary-lightest;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -267,7 +267,7 @@
       font-family: $font-family-mono;
       font-size: 8px;
       color: $color-neutral-muted;
-      background: $color-neutral-lightest;
+      background: $color-secondary-lightest;
       padding: 1px 5px;
       border-radius: 3px;
       line-height: 1.5;

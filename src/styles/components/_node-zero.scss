@@ -1,9 +1,12 @@
+@use '../variables' as *;
+
 .node-zero {
   // Defaults before the viewport fit runs.
   --nav: 0px;
   --wordDrop: 0px;
   --bodySize: 1;
   --span: 1;
+  --fit: 1;
   --field: 320px;
   --fieldN: 1;
   --offset: 0px;
@@ -966,8 +969,7 @@
     z-index: 105;
     display: grid;
     place-content: center;
-    background: rgba(9, 12, 18, 0.74);
-    backdrop-filter: blur(8px);
+    background: $color-overlay-dim;
     perspective: 1300px;
   }
   #veil[hidden] {
@@ -985,7 +987,7 @@
     color: var(--print);
     box-shadow: 0 28px 85px rgba(0, 0, 0, 0.467);
     padding: 28px;
-    animation: nz-deal 0.4s cubic-bezier(0.2, 0.8, 0, 1);
+    animation: nz-deal $overlay-in $ease-out;
   }
   @keyframes nz-deal {
     from {
@@ -993,13 +995,10 @@
       opacity: 0;
     }
   }
-  #foil button {
+  #foil .overlay-button {
     position: absolute;
     right: 12px;
     top: 12px;
-    width: 44px;
-    height: 44px;
-    font-size: 30px;
   }
   #foil svg {
     display: block;
@@ -1149,10 +1148,6 @@
   }
   #stage:not(.wide) .nd[data-skill='qa-and-analytics'] .n {
     margin-left: 8px;
-  }
-  #veil {
-    backdrop-filter: none;
-    background: rgba(9, 12, 18, 0.84);
   }
   #stage:has(#veil:not([hidden])) #ghost {
     visibility: hidden;
@@ -1706,6 +1701,19 @@
     margin: 10px auto;
     width: 65px;
     height: 65px;
+  }
+  /* the shared close (_overlay.scss), kept from this page's own button and icon rules */
+  #foil .overlay-button {
+    width: calc(44px / var(--fit));
+    height: calc(44px / var(--fit));
+    border: 1px solid $color-border-default;
+    background: $color-white;
+    color: $color-text-primary;
+  }
+  #foil .overlay-button svg {
+    width: 20px;
+    height: 20px;
+    margin: 0;
   }
   .phone #dots {
     height: 520px;
@@ -2464,7 +2472,7 @@
   content: '';
   position: absolute;
   inset: 0 0 -1px;
-  background: rgba(9, 12, 18, 0.84);
+  background: $color-overlay-dim;
 }
 
 @media (max-width: 640px) {

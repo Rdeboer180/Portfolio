@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ARCHIVE_CARDS } from '../../data/archiveCards';
+import OverlayButton from '../OverlayButton';
 import { PICKS } from './careerPicks';
 
 const archived = (slug: string, line: string) => ({
@@ -91,8 +92,8 @@ export function EarlyWorkGallery({ initialCard = initial }: { initialCard?: numb
           <p>{project.line}</p>
         </figcaption>
         <nav aria-label="Early work navigation">
-          <button type="button" aria-label="Previous project" onClick={() => select((index + projects.length - 1) % projects.length)}>←</button>
-          <button type="button" aria-label="Next project" onClick={() => select((index + 1) % projects.length)}>→</button>
+          <OverlayButton glyph="previous" label="Previous project" onClick={() => select((index + projects.length - 1) % projects.length)} />
+          <OverlayButton glyph="next" label="Next project" onClick={() => select((index + 1) % projects.length)} />
         </nav>
       </figure>
     </div>

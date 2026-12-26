@@ -429,28 +429,32 @@ button, select { font: inherit; }
   .stage--open .spine__foot { margin-top: 18px; }
   .stage--open .rings { left: calc(var(--spine-w) - var(--hinge-w) / 2 - 10px); }
 }
-/* Two stickers on the inside cover, beside the seam (26 December 2026): the
-   playground's tire and the skill tree's level 16, each a link. Vinyl on
-   leather, so they lie flat under a turned page and go out of reach with it.
-   Each moves like itself: the tire spins and changes its finish, which is what
-   the playground lets you do; the character catches the binder's foil. */
-.binder__stickers { display: none; }
+/* A sticker sheet slid under the binder's top right corner, beside the note on
+   the desk (26 December 2026): the playground's tire and the skill tree's level
+   16, each a link. They were two big stickers on the inside cover, where they
+   pulled the eye off the work. The sheet comes before the binder in the page,
+   so the binder lies on it. Each sticker lifts off the paper and moves like
+   itself: the tire spins and changes its finish, which is what the playground
+   lets you do; the character catches the binder's foil. */
+.sticker-sheet { display: none; }
 @media (min-width: 1180px) {
-  .stage--open .binder__stickers {
-    display: block; position: absolute; z-index: 1; container-type: size;
-    left: calc(var(--spine-w) - var(--hinge-w) - var(--index-w) - 32px); width: calc(var(--index-w) + 24px);
-    top: 436px; bottom: 26px;
+  .stage--open .sticker-sheet {
+    --sheet: 172px;
+    display: block; position: absolute; right: 6px; top: calc(var(--sheet) * -.64);
+    width: var(--sheet); aspect-ratio: 200 / 168; rotate: 3deg; border-radius: 10px;
+    background: linear-gradient(160deg, var(--paper), var(--mist));
+    box-shadow: 0 0 0 1px rgba(27,27,27,.08), 0 1px 2px rgba(27,27,27,.16), 0 6px 14px rgba(27,27,27,.14);
   }
-  .binder:has(.leaf__landed) .binder__stickers { visibility: hidden; }
 }
+@media (min-width: 1440px) { .stage--open .sticker-sheet { --sheet: 200px; } }
 .sticker {
-  position: absolute; display: block; rotate: var(--lie); cursor: pointer; border-radius: 20px;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.4));
-  transition: translate 400ms var(--e-out);
+  position: absolute; display: block; cursor: pointer; border-radius: 12px;
+  filter: drop-shadow(0 0 1px rgba(27,27,27,.5));
+  transition: translate 400ms var(--e-out), rotate 400ms var(--e-out), filter 400ms ease-out;
 }
-.sticker:focus-visible { outline: 2px solid var(--signal); outline-offset: 6px; }
-.sticker--tree { --lie: -5deg; left: 0; top: 0; height: clamp(136px, 47cqh, 184px); aspect-ratio: 400 / 440; }
-.sticker--play { --lie: 9deg; right: 0; bottom: 0; height: clamp(122px, 40cqh, 154px); aspect-ratio: 1; border-radius: 50%; }
+.sticker:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.sticker--tree { left: 5%; top: 8%; width: 45%; aspect-ratio: 400 / 440; }
+.sticker--play { right: 6%; top: 12%; width: 42%; aspect-ratio: 1; border-radius: 50%; }
 .sticker > :is(img, svg) { display: block; width: 100%; height: 100%; }
 .sticker__foil {
   position: absolute; inset: 0; overflow: hidden; opacity: 0; mix-blend-mode: color-dodge; transition: opacity 260ms ease-out;
@@ -464,12 +468,12 @@ button, select { font: inherit; }
 .tire__wheel { transform-origin: 100px 100px; }
 .tire__finish { opacity: 0; transition: opacity 400ms ease-out; }
 @media (hover: hover) {
-  .sticker:hover { translate: 0 -4px; }
+  .sticker:hover { translate: 0 -6px; rotate: -4deg; filter: drop-shadow(0 1px 1px rgba(27,27,27,.3)) drop-shadow(0 8px 8px rgba(27,27,27,.22)); }
   .sticker:hover .sticker__foil { opacity: 1; }
   .sticker:hover .tire__finish { opacity: 1; }
 }
 .sticker:focus-visible :is(.sticker__foil, .tire__finish) { opacity: 1; }
-.sticker:active { translate: 0 0; }
+.sticker:active { translate: 0 0; rotate: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
   .tire__wheel { transition: transform 900ms var(--e-out); }
   .sticker__foil::before { transition: transform 900ms var(--e-out); }
@@ -478,7 +482,7 @@ button, select { font: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker, .sticker__foil, .tire__finish { transition: none; }
-  .sticker:hover { translate: none; }
+  .sticker:hover { translate: none; rotate: none; }
   .sticker__foil::before { transform: none; }
 }
 /* the homepage's hero above it, simplified to its words for the mock */
@@ -1484,9 +1488,9 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   touch-action: manipulation;   /* a tap acts at once: Safari otherwise waited out a double-tap */
   border: 1px solid var(--hairline); border-radius: 16px; padding: 28px;
   width: min(440px, calc(100% - 32px)); color: var(--ink); background: var(--paper);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,.45);
+  box-shadow: 0 6px 8px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.25);
 }
-.lock-dialog::backdrop { background: rgba(27, 27, 27, .42); }
+.lock-dialog::backdrop { background: rgba(27, 27, 27, .55); }   /* the site's one dim, $color-overlay-dim */
 .lock-dialog__icon { width: 44px; height: 44px; border-radius: 50%; background: #fdede9; color: var(--signal); display: grid; place-items: center; }
 .lock-dialog__icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .lock-dialog h2 { font: 800 22px/1.25 var(--font-heading); letter-spacing: -.01em; margin: 14px 0 8px; }
@@ -1521,6 +1525,8 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 .lock-dialog--card { width: min(680px, calc(100% - 32px)); padding: 32px; overflow: visible; }
 .lock-dialog--card[open] { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 28px; align-items: start; }
 .lock-dialog--card > * { grid-column: 2; }
+.lock-dialog--card > .overlay-button { grid-column: auto; }
+.lock-dialog--card :is(.lock-dialog__meta, h2) { padding-right: 32px; }
 .lock-dialog--card .lock-dialog__icon { display: none; }
 .lock-dialog--card .lock-dialog__sleeve {
   display: block; grid-column: 1; grid-row: 1 / span 5; position: relative; width: 140px; box-sizing: border-box;

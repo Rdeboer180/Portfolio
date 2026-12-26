@@ -1,6 +1,7 @@
 // ============================================
 // Design Tokens (CSS Custom Properties)
-// Source of truth: Figma Design System
+// A value lives once: anything _variables.scss also names is read from it here,
+// so the two can't drift (26 December 2026; the shadows had).
 // ============================================
 
 @use 'variables' as vars;
@@ -11,38 +12,37 @@
   // ==========================================
 
   // Primary (Orange)
-  --color-primary-light: #fdede9;
-  --color-primary-muted: #f07654;
-  --color-primary: #f03d01;
-  --color-primary-dark: #c23001;
+  --color-primary-light: #{vars.$color-primary-light};
+  --color-primary-muted: #{vars.$color-primary-muted};
+  --color-primary: #{vars.$color-primary};
+  --color-primary-dark: #{vars.$color-primary-dark};
 
   // Neutral
-  --color-neutral-lightest: #f5f5f5;
-  --color-neutral-light: #e5e5e5;
-  --color-neutral-muted: #707070; // AA-compliant on white (4.95:1) and #f5f5f5 (4.54:1)
-  --color-neutral-standard: #4a4a4a;
-  --color-neutral-dark: #1b1b1b;
+  --color-neutral-light: #{vars.$color-neutral-light};
+  --color-neutral-muted: #{vars.$color-neutral-muted};
+  --color-neutral-standard: #{vars.$color-neutral-standard};
+  --color-neutral-dark: #{vars.$color-neutral-dark};
 
   // Secondary (Blue-Gray)
-  --color-secondary-light: #f4f6f7;
-  --color-secondary-muted: #d6dce4;
-  --color-secondary: #8f9daf;
-  --color-secondary-dark: #5e6c7c;
+  --color-secondary-light: #{vars.$color-secondary-lightest};
+  --color-secondary-muted: #{vars.$color-secondary-light};
+  --color-secondary: #{vars.$color-secondary};
+  --color-secondary-dark: #{vars.$color-secondary-dark};
 
   // Semantic
   --color-text-primary: var(--color-neutral-dark);
   --color-text-secondary: var(--color-neutral-standard);
   --color-text-tertiary: var(--color-neutral-muted);
-  --color-text-inverse: #ffffff;
-  --color-bg-primary: #ffffff;
+  --color-text-inverse: #{vars.$color-white};
+  --color-bg-primary: #{vars.$color-white};
   --color-bg-secondary: var(--color-secondary-light);
-  --color-border-default: rgba(27, 27, 27, 0.1);
-  --color-border-light: rgba(0, 0, 0, 0.1);
+  --color-border-default: #{vars.$color-border-default};
+  --color-border-light: #{vars.$color-border-light};
 
   // Material names (DESIGN.md): the press-proof homepage and its Inflight
   // frames speak in these, so they alias the scale above rather than repeat it.
   // Orange Soft is the one new step: the foil's warm band, between Muted and Tint.
-  --color-primary-soft: #f9c4b0;
+  --color-primary-soft: #{vars.$color-primary-md};
   --rd-signal-orange: var(--color-primary);
   --rd-orange-deep: var(--color-primary-dark);
   --rd-orange-muted: var(--color-primary-muted);
@@ -52,7 +52,6 @@
   --rd-slate: var(--color-neutral-standard);
   --rd-graphite: var(--color-neutral-muted);
   --rd-hairline: var(--color-neutral-light);
-  --rd-mist: var(--color-neutral-lightest);
   --rd-paper: var(--color-bg-primary);
   --rd-cool-paper: var(--color-secondary-light);
   --rd-steel: var(--color-secondary);
@@ -82,15 +81,15 @@
   --font-mono: 'Menlo', source-code-pro, Monaco, Consolas, 'Courier New', monospace;
 
   // Font Sizes
-  --text-h1: 38px;
-  --text-h2: 34px;
-  --text-h3: 30px;
-  --text-h4: 26px;
-  --text-h5: 22px;
-  --text-body-lg: 18px;
-  --text-body: 16px;
-  --text-body-sm: 14px;
-  --text-caption: 12px;
+  --text-h1: #{vars.$font-size-h1};
+  --text-h2: #{vars.$font-size-h2};
+  --text-h3: #{vars.$font-size-h3};
+  --text-h4: #{vars.$font-size-h4};
+  --text-h5: #{vars.$font-size-h5};
+  --text-body-lg: #{vars.$font-size-body-lg};
+  --text-body: #{vars.$font-size-body};
+  --text-body-sm: #{vars.$font-size-body-sm};
+  --text-caption: #{vars.$font-size-caption};
 
   // Line Heights
   --leading-h1: 45.6px;
@@ -115,14 +114,14 @@
   // ==========================================
 
   --space-unit: 8px;
-  --space-xs: 6px;
-  --space-sm: 8px;
-  --space-md: 12px;
-  --space-lg: 16px;
-  --space-xl: 24px;
-  --space-2xl: 32px;
-  --space-3xl: 48px;
-  --space-4xl: 64px;
+  --space-xs: #{vars.$spacing-xs};
+  --space-sm: #{vars.$spacing-sm};
+  --space-md: #{vars.$spacing-md};
+  --space-lg: #{vars.$spacing-lg};
+  --space-xl: #{vars.$spacing-xl};
+  --space-2xl: #{vars.$spacing-2xl};
+  --space-3xl: #{vars.$spacing-3xl};
+  --space-4xl: #{vars.$spacing-4xl};
   --space-5xl: 80px;
   --space-6xl: 96px;
 
@@ -130,12 +129,12 @@
   // BORDER RADIUS
   // ==========================================
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-full: 9999px;
+  --radius-sm: #{vars.$radius-sm};
+  --radius-md: #{vars.$radius-md};
+  --radius-lg: #{vars.$radius-lg};
+  --radius-xl: #{vars.$radius-xl};
+  --radius-2xl: #{vars.$radius-2xl};
+  --radius-full: #{vars.$radius-full};
 
   // ==========================================
   // BUTTONS
@@ -226,10 +225,10 @@
   // SHADOWS
   // ==========================================
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-sm: #{vars.$shadow-sm};
+  --shadow-md: #{vars.$shadow-md};
+  --shadow-lg: #{vars.$shadow-lg};
+  --shadow-xl: #{vars.$shadow-xl};
   // Room light: one source up and to the left. A tight hard edge where the
   // object meets the page, plus a soft cast (see the room-light-cast mixin).
   --shadow-room: 2px 3px 0 rgba(27, 27, 27, 0.1), 0 1px 2px rgba(27, 27, 27, 0.12);
@@ -239,14 +238,14 @@
   // TRANSITIONS
   // ==========================================
 
-  --transition-fast: 150ms ease-in-out;
-  --transition-base: 250ms ease-in-out;
-  --transition-slow: 350ms ease-in-out;
+  --transition-fast: #{vars.$transition-fast};
+  --transition-base: #{vars.$transition-base};
+  --transition-slow: #{vars.$transition-slow};
 
   // The site's motion curve, Derek Briggs's soft close: it leaves at once and
   // lands long. For anything entering or moving into place (drawers, sheets,
   // reveals); hovers stay on the transitions above.
-  --ease-out: cubic-bezier(0.2, 0.8, 0, 1);
+  --ease-out: #{vars.$ease-out};
 
   // ==========================================
   // LAYOUT

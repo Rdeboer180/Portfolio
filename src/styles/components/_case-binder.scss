@@ -48,6 +48,8 @@
 // The title, with a margin note in Ryan's hand pointing down at the binder
 // (the bench's annotation, B, 10 November 2026). Desktop pointers only: on
 // touch the cards don't fly from a hover, and there's no margin to write in.
+// Its arrow points left, at the cards: the sticker sheet (the binder's own
+// file) lies to its right, and the right margin is the room it takes.
 .case-binder__head {
   display: flex;
   align-items: flex-end;
@@ -61,12 +63,14 @@
     align-items: flex-end;
     gap: var(--space-xs);
     flex: none;
-    margin: 0 var(--space-6xl) calc(-1 * var(--space-lg)) 0;
+    margin: 0 186px calc(-1 * var(--space-lg)) 0;
     font: 600 24px/1 'Caveat', var(--font-heading), cursive;
     color: var(--color-secondary-dark);
     transform: rotate(-3deg);
     svg { width: 54px; height: 46px; translate: 0 var(--space-lg); }
   }
+  // the binder runs 104px past this container from here up, and its sheet with it
+  @media (min-width: 1440px) and (hover: hover) { margin-right: 118px; }
 }
 
 // Until the binder mounts (a screen before it is seen), its slot holds about
