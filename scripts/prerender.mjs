@@ -6,8 +6,8 @@
 // build/<route>/index.html. Runs at build time; the client bundle hydrates.
 import { chromium } from 'playwright';
 import http from 'node:http';
-import { createReadStream, existsSync, statSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-import { join, extname, dirname } from 'node:path';
+import { createReadStream, existsSync, statSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { join, extname, dirname, sep } from 'node:path';
 
 const BUILD_DIR = join(process.cwd(), 'build');
 const PORT = 45678;
@@ -79,6 +79,16 @@ const MIME = {
   '.map': 'application/json',
 };
 
+// Every page public/ ships, as a route, read from the build before anything is
+// rendered into it. The dive/ copies made in main() count too.
+const STATIC_PAGES = new Set();
+const findStaticPages = () => {
+  for (const file of readdirSync(BUILD_DIR, { recursive: true })) {
+    const path = `/${file.split(sep).join('/')}`;
+    if (path !== '/index.html' && path.endsWith('/index.html')) STATIC_PAGES.add(path.slice(0, -'/index.html'.length));
+  }
+};
+
 function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -103,10 +113,11 @@ function isInternalRoute(href) {
   if (!path || path === '/') return false;
   if (/\.[a-z0-9]+$/i.test(path)) return false; // skip files
   if (path.startsWith('/homepage_template')) return false;
-  // Standalone static apps hosted under public/ — they ship their own
-  // index.html; prerendering would overwrite it with the portfolio shell.
-  if (path.startsWith('/loopstack-demo') || path.startsWith('/dive/loopstack-demo')) return false;
-  if (path.startsWith('/loopstack-desktop-demo') || path.startsWith('/dive/loopstack-desktop-demo')) return false;
+  // Standalone static pages under public/ ship their own index.html, and
+  // rendering one writes the portfolio's "page not found" over it. The résumé's
+  // link to /lab/fitment-confidence/ did that to the Tire Fitment Prototype,
+  // and the homepage desk framed the 404. Asked of the files, not hand-listed.
+  if (STATIC_PAGES.has(path.replace(/\/+$/, ''))) return false;
   return true;
 }
 
@@ -127,6 +138,7 @@ async function main() {
     writeFileSync(target, reviewHead(readFileSync(source, 'utf8')));
   }
 
+  findStaticPages();
   const server = await startServer();
   const browser = await chromium.launch();
   // Reduced motion makes Hero.tsx jump its intro straight to `done`, so the
@@ -152,7 +164,7 @@ async function main() {
 
   while (queue.length) {
     const route = queue.shift();
-    if (seen.has(route)) continue;
+    if (seen.has(route) || STATIC_PAGES.has(route)) continue;
     seen.add(route);
 
     await page.goto(ORIGIN + route, { waitUntil: 'networkidle', timeout: 30000 });
