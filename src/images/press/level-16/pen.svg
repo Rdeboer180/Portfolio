@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="-62 0 124 238" stroke="#15151b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<style>g path{opacity:.48} @media(prefers-reduced-motion:no-preference){g path{animation:twinkle 2.15s ease-in-out infinite alternate}g:nth-child(odd) path{animation-delay:-1.33s}} @keyframes twinkle{from{opacity:.16}to{opacity:.73}}</style>
+<defs>
+<linearGradient id="u1s" >
+<stop offset="0" stop-color="#445061"/>
+<stop offset="0.16666666666666666" stop-color="#9aa9ba"/>
+<stop offset="0.3333333333333333" stop-color="#fff"/>
+<stop offset="0.5" stop-color="#c9d7e6"/>
+<stop offset="0.6666666666666666" stop-color="#718195"/>
+<stop offset="0.8333333333333334" stop-color="#e0edfa"/>
+<stop offset="1" stop-color="#53637a"/>
+</linearGradient>
+<linearGradient id="u1b" >
+<stop offset="0" stop-color="#753604"/>
+<stop offset="0.2" stop-color="#e68a16"/>
+<stop offset="0.4" stop-color="#fff7be"/>
+<stop offset="0.6" stop-color="#fdb82d"/>
+<stop offset="0.8" stop-color="#b35207"/>
+<stop offset="1" stop-color="#ffdc74"/>
+</linearGradient>
+<linearGradient id="u1o" >
+<stop offset="0" stop-color="#070910"/>
+<stop offset="0.2" stop-color="#252939"/>
+<stop offset="0.4" stop-color="#52596a"/>
+<stop offset="0.6" stop-color="#212330"/>
+<stop offset="0.8" stop-color="#080912"/>
+<stop offset="1" stop-color="#343645"/>
+</linearGradient>
+<linearGradient id="u1a" x1="0" y1="0" x2=".9" y2=".7">
+<stop offset="0" stop-color="#ffecaf"/>
+<stop offset="0.25" stop-color="#ffae32"/>
+<stop offset="0.5" stop-color="#ff6405"/>
+<stop offset="0.75" stop-color="#df3700"/>
+<stop offset="1" stop-color="#872506"/>
+</linearGradient>
+</defs>
+<rect x="-16" y="0" width="32" height="148" rx="4" fill="url(#u1a)"/>
+<path stroke="white" opacity=".6" d="M-12 5v138" fill="none" stroke-width="2"/>
+<rect x="-17" y="6" width="34" height="14" rx="2" fill="url(#u1s)"/>
+<path d="M-16 13h32" fill="none" stroke-width="1"/>
+<rect x="-18" y="114" width="36" height="33" rx="4" fill="url(#u1o)"/>
+<rect x="-20" y="139" width="40" height="9" rx="4" fill="url(#u1b)"/>
+<path d="M-16 148L-36 175Q-11 195 0 230Q11 195 36 175L16 148Z" fill="url(#u1a)" stroke-width="2.6"/>
+<path stroke="white" d="M-12 155L-28 174L-6 197" fill="none" stroke-width="2"/>
+<path d="M0 175V228" fill="none" stroke-width="2.6"/>
+<circle cx="0" cy="174" r="5" fill="url(#u1o)"/>
+<rect x="-20" y="31" width="40" height="14" rx="5" fill="url(#u1b)"/>
+<rect x="-20" y="47" width="40" height="14" rx="5" fill="url(#u1o)"/>
+<rect x="-20" y="63" width="40" height="14" rx="5" fill="url(#u1b)"/>
+<rect x="-20" y="79" width="40" height="14" rx="5" fill="url(#u1o)"/>
+<rect x="-20" y="95" width="40" height="14" rx="5" fill="url(#u1b)"/>
+<path d="M0 75L26 101L0 127L-26 101Z" fill="url(#u1o)" stroke-width="2.6"/>
+<path d="M0 86L14 101L0 116L-14 101Z" fill="url(#u1a)" stroke-width="2.6"/>
+<g transform="translate(30 53) scale(1.1)">
+<path d="M0 -20 Q2 -2 16 0 Q2 2 0 20 Q-2 2 -16 0 Q-2 -2 0 -20" fill="url(#u1b)" stroke-width="1.4"/>
+</g>
+<g transform="translate(-32 87) scale(0.7)">
+<path d="M0 -20 Q2 -2 16 0 Q2 2 0 20 Q-2 2 -16 0 Q-2 -2 0 -20" fill="url(#u1b)" stroke-width="1.4"/>
+</g>
+<g transform="translate(34 139) scale(0.5)">
+<path d="M0 -20 Q2 -2 16 0 Q2 2 0 20 Q-2 2 -16 0 Q-2 -2 0 -20" fill="url(#u1b)" stroke-width="1.4"/>
+</g>
+<g transform="translate(0 104) scale(0.6)">
+<path d="M0 -20 Q2 -2 16 0 Q2 2 0 20 Q-2 2 -16 0 Q-2 -2 0 -20" fill="#ffcb53" stroke-width="1.4"/>
+</g>
+<g transform="translate(-22 187) scale(0.55)">
+<path d="M0 -20 Q2 -2 16 0 Q2 2 0 20 Q-2 2 -16 0 Q-2 -2 0 -20" fill="#ffcb53" stroke-width="1.4"/>
+</g>
+</svg>
