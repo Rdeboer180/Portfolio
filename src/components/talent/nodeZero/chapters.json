@@ -1,0 +1,283 @@
+{
+  "stops": [
+    {
+      "word": "Open",
+      "lv": 1,
+      "line": "Photoshop and Illustrator. I set out to master both."
+    },
+    {
+      "word": "Designed",
+      "lv": 2,
+      "line": "At Kendall I practiced type, spacing and hierarchy until I could see what was off."
+    },
+    {
+      "word": "Box",
+      "lv": 3,
+      "line": "A playset box. Graphics on wooden toys. Print gives you one shot."
+    },
+    {
+      "word": "Why",
+      "lv": 5,
+      "line": "Peers with 10+ years of code. I asked why until I could turn an idea into a pull request."
+    },
+    {
+      "word": "How",
+      "lv": 8,
+      "line": "I kept showing up."
+    },
+    {
+      "word": "System",
+      "lv": 12,
+      "line": "I learned to connect Figma to Storybook and design components for React."
+    },
+    {
+      "word": "Dive",
+      "lv": 16,
+      "line": "I’m 150+ hours into Dive Club and Dive Radio."
+    }
+  ],
+  "trees": [
+    {
+      "id": "design",
+      "name": "Design and systems",
+      "skills": [
+        {
+          "id": "typography",
+          "name": "Typography",
+          "icon": "<path d=\"M5 7V4h14v3M12 4v16M9 20h6\"/>",
+          "means": "Time spent making type do the structural work, so a screen reads in the right order before any color lands."
+        },
+        {
+          "id": "layout",
+          "name": "Layout",
+          "icon": "<path d=\"M7 3H5a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 5 21h2M17 3h2a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 19 21h-2\"/><rect x=\"8\" y=\"7\" width=\"8\" height=\"4\" rx=\"1\"/><rect x=\"8\" y=\"13\" width=\"8\" height=\"4\" rx=\"1\"/>",
+          "means": "Time spent on grid, spacing, and composition, where a correct arrangement becomes a finished one."
+        },
+        {
+          "id": "interaction",
+          "name": "Interaction",
+          "icon": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"5\"/><circle cx=\"16\" cy=\"12\" r=\"2.5\"/>",
+          "means": "Time spent defining what a component does when it is empty, loading, disabled, or wrong, not only when it is ideal."
+        },
+        {
+          "id": "motion",
+          "name": "Motion",
+          "icon": "<path d=\"M3 12h4.5M16.5 12H21\"/><path d=\"M12 7.5l4.5 4.5-4.5 4.5L7.5 12z\"/>",
+          "means": "Time spent turning one-off transitions into a motion language with named durations, easings, and reasons."
+        },
+        {
+          "id": "tokens",
+          "name": "Tokens",
+          "icon": "<rect x=\"3.5\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"14\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"3.5\" y=\"14\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/>",
+          "means": "Time spent naming the decisions of a system as variables, so a change made once lands everywhere it should."
+        },
+        {
+          "id": "components",
+          "name": "Components",
+          "icon": "<path d=\"M12 3.5l2.75 2.75L12 9 9.25 6.25z\"/><path d=\"M6.25 9.25 9 12l-2.75 2.75L3.5 12z\"/><path d=\"M17.75 9.25 20.5 12l-2.75 2.75L15 12z\"/><path d=\"M12 15l2.75 2.75L12 20.5l-2.75-2.75z\"/>",
+          "means": "Time spent building parts that hold up in a library, with contracts an engineer can read and reuse."
+        },
+        {
+          "id": "accessibility",
+          "name": "Accessibility",
+          "icon": "<path d=\"M3 12s3.5-6.5 9-6.5 9 6.5 9 6.5-3.5 6.5-9 6.5S3 12 3 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.8\"/>",
+          "means": "Time spent on contrast, focus order, and assistive behavior, designed in rather than audited after."
+        },
+        {
+          "id": "governance",
+          "name": "Governance",
+          "icon": "<path d=\"M12 3l9 9-9 9-9-9z\"/><path d=\"M9.5 12l1.8 1.8 3.4-3.4\"/>",
+          "means": "Time spent on how a system grows: who contributes, when a rule may break, and what keeps drift out of a release."
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "icon": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.2 15.2L20 20\"/>",
+          "means": "Time spent with users, data, and stakeholders, then turning what was heard into something a team can act on."
+        },
+        {
+          "id": "information-architecture",
+          "name": "Information architecture",
+          "icon": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"9.5\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"16\" y=\"16\" width=\"5\" height=\"5\" rx=\"1\"/><path d=\"M12 8v4M5.5 16v-4h13v4M12 12v4\"/>",
+          "means": "Time spent structuring content and navigation so the shape of a product matches the shape of what people are doing."
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "name": "Technical",
+      "skills": [
+        {
+          "id": "figma",
+          "name": "Figma",
+          "icon": "<path d=\"M12 20.5 6.5 11.5 9 4h6l2.5 7.5z M12 20.5v-7 M10.3 11.8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0z\"/>",
+          "means": "Time spent in the tool itself, where variables, auto layout, and libraries decide how fast the next file moves."
+        },
+        {
+          "id": "prototyping",
+          "name": "Prototyping",
+          "icon": "<rect x=\"3\" y=\"3\" width=\"8\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"14\" width=\"8\" height=\"7\" rx=\"1.5\"/><path d=\"M7 10v6.5a1 1 0 0 0 1 1h5\"/>",
+          "means": "Time spent building prototypes real enough that a stakeholder or a test participant forgets it is not the product."
+        },
+        {
+          "id": "handoff",
+          "name": "Handoff",
+          "icon": "<path d=\"M4.5 9H14.5A1.5 1.5 0 0 1 16 10.5V19.5A1.5 1.5 0 0 1 14.5 21H4.5A1.5 1.5 0 0 1 3 19.5V10.5A1.5 1.5 0 0 1 4.5 9z M3 3.5v3M16 3.5v3M3 5h13 M18.5 9h3M18.5 21h3M20 9v12\"/>",
+          "means": "Time spent on specs, annotation, and naming every state a feature can hold: the partnership that decides whether a design survives the build."
+        },
+        {
+          "id": "storybook",
+          "name": "Storybook",
+          "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M9 4v16\"/><path d=\"M5.5 8h2M5.5 11.5h2M12 9h6M12 13h4\"/>",
+          "means": "Time spent putting components where engineers work, with the states and props visible next to the code."
+        },
+        {
+          "id": "documentation",
+          "name": "Documentation",
+          "icon": "<path d=\"M19 3H7.5A2.5 2.5 0 0 0 5 5.5v13a2.5 2.5 0 0 1 2.5-2.5H19V3z\"/><path d=\"M5 18.5A2.5 2.5 0 0 0 7.5 21H19v-5\"/>",
+          "means": "Time spent writing the decisions, rationale, and constraints down, so the next person starts where the last one stopped."
+        },
+        {
+          "id": "skills-and-plugins",
+          "name": "Skills and plugins",
+          "icon": "<path d=\"M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11 M13 3l4 4v4 M13 3v4h4 M8.5 9.5h2.5M8.5 13h4 M17.5 13.5c0 2.2 1.8 4 4 4-2.2 0-4 1.8-4 4 0-2.2-1.8-4-4-4 2.2 0 4-1.8 4-4z\"/>",
+          "means": "Time spent packaging the system as skills, plugins, and rules that an agent installs and follows."
+        },
+        {
+          "id": "cms",
+          "name": "CMS",
+          "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"6.5\" rx=\"1.5\"/><rect x=\"3\" y=\"13.5\" width=\"18\" height=\"6.5\" rx=\"1.5\"/><path d=\"M6.5 7.25h.01M6.5 16.75h.01\"/>",
+          "means": "Time spent owning content systems such as AEM and WordPress, where templates and authoring decide what ships."
+        },
+        {
+          "id": "qa-and-analytics",
+          "name": "QA and analytics",
+          "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M12 5v14\"/><path d=\"M14 12.5l1.8 1.8 3.2-3.2\"/>",
+          "means": "Time spent checking the release and reading what it did, so a decision can be defended with numbers."
+        },
+        {
+          "id": "ai-tools",
+          "name": "AI tools",
+          "icon": "<path d=\"M12 3.5c0 4.7 3.8 8.5 8.5 8.5-4.7 0-8.5 3.8-8.5 8.5 0-4.7-3.8-8.5-8.5-8.5 4.7 0 8.5-3.8 8.5-8.5z\"/>",
+          "means": "Time spent using models and agents to widen the search, generating and discarding more directions than a hand could alone."
+        },
+        {
+          "id": "internal-tools",
+          "name": "Internal tools",
+          "icon": "<path d=\"M20.04 7.21A4.6 4.6 0 1 1 16.79 3.96 M20.04 7.21L16.8 7.2L16.79 3.96 M12.35 11.65L4.5 19.5\"/>",
+          "means": "Time spent building the tools a team runs on, from simulators to review boards, with models doing the repetitive part."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Code",
+      "skills": [
+        {
+          "id": "html",
+          "name": "HTML",
+          "icon": "<path d=\"M10 3L8 21M16 3l-2 18M4 9h17M3 15h17\"/>",
+          "means": "Time spent expressing a design in the markup the browser reads, with structure and semantics rather than boxes."
+        },
+        {
+          "id": "css",
+          "name": "CSS/SASS",
+          "icon": "<path d=\"M12 16H4.5A1.5 1.5 0 0 1 3 14.5v-9A1.5 1.5 0 0 1 4.5 4h13A1.5 1.5 0 0 1 19 5.5v1\"/><rect x=\"15\" y=\"10\" width=\"6\" height=\"11\" rx=\"1.5\"/>",
+          "means": "Time spent styling responsive interfaces with CSS and Sass, organizing reusable styles and translating design decisions into working layouts."
+        },
+        {
+          "id": "git",
+          "name": "Git",
+          "icon": "<circle cx=\"6\" cy=\"5\" r=\"2.2\"/><circle cx=\"6\" cy=\"19\" r=\"2.2\"/><circle cx=\"18\" cy=\"7\" r=\"2.2\"/><path d=\"M6 7.2v9.6\"/><path d=\"M18 9.2a9.8 9.8 0 0 1-9.8 9.8\"/>",
+          "means": "Time spent in branches, reviews, and history, where working with engineers stops being a handoff."
+        },
+        {
+          "id": "automation",
+          "name": "Automation",
+          "icon": "<path d=\"M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>",
+          "means": "Time spent on tooling, scripts, and internal apps that remove the task instead of doing it faster."
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript",
+          "icon": "<path d=\"M8.5 7.5 3.5 12l5 4.5M15.5 7.5 20.5 12l-5 4.5M13.6 4.5l-3.2 15\"/>",
+          "means": "Time spent making an interface behave, in the language the browser runs."
+        },
+        {
+          "id": "performance",
+          "name": "Performance",
+          "icon": "<path d=\"M4 17.5a9 9 0 1 1 16 0\"/><path d=\"M12 13 16.5 9\"/><circle cx=\"12\" cy=\"13.5\" r=\"1.3\" fill=\"currentColor\"/>",
+          "means": "Time spent on the budget a page keeps, from payload and paint to the interaction that has to stay under a frame."
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript",
+          "icon": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/>",
+          "means": "Time spent on types and contracts, so the shape of the data is checked before the interface renders it."
+        },
+        {
+          "id": "react",
+          "name": "React",
+          "icon": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(120 12 12)\"/>",
+          "means": "Time spent in components, state, and effects, where a design system becomes a running application."
+        },
+        {
+          "id": "react-native",
+          "name": "React Native",
+          "icon": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><path d=\"M10.5 9.5l4.5 2.5-4.5 2.5z\"/>",
+          "means": "Time spent shipping the same component thinking to phones, where platform rules replace browser ones."
+        },
+        {
+          "id": "production-ownership",
+          "name": "Production ownership",
+          "icon": "<path d=\"M12 16V4M7 9l5-5 5 5\"/><path d=\"M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3\"/>",
+          "means": "Time spent owning code after it ships, including the reviews, regressions, and releases that come with it."
+        }
+      ]
+    }
+  ],
+  "abil": [
+    {
+      "id": "visual-problem-solver",
+      "name": "Visual Problem Solver",
+      "line": "Ideas made real enough to argue with, in whichever medium answers fastest",
+      "needs": {
+        "figma": 5,
+        "prototyping": 3,
+        "ai-tools": 3,
+        "html": 3
+      }
+    },
+    {
+      "id": "system-memory",
+      "name": "System Memory",
+      "line": "The reasoning outlives the project, for the next person and the next agent",
+      "needs": {
+        "documentation": 3,
+        "governance": 3,
+        "skills-and-plugins": 1
+      }
+    },
+    {
+      "id": "guardrail-architect",
+      "name": "Guardrail Architect",
+      "line": "Standards, accessibility, and governance that hold when you leave the room",
+      "needs": {
+        "tokens": 4,
+        "accessibility": 4,
+        "governance": 3,
+        "documentation": 3
+      }
+    },
+    {
+      "id": "agent-wrangler",
+      "name": "Agent Wrangler",
+      "line": "Agents pointed at the work with enough context to be useful",
+      "needs": {
+        "ai-tools": 3,
+        "internal-tools": 3,
+        "skills-and-plugins": 3
+      }
+    }
+  ]
+}

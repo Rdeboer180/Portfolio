@@ -5,11 +5,11 @@ import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { RYAN_CLASS_LABEL } from '../data/talent/ryan';
 import SkillHistory from './talent/SkillHistory';
-import { mountTree } from './talent/treeFirst';
-import { treeShell } from './talent/treeShell';
+import { mountNodeZero } from './talent/nodeZero/mount';
+import { shell } from './talent/nodeZero/shell';
 import '../styles/styles.scss';
 import '../styles/components/_skill-history.scss';
-import '../styles/components/_tree-first.scss';
+import '../styles/components/_node-zero.scss';
 
 const TalentTreePage: React.FC = () => {
   const [history, setHistory] = useState(false);
@@ -22,7 +22,7 @@ const TalentTreePage: React.FC = () => {
   });
 
   useLayoutEffect(() => {
-    if (host.current) return mountTree(host.current);
+    if (host.current) return mountNodeZero(host.current);
   }, [history]);
 
   return (
@@ -39,8 +39,8 @@ const TalentTreePage: React.FC = () => {
       ) : (
         <>
           <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" />
-          {/* The saved tree is already populated. Its geometry is remeasured before paint. */}
-          <div className="tree-first" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: treeShell }} />
+          {/* The interactive scene owns its subtree after hydration. */}
+          <div className="node-zero" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: shell }} />
         </>
       )}
     </article>

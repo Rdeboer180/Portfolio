@@ -64,57 +64,46 @@ const version = (name: string) => list().getByRole('button', { name: new RegExp(
 const chips = (state = '') => layers(`[data-tree="wide"] .skill-history__chip${state}`).length;
 
 describe('the skill tree, /talent-tree/', () => {
-  it('starts on Level 16 and connects skills and abilities to their proof', () => {
+  it('starts with a pencil, equips the carton and lets people inspect the chapter', () => {
     mountTree();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('My skill tree.');
-    expect(box('#finish')).toHaveTextContent('LEVEL 16.');
-    expect(layers('#board .node')).toHaveLength(30);
-    expect(layers('#board .maxed')).toHaveLength(6);
-    expect(box('#rackText')).toHaveTextContent('89 points');
-    expect(layers('#equipped a')).toHaveLength(4);
-    fireEvent.click(box('#board .node'));
-    expect(box('#tip a')).toHaveAttribute('href', '/work/heatherwood/');
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(box('#tip')).toHaveAttribute('hidden');
-    fireEvent.click(box('#advance'));
-    expect(box('#advance')).toHaveTextContent('Pause');
-    fireEvent.click(box('#advance'));
-    expect(box('#advance')).toHaveTextContent('Resume');
-    fireEvent.click(box('#now button'));
-    expect(box('#advance')).toHaveTextContent('Watch me level up');
+    expect(screen.getByRole('heading', { name: 'Open' })).toBeVisible();
+    expect(layers('#trees .nd')).toHaveLength(30);
+    expect(box('#gearname')).toHaveTextContent('No. 2');
+    fireEvent.click(screen.getByRole('button', { name: 'Level 3, Box' }));
+    expect(box('#hero i')).toHaveAttribute('data-suit', '2');
+    expect(box('#gearname')).toHaveTextContent('X-Acto');
+    fireEvent.click(box('#inspectStep'));
+    expect(box('#readStep')).toHaveTextContent('Round 2');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(box('#readStep')).toHaveAttribute('hidden');
+    fireEvent.click(box('#cards .cd'));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Typography');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('fits the full scroll scene to a portrait tablet and keeps all the mastered cards', () => {
-    jest.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(820);
-    jest.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(1180);
+  it('changes equipment independently of the chapter and switches themes', () => {
     mountTree();
-    const scroller = box('#levelRoot');
-    const height = parseFloat(scroller.style.getPropertyValue('--H'));
-    expect(height * 820 / 1440).toBeCloseTo(1180);
-    expect(box('#pin')).toHaveClass('portrait');
-    expect(layers('#finish text')).toHaveLength(2);
-    expect(layers('#fly .skillCard')).toHaveLength(6);
+    fireEvent.click(box('#gearname'));
+    fireEvent.click(box('#choose [data-tool="1"]'));
+    expect(box('#gearname')).toHaveTextContent('Carpenter');
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
+    fireEvent.click(box('#theme'));
+    expect(box('#stage')).not.toHaveClass('night');
   });
 
-  it('shows the listening story and channel on the final chapter without motion', () => {
+  it('shows all six masteries and an open next chapter without motion', () => {
     reduced = true;
-    // jsdom has no layout or element scrolling. Deliver each chapter's scroll event.
-    jest.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(844);
-    jest.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(390);
     mountTree();
-    const scroller = box('#levelRoot');
-    scroller.scrollTo = (options?: ScrollToOptions | number, y?: number) => {
-      scroller.scrollTop = (typeof options === 'number' ? y : options?.top) ?? 0;
-      fireEvent.scroll(scroller);
-    };
-    for (let i = 0; i < HISTORY.length; i += 1) {
-      fireEvent.click(box('#advance'));
-      run(0.2);
-    }
-    expect(box('#now')).toHaveTextContent('150+ hours into Dive Club and Dive Radio');
-    expect(box('#now')).toHaveTextContent('I haven’t missed a Dive Radio episode');
-    expect(within(box('#now')).getByRole('link', { name: 'Dive Club on YouTube' }))
-      .toHaveAttribute('href', 'https://www.youtube.com/@joindiveclub');
+    fireEvent.click(box('[data-go="6"]'));
+    expect(layers('#cards .cd.on')).toHaveLength(6);
+    expect(box('#pts')).toHaveAttribute('aria-label', '89 points earned');
+    expect(box('#hero i')).toHaveAttribute('data-suit', '6');
+    fireEvent.click(box('#ahead'));
+    expect(box('#story')).toHaveTextContent('Still learning.');
+    expect(layers('#horizon i')).toHaveLength(89);
+    fireEvent.click(box('#again'));
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
   });
 
   it('opens finished: 89 points, six mastered, four abilities, seven versions', () => {
