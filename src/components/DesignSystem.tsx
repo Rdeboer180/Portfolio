@@ -901,7 +901,7 @@ const aboutExamples = [
   { name: 'AboutChannelPage', label: 'Carousel', anchor: 'opening',
     note: 'The photos come first. Only the eight lists get a number. Try TV series, eject the tape and push it back in. Back to photos returns to the start.' },
   { name: 'CareerGrid', label: 'Grid', anchor: 'picks',
-    note: 'The Adobe tools come first. Ten career picks follow, even on phones. The skill tree and film sit together after the grid.' },
+    note: 'The Adobe tools come first. Ten career picks follow, even on phones. The skill tree and film close the grid on holo stock, lit by one lamp.' },
   { name: 'EarlyWork', label: 'Early work', anchor: 'early-work',
     note: 'Choose one of eight projects to see the work. Notre Dame opens to the dates. Play moves the titles behind the worn cards when motion is on.' },
   { name: 'careerLive', label: 'Demos', anchor: 'p01',

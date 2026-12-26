@@ -1,0 +1,106 @@
+// Holo stock: a card printed on one sheet of foil. The sheet shows at the card's
+// edge and wherever the print leaves it bare; words always sit on Paper. Every
+// card in a row is cut from the same sheet and lit by the same lamp, which
+// useHoloLight moves by setting --lamp (0 is the row's left edge, 1 its right).
+// At rest the foil is silver. Colour and glitter show only where the lamp falls.
+// Everything is painted once and slid, so a moving light costs no repaint.
+
+$holo-shade: color-mix(in srgb, var(--rd-steel) 45%, var(--rd-steel-light));
+
+.holo-row {
+  --lamp: .25;
+  container-type: inline-size;
+}
+
+.holo {
+  isolation: isolate;
+  padding: 6px;
+
+  .pick__copy { background: var(--rd-paper); }
+
+  &__sheet,
+  &__gloss {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    &::before,
+    &::after,
+    > i,
+    > i::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 100cqi;
+    }
+    // The lamp's own layers travel with it.
+    &::after,
+    > i { transform: translate3d(calc((var(--lamp) - .5) * 100cqi), 0, 0); }
+  }
+  // The last card keeps the sheet's right end, so the light runs on across the gap.
+  &:last-child :is(.holo__sheet, .holo__gloss)::before,
+  &:last-child :is(.holo__sheet, .holo__gloss)::after,
+  &:last-child .holo__sheet > i { left: auto; right: 0; }
+  &:last-child .holo__sheet::before { right: -40cqi; }
+  &:last-child .holo__sheet::after { right: -50cqi; }
+
+  &__sheet {
+    z-index: -1;
+    background: var(--rd-steel-light);
+    // Brushed silver. It slides a third as far as the light: that lag is the depth.
+    &::before {
+      width: 180cqi;
+      background: linear-gradient(117deg,
+        var(--rd-steel-light) 0, var(--rd-paper) 9%, var(--rd-steel-light) 15%, var(--rd-cool-paper) 24%, $holo-shade 30%,
+        var(--rd-paper) 33%, var(--rd-steel-light) 41%, var(--rd-cool-paper) 49%, var(--rd-steel-light) 56%, var(--rd-paper) 61%,
+        $holo-shade 66%, var(--rd-cool-paper) 71%, var(--rd-steel-light) 80%, var(--rd-paper) 88%, var(--rd-steel-light));
+      transform: translate3d(calc(-40cqi + (var(--lamp) - .5) * -33cqi), 0, 0);
+    }
+    // The lamp: brand orange and gold on the near side, the cool end trailing off,
+    // then the same run again, fainter, the way real foil repeats itself.
+    &::after {
+      left: -50cqi;
+      width: 200cqi;
+      background: linear-gradient(117deg, transparent 37%, hsl(42 100% 72% / .75) 41%, hsl(20 100% 74% / .9) 43.7%, hsl(344 92% 82% / .85) 46%,
+        rgb(255 255 255 / .95) 48.3%, white 49.1%, rgb(255 255 255 / .4) 49.7%, white 50.3%,
+        hsl(201 94% 76% / .85) 52.8%, hsl(160 66% 76% / .75) 55.5%, hsl(268 84% 84% / .45) 58.3%, transparent 62%,
+        transparent 65%, hsl(42 100% 72% / .5) 68%, hsl(20 100% 74% / .6) 70%, hsl(344 92% 82% / .55) 72%, white 74%,
+        hsl(201 94% 76% / .55) 76.5%, hsl(160 66% 76% / .45) 79%, transparent 83%);
+    }
+    // Glitter pressed into the sheet. This strip is a window that travels with the
+    // lamp; its contents travel back, so the flecks hold still and only light up.
+    > i {
+      z-index: 1;
+      mask-image: linear-gradient(117deg, transparent 36%, black 47%, black 53%, transparent 64%);
+      &::before {
+        background: var(--print-grain) 0 0 / 150px, var(--print-grain) 60px 40px / 230px;
+        transform: translate3d(calc((.5 - var(--lamp)) * 100cqi), 0, 0);
+      }
+    }
+  }
+
+  // Over a photograph the foil sits behind the person, as it does on a real card.
+  // Colour dodge ignores black, so the foil is solid colour on black and a black oval
+  // covers the person. Nothing here is see-through: Safari draws bright seams if it is.
+  .pick__art { isolation: isolate; }
+  &__gloss {
+    mix-blend-mode: color-dodge;
+    background: black;
+    &::after {
+      background: linear-gradient(117deg, black 34%, rgb(133 81 4) 39%, rgb(149 41 5) 43%, rgb(121 14 36) 46%, rgb(91 91 91) 48.5%,
+        rgb(11 81 132) 52%, rgb(17 88 60) 57%, black 64%);
+    }
+  }
+  .holo__gloss::before {
+    z-index: 1;
+    width: 100%;
+    background: radial-gradient(ellipse 25% 58% at 60.5% 45%, black 78%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .holo :is(.holo__sheet, .holo__gloss) { display: none; }
+}
