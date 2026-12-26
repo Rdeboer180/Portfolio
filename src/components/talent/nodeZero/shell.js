@@ -1,10 +1,14 @@
 import outfits from '../../../images/press/level-16/outfits.webp';
-export const shell = `<div id="stage" class="night">
+// The page is saved once at build time, so this runs before it is first drawn:
+// a dark browser never sees the light page flash, or the other way round.
+// TalentTreePage takes over from here.
+const early = `<script>(function(s,n){s.classList.toggle('night',n);var p=s.closest('.talent-page');if(p)p.classList.toggle('talent-page--night',n)})(document.currentScript.parentElement,matchMedia('(prefers-color-scheme: dark)').matches)</script>`;
+export const shell = `<div id="stage" class="night">${early}
 <div id="sky"></div><div id="ghost" class="reel" aria-hidden="true"></div><div id="dots"></div>
 <h1 id="word" class="reel"></h1>
 <p id="story"><b></b><i></i><span></span></p>
 <p id="me"><b>My skill tree.</b>Ryan DeBoer</p>
-<div id="pts" role="img"><span class="roll" aria-hidden="true"><pre></pre></span><span>/ 89 points</span></div>
+<div id="pts" role="img"><span class="roll" aria-hidden="true"><pre></pre></span><span>points earned</span></div>
 <svg id="moon" width="400" height="400" viewBox="-200 -200 400 400" aria-hidden="true"><clipPath id="mc"><circle r="150"/></clipPath>
 <g clip-path="url(#mc)"><rect x="-150" y="-150" width="300" height="300" fill="#535d6f"/><circle cx="-14" cy="-16" r="152" fill="#6b7689"/><circle id="mf" r="150" fill="#fff" opacity="0"/></g>
 <g fill="none"><circle r="157" stroke="#0e0e0e" stroke-width="24"/><circle r="157" stroke="#3a414f" stroke-width="18"/><circle r="164" stroke="#7b8698" stroke-width="3" stroke-dasharray="300 999" transform="rotate(-175)"/><circle r="157" stroke="#17181b" stroke-width="9"/>
@@ -20,4 +24,4 @@ export const shell = `<div id="stage" class="night">
 <div id="fx" aria-hidden="true"></div>
 <p id="note"><svg viewBox="0 0 22 30"><path d="M11 28C9 20 10 11 12 3M4 10l8-8 7 9"/></svg>pick a skill</p>
 <div id="tip" role="status"></div>
-<button id="recap"></button><div id="tools"></div><button id="gearname" aria-label="Choose a design tool"></button><div id="banner"><strong><a href="/" aria-label="Ryan DeBoer home">Ryan DeBoer</a></strong><span>Talent tree</span><button id="theme"></button><button id="advance" data-next>Level up →</button></div><div id="veil" hidden role="dialog" aria-modal="true" aria-labelledby="ct"></div></div>`;
+<button id="recap"></button><div id="tools"></div><div id="veil" hidden role="dialog" aria-modal="true" aria-labelledby="ct"></div></div>`;

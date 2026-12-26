@@ -20,6 +20,11 @@ import { RYAN_ABILITY_PROOF, RYAN_NODE_NOTES } from '../../data/talent/ryan';
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 let reduced = false;
+let dark = false;
+let browserTheme: (() => void)[] = [];
+
+/** The browser goes light or dark while the page is open. */
+const browserGoes = (to: 'light' | 'dark') => act(() => { dark = to === 'dark'; browserTheme.forEach((tell) => tell()); });
 
 /** Run the page's clock for `seconds`. */
 const run = (seconds: number) => act(() => {
@@ -34,13 +39,20 @@ const run = (seconds: number) => act(() => {
 beforeEach(() => {
   frames = [];
   reduced = false;
+  dark = false;
+  browserTheme = [];
   jest.spyOn(performance, 'now').mockImplementation(() => now);
   window.requestAnimationFrame = (f) => { frames.push(f); return frames.length; };
   window.cancelAnimationFrame = () => { frames = []; };
   window.matchMedia = ((q: string) => ({
-    matches: q.includes('reduced-motion') ? reduced : q.includes('min-width'),
+    get matches() {
+      if (q.includes('color-scheme')) return dark;
+      return q.includes('reduced-motion') ? reduced : q.includes('min-width');
+    },
     media: q, onchange: null,
-    addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; },
+    addListener() {}, removeListener() {}, dispatchEvent() { return false; },
+    addEventListener(_: string, f: () => void) { if (q.includes('color-scheme')) browserTheme.push(f); },
+    removeEventListener(_: string, f: () => void) { browserTheme = browserTheme.filter((x) => x !== f); },
   })) as unknown as typeof window.matchMedia;
   Element.prototype.scrollIntoView = () => {};
 });
@@ -68,10 +80,9 @@ describe('the skill tree, /talent-tree/', () => {
     mountTree();
     expect(screen.getByRole('heading', { name: 'Open' })).toBeVisible();
     expect(layers('#trees .nd')).toHaveLength(30);
-    expect(box('#gearname')).toHaveTextContent('No. 2');
+    expect(layers('#hero .held')).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Level 3, Box' }));
     expect(box('#hero i')).toHaveAttribute('data-suit', '2');
-    expect(box('#gearname')).toHaveTextContent('X-Acto');
     fireEvent.click(box('#inspectStep'));
     expect(box('#readStep')).toHaveTextContent('Round 2');
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -82,14 +93,49 @@ describe('the skill tree, /talent-tree/', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('changes equipment independently of the chapter and switches themes', () => {
+  it('has the site header, and no tool to pick', () => {
     mountTree();
-    fireEvent.click(box('#gearname'));
-    fireEvent.click(box('#choose [data-tool="1"]'));
-    expect(box('#gearname')).toHaveTextContent('Carpenter');
-    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
-    fireEvent.click(box('#theme'));
-    expect(box('#stage')).not.toHaveClass('night');
+    const header = within(screen.getByRole('navigation', { name: 'Primary' }));
+    ['About', 'Work', 'Notes', 'Resume', 'Email me'].forEach((name) => {
+      expect(header.getAllByRole('link', { name })[0]).toBeVisible();
+    });
+    expect(layers('#banner, #gearname, #choose, [data-tool]')).toHaveLength(0);
+  });
+
+  it('follows the browser between light and dark until the switch is pressed', () => {
+    dark = true;
+    mountTree();
+    const scene = box('#stage');
+    expect(scene).toHaveClass('night');
+    browserGoes('light');
+    expect(scene).not.toHaveClass('night');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    expect(scene).toHaveClass('night');
+    expect(box('.talent-page')).toHaveClass('talent-page--night');
+    browserGoes('dark');
+    browserGoes('light');
+    expect(scene).toHaveClass('night');
+    // the same scene, not a fresh one: a chapter in progress survives the switch
+    expect(box('#stage')).toBe(scene);
+    expect(layers('#trees .nd')).toHaveLength(30);
+  });
+
+  it('names the two motion skills Dive added, and shows either one', () => {
+    reduced = true;
+    mountTree();
+    fireEvent.click(box('.nd[data-skill="motion"]'));
+    expect(layers('[data-study]')).toHaveLength(0);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    fireEvent.click(box('[data-go="6"]'));
+    fireEvent.click(box('#recap'));
+    const card = within(screen.getByRole('dialog'));
+    expect(screen.getByRole('dialog')).toHaveTextContent('3 / 5');
+    const feel = card.getByRole('button', { name: /Expressive motion/ });
+    const light = card.getByRole('button', { name: /Light and atmosphere/ });
+    expect(feel).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(light);
+    expect([feel, light].map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
+    expect(box('.study')).toHaveAttribute('data-show', 'light');
   });
 
   it('shows all six masteries and an open next chapter without motion', () => {
@@ -97,25 +143,25 @@ describe('the skill tree, /talent-tree/', () => {
     mountTree();
     fireEvent.click(box('[data-go="6"]'));
     expect(layers('#cards .cd.on')).toHaveLength(6);
-    expect(box('#pts')).toHaveAttribute('aria-label', '89 points earned');
+    expect(box('#pts')).toHaveAttribute('aria-label', '91 points earned');
     expect(box('#hero i')).toHaveAttribute('data-suit', '6');
     fireEvent.click(box('#ahead'));
     expect(box('#story')).toHaveTextContent('Still learning.');
-    expect(layers('#horizon i')).toHaveLength(89);
+    expect(layers('#horizon i')).toHaveLength(91);
     fireEvent.click(box('#again'));
     expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
   });
 
-  it('opens finished: 89 points, six mastered, four abilities, seven versions', () => {
+  it('opens finished: 91 points, six mastered, four abilities, seven versions', () => {
     mount();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('My skill tree, 89 points in.');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('My skill tree, 91 points in.');
     expect(screen.getByRole('link', { name: 'Visual Problem Solver' }).getAttribute('href')).toBe('/notes/visual-problem-solver/');
     expect(layers('[data-slot] strong').length).toBe(6);
     expect(layers('.skill-history__unlocks .is-open').length).toBe(4);
     expect(layers('.skill-history__versions [data-version]').length).toBe(7);
     expect(version('Dive Club').getAttribute('aria-current')).toBe('true');
     expect(caption().textContent).toContain('What does better look like?');
-    expect([chips(), chips('.is-mastered'), chips('.is-new')]).toEqual([89, 6, 25]);
+    expect([chips(), chips('.is-mastered'), chips('.is-new')]).toEqual([91, 6, 27]);
     expect(wide().getAllByRole('button').length).toBe(30);
   });
 
@@ -149,7 +195,7 @@ describe('the skill tree, /talent-tree/', () => {
     expect(wide().getByRole('button', { name: 'Figma, 0 of 5' })).toBeTruthy();
     fireEvent.click(version('Dive Club'));
     run(3);
-    expect([total(), chips('.is-new'), chips('.is-mastered')]).toEqual([89, 25, 6]);
+    expect([total(), chips('.is-new'), chips('.is-mastered')]).toEqual([91, 27, 6]);
   });
 
   it('walks the versions with the arrow keys and stops at both ends', () => {
@@ -165,7 +211,7 @@ describe('the skill tree, /talent-tree/', () => {
     expect(total()).toBe(2);
   });
 
-  it('plays from nothing to 89, and Stop keeps the version it reached', () => {
+  it('plays from nothing to 91, and Stop keeps the version it reached', () => {
     mount();
     const play = list().getByRole('button', { name: /^Watch it grow/ });
     fireEvent.click(play);
@@ -178,7 +224,7 @@ describe('the skill tree, /talent-tree/', () => {
     expect(total()).toBe(38);
     fireEvent.click(list().getByRole('button', { name: /^Watch it grow/ }));
     run(21);
-    expect(total()).toBe(89);
+    expect(total()).toBe(91);
     expect(list().getByRole('button', { name: /^Watch it grow/ })).toBeTruthy();
   });
 
@@ -210,7 +256,7 @@ describe('the skill tree, /talent-tree/', () => {
     const interaction = wide().getByRole('button', { name: 'Interaction, 3 of 5' });
     expect(interaction).toHaveFocus();
     fireEvent.keyDown(interaction, { key: 'ArrowUp' });
-    const motion = wide().getByRole('button', { name: 'Motion, 1 of 5' });
+    const motion = wide().getByRole('button', { name: 'Motion, 3 of 5' });
     expect(motion).toHaveFocus();
     expect(stops()).toEqual([motion]);
   });

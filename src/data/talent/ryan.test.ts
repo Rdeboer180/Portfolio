@@ -15,30 +15,30 @@ const POOLS = computePools(RYAN_INTAKE);
 const RESULT = buildResult(RYAN_INTAKE, RYAN_ALLOCATION, TREES, ARCHETYPES, RYAN_OVERRIDES);
 
 describe('ryan pools and allocation', () => {
-  it('earns 89 points: 16 design-locked, 4 code-locked, 69 free, level 16', () => {
-    expect(POOLS.total).toBe(89);
+  it('earns 91 points: 16 design-locked, 4 code-locked, 71 free, level 16', () => {
+    expect(POOLS.total).toBe(91);
     expect(POOLS.designLocked).toBe(16);
     expect(POOLS.codeLocked).toBe(4);
-    expect(POOLS.free).toBe(69);
+    expect(POOLS.free).toBe(71);
     expect(POOLS.level).toBe(16);
   });
 
-  it('spends all 89, and the allocation is feasible and normalized', () => {
+  it('spends all 91, and the allocation is feasible and normalized', () => {
     const spend = treeSpend(RYAN_ALLOCATION);
-    expect(spend.design + spend.technical + spend.code).toBe(89);
+    expect(spend.design + spend.technical + spend.code).toBe(91);
     expect(spend.design).toBeGreaterThanOrEqual(POOLS.designLocked);
     expect(spend.code).toBeGreaterThanOrEqual(POOLS.codeLocked);
     expect(feasible(RYAN_ALLOCATION, POOLS)).toBe(true);
     const left = remaining(RYAN_ALLOCATION, POOLS);
     expect(left.designLocked + left.codeLocked + left.free).toBe(0);
-    expect(RESULT.pointsSpent).toBe(89);
+    expect(RESULT.pointsSpent).toBe(91);
     expect(Object.keys(RYAN_ALLOCATION).every((id) => !!NODES[id])).toBe(true);
   });
 
-  it('holds Ryan\'s v7.2 levels, and the code pays for them around its gates', () => {
+  it('holds Ryan\'s v7.3 levels, and the code pays for them around its gates', () => {
     const want: Record<string, number> = {
       figma: 5, prototyping: 5, handoff: 4, storybook: 2, 'skills-and-plugins': 4, cms: 5,
-      'qa-and-analytics': 2, 'internal-tools': 4, governance: 4, research: 3, interaction: 3, motion: 1,
+      'qa-and-analytics': 2, 'internal-tools': 4, governance: 4, research: 3, interaction: 3, motion: 3,
       git: 3, automation: 1, javascript: 1, css: 2, typescript: 3, react: 1, 'react-native': 3,
       'production-ownership': 0,
     };
@@ -47,8 +47,8 @@ describe('ryan pools and allocation', () => {
     expect(RESULT.allocation).toEqual(Object.fromEntries(Object.entries(RYAN_ALLOCATION).filter(([, v]) => v > 0)));
   });
 
-  it('lands the lanes at 33 / 37 / 19', () => {
-    expect(treeSpend(RYAN_ALLOCATION)).toEqual({ design: 33, technical: 37, code: 19 });
+  it('lands the lanes at 35 / 37 / 19', () => {
+    expect(treeSpend(RYAN_ALLOCATION)).toEqual({ design: 35, technical: 37, code: 19 });
   });
 
   it('masters six nodes: Typography, Tokens, Figma, Prototyping, CMS, HTML', () => {

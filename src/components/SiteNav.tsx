@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { ReactNode, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { EMAIL_HREF } from '../data/site';
 import { getHomeHref } from '../utils/homeSession';
@@ -11,12 +11,13 @@ import { useMobileMenu } from '../hooks/useMobileMenu';
 // the layer-row toggle. It uses the homepage's own hero__nav styles, sticky
 // rather than fixed so a page needs no spacer. `current` marks the page's own
 // link. The homepage keeps its own copy inside the hero (its Work link scrolls
-// to the binder without leaving the page).
+// to the binder without leaving the page). `extra` is one control a page needs
+// up here, set before "Email me": the skill tree's light and dark switch.
 // ============================================
 
 type Section = 'about' | 'work' | 'notes' | 'resume' | null;
 
-export default function SiteNav({ current = null }: { current?: Section }) {
+export default function SiteNav({ current = null, extra }: { current?: Section; extra?: ReactNode }) {
   const { open, setOpen, toggle } = useMobileMenu();
   const menuId = useId();
   const at = (s: Section) => (current === s ? ({ 'aria-current': 'page' } as const) : {});
@@ -29,6 +30,7 @@ export default function SiteNav({ current = null }: { current?: Section }) {
         <Link to="/#projects" {...at('work')}>Work</Link>
         <Link to="/notes" {...at('notes')}>Notes</Link>
         <Link to="/resume" {...at('resume')}>Resume</Link>
+        {extra}
         <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
         <button
           type="button"
