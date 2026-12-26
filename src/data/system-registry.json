@@ -684,6 +684,17 @@
         "SkillMastery",
         "SkillHistory"
       ]
+    },
+    "OverlayButton": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #98",
+      "path": "src/components/OverlayButton.tsx",
+      "blocks": [],
+      "relatives": [
+        "OverlayCard"
+      ]
     }
   },
   "patterns": {
@@ -896,6 +907,11 @@
       "status": "proposed",
       "introduced": "PR #97",
       "stylesheet": "src/styles/components/_holo-stock.scss"
+    },
+    "overlay-button": {
+      "status": "proposed",
+      "introduced": "PR #98",
+      "stylesheet": "src/styles/components/_overlay.scss"
     }
   }
 }
