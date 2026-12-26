@@ -363,13 +363,50 @@ $pd-gold: $career-pd-gold;
 
   .picks :is(.pick,.skill-preview), .picks :is(.pick,.skill-preview) * { cursor: pointer; }
   #fundamentals .pick__open { text-wrap: pretty; }
-  // ---- the closing row: the film sets the height, so it is never cropped
-  .pickRow--6 { --cols: 1fr 1.265fr; grid-template-rows: auto auto; margin-bottom: 0; }
+  // ---- the closer: one selection around the skill tree and the film. It is the only
+  // box on the page that stays selected, so it needs no colour or finish of its own.
+  .closer {
+    --handle: linear-gradient(var(--rd-signal) 0 0);
+    position: relative;
+    container-type: inline-size;
+    margin-top: 60px;
+    padding: 40px 32px 32px;
+    border: 2px solid var(--rd-signal);
+    background: radial-gradient(rgb(27 27 27 / .2) 1px, transparent 1px) 0 0 / 16px 16px var(--rd-cool);
+    scroll-margin: 128px;
+    // Eight handles, centred on the line.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      pointer-events: none;
+      background: var(--handle) 0 0, var(--handle) 50% 0, var(--handle) 100% 0, var(--handle) 0 50%,
+        var(--handle) 100% 50%, var(--handle) 0 100%, var(--handle) 50% 100%, var(--handle) 100% 100%;
+      background-size: 14px 14px;
+      background-repeat: no-repeat;
+    }
+    .sel__chip { left: -2px; bottom: calc(100% + 10px); font-size: 12px; }
+    h2 { margin: 0 0 72px; font: 800 clamp(40px, 5.6vw, 80px)/1 var(--rd-heading); letter-spacing: -.05em; color: var(--rd-ink); text-wrap: balance; }
+    h3 { font-size: clamp(23px, 2vw, 28px); }
+    .pick__copy { padding: 20px 24px 14px; }
+    .pick__copy > p:not(.tag) { font-size: 16px; }
+    .pick:is(:hover, :focus-within) { border-color: var(--rd-signal); }
+  }
+  // The film sets the height, so it is never cropped, and both pictures share it.
+  .closer__pair {
+    --film: calc((100cqi - 24px) * 1.265 / 2.265 - 2px);
+    --art: calc(var(--film) * 9 / 16);
+    position: relative;
+    display: grid;
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1.265fr);
+    gap: 0 24px;
+    .pick__art { height: var(--art); border-bottom: 1px solid var(--rd-hairline); }
+    // The bar a design tool puts between two layers that move together.
+    &::after { content: ''; position: absolute; top: calc(var(--art) / 2 - 32px); right: calc(var(--film) + 12px); width: 4px; height: 64px; border-radius: 4px; background: var(--rd-signal); }
+  }
+  .closer__cursor { position: absolute; left: calc(100% - 4px); top: calc(100% - 4px); width: 26px; fill: var(--rd-ink); stroke: var(--rd-paper); stroke-width: 2; pointer-events: none; }
   .skill-preview { color: var(--rd-ink); text-decoration: none; }
   .skill-preview .pick__open i { font-style: normal; color: var(--rd-deep); }
-  // Both pictures take their height from the row, so neither card has to guess it from
-  // the other. --share is the film's part of the width left once the gap is out.
-  .pickRow--6 .pick__art { --share: calc(1.265 / 2.265); height: calc(((100cqi - 20px) * var(--share) - 14px) * 9 / 16); }
   .pick--film .pick__open { text-decoration: none; }
   .pick--film code, .pick__runtime {
     position: absolute; background: var(--rd-ink); color: $color-white; padding: 9px 14px; font: 14px var(--rd-mono);
@@ -378,18 +415,20 @@ $pd-gold: $career-pd-gold;
   // Up here it clears the film's own captions.
   .pick__runtime { top: 16px; right: 16px; border-radius: 30px; }
 
+  // Level 16 is drawn a size up and stands out over the top of the card.
   .skill-preview__tree {
-    --tall: min(91cqh, 62cqw);
+    --tall: min(90cqh, 62cqw);
     container-type: size;
     display: flex;
     justify-content: center;
-    align-items: center;
-    // No Paper under this one: the foil is the ground, with the dot grid printed on it.
-    background: radial-gradient(rgb(27 27 27 / .2) 1px, transparent 1px) 0 0 / 16px 16px;
-    > span { font: 500 32px Inter, sans-serif; color: var(--rd-signal); }
+    align-items: flex-end;
+    overflow: visible;
+    background: var(--rd-paper);
+    > span { align-self: center; padding-top: 40px; font: 600 32px var(--rd-body); color: var(--rd-signal); }
     .skill-character {
       height: var(--tall);
       margin-inline: calc(var(--tall) * -.097);
+      &[data-level="16"] { --tall: min(116cqh, 80cqw); }
       &[data-level="16"]::before {
         content: '';
         position: absolute;
@@ -527,13 +566,16 @@ $pd-gold: $career-pd-gold;
     .pickRow { row-gap: 20px; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
     .pickRow .pick { grid-template-rows: minmax(var(--h, 320px), 1fr) auto; }
     .pickRow--1 .pick:last-child, .pickRow--5 .pick:first-child, :is(.pickRow--2, .pickRow--4) .pick { grid-column: 1 / -1; }
-    .pickRow--6 .pick { grid-template-rows: auto 1fr; }
-    .pickRow--6 .pick__art { --share: .5; }
   }
   @media (max-width: 840px) {
-    .pickRow--6 .pick { grid-column: 1 / -1; }
-    .pickRow--6 .pick__art { height: calc((100cqi - 14px) * 9 / 16); }
-    .pickRow--6 .skill-preview__tree { height: calc((100cqi - 14px) * 10 / 16); }
+    .closer { padding: 28px 16px 16px; h2 { margin-bottom: clamp(56px, 12cqi, 88px); } }
+    .closer__pair {
+      --film: calc(100cqi - 2px);
+      grid-template: none / minmax(0, 1fr);
+      row-gap: 16px;
+      &::after { display: none; }
+    }
+    .closer__cursor { display: none; }
   }
   @media (max-width: 640px) {
     .picks__playground { grid-template-columns: 1fr; }
