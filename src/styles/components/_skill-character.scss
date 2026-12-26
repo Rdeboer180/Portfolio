@@ -1,0 +1,45 @@
+.skill-character {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  flex: none;
+  isolation: isolate;
+  pointer-events: auto;
+
+  &__figure, &__figure::before, &__figure::after {
+    position: absolute;
+    inset: 0;
+    background: url('../../images/press/level-16/outfits.webp') 0 0 / 400% 200% no-repeat;
+  }
+
+  &__figure { clip-path: inset(0 14%); }
+
+  &__tool {
+    position: absolute;
+    width: 32.23%;
+    left: 33.885%;
+    top: 50.45%;
+    aspect-ratio: 124 / 238;
+    background: url('../../images/press/level-16/pencil.svg') center / contain no-repeat;
+    filter: drop-shadow(2px 4px 2px rgb(0 0 0 / .27));
+  }
+
+  &[data-level="16"] &__figure {
+    background: none;
+    &::before {
+      content: '';
+      background: url('../../images/press/level-16/goggles.svg') center / 100% 100%,
+        url('../../images/press/level-16/outfits.webp') 0 0 / 400% 200%;
+      clip-path: inset(0 25% 75%);
+    }
+    &::after {
+      content: '';
+      background-position: 66.66667% 100%;
+      clip-path: inset(24.9% 0 0);
+    }
+  }
+
+  &[data-level="16"] &__tool {
+    top: 51.325%;
+    background-image: url('../../images/press/level-16/pen.svg');
+  }
+}

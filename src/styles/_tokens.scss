@@ -271,3 +271,13 @@
   --container-px: var(--gutter);
 }
 
+// Illustration paints scoped to the homepage skill sketch.
+#skill-tree {
+  --sketch-graphite: #55565a;
+  --sketch-paper: #fffef7;
+  --sketch-node: #edece7;
+  --sketch-rim: #f95a02;
+  --sketch-fold: #ae2600;
+  --sketch-shade: #871a02;
+  --sketch-edge: #fc6505;
+}
