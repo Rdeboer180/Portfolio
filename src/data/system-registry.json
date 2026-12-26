@@ -876,6 +876,11 @@
       "status": "proposed",
       "introduced": "PR #93",
       "stylesheet": "src/styles/components/_skill-character.scss"
+    },
+    "node-zero": {
+      "status": "proposed",
+      "introduced": "PR #95",
+      "stylesheet": "src/styles/components/_node-zero.scss"
     }
   }
 }
