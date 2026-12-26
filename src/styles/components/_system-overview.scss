@@ -409,7 +409,7 @@
     font: inherit;
     cursor: pointer;
 
-    &:hover { background: $color-neutral-lightest; }
+    &:hover { background: $color-secondary-lightest; }
     &:focus-visible { outline: 2px solid $color-primary; outline-offset: -2px; }
   }
 
@@ -439,7 +439,7 @@
     gap: $spacing-xs;
     margin: 0;
 
-    code { font-family: $font-family-mono; font-size: $font-size-caption; background: $color-neutral-lightest; padding: 1px 6px; border-radius: $radius-sm; }
+    code { font-family: $font-family-mono; font-size: $font-size-caption; background: $color-secondary-lightest; padding: 1px 6px; border-radius: $radius-sm; }
   }
 
   &__swatches {

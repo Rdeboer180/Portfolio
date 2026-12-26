@@ -31,7 +31,7 @@ if (!keepArt) rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'heroes'), { recursive: true });
 // the baked noise fields (bake-textures.mjs), asked for by the site's own path
 cpSync(join(here, 'textures'), join(out, 'textures'), { recursive: true });
-// the inside cover's sticker (bake-sticker.mjs), by its own hash for the same reason as the heroes
+// the sticker sheet's skill tree (bake-sticker.mjs), by its own hash for the same reason as the heroes
 cpSync(join(here, 'stickers'), join(out, 'stickers'), { recursive: true });
 const sticker = `/binder-home/stickers/skill-tree.webp?v=${createHash('sha256').update(readFileSync(join(here, 'stickers/skill-tree.webp'))).digest('hex').slice(0, 8)}`;
 

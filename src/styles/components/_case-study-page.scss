@@ -1315,7 +1315,7 @@
   @media (hover: hover) and (pointer: fine) {
     &__pager-link:hover {
       border-color: $color-primary-muted;
-      background: $color-neutral-lightest;
+      background: $color-secondary-lightest;
 
       .cs__pager-name,
       .cs__pager-arrow {
@@ -1346,7 +1346,8 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.92);
+  // the one overlay darker than the shared dim: the picture is all there is to see
+  background: rgba($color-neutral-dark, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1365,63 +1366,25 @@
     max-height: 90vh;
     object-fit: contain;
     border-radius: $radius-lg;
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+    box-shadow: $shadow-xl;
   }
 
+  // the shared round control (_overlay.scss); only where each one sits is here
+  &__close,
+  &__prev,
+  &__next { position: fixed; }
+
   &__close {
-    position: fixed;
     top: $spacing-xl;
     right: $spacing-xl;
-    background: rgba(255, 255, 255, 0.12);
-    border: none;
-    color: #fff;
-    font-size: 18px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background $transition-fast;
-    backdrop-filter: blur(6px);
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
   }
 
   &__prev,
-  &__next {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.12);
-    border: none;
-    color: #fff;
-    font-size: 20px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background $transition-fast;
-    backdrop-filter: blur(6px);
+  &__next { top: calc(50% - 22px); }
 
-    &:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-  }
+  &__prev { left: $spacing-xl; }
 
-  &__prev {
-    left: $spacing-xl;
-  }
-
-  &__next {
-    right: $spacing-xl;
-  }
+  &__next { right: $spacing-xl; }
 
   &__counter {
     position: fixed;
@@ -1581,10 +1544,10 @@
 // Mount-only keyframes (conditional render); close stays instant on purpose —
 // dismissal should never lag the user's intent to leave.
 .cs-lightbox {
-  animation: csLightboxBackdrop 200ms ease-out;
+  animation: csLightboxBackdrop $overlay-in $ease-out;
 
   &__img {
-    animation: csLightboxImg 250ms $ease-out;
+    animation: csLightboxImg $overlay-in $ease-out;
   }
 }
 

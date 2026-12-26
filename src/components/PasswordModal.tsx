@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { verifyPassword } from '../utils/unlock';
 import { rememberSealKeyFor } from '../utils/sealedMedia';
 import { EMAIL_HREF } from '../data/site';
+import OverlayButton from './OverlayButton';
 
 type Variant = 'case-study' | 'site';
 
@@ -59,14 +60,6 @@ const LockIcon = () => (
        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="4" y="10.5" width="16" height="10.5" rx="2" />
     <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-       strokeLinecap="round" aria-hidden="true">
-    <line x1="6" y1="6" x2="18" y2="18" />
-    <line x1="18" y1="6" x2="6" y2="18" />
   </svg>
 );
 
@@ -172,14 +165,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
         ref={contentRef}
         onKeyDown={handleKeyDown}
       >
-        <button
-          type="button"
-          className="password-modal__close"
-          onClick={onDismiss}
-          aria-label="Close and keep browsing without the protected work"
-        >
-          <CloseIcon />
-        </button>
+        <OverlayButton glyph="close" className="overlay-button--corner" onClick={onDismiss} label="Close and keep browsing without the protected work" />
 
         <span className="password-modal__icon"><LockIcon /></span>
         <h2 id="pwd-modal-title">{copy.title}</h2>
@@ -189,13 +175,13 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
           <div className="password-modal__buttons">
             <button
               ref={unlockBtnRef}
-              className="password-modal__button password-modal__button--primary"
+              className="btn btn--primary btn--md"
               onClick={copy.overviewFirst ? decline : () => setShowPassword(true)}
             >
               {copy.primary}
             </button>
             <button
-              className="password-modal__button password-modal__button--secondary"
+              className="btn btn--secondary btn--md"
               onClick={copy.overviewFirst ? () => setShowPassword(true) : decline}
             >
               {copy.secondary}
@@ -212,12 +198,12 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
               autoFocus
             />
             <div className="password-modal__buttons">
-              <button type="submit" className="password-modal__button password-modal__button--primary">
+              <button type="submit" className="btn btn--primary btn--md">
                 Unlock
               </button>
               <button
                 type="button"
-                className="password-modal__button password-modal__button--secondary"
+                className="btn btn--secondary btn--md"
                 onClick={() => setShowPassword(false)}
               >
                 Back

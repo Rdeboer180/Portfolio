@@ -4,6 +4,7 @@ import PageShell from './components/PageShell';
 import { isPanelRoute } from './utils/panelRoutes';
 import { isReviewPath, REVIEW_BASE } from './utils/reviewRoutes';
 import { usePanelNavigation } from './hooks/usePanelNavigation';
+import { useFocusOnPress } from './hooks/useFocusOnPress';
 import { NotesPage, NotePage } from './utils/notePages';
 import { savedScroll, saveScroll } from './utils/scrollMemory';
 import ProjectPanel from './components/ProjectPanel';
@@ -60,6 +61,7 @@ function RouteEffects() {
   const previousPanelHasReturnScroll = useRef(false);
   const navigationType = useNavigationType();
   const previousPath = useRef(location.pathname);
+  useFocusOnPress();
 
   useLayoutEffect(() => () => saveScroll(location.key, window.scrollY), [location.key]);
 

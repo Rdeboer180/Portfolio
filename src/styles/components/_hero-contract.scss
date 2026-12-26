@@ -418,7 +418,7 @@
     pointer-events: none;
   }
   &[data-ink-settled="true"]::before { opacity: 1; }
-  &.footer::before { background: var(--color-neutral-lightest); }
+  &.footer::before { background: var(--color-secondary-light); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero--contract ~ .ink-ground::before,

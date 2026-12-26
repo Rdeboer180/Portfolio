@@ -580,7 +580,7 @@
 
   &__component-preview {
     padding: $spacing-2xl;
-    background: $color-neutral-lightest;
+    background: $color-secondary-lightest;
     border-radius: $radius-xl;
     display: flex;
     flex-wrap: wrap;  // a row of specimens wraps on a phone instead of clipping
@@ -607,6 +607,8 @@
     padding: $spacing-sm 0;
     border-bottom: 1px solid $color-neutral-light;
   }
+
+  &__overlay-row { display: flex; gap: $spacing-sm; }
 
   &__spec-label {
     min-width: 100px;

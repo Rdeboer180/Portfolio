@@ -2,6 +2,19 @@
 
 // The bridge from the hero to the eight lists, and the two filmed scenes.
 .about-channel {
+  // ---- a family photo: one thing to look at, so a modal (DESIGN.md, Overlays)
+  #memories {
+    max-width: min(90vw, 490px);
+    margin: auto;
+    padding: 20px;
+    border: 1px solid $color-border-default;
+    border-radius: $radius-2xl;
+    color: var(--rd-ink);
+    box-shadow: $shadow-lg;
+    &::backdrop { background: $color-overlay-dim; }
+    #label { display: block; min-height: 24px; padding-right: 48px; }
+    #title { font: 800 clamp(22px, 2.4vw, 32px)/1.1 var(--rd-heading); letter-spacing: -.035em; }
+  }
   #contents .full8 { display: block; width: 100%; height: auto; max-height: 67vh; object-fit: contain; }
 
   // ---- the bridge
@@ -169,11 +182,11 @@
   .aiDefs { position: absolute; }
   .screen8 [aria-hidden] { user-select: none; }
   .aiMenu, .aiControl, .aiTitle, .aiStatus { position: absolute; left: 0; right: 0; display: flex; align-items: center; white-space: nowrap; }
-  .aiMenu { top: 0; height: 2.9cqw; gap: 1.55cqw; padding: 0 1.2cqw; font-size: 1.5cqw; background: repeating-linear-gradient(#{$color-white} 0 1px, #{$color-neutral-lightest} 1px 2px); border-bottom: 1px solid $ai-menu; box-shadow: 0 1px 3px rgb(0 0 0 / .3); z-index: 2; }
+  .aiMenu { top: 0; height: 2.9cqw; gap: 1.55cqw; padding: 0 1.2cqw; font-size: 1.5cqw; background: repeating-linear-gradient(#{$color-white} 0 1px, #{$color-secondary-lightest} 1px 2px); border-bottom: 1px solid $ai-menu; box-shadow: 0 1px 3px rgb(0 0 0 / .3); z-index: 2; }
   .aiMenu svg { height: 1.8cqw; fill: $ai-logo; }
   .aiMenu time { margin-left: auto; }
   .aiMenu em { width: 1.7cqw; height: 1.7cqw; border-radius: 50%; background: radial-gradient(circle at 44% 42%, #{$color-white} 0 18%, transparent 20%), radial-gradient(circle at 50% 28%, $ai-search-light, $ai-search-dark 70%); }
-  .aiControl { top: 2.9cqw; height: 3.4cqw; gap: .7cqw; padding: 0 1.6cqw 0 2.4cqw; font-size: 1.22cqw; background: repeating-linear-gradient(#{$color-neutral-lightest} 0 1px, #{$color-neutral-light} 1px 2px); border-bottom: 1px solid $ai-toolbar; }
+  .aiControl { top: 2.9cqw; height: 3.4cqw; gap: .7cqw; padding: 0 1.6cqw 0 2.4cqw; font-size: 1.22cqw; background: repeating-linear-gradient(#{$color-secondary-lightest} 0 1px, #{$color-neutral-light} 1px 2px); border-bottom: 1px solid $ai-toolbar; }
   .aiControl > span:first-child { margin-right: 2.4cqw; }
   .aiLink { color: $ai-link; border-bottom: 1px dotted $ai-link; margin-left: 1cqw; }
   .aiWell, .aiField { position: relative; height: 2cqw; border: 1px solid #{$color-neutral-muted}; background: #{$color-white}; text-decoration: none; }
@@ -187,7 +200,7 @@
   .aiLights i { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: radial-gradient(circle at 50% 24%, #{$color-white} 4%, transparent 34%), radial-gradient(circle at 50% 90%, #{$color-primary-md}, $ai-close 60%); box-shadow: inset 0 0 0 .1cqw rgb(0 0 0 / .4); }
   .aiLights i:nth-child(2) { background: radial-gradient(circle at 50% 24%, #{$color-white} 4%, transparent 34%), radial-gradient(circle at 50% 90%, $ai-min-highlight, $ai-min 60%); }
   .aiLights i:nth-child(3) { background: radial-gradient(circle at 50% 24%, #{$color-white} 4%, transparent 34%), radial-gradient(circle at 50% 90%, $ai-max-highlight, $ai-max 60%); }
-  .aiTools { position: absolute; left: 1.1cqw; top: 10.2cqw; width: 8.2cqw; padding: 1.6cqw .55cqw .8cqw; background: linear-gradient(#{$color-neutral-light}, $ai-toolbox) 0 0 / 100% 1.6cqw no-repeat, repeating-linear-gradient(#{$color-neutral-lightest} 0 1px, #{$color-neutral-light} 1px 2px); box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 .6cqw 1.4cqw rgb(0 0 0 / .45); }
+  .aiTools { position: absolute; left: 1.1cqw; top: 10.2cqw; width: 8.2cqw; padding: 1.6cqw .55cqw .8cqw; background: linear-gradient(#{$color-neutral-light}, $ai-toolbox) 0 0 / 100% 1.6cqw no-repeat, repeating-linear-gradient(#{$color-secondary-lightest} 0 1px, #{$color-neutral-light} 1px 2px); box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 .6cqw 1.4cqw rgb(0 0 0 / .45); }
   .aiFlower { height: 3cqw; margin: 0 -.45cqw .55cqw; border-bottom: 1px solid #{$color-neutral-dark}; background: #{$color-white} var(--art-disc) 86% 21% / 240% auto; }
   .aiGroup { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: .5cqw; padding: 1px; background: #{$color-neutral-muted}; }
   .aiGroup i { position: relative; height: 2.78cqw; display: grid; place-items: center; background: linear-gradient(#{$color-neutral-light}, #{$color-white}); }
@@ -199,17 +212,17 @@
   .aiPaint .aiStrokeBox { left: 2.7cqw; top: 2.2cqw; }
   .aiPaint svg { position: absolute; right: .5cqw; top: .3cqw; width: 1.6cqw; }
   .aiTrio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; margin-top: .4cqw; background: #{$color-neutral-muted}; }
-  .aiTrio i { height: 2cqw; background: linear-gradient(90deg, #{$color-white}, $ai-ink) center / 1.1cqw 1.1cqw no-repeat, #{$color-neutral-lightest}; }
+  .aiTrio i { height: 2cqw; background: linear-gradient(90deg, #{$color-white}, $ai-ink) center / 1.1cqw 1.1cqw no-repeat, #{$color-secondary-lightest}; }
   .aiTrio i:first-child { background: linear-gradient(#{$color-neutral-dark} 0 0) center / 1.1cqw 1.1cqw no-repeat, $ai-stroke; }
-  .aiTrio i:last-child { background: linear-gradient(to bottom right, transparent 44%, $ai-none 45% 55%, transparent 56%) center / 1.1cqw 1.1cqw no-repeat, #{$color-neutral-lightest}; }
-  .aiTrio--view i, .aiTrio--view i:first-child, .aiTrio--view i:last-child { background: linear-gradient(#{$color-neutral-muted} 25%, $ai-view 26%) center / 1.3cqw 1.1cqw no-repeat, #{$color-neutral-lightest}; }
+  .aiTrio i:last-child { background: linear-gradient(to bottom right, transparent 44%, $ai-none 45% 55%, transparent 56%) center / 1.1cqw 1.1cqw no-repeat, #{$color-secondary-lightest}; }
+  .aiTrio--view i, .aiTrio--view i:first-child, .aiTrio--view i:last-child { background: linear-gradient(#{$color-neutral-muted} 25%, $ai-view 26%) center / 1.3cqw 1.1cqw no-repeat, #{$color-secondary-lightest}; }
   .aiTrio--view i:first-child { background-color: $ai-stroke; }
-  .aiPalettes { position: absolute; right: 1.1cqw; top: 10.2cqw; width: 18.5cqw; background: #{$color-neutral-lightest}; box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 .6cqw 1.4cqw rgb(0 0 0 / .45); }
-  .aiPalettes .aiLights { padding: .4cqw .7cqw; background: linear-gradient(#{$color-neutral-lightest}, #{$color-notebook-rule}); border-bottom: 1px solid $ai-palette; }
+  .aiPalettes { position: absolute; right: 1.1cqw; top: 10.2cqw; width: 18.5cqw; background: #{$color-secondary-lightest}; box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 .6cqw 1.4cqw rgb(0 0 0 / .45); }
+  .aiPalettes .aiLights { padding: .4cqw .7cqw; background: linear-gradient(#{$color-secondary-lightest}, #{$color-notebook-rule}); border-bottom: 1px solid $ai-palette; }
   .aiPalettes .aiLights i { width: .95cqw; height: .95cqw; background: #{$color-notebook-paper-light}; box-shadow: inset 0 0 0 .14cqw $ai-palette-light; }
   .aiTabs { display: flex; height: 2.3cqw; padding-left: .6cqw; font-size: 1.2cqw; line-height: 2.3cqw; background: linear-gradient(#{$color-notebook-rule}, $ai-tab); }
   .aiTabs span { padding: 0 .8cqw; color: #{$color-neutral-standard}; }
-  .aiTabs .is-on { color: #{$color-neutral-dark}; background: #{$color-neutral-lightest}; border-radius: .7cqw 1.2cqw 0 0; }
+  .aiTabs .is-on { color: #{$color-neutral-dark}; background: #{$color-secondary-lightest}; border-radius: .7cqw 1.2cqw 0 0; }
   .aiRamp { height: 1.9cqw; margin: .7cqw .6cqw .8cqw; border: 1px solid #{$color-neutral-dark}; background: linear-gradient(rgb(255 255 255 / .75), transparent 45%, rgb(0 0 0 / .85)), linear-gradient(90deg, $ai-ramp-red, $ai-ramp-yellow 17%, $ai-ramp-green 38%, $ai-ramp-cyan 55%, $ai-ramp-blue 70%, $ai-ramp-pink 88%, $ai-ramp-red); }
   #opening .swatch8 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; margin: .6cqw; padding: 1px; background: #{$color-neutral-dark}; }
   #opening .swatch8 button { position: relative; pointer-events: auto; cursor: pointer; aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; }

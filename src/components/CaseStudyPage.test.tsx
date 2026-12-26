@@ -44,7 +44,9 @@ test('component comparison changes evidence and caption, and lightbox restores f
   const dialog = screen.getByRole('dialog', { name: 'Image lightbox' });
   expect(within(dialog).getByRole('img')).toHaveAttribute('src', '/images/work/wheelrack/evidence/product-variants.png');
   expect(within(dialog).getByRole('button', { name: 'Close lightbox' })).toHaveFocus();
-  fireEvent.keyDown(document, { key: 'Escape' });
+  // fireEvent answers false once the press is claimed: the study's own dialog
+  // must not hear it, or Escape closes the picture and the study together
+  expect(fireEvent.keyDown(document, { key: 'Escape' })).toBe(false);
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(image).toHaveFocus();
 });

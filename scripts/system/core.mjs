@@ -24,13 +24,14 @@ export const CODES = {
   BTN001: 'A second button: .btn restyled outside its source',
   BTN002: 'A .btn with no variant',
   BTN003: 'An external arrow (↗) on a link that stays on the site',
+  OVL001: 'An overlay with its own dim or blur',
 };
 
 /** What the steel curtain stops a merge on: deterministic and unambiguous. Everything else is reported. */
 export const blocksMerge = (f) =>
   ((f.code === 'SYS001' || f.code === 'SYS003') && f.verdict !== 'none') ||
   f.code === 'SYS002' || f.code === 'SYS004' || f.code === 'A11Y001' || f.code === 'A11Y003' ||
-  f.code === 'BTN001' || f.code === 'BTN002';
+  f.code === 'BTN001' || f.code === 'BTN002' || f.code === 'OVL001';
 
 export const COMMON_BLOCKS = new Set(['reveal-fade', 'reveal-mask', 'sr-only', 'btn', 'animated-bold']);
 
@@ -414,6 +415,27 @@ export const checkButtons = (text, file = '') => {
       if (raw.includes('↗') && /(?:\bto=|href=["'{]+\/)/.test(raw) && !/_blank/.test(raw)) {
         add('BTN003', i + 1, '↗', 'Use → for a page on this site. ↗ is for a new tab or another site.');
       }
+    }
+  });
+  return findings;
+};
+
+/**
+ * The overlay rules (DESIGN.md, Overlays, 26 Dec 2026): every ::backdrop is the
+ * one dim, $color-overlay-dim, with no blur (OVL001). Its opacity, transition
+ * and animation are the overlay's own business.
+ */
+export const checkOverlays = (text) => {
+  const findings = [];
+  const lines = text.split('\n');
+  lines.forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line.includes('::backdrop') || !line.includes('{') || /^(?:\/\/|\*|\/\*)/.test(line)) return;
+    let body = raw.slice(raw.indexOf('{', raw.lastIndexOf('::backdrop')) + 1);
+    for (let j = i + 1; !body.includes('}') && j < lines.length; j += 1) body += `\n${lines[j]}`;
+    for (const [, prop, value] of body.slice(0, body.indexOf('}') + 1 || undefined).matchAll(/(?:^|[\s;{])((?:-webkit-)?backdrop-filter|background(?:-color)?)\s*:\s*([^;}]+)/g)) {
+      const own = prop.endsWith('filter') ? value.trim() !== 'none' : !value.includes('$color-overlay-dim');
+      if (own) findings.push({ code: 'OVL001', line: i + 1, found: `::backdrop { ${prop}: ${value.trim()} }`, suggestion: 'Use $color-overlay-dim and no blur, so every overlay sets the page aside the same way.', rule: CODES.OVL001 });
     }
   });
   return findings;

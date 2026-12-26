@@ -302,7 +302,7 @@
   .stops .proof b { display: block; font: 700 var(--text-caption)/var(--leading-caption) var(--font-heading); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-neutral-muted); }
 
   // ── get in touch, as a fly-out ─────────────────────────────────────────
-  &__scrim { position: fixed; inset: 0; z-index: 900; background: $color-drawer-scrim; border: 0; padding: 0; cursor: pointer; transition: background-color 250ms var(--ease-out); }
+  &__scrim { position: fixed; inset: 0; z-index: 900; background: $color-overlay-dim; border: 0; padding: 0; cursor: pointer; transition: background-color 250ms var(--ease-out); }
   &__flyout {
     position: fixed;
     top: 0;

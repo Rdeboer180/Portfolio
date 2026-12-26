@@ -420,7 +420,7 @@ $ipad-glass: linear-gradient(158deg, #202024 0%, #0c0c0e 38%, #101013 70%, #1919
   border: 0;
   border-radius: var(--radius-md);
   background: $color-white;
-  &::backdrop { background: $color-drawer-scrim; }
+  &::backdrop { background: $color-overlay-dim; }
   // centred in the viewport on every page, whatever the page's own resets say
   &[open] { display: grid; justify-items: end; gap: $spacing-sm; position: fixed; inset: 0; margin: auto; height: fit-content; }
   video { display: block; width: 100%; aspect-ratio: 16 / 9; background: $color-neutral-dark; }

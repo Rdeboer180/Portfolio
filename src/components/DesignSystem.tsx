@@ -11,6 +11,7 @@ import { SystemsBoard } from './SystemsInPractice';
 import SystemOverview from './SystemOverview';
 import SystemCatalogExplorer from './SystemCatalogExplorer';
 import HoloSticker from './HoloSticker';
+import OverlayButton from './OverlayButton';
 import snapshot from '../data/system-snapshot.json';
 import '../styles/styles.scss';
 import SiteNav from './SiteNav';
@@ -245,6 +246,19 @@ const ButtonsSection: React.FC = () => {
           <div className="ds__spec-row"><span className="ds__spec-label">Source</span><code className="ds__spec-value">src/styles/components/_button.scss · _pager · _segmented · _text-link</code></div>
           <div className="ds__spec-row"><span className="ds__spec-label">Outside the app</span><code className="ds__spec-value">/system/button.css, built from the same files · the playground links it, the binder loads it into its shadow root</code></div>
           <div className="ds__spec-row"><span className="ds__spec-label">Steel curtain</span><code className="ds__spec-value">BTN001 blocks a page restyling a sticker · BTN002 blocks a .btn with no variant · BTN003 reports ↗ on an internal link</code></div>
+        </div>
+      </div>
+
+      <div className="ds__btn-group">
+        <h3 className="ds__subsection-title">Fly out or modal</h3>
+        <div className="ds__spec-table">
+          <div className="ds__spec-row"><span className="ds__spec-label">Fly out</span><code className="ds__spec-value">something you read or browse · right edge, full height · 400ms in, 200ms out</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">Modal</span><code className="ds__spec-value">one thing to look at or answer · centered, 16px corners · 400ms in, gone at once</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">Both</span><code className="ds__spec-value">Ink at 55%, no blur · close, Escape or a click outside</code></div>
+          <div className="ds__spec-row"><span className="ds__spec-label">Close, previous, next</span>
+            <span className="ds__overlay-row" inert><OverlayButton glyph="previous" label="Previous (example)" /><OverlayButton glyph="next" label="Next (example)" /><OverlayButton glyph="close" label="Close (example)" /></span>
+          </div>
+          <div className="ds__spec-row"><span className="ds__spec-label">Steel curtain</span><code className="ds__spec-value">OVL001 blocks an overlay with its own dim or blur</code></div>
         </div>
       </div>
     </section>
@@ -517,7 +531,7 @@ const NavigationContent: React.FC = () => {
             <div className="ds__spec-table">
               <div className="ds__spec-row">
                 <span className="ds__spec-label">Container</span>
-                <code className="ds__spec-value">bg: #f5f5f5 · radius: 9999px · padding: 8px 24px</code>
+                <code className="ds__spec-value">bg: Cool Paper · radius: 9999px · padding: 8px 24px</code>
               </div>
               <div className="ds__spec-row">
                 <span className="ds__spec-label">Icon</span>
@@ -681,7 +695,7 @@ const CardsContent: React.FC = () => (
             </div>
             <div className="ds__spec-row">
               <span className="ds__spec-label">Avatar</span>
-              <code className="ds__spec-value">48px circle · fallback: initial letter on #f5f5f5</code>
+              <code className="ds__spec-value">48px circle · fallback: initial letter on Cool Paper</code>
             </div>
             <div className="ds__spec-row">
               <span className="ds__spec-label">Name</span>

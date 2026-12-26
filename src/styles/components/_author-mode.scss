@@ -361,7 +361,7 @@
   font-family: $font-family-primary;
 
   // Solid ink scrim, same as the password modal: no frosted glass.
-  &::backdrop { background: rgba(27, 27, 27, 0.6); }
+  &::backdrop { background: $color-overlay-dim; }
 
   &__body { padding: 28px 32px 24px; }
 

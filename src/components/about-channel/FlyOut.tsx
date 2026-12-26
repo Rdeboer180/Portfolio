@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import DismissStrip from '../DismissStrip';
 import LoopVideo from '../LoopVideo';
+import OverlayButton from '../OverlayButton';
 import PrototypeFrame from '../PrototypeFrame';
 import WheelRackFitmentPrototype from '../WheelRackFitmentPrototype';
 import PlayDraftClockPrototype from '../PlayDraftClockPrototype';
@@ -106,22 +108,43 @@ const BODY: Record<PickId, (props: DetailProps) => React.ReactNode> = {
 
 const HOUSE = 'cubic-bezier(.2,.8,0,1)';
 
-/** One dialog for every tile. It grows out of the tile that opened it. */
+// Fly out or modal (DESIGN.md, Overlays). Early work is a shelf to browse, so it
+// flies out from the right, with its own arrows. Every other pick is one thing to
+// look at, so it opens in the middle, and its arrows move between those only:
+// an arrow never changes the shape of what is open.
+const isFlyOut = (id: PickId) => id === 'early-work';
+const MODALS: PickId[] = ORDER.filter((id) => !isFlyOut(id));
+
+/** One dialog for every tile. A modal grows out of the tile that opened it. */
 export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom; snap: SnapProps; onMove: (id: PickId) => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const still = useReducedMotion();
-  const at = open.id === 'video' ? -1 : ORDER.indexOf(open.id), pick = PICKS[open.id];
-  const go = (d: number) => onMove(ORDER[(at + d + ORDER.length) % ORDER.length]);
+  const title = useRef<HTMLHeadingElement>(null);
+  const [leaving, setLeaving] = useState(false);
+  const out = isFlyOut(open.id);
+  const at = MODALS.indexOf(open.id), pick = PICKS[open.id];
+  const go = (d: number) => onMove(MODALS[(at + d + MODALS.length) % MODALS.length]);
+  // A fly out slides back the way it came. A modal just goes.
+  const leave = () => {
+    const el = box.current;
+    if (!el?.open || leaving) return;
+    if (!out || still) { el.close(); return; }
+    setLeaving(true);
+    const opts: KeyframeAnimationOptions = { duration: 200, easing: HOUSE, fill: 'forwards' };
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { ...opts, pseudoElement: '::backdrop' });
+    el.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], opts).onfinish = () => el.close();
+  };
 
   useEffect(() => {
     const el = box.current;
     if (!el || el.open) return undefined;
     const back = document.activeElement as HTMLElement | null;
     el.showModal();
-    document.documentElement.style.overflow = 'hidden';
+    // the title first, as in a case study, not whichever button comes first
+    title.current?.focus({ preventScroll: true });
     if (open.from && !still) {
       const to = el.getBoundingClientRect(), a = open.from;
-      el.animate(open.id === 'early-work' ? [
+      el.animate(out ? [
         { transform: 'translateX(100%)' },
         { transform: 'translateX(0)' },
       ] : [
@@ -129,7 +152,7 @@ export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom
         { transform: 'none', opacity: 1 },
       ], { duration: 400, easing: HOUSE });
     }
-    return () => { document.documentElement.style.overflow = ''; back?.focus({ preventScroll: true }); };
+    return () => { back?.focus({ preventScroll: true }); };
   // the dialog opens once; moving between picks only changes its content
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -137,16 +160,17 @@ export default function FlyOut({ open, snap, onMove, onClose }: { open: OpenFrom
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/click-events-have-key-events -- Escape and the Close button do the same
-    <dialog ref={box} className="fly" data-pick={open.id} aria-labelledby="fly-title" onClose={onClose} onClick={(e) => { if (e.target === box.current) box.current?.close(); }}>
+    <dialog ref={box} className={`fly${out ? ' fly--out' : ''}`} data-pick={open.id} aria-labelledby="fly-title" onClose={onClose} onCancel={(e) => { if (e.target !== box.current) return; e.preventDefault(); leave(); }} onClick={(e) => { if (e.target === box.current) leave(); }}>
+      {out && <DismissStrip label="Back to About" open={!leaving} onDismiss={leave} width="var(--fly-width)" />}
       <div className="fly__in">
         <header>
-          <div><p className="tag">{pick.tag}</p><h2 id="fly-title">{pick.title}</h2></div>
-          <nav aria-label="Picks">
+          <div><p className="tag">{pick.tag}</p><h2 id="fly-title" ref={title} tabIndex={-1}>{pick.title}</h2></div>
+          <nav aria-label={at >= 0 ? 'Picks' : 'Close'}>
             {at >= 0 && <>
-              <button type="button" aria-label="Previous pick" onClick={() => go(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg></button>
-              <button type="button" aria-label="Next pick" onClick={() => go(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></button>
+              <OverlayButton glyph="previous" label="Previous pick" onClick={() => go(-1)} />
+              <OverlayButton glyph="next" label="Next pick" onClick={() => go(1)} />
             </>}
-            <button type="button" aria-label="Close" onClick={() => box.current?.close()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
+            <OverlayButton glyph="close" label="Close" onClick={leave} />
           </nav>
         </header>
         <div className="fly__body" key={open.id}>

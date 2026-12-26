@@ -136,6 +136,8 @@ export function mountNodeZero(host) {
       host.style.height = phone ? 'auto' : h + 'px';
       for (let [name, v] of Object.entries({
         span,
+        /* the scene's scale, never above 1: the card's close stays a 44px target on a small window */
+        fit: Math.min(1, z),
         ring: Math.min(span, 1.17),
         bodySize: (height - 321) / 571,
         panelSize: Math.min(1.13, span),
@@ -784,7 +786,7 @@ export function mountNodeZero(host) {
       (ink ? 'white' : 'var(--ink)') +
       ';--stamp:' +
       (ink ? 'var(--or)' : 'var(--ink)') +
-      '"><button aria-label="Close card">×</button><small>' +
+      '"><button class="overlay-button" aria-label="Close card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><small>' +
       (num < 0 ? 'SKILL' : String(num + 1).padStart(2, '0')) +
       '　/　' +
       (k >= 0

@@ -73,7 +73,7 @@ function lightPockets(el: HTMLDivElement) {
   detachLight = attachCardLight(grid, { selector: '.pocket--raised:not(.is-flying, .is-open) .face--front' });
 }
 
-// The inside cover's stickers are site links. A click goes through the router;
+// The sticker sheet's two are site links. A click goes through the router;
 // the address itself keeps a new tab inside /dive too.
 const pointStickers = (el: HTMLDivElement) => {
   el.shadowRoot?.querySelectorAll<HTMLAnchorElement>('a[data-route]').forEach((link) => {
@@ -219,8 +219,8 @@ const CaseStudyBinder: React.FC = () => {
         <div className="case-binder__head">
           <h2 id="case-binder-title" className="case-binder__title">Systems, products, and tools I&rsquo;ve shipped</h2>
           <span className="case-binder__note" aria-hidden="true">
+            <svg viewBox="0 0 54 46" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M50 6c-18 2-34 12-42 34" /><path d="M16 34l-8 7-3-10" /></svg>
             {NOTE}
-            <svg viewBox="0 0 54 46" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6c18 2 34 12 42 34" /><path d="M38 34l8 7 3-10" /></svg>
           </span>
         </div>
       </div>

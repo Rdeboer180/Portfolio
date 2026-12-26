@@ -2,7 +2,7 @@
 // share. Run: node --test scripts/system/core.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blocksMerge, checkButtons, checkSource, designColors, nearestToken, relatives, reviewCatalogs, searchSystem, splitSections } from './core.mjs';
+import { blocksMerge, checkButtons, checkOverlays, checkSource, designColors, nearestToken, relatives, reviewCatalogs, searchSystem, splitSections } from './core.mjs';
 
 const tokens = { 'color-primary': '#f03d01', 'color-neutral-dark': '#1b1b1b', 'color-white': '#ffffff' };
 const catalog = {
@@ -112,6 +112,26 @@ test('Brad Frost lenses only show when their signal fired', async () => {
   });
   assert.deepEqual(lenses.map((l) => l.skill), ['ds-token-architecture', 'ds-inspection', 'vibe-killer', 'ds-ai-rails']);
   assert.ok(lenses.every((l) => !/—/.test(l.why)), 'no em dashes in the copy');
+});
+
+test('checkOverlays: one dim behind every overlay, and no blur', () => {
+  const scss = [
+    '.a::backdrop { background: $color-overlay-dim; animation: dim $overlay-in $ease-out; }',
+    '.b::backdrop { background: rgb(27 27 27 / .6); }',
+    '.c {',
+    '  &::backdrop {',
+    '    background: $color-overlay-dim;',
+    '    backdrop-filter: blur(8px);',
+    '  }',
+    '  &[open]::backdrop { opacity: 1; transition: opacity 1s; }',
+    '}',
+  ].join('\n');
+  const found = checkOverlays(scss);
+  assert.deepEqual(found.map((f) => [f.code, f.line, f.found]), [
+    ['OVL001', 2, '::backdrop { background: rgb(27 27 27 / .6) }'],
+    ['OVL001', 4, '::backdrop { backdrop-filter: blur(8px) }'],
+  ]);
+  assert.ok(found.every(blocksMerge));
 });
 
 test('checkButtons: one .btn, a variant on each, ↗ only off the site', () => {

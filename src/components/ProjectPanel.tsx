@@ -5,6 +5,7 @@ import { useUnlock } from '../context/UnlockContext';
 import { getHomeHref, HOME_TOP_STATE } from '../utils/homeSession';
 import ReadingErrorBoundary from './ReadingErrorBoundary';
 import DismissStrip from './DismissStrip';
+import OverlayButton from './OverlayButton';
 
 const readingPositions = new Map<string, number>();
 
@@ -26,7 +27,7 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
   // Mid-slide the panel is not a target for the pointer: the second click of
   // a double-click on a card lands on the backdrop or the dismiss strip beside
   // the arriving panel and shut it at once. The phase is 'open' for the whole
-  // 250ms slide, so the panel's own transform says when it has arrived (none
+  // 400ms slide, so the panel's own transform says when it has arrived (none
   // at rest, and always none with motion reduced).
   const atRest = () => !dialog.current || getComputedStyle(dialog.current).transform === 'none';
   const closeByPointer = () => { if (atRest()) close(); };
@@ -208,7 +209,11 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
         <Link to={getHomeHref()} state={HOME_TOP_STATE} className="project-panel__name">Ryan DeBoer</Link>
         {panelState?.previousReading && <button className="project-panel__back" onClick={() => navigate(-1)}>← Previous {panelState.previousReading}</button>}
       </div>
-      <button type="button" className="project-panel__close" onClick={close} aria-label={panelState?.backgroundLocation ? 'Close case study' : 'All work'}>{panelState?.backgroundLocation ? 'Close' : 'All work'} <span aria-hidden="true">×</span></button>
+      {/* Over a page it closes; opened by its own address there is no page
+          behind it, so the button says where it goes instead. */}
+      {panelState?.backgroundLocation
+        ? <OverlayButton glyph="close" label="Close case study" onClick={close} />
+        : <button type="button" className="btn btn--secondary btn--md" onClick={close}>All work</button>}
     </header>
     <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
     <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">Loading case study…</p>}><div key={location.pathname} className="project-panel__content">{children}</div></Suspense></ReadingErrorBoundary></div>

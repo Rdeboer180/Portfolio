@@ -739,7 +739,7 @@ const projects: Project[] = [
   // =============================================
   {
     slug: 'tire-categories',
-    coverGround: '#f5f5f5',
+    coverGround: '#f4f6f7',
     context: TIRE_RACK_CONTEXT,
     publicContext: PUBLIC_RETAILER_CONTEXT,
     thesis: 'Turn 40 confusing categories into choices people can actually make.',
@@ -1249,7 +1249,7 @@ const projects: Project[] = [
   // =============================================
   {
     slug: 'heatherwood',
-    coverGround: '#f5f5f5',
+    coverGround: '#f4f6f7',
     thesis: 'A brand and a site the owner could actually run herself.',
     annotations: {
       problem: 'Interest was there. The path to inquiry was not.',

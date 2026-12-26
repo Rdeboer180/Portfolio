@@ -18,6 +18,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import ProjectOverview from './ProjectOverview';
 import FramedViewport from './FramedViewport';
+import OverlayButton from './OverlayButton';
 import { ProjectContext } from './ProjectBrand';
 import WheelRackLibraryTour from './WheelRackLibraryTour';
 import BrandIntro from './BrandIntro';
@@ -52,7 +53,9 @@ const Lightbox: React.FC<{
   // Keyboard: Escape/Arrows + Tab trap
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { onClose(); return; }
+      // Closes the picture only: left alone, the study's own dialog took the
+      // same press and closed too.
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
       if (e.key === 'ArrowRight') { onNav((current.index + 1) % images.length); return; }
       if (e.key === 'ArrowLeft') { onNav((current.index - 1 + images.length) % images.length); return; }
 
@@ -89,14 +92,14 @@ const Lightbox: React.FC<{
       aria-label="Image lightbox"
       onClick={onClose}
     >
-      <button ref={closeRef} className="cs-lightbox__close" onClick={onClose} aria-label="Close lightbox">&#x2715;</button>
+      <OverlayButton glyph="close" label="Close lightbox" ref={closeRef} className="cs-lightbox__close" onClick={onClose} />
       <div className="cs-lightbox__content" onClick={(e) => e.stopPropagation()}>
         <img src={current.src} alt={current.alt} className="cs-lightbox__img" />
       </div>
       {images.length > 1 && (
         <>
-          <button ref={prevRef} className="cs-lightbox__prev" onClick={(e) => { e.stopPropagation(); onNav((current.index - 1 + images.length) % images.length); }} aria-label="Previous image">&#8592;</button>
-          <button ref={nextRef} className="cs-lightbox__next" onClick={(e) => { e.stopPropagation(); onNav((current.index + 1) % images.length); }} aria-label="Next image">&#8594;</button>
+          <OverlayButton glyph="previous" label="Previous image" ref={prevRef} className="cs-lightbox__prev" onClick={(e) => { e.stopPropagation(); onNav((current.index - 1 + images.length) % images.length); }} />
+          <OverlayButton glyph="next" label="Next image" ref={nextRef} className="cs-lightbox__next" onClick={(e) => { e.stopPropagation(); onNav((current.index + 1) % images.length); }} />
           <div className="cs-lightbox__counter" aria-live="polite" aria-atomic="true">{current.index + 1} / {images.length}</div>
         </>
       )}

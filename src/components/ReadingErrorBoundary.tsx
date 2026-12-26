@@ -9,7 +9,7 @@ export default class ReadingErrorBoundary extends React.Component<{ children: Re
     if (this.state.failed) return <section className="project-panel__loading" role="alert">
       <h2>This page was interrupted.</h2>
       <p>You can try loading it again or close the drawer to keep exploring.</p>
-      <button className="project-panel__close" onClick={() => this.setState({ failed: false })}>Try again</button>
+      <button type="button" className="btn btn--secondary btn--md" onClick={() => this.setState({ failed: false })}>Try again</button>
     </section>;
     return this.props.children;
   }

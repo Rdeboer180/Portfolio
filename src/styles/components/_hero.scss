@@ -222,7 +222,7 @@
         font-size: $font-size-body;
         color: $color-neutral-standard;
         text-decoration: none;
-        border-bottom: 1px solid $color-neutral-lightest;
+        border-bottom: 1px solid $color-secondary-lightest;
 
         &:last-child {
           border-bottom: 0;
@@ -855,7 +855,7 @@
 
   &__proof-band {
     position: relative;
-    background: $color-neutral-lightest;
+    background: $color-secondary-lightest;
     border-top: 1px solid $color-neutral-light;
     border-bottom: 1px solid $color-neutral-light;
     padding: $spacing-3xl 0;
@@ -901,7 +901,7 @@
     justify-content: center;
     margin-right: -8px;
     flex-shrink: 0;
-    border: 2px solid $color-neutral-lightest;
+    border: 2px solid $color-secondary-lightest;
     background: $color-white;
     transition: transform $transition-fast, z-index 0s;
 
@@ -989,7 +989,7 @@
     left: 0;
     right: 0;
     height: 24px;
-    background: $color-neutral-lightest;
+    background: $color-secondary-lightest;
     clip-path: polygon(0 0, 100% 0, 100% 0%, 0 100%);
     z-index: 0;
   }

@@ -1,0 +1,39 @@
+@import '../variables';
+// ── Overlays ─────────────────────────────────────────────────────────────────
+// What every overlay shares (DESIGN.md, "Overlays"). The dim, the two timings
+// and the drawer's edge are tokens in _variables.scss; this is the one round
+// control: close, previous, next (OverlayButton.tsx). It is also compiled into
+// /system/button.css, so the binder's lock dialog, in its shadow root, wears it.
+.overlay-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid $color-border-default;
+  border-radius: 50%;
+  background: $color-white;
+  color: $color-text-primary;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color $transition-fast;
+
+  > svg {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &:hover { border-color: currentColor; }
+  &:focus-visible { outline: 2px solid $color-primary; outline-offset: 3px; }
+
+  // the close in a modal with no header row
+  &--corner { position: absolute; top: 10px; right: 10px; z-index: 1; }
+}

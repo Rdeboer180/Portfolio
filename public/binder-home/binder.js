@@ -2549,6 +2549,13 @@ void main(){
   lock.unlock.addEventListener('click', () => lockStep(false));
   $('lockBack').addEventListener('click', () => { wrong(false); lockStep(true); });
   $('lockKeep').addEventListener('click', sendBack);
+  $('lockClose').addEventListener('click', sendBack);
+  // outside the dialog's own box: its padding is the dialog too
+  dlg.addEventListener('click', (e) => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sendBack();
+  });
   let unlockedFromDialog = false;
   lock.form.addEventListener('submit', async (e) => {
     e.preventDefault();
