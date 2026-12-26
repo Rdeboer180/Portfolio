@@ -297,7 +297,7 @@ The idea the component exists to carry: **the system is not owned by Figma or by
 
 ### Skill tree
 
-The main view at /talent-tree/ starts with all 30 skills and 89 points. Three branches sit on Ink beside six mastered cards. On phones, branch buttons switch between Design, Technical and Code. Each skill opens its rank and evidence. Equipped abilities link to work from the same proof records.
+The main view at /talent-tree/ starts with all 30 skills and ends on 91 points. Three branches sit beside six mastered cards, under the site header. Light or dark follows the browser until the switch in the header is pressed; the switch is the one thing this page adds to `SiteNav` (its `extra` slot). Ryan carries one tool a chapter, and there is no picker. On phones, branch buttons switch between Design, Technical and Code. Each skill opens its rank and evidence. Equipped abilities link to work from the same proof records. Where Ryan has named what a skill’s points were for (`learned` in history.ts), its card lists them and shows each one: Motion’s two run on the tree’s own Motion mark (`motionStudy.js`).
 
 Watch me level up plays seven chapters in 35 seconds. Scrolling interrupts playback. With reduced motion, the same control advances one chapter at a time. Full build restores the completed tree. Fit the controls and tree together in one dynamic viewport. Scale the lettering independently and map its points back to the board as they land. On About, link the entire Level 16 preview to the tree. With reduced motion, show the finished preview immediately.
 

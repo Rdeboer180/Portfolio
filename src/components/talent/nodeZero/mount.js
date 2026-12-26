@@ -1,7 +1,9 @@
 import { HISTORY } from '../../../data/talent/history';
 import outfits from '../../../images/press/level-16/outfits.webp';
 import chapters from './chapters.json';
-import { held, names, presets, tool } from './tools';
+import { RYAN_NODE_NOTES } from '../../../data/talent/ryan';
+import { runStudy, studyMarkup } from './motionStudy';
+import { carried, held, names } from './tools';
 import { shell } from './shell';
 const RYAN = ((d) => {
   const all = d.trees.flatMap((t) => t.skills.map((s) => ({ ...s, tree: t.id }))),
@@ -82,6 +84,19 @@ export function mountNodeZero(host) {
       };
     },
   };
+  /* The drawing was made with a 60px bar of its own on top (54px on phones). The site
+     header stands there now, so fit() slides the drawing up by that much. */
+  const BAR = 60,
+    PHONE_BAR = 54,
+    header = host.parentElement?.querySelector('.hero__nav');
+  function room() {
+    const bar = header?.offsetHeight || 0,
+      w = window.innerWidth,
+      h = Math.max(1, window.innerHeight - bar),
+      /* a phone on its side is wide enough for the board, but the board would shrink past reading */
+      tiny = w < 1000 && h / (900 - BAR) < 0.6;
+    return { w, h, bar, phone: w < 800 || w / h < 1.12 || tiny };
+  }
   function kit(o) {
     const { $, $$, clamp, ease } = K,
       N = 6,
@@ -104,19 +119,19 @@ export function mountNodeZero(host) {
       p0 = 0,
       dur = 1;
     function fit() {
-      const w = window.innerWidth,
-        h = window.innerHeight,
-        phone = w < 800 || w / h < 1.12,
-        z = phone ? 1 : Math.min(w / 1440, h / 900),
+      const { w, h, bar, phone } = room(),
+        z = phone ? 1 : Math.min(w / 1440, h / (900 - BAR)),
         width = w / z,
-        height = h / z,
-        span = phone ? 1 : width / 1440;
+        height = h / z + BAR,
+        span = phone ? 1 : width / 1440,
+        wordScale = Math.min(0.54, (w - 115) / 795);
       stage.classList.toggle('phone', phone);
       Object.assign(stage.style, {
         width: width + 'px',
         height: phone ? '' : height + 'px',
         transform: phone ? 'none' : 'scale(' + z + ')',
         transformOrigin: '0 0',
+        marginTop: -(phone ? PHONE_BAR : BAR) * z + 'px',
       });
       host.style.height = phone ? 'auto' : h + 'px';
       for (let [name, v] of Object.entries({
@@ -125,9 +140,12 @@ export function mountNodeZero(host) {
         bodySize: (height - 321) / 571,
         panelSize: Math.min(1.13, span),
         offset: Math.max(0, (height - 900) * 0.45) + 'px',
-        field: Math.max(230, Math.min(405, h * 0.405)) + 'px',
-        fieldN: Math.max(230, Math.min(405, h * 0.405)) / 320,
-        wordScale: Math.min(0.54, (w - 115) / 795),
+        nav: bar + 'px',
+        field: Math.max(230, Math.min(405, h * 0.45)) + 'px',
+        fieldN: Math.max(230, Math.min(405, h * 0.45)) / 320,
+        wordScale,
+        /* how far the big word outgrows its phone row, so the row of points starts under it */
+        wordDrop: Math.max(0, 138 * wordScale - 48) + 'px',
       }))
         stage.style.setProperty('--' + name, v);
       $$('.nd,.th').forEach((el) => {
@@ -278,6 +296,7 @@ export function mountNodeZero(host) {
     draw();
     document.fonts?.ready.then(() => {
       if (!controller.signal.aborted) {
+        fit();
         o.fonts();
         draw();
       }
@@ -298,6 +317,7 @@ export function mountNodeZero(host) {
   const { $, $$, clamp, seg, ease } = K,
     S = RYAN.stops,
     R = RYAN.rank,
+    TOTAL = RYAN.total(S.length - 1),
     six = ['typography', 'html', 'cms', 'figma', 'tokens', 'prototyping'],
     ORD = [
       'typography layout interaction motion tokens components accessibility governance research information-architecture',
@@ -425,7 +445,7 @@ export function mountNodeZero(host) {
   const AB = $$('.ab');
   $('#fx').innerHTML = '<div class="pu" style="position:absolute"></div>'.repeat(36);
   const PU = $$('.pu');
-  $('#pts pre').textContent = [...Array(90).keys()].join('\n');
+  $('#pts pre').textContent = [...Array(TOTAL + 1).keys()].join('\n');
   $('#lv pre').textContent = S.map((s) => s.lv).join('\n');
   const mk = (q, d) => {
       $(q).innerHTML = S.map((s) => `<span aria-hidden="true">${s.word.toUpperCase() + d}</span>`).join('');
@@ -489,47 +509,11 @@ export function mountNodeZero(host) {
     'Claude|Codex',
   ];
   const marks = 'Ps Ai Dw GH Xd Fi Re Sb Cl Cx'.split(' ');
-  const choices = presets.map((a) => a[0]);
   function equip(i) {
     $('#hero .held')?.remove();
-    $('#hero').insertAdjacentHTML('beforeend', held(choices[i], i));
-    $('#gearname').textContent = names[choices[i]] + '　⇄';
-    $('#hero').setAttribute('aria-label', 'Ryan with ' + names[choices[i]]);
+    $('#hero').insertAdjacentHTML('beforeend', held(carried[i], i));
+    $('#hero').setAttribute('aria-label', 'Ryan with ' + names[carried[i]]);
   }
-  $('#gearname').onclick = () => {
-    let i = lastOutfit;
-    originEl = $('#gearname');
-    veil.hidden = false;
-    [...stage.children].forEach((e) => (e.inert = e !== veil));
-    veil.innerHTML =
-      '<article id="choose"><button aria-label="Close">×</button><h2 id="ct">' +
-      S[i].word +
-      ' · Choose a tool</h2><section>' +
-      presets[i]
-        .map(
-          (n) =>
-            '<button data-tool="' +
-            n +
-            '" aria-pressed="' +
-            (n === choices[i]) +
-            '">' +
-            tool(n) +
-            names[n] +
-            '</button>'
-        )
-        .join('') +
-      '</section></article>';
-    $('#choose button').onclick = dismiss;
-    $('#choose button').focus();
-    $$('[data-tool]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          choices[i] = +b.dataset.tool;
-          equip(i);
-          dismiss();
-        })
-    );
-  };
   function actions(f, id, k, num) {
     const foot = $('footer', f),
       buttons =
@@ -595,7 +579,7 @@ export function mountNodeZero(host) {
       spaces.forEach((el, j) => el.classList.toggle('visited', j < whole));
     }
     const hop = Math.sin(fraction * Math.PI);
-    chip.style.left = ((whole - 0.5 + fraction) * 100) / 89 + '%';
+    chip.style.left = ((whole - 0.5 + fraction) * 100) / TOTAL + '%';
     chip.style.transform = 'translate(-50%,' + -hop * 13 + 'px) scale(' + (1 + hop * 0.17) + ')';
     chip.style.opacity = mid && u < 0.7 ? 1 : 0;
     const wave = seg(u, 0.63, 0.985),
@@ -690,8 +674,8 @@ export function mountNodeZero(host) {
   }
   let currentRank = '';
   function summary(i) {
-    let k = [0, 0, 0, 2, 5, 4, 5][i],
-      id = six[k],
+    /* Dive rests on what comes next: Motion. Its mastery is announced on the way in. */
+    let id = ['typography', 'typography', 'typography', 'cms', 'prototyping', 'tokens', 'motion'][i],
       r = N[id].was;
     if (currentRank === id + r) return;
     currentRank = id + r;
@@ -705,7 +689,7 @@ export function mountNodeZero(host) {
       RYAN.skill(id).name +
       ' ↗</strong></span>';
     $('#recap').onclick = () => {
-      card(CD[k]);
+      card(CD[six.indexOf(id)] || N[id].el);
       originEl = $('#recap');
     };
   }
@@ -736,14 +720,6 @@ export function mountNodeZero(host) {
       )
       .join('');
   }
-  function theme() {
-    $('#theme').textContent = stage.classList.contains('night') ? '☀　Light mode' : '☾　Dark mode';
-  }
-  theme();
-  $('#theme').onclick = () => {
-    stage.classList.toggle('night');
-    theme();
-  };
   const briefs = {
     typography:
       'At Kendall I practiced spacing and hierarchy. Designing a playset box taught me to check both before the artwork went to print.',
@@ -762,10 +738,15 @@ export function mountNodeZero(host) {
     'I give Claude and Codex the project rules and examples they need to build a prototype I can review.',
   ];
   let originEl;
+  /* while a card is open, only the card answers */
+  function hold(on) {
+    [...stage.children].forEach((e) => (e.inert = on && e !== veil));
+    if (header) header.inert = on;
+  }
   function dismiss() {
     if (veil.hidden) return;
     veil.hidden = true;
-    [...stage.children].forEach((e) => (e.inert = false));
+    hold(false);
     originEl?.focus({ preventScroll: true });
     timeline.pick(null);
   }
@@ -789,11 +770,13 @@ export function mountNodeZero(host) {
             .map((s) => s.name + ' +' + s.points[id])
             .join(' · ') || 'First point at ' + S.find((s) => s.points[id])?.name;
     const tone = num % 3,
-      ink = tone === 1;
+      ink = tone === 1,
+      /* what this skill's points were for, where Ryan has named them, up to this chapter */
+      learned = S.slice(0, cur + 1).flatMap((s) => s.learned?.[id] || []);
     originEl = el;
     timeline.pick(null);
     veil.hidden = false;
-    [...stage.children].forEach((e) => (e.inert = e !== veil));
+    hold(true);
     veil.innerHTML =
       '<article id="foil" style="--face:' +
       (['#d5dbe6', '#1b1b1b', '#fdece7'][tone] || 'white') +
@@ -810,17 +793,20 @@ export function mountNodeZero(host) {
           : 'REQUIRES'
         : (rank === 5 ? 'MASTERED' : 'RANK') + '　' + rank + ' / 5') +
       '</small>' +
-      RYAN.icon(k >= 0 ? AI[a.id] : id, 1.35) +
+      (learned.length ? '' : RYAN.icon(k >= 0 ? AI[a.id] : id, 1.35)) +
       '<h2 id="ct">' +
       a.name +
       '<b>.</b></h2><p>' +
-      (k >= 0 ? details[k] : (rank === 5 && briefs[id]) || a.means) +
-      '</p><footer>' +
+      (k >= 0 ? details[k] : (learned.length && RYAN_NODE_NOTES[id].note) || (rank === 5 && briefs[id]) || a.means) +
+      '</p>' +
+      (learned.length ? studyMarkup(learned) : '') +
+      '<footer>' +
       proof +
       '</footer></article>';
     const f = $('#foil'),
       b = $('#foil button');
     actions(f, id, k, num);
+    if (learned.length) runStudy(f, { frame, ease, still: motion.matches });
     b.onclick = dismiss;
     b.focus({ preventScroll: true });
     f.onpointermove = (e) => {
@@ -874,7 +860,6 @@ export function mountNodeZero(host) {
   $('#pathway').after(horizon);
   $('#word').insertAdjacentHTML('afterend', '<h1 id="question">What’s next<b>?</b></h1>');
   $('#plinth').insertAdjacentHTML('beforeend', '<button id="ahead"><small>+</small>What’s next?</button>');
-  $('#pts span:last-child').textContent = 'points earned';
   const rise = $('#question'),
     ahead = $('#ahead'),
     diveBtn = $('[data-go="6"]');
@@ -1179,7 +1164,7 @@ export function mountNodeZero(host) {
   $('#plinth').insertAdjacentHTML('beforeend', '<button id="again">↻ Replay</button>');
   stage.insertAdjacentHTML(
     'beforeend',
-    '<button id="inspectStep" aria-expanded="false" aria-controls="readStep">Chapter details ↓</button><section id="readStep" hidden></section>'
+    '<div id="moves"><button id="inspectStep" aria-expanded="false" aria-controls="readStep">Chapter details ↓</button><button id="advance" data-next>Level up →</button></div><section id="readStep" hidden></section>'
   );
   const readStep = $('#readStep'),
     inspectStep = $('#inspectStep'),
@@ -1198,7 +1183,7 @@ export function mountNodeZero(host) {
       count = entries.reduce((sum, p) => sum + p[1], 0);
     readStep.innerHTML =
       '<button id="closeStep" aria-label="Close details">×</button><div><small>' +
-      (next ? 'WHAT’S NEXT?' : 'LV ' + s.lv + '　/　' + s.word.toUpperCase() + '　/　' + names[choices[i]]) +
+      (next ? 'WHAT’S NEXT?' : 'LV ' + s.lv + '　/　' + s.word.toUpperCase() + '　/　' + names[carried[i]]) +
       '</small><h2>' +
       $('#story b').textContent +
       '</h2><p>' +
@@ -1401,7 +1386,7 @@ export function mountNodeZero(host) {
   );
   finish(0);
 
-  const narrow = window.innerWidth < 800 || window.innerWidth / window.innerHeight < 1.12,
+  const narrow = room().phone,
     scEnd = narrow ? 26.4 : 17.1;
   const timeline = kit({
     wrap: true,
@@ -1522,8 +1507,8 @@ export function mountNodeZero(host) {
       });
       $('#pts pre').style.transform = `translateY(${-60 * tot}px)`;
       $('#pts').setAttribute('aria-label', Math.round(tot) + ' points earned');
-      $('#xp i').style.transform = `scaleX(${tot / 89})`;
-      $('#arc').setAttribute('stroke-dasharray', `${(986.5 * home) / 89} 999`);
+      $('#xp i').style.transform = `scaleX(${tot / TOTAL})`;
+      $('#arc').setAttribute('stroke-dasharray', `${(986.5 * home) / TOTAL} 999`);
       /* 3 the ring takes them: flash, new armour, next level */
       const fl = mid ? Math.max(0, 1 - Math.abs(u - 0.72) / 0.09) * 0.54 : 0,
         sw = !mid || u >= 0.72,
@@ -1570,6 +1555,7 @@ export function mountNodeZero(host) {
 
   return () => {
     controller.abort();
+    if (header) header.inert = false;
     clearTimeout(readyAt);
     frames.forEach(cancel);
     host.replaceChildren();

@@ -25,8 +25,8 @@
 //
 // So the pool has three parts: designLocked, codeLocked, and free. The Design
 // and Code lanes draw from their locked part first, then from free; the
-// Technical lane draws from free only. Ryan: 89 = 16 design-locked + 4
-// code-locked + 69 free, level 16.
+// Technical lane draws from free only. Ryan: 91 = 16 design-locked + 4
+// code-locked + 71 free (2 of them for studying motion), level 16.
 // ============================================
 
 import type {
@@ -129,6 +129,7 @@ export const SPLIT_OPTIONS: SplitOption[] = Array.from({ length: 100 / SPLIT_STE
 });
 
 export const YEARS_NOTE = '4 per year of professional experience';
+export const STUDY_NOTE = 'Added by hand for one skill studied on purpose';
 export const HOURS_NOTE = '1 per 40 hours outside the day job in the last 12 months';
 export const OTHER_FIELD_NOTE = 'A degree outside a design craft counts as self-taught, spend on any lane';
 export const SPLIT_NOTE = 'The years points lock to the two lanes by this share: the design share to Design and systems, the rest to Code';
@@ -309,6 +310,12 @@ export function computePools(intake: Intake, annualRate?: number): Pools {
   }
 
   receipt.push({ points: hp, label: `+${hp} · ${hoursOpt.short}`, note: HOURS_NOTE, pool: 'points' });
+
+  const study = Math.max(0, Math.floor(intake.study || 0));
+  if (study) {
+    free += study;
+    receipt.push({ points: study, label: `+${study} · Focused study`, note: STUDY_NOTE, pool: 'points' });
+  }
 
   const total = designLocked + codeLocked + free;
   return {

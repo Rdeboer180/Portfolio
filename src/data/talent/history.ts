@@ -1,6 +1,6 @@
 // ============================================
 // Skill tree: the version history (24 December 2026)
-// Where the 89 points in RYAN_ALLOCATION were earned, oldest first. The tree
+// Where the 91 points in RYAN_ALLOCATION were earned, oldest first. The tree
 // page plays these back as saved versions. `points` is what each stop added;
 // history.test.ts holds the seven of them equal to the allocation, so a point
 // can move between stops but never appear or go missing here.
@@ -24,6 +24,14 @@ export interface Version {
   /** How it was learned: the big line under the tree. */
   how: string;
   points: Allocation;
+  /** What the points in a skill were for, one entry a point, when Ryan has named them. */
+  learned?: Record<string, Learned[]>;
+}
+
+export interface Learned {
+  id: 'expressive' | 'light';
+  name: string;
+  line: string;
 }
 
 export const HISTORY: Version[] = [
@@ -88,8 +96,14 @@ export const HISTORY: Version[] = [
     what: '150+ hours of Dive Club and Dive Radio.',
     how: 'What does better look like?',
     points: {
-      prototyping: 3, 'ai-tools': 3, 'skills-and-plugins': 4, 'internal-tools': 4, typescript: 3,
+      prototyping: 3, motion: 2, 'ai-tools': 3, 'skills-and-plugins': 4, 'internal-tools': 4, typescript: 3,
       'react-native': 3, automation: 1, git: 1, documentation: 1, governance: 2, research: 1,
+    },
+    learned: {
+      motion: [
+        { id: 'expressive', name: 'Expressive motion', line: 'Timing and weight, fine-tuned with predictive tools.' },
+        { id: 'light', name: 'Light and atmosphere', line: 'Reflections, shadows and haze.' },
+      ],
     },
   },
 ];

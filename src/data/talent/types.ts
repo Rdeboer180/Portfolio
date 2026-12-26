@@ -107,6 +107,8 @@ export interface Intake {
    */
   split?: number;
   hours: HoursBand;
+  /** Points added by hand for one skill studied on purpose, on top of the rules above. Free. */
+  study?: number;
 }
 
 export interface ReceiptLine {

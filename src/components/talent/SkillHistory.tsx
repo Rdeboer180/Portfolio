@@ -1,7 +1,7 @@
 // ============================================
 // The skill tree as a version history (/talent-tree/)
 // Upgrade concept "Version history", picked by Ryan on 24 December 2026. The
-// 89 points sit in three isometric sheets; the panel beside them is the career,
+// 91 points sit in three isometric sheets; the panel beside them is the career,
 // saved one version at a time. Press a version and the tree goes back to it,
 // every point returning to the row that earned it. Six skills at 5 hold the
 // cards, edged like the home pack.

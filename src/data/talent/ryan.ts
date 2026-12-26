@@ -1,8 +1,8 @@
 // ============================================
-// Skill tree: Ryan's own tree (v7.2, 2026-11-08)
-// 89 points: 4 per year for sixteen years, the bachelor's in graphic design
-// (16, locked to Design and systems), the web minor (4, locked to Code), and
-// 5 for the hours outside the day job. Scored by the same rules the tree has
+// Skill tree: Ryan's own tree (v7.3, 2026-12-26)
+// 91 points: 4 per year for sixteen years, the bachelor's in graphic design
+// (16, locked to Design and systems), the web minor (4, locked to Code), 5 for
+// the hours outside the day job, and 2 for studying motion. Scored by the same rules the tree has
 // always used; nothing here is hand-set except the card lines in
 // RYAN_OVERRIDES and the notes in RYAN_NODE_NOTES.
 //
@@ -22,6 +22,10 @@
 // TypeScript at 3, Production ownership needs React Native at 3): React 1,
 // Production ownership 0, Git 3, Automation 1, JavaScript 1, CSS 2.
 // Storybook at 2 drops Lossless Handoff and Systemsmith.
+//
+// v7.3 adds two motion skills to Dive, Ryan's call: Expressive motion, and Light
+// and atmosphere (history.ts names them). Motion goes 1 to 3 and nothing pays
+// for it, so the total goes 89 to 91.
 // ============================================
 
 import type { Allocation, Intake } from './types';
@@ -33,10 +37,11 @@ export const RYAN_INTAKE: Intake = {
   minor: 'web',
   years: 16,
   hours: 5,
+  study: 2,
 };
 
 /**
- * Design and systems (33): Typography 5 / Layout 4 · Interaction 3 / Motion 1 ·
+ * Design and systems (35): Typography 5 / Layout 4 · Interaction 3 / Motion 3 ·
  * Tokens 5 / Components 4 · Accessibility 4 / Governance 4 · Research 3 / IA 0
  * Technical (37): Figma 5 / Prototyping 5 · Handoff 4 / Storybook 2 ·
  * Documentation 3 / Skills and plugins 4 · CMS 5 / QA and analytics 2 ·
@@ -50,7 +55,7 @@ export const RYAN_ALLOCATION: Allocation = {
   typography: 5,
   layout: 4,
   interaction: 3,
-  motion: 1,
+  motion: 3,
   tokens: 5,
   components: 4,
   accessibility: 4,
@@ -88,6 +93,7 @@ export const RYAN_ALLOCATION: Allocation = {
  */
 export const RYAN_NODE_NOTES: Record<string, { note: string; agent?: boolean }> = {
   research: { note: 'I work with our research team on A/B tests and user studies for real customer feedback: building the questions, then tracking the feedback all the way through the build.' },
+  motion: { note: 'I’m going deeper on motion: how it feels, and how light behaves.' },
   git: { note: 'Twelve years of it, from my own repos to the pull requests I open at Tire Rack every week.' },
   automation: { note: 'My pull request to our design-system skill automates new components and changes.' },
   javascript: { note: 'Thirteen years designing alongside engineers on platforms built largely in JavaScript.' },

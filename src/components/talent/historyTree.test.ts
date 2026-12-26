@@ -7,9 +7,9 @@ import {
 describe('the skill tree drawing', () => {
   it('gives every point one place, and ends on the real tree', () => {
     expect(SKILLS.length).toBe(30);
-    expect(POINTS.length).toBe(89);
+    expect(POINTS.length).toBe(91);
     SKILLS.forEach((s) => expect([s.id, rankAt(s, LATEST)]).toEqual([s.id, RYAN_ALLOCATION[s.id]]));
-    expect([0, 1, 2].map((i) => sheetTotal(i, LATEST))).toEqual([33, 37, 19]);
+    expect([0, 1, 2].map((i) => sheetTotal(i, LATEST))).toEqual([35, 37, 19]);
     expect(totalAt(-1)).toBe(0);
   });
 
