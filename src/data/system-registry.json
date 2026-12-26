@@ -881,6 +881,11 @@
       "status": "proposed",
       "introduced": "PR #95",
       "stylesheet": "src/styles/components/_node-zero.scss"
+    },
+    "talent-page": {
+      "status": "proposed",
+      "introduced": "PR #96",
+      "stylesheet": "src/styles/components/_node-zero.scss"
     }
   }
 }
