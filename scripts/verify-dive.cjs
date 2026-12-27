@@ -54,6 +54,13 @@ const server = http.createServer((req, res) => {
       const publicExternalLinks = await externalHrefs();
       assert.equal(requests.length, 0, 'Inflight requested on ordinary homepage');
       assert.equal(await page.locator('a[href^="/dive"]').count(), 0);
+      // the desk shows its prototype: hatching that was saved into the page would cover it for good
+      await page.locator('.bench iframe').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const doc = document.querySelector('.bench iframe').contentDocument;
+        return doc && doc.readyState === 'complete' && doc.URL !== 'about:blank';
+      });
+      await page.locator('.deskProof__shot:not(.is-hatched)').waitFor({ timeout: 5000 });
       // the homepage's case studies are the binder: a card opens its study
       const openPlayDraft = async () => {
         await page.locator('.case-binder').scrollIntoViewIfNeeded();

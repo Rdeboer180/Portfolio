@@ -17,6 +17,8 @@ const holds = (frame?: HTMLIFrameElement | null) => {
   const doc = frame?.contentDocument;
   return !!doc && doc.readyState === 'complete' && doc.URL !== 'about:blank' && !doc.getElementById('root');
 };
+/** The build is saving this page. React takes over the saved markup as it first renders it, so the desk has to be saved that way. */
+const saving = () => !!(window as Window & { __PORTFOLIO_PRERENDER__?: boolean }).__PORTFOLIO_PRERENDER__;
 /** How long to wait before each new try at a prototype that didn't load. */
 const RETRY_MS = [1500, 4000, 10000];
 
@@ -32,6 +34,7 @@ const ScaledSnippet: React.FC<{ ex: Exhibit; onReady: (frame: HTMLIFrameElement)
   const retry = useRef<number | undefined>(undefined);
   const again = useCallback(() => { window.clearTimeout(retry.current); failed.current = false; setAttempt((n) => n + 1); }, []);
   const settle = (f: HTMLIFrameElement) => {
+    if (saving()) return;
     failed.current = !holds(f);
     if (!failed.current) { onReady(f); return; }
     onFail();
