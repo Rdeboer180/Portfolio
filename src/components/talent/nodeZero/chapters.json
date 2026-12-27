@@ -1,39 +1,53 @@
 {
   "stops": [
     {
+      "title": "First sketch",
       "word": "Open",
       "lv": 1,
-      "line": "Photoshop and Illustrator. I set out to master both."
+      "line": "I started with a pencil, then opened Photoshop and Illustrator.",
+      "evidence": "I started with two tools. In Photoshop I worked with pixels. In Illustrator I could scale a shape without losing its edges."
     },
     {
+      "title": "Design school",
       "word": "Designed",
       "lv": 2,
-      "line": "At Kendall I practiced type, spacing and hierarchy until I could see what was off."
+      "line": "At Kendall I practiced type, spacing and hierarchy until I could see what was off.",
+      "evidence": "At Kendall, I practiced changing the spacing and weight of type until I could control what someone read first."
     },
     {
+      "title": "Packaging",
       "word": "Box",
       "lv": 3,
-      "line": "A playset box. Graphics on wooden toys. Print gives you one shot."
+      "line": "A playset box. Graphics on wooden toys. Print gives you one shot.",
+      "evidence": "Before the playset box went to print, I had to check how the type would read after the cardboard folded."
     },
     {
+      "title": "Web design",
       "word": "Why",
       "lv": 5,
-      "line": "Peers with 10+ years of code. I asked why until I could turn an idea into a pull request."
+      "line": "Peers with 10+ years of code. I asked why until I could turn an idea into a pull request.",
+      "evidence": "At Tire Rack I learned to read the HTML behind my designs. I could follow a change from the mockup to a pull request."
     },
     {
+      "title": "Conferences",
       "word": "How",
       "lv": 8,
-      "line": "I kept showing up."
+      "line": "At HOW, Smashing, An Event Apart and Config, I kept asking how other designers worked.",
+      "evidence": "Seeing how other designers worked gave me new ways to try an interaction before committing to it."
     },
     {
+      "title": "Design systems",
       "word": "System",
       "lv": 12,
-      "line": "I learned to connect Figma to Storybook and design components for React."
+      "line": "I learned to connect Figma to Storybook and design components for React.",
+      "evidence": "I learned to connect Figma components to Storybook. On this site I can check the buttons against the same rules the code uses."
     },
     {
+      "title": "Prototyping",
       "word": "Dive",
       "lv": 16,
-      "line": "I’m 150+ hours into Dive Club and Dive Radio."
+      "line": "I spent the last year building AI agents, plugins and internal tools. I wrote skills to teach my agents what I’d keep, what I’d cut and why.",
+      "evidence": "I built a harness so my agents can look up this site’s components. A check can flag the wrong orange. It can’t tell me if a card stole your attention. I play through that part myself."
     }
   ],
   "trees": [
@@ -141,7 +155,7 @@
           "id": "skills-and-plugins",
           "name": "Skills and plugins",
           "icon": "<path d=\"M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21H11 M13 3l4 4v4 M13 3v4h4 M8.5 9.5h2.5M8.5 13h4 M17.5 13.5c0 2.2 1.8 4 4 4-2.2 0-4 1.8-4 4 0-2.2-1.8-4-4-4 2.2 0 4-1.8 4-4z\"/>",
-          "means": "Time spent packaging the system as skills, plugins, and rules that an agent installs and follows."
+          "means": "I write skills that give my agents examples of what I keep and what I cut. That way my design decisions carry over to the next project."
         },
         {
           "id": "cms",
@@ -159,13 +173,13 @@
           "id": "ai-tools",
           "name": "AI tools",
           "icon": "<path d=\"M12 3.5c0 4.7 3.8 8.5 8.5 8.5-4.7 0-8.5 3.8-8.5 8.5 0-4.7-3.8-8.5-8.5-8.5 4.7 0 8.5-3.8 8.5-8.5z\"/>",
-          "means": "Time spent using models and agents to widen the search, generating and discarding more directions than a hand could alone."
+          "means": "I use Claude and Codex to try several versions of an interaction. On this tree I cut the flying cards because I kept losing sight of the skill."
         },
         {
           "id": "internal-tools",
           "name": "Internal tools",
           "icon": "<path d=\"M20.04 7.21A4.6 4.6 0 1 1 16.79 3.96 M20.04 7.21L16.8 7.2L16.79 3.96 M12.35 11.65L4.5 19.5\"/>",
-          "means": "Time spent building the tools a team runs on, from simulators to review boards, with models doing the repetitive part."
+          "means": "I built tools that let an agent look up a component on this site and check its work against my design system."
         }
       ]
     },

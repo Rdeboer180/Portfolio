@@ -195,7 +195,7 @@ Use LevelType for a single short statement that doubles as artwork. The skill tr
 - **Display** (Hubot Sans, 800, 38px, line-height 1.25, tracking -0.02em): Page and hero headlines. The hero scales larger via clamp; 38px is the token ceiling for standard H1s.
 - **Headline** (Hubot Sans, 700, 34px, line-height 1.25, tracking -0.02em): Section titles (H2).
 - **Title** (Hubot Sans, 700, 22px-30px): Sub-section and card titles. Card titles often drop to 16px-17px semibold in dense grids.
-- **Body** (Inter, 400, 16px, line-height 1.6): Reading text. Hold the reading column near 900px (the shared `--copy-max-width` ceiling; narrower columns still constrain it).
+- **Body** (Inter, 400, 16px, line-height 1.6): Reading text. Hold the reading column near 900px (the shared `--copy-max-width` ceiling; narrower columns still constrain it). Notes read larger.
 - **Label** (Hubot Sans, 700, 14px, tracking 0.08em, UPPERCASE): Eyebrows, badges, and micro-labels. Buttons use the same face at weight 800.
 - **Mono** (Menlo, 400, 14px): System markers (e.g. `CONTEXT LAYER`), status chips like `[ Essay ]`, and code blocks in notes.
 - **Annotation** (Caveat, 600, ~20px): Handwritten margin marks only.
@@ -209,7 +209,19 @@ Use LevelType for a single short statement that doubles as artwork. The skill tr
 
 ## Layout
 
-A single centered column system. `max-width: 1186px` for full sections, a `900px` text column for reading (About narrative, notes, FAQ answers), and a `960px` wide column for case-study shells and proof blocks. Horizontal padding is 32px. Vertical rhythm between homepage sections is a uniform 96px (`$section-pad-y`), which is the primary device that keeps long pages calm.
+A single centered column system. `max-width: 1186px` for full sections, a `900px` text column for reading (About narrative, FAQ answers), and a `960px` wide column for case-study shells and proof blocks. Horizontal padding is 32px. Vertical rhythm between homepage sections is a uniform 96px (`$section-pad-y`), which is the primary device that keeps long pages calm.
+
+**One reading layout** (27 December 2026). A case study and a note share it: the `reading-layout` mixin, up to `--width-reading` (1480px), a 210 to 280px rail beside one column, 64px between them. `reading-rail` holds the rail still while the column scrolls. Under 1024px the rail goes and the column takes the width. Change the tokens, never one of the two pages.
+
+**The One Column Rule** (27 December 2026). Everything in a note fills that column: the headline, the deck, the byline, text, pictures, code, prototypes. Two edges, all the way down. The Sunday nameplate and its date line run across the rail and the column.
+
+- **Text:** 20px on 32px; 18px on 29px on a phone. The title is 50px.
+- **The rail:** `NotesRail` lists the notes by month, each month an issue. The month you are in opens, and an orange square marks the note.
+- **Space:** 24px between paragraphs, 48px around anything that isn't prose, 64px over a heading. `.notes__body` sets it once; a figure brings no width or outer margin of its own.
+- **Pictures:** `NoteFigure`. 12px corners, a 14px caption under it, full size on a click. A phone opens the file itself, which zooms.
+- **Narrower than the column** (a phone screen, a receipt): centred on Cool Paper, so the edges still match.
+- **The line to remember:** one per note, 26px Hubot Sans Bold behind an orange square. It replaced the pink box.
+- **Use this, not that:** don't let a picture break out wider than the text, and don't put the index's art at the top of a note.
 
 Grids are a 12-column model with 24px-32px gutters. Card grids step down responsively: 3 columns to 2 (`≤1024px`) to 1 (`≤640px`). Breakpoints: 480 / 640 / 768 / 1024 / 1280 / 1536px. Mobile is treated as a real product state (stacked, static positioning replaces sticky, padding tightens), not a scaled crop.
 
@@ -259,6 +271,15 @@ Flat foil stickers (a trial for review, 11 November 2026; simplified the same da
 ### Sticker icons
 `HoloSticker` draws a talent glyph as a die-cut foil sticker: a steel kiss-cut edge, the white die-cut following the shape (interiors filled), the brand orange foil, a gloss from the upper left and the 1.8 ink line on top, with a drop shadow down and right. Decorative by default; pass `label` where it stands alone. A wrapper with `.holo-sticker-host` makes it answer hover.
 
+### The hidden fourth card
+
+The home pack says three cards inside. `FourthCard` is the fourth, and nothing on the page mentions it. Once all three have been in front, one dark corner shows behind the stack. Hover lifts it; a press turns it over, the three step back, and the hero goes dark behind it.
+
+- **The work stays first.** "See the work" is the only button while the card is up. The skill tree is a text link.
+- **Motion:** CSS moves it, `fourthCardMotion.js` only decides when. The turn takes 870ms and the dark follows it out from the card; the words change over once and never overlap. Going back takes 460ms. Reduced motion swaps the two states.
+- **Way back:** the pack's own reset button ("Back to cards"), a press on the card, or Escape. Focus returns to the card.
+- **On trial, two fades:** the hero fades to black, or `?fade=lamp` keeps the desk and leaves one lamp on the card. Keep one and delete the other.
+
 ### About page
 
 See [Components → About](/design-system/?component=AboutChannelPage) for the live examples.
@@ -274,7 +295,7 @@ See [Components → About](/design-system/?component=AboutChannelPage) for the l
 On load the portrait goes through a design file's stages in about two seconds (trial, 11 November 2026; F1 on the Hero motion canvas). Pencil sketch, 0–700ms: a grid, the crosshair and the circle each drawn in two passes, a head-and-shoulders figure, crop marks snapping in one after another. Wireframe, 700ms: the pencil fades and an image placeholder takes its place (Cool Paper disc, Steel hairline and diagonals, the word "image" in Menlo). Greyscale, 1100ms: the photo wipes down over it in greyscale. Final, 1500ms: colour arrives as the Signal Orange ring draws from the top, then the dotted orbit and handles simply appear. The Roles panel comes in as the ring draws (1500ms), dragged in by a drawn hand in the familiar cursor style (white, black outline, cursor-sized; never the real cursor): the pointing finger lands on its title bar, turns to a gripping hand and throws the panel in from the upper right with a 2.5° tilt on the house curve, then turns back to the pointer as it lets go and fades, settled at about 2.2s. Every move is 200–500ms on the house curve; the end state has no animation of its own. On a phone the same stages run shorter, without the panel. Reduced motion shows the finished portrait at once.
 
 ### The way back from a case study
-Beside an open case study, the page left of the panel is the exit. Over it the pointer becomes the exit arrow as a die-cut sticker (`HoloSticker` drawing the plain 24-grid arrow at 42px, its weights fattened to read small: kiss-cut 9.6, die-cut 8.6, foil 3.6, ink 2.5), its centre the hotspot, with the exit's name ("Back to all work" / "All notes") on a label sticker hanging below, from the arrow's left edge: white with a 1px orange foil kiss-cut line, a 3px white die-cut and steel edge, turned −3°. Both arrive over 180ms; touch and hoverless devices keep the native pointer, and the panel's top-left corner peels back like a page: the corner is cut out of the panel (clip-path), so the homepage behind shows through, and the folded-over paper carries a plain black arrow (the standard 24-grid arrow, 2.2 stroke, Ink). It grows from the corner to 96px over 400ms on the house curve (`--ease-out`) and lays flat again as the pointer leaves; keyboard focus on the exit peels it too, and reduced motion turns the corner without the motion. The flap's shadow is nothing at the fold and deepest past its tip; the panel drops its own edge shadow while peeled, so no box shows round the gap; and the backdrop keeps the one overlay dim throughout (it no longer lightens on hover). This retired Ryan's notched return chevron, as cursor and mark, from the case-study exit (11 November 2026: hard to read). Early work and the About desk fly-outs share the sticker cursor and the dim. Their label reads “Back to the desk” and the arrow points toward the exposed desk. The desk’s close button retains its notched chevron.
+Beside an open case study or note, the page left of the panel is the exit. Over it the pointer becomes the exit arrow as a die-cut sticker (`HoloSticker` drawing the plain 24-grid arrow at 42px, its weights fattened to read small: kiss-cut 9.6, die-cut 8.6, foil 3.6, ink 2.5), its centre the hotspot, with the exit's name ("Back to all work" / "All notes") on a label sticker hanging below, from the arrow's left edge: white with a 1px orange foil kiss-cut line, a 3px white die-cut and steel edge, turned −3°. Both arrive over 180ms; touch and hoverless devices keep the native pointer, and the panel's top-left corner peels back like a page: the corner is cut out of the panel (clip-path), so the homepage behind shows through, and the folded-over paper carries a plain black arrow (the standard 24-grid arrow, 2.2 stroke, Ink). It grows from the corner to 96px over 400ms on the house curve (`--ease-out`) and lays flat again as the pointer leaves; keyboard focus on the exit peels it too, and reduced motion turns the corner without the motion. The flap's shadow is nothing at the fold and deepest past its tip; the panel drops its own edge shadow while peeled, so no box shows round the gap; and the backdrop keeps the one overlay dim throughout (it no longer lightens on hover). This retired Ryan's notched return chevron, as cursor and mark, from the case-study exit (11 November 2026: hard to read). Early work and the About desk fly-outs share the sticker cursor and the dim. Their label reads “Back to the desk” and the arrow points toward the exposed desk. The desk’s close button retains its notched chevron.
 
 ### Overlays
 Anything that opens over the page (26 December 2026). Two shapes; what is inside picks the shape.
@@ -287,15 +308,17 @@ Anything that opens over the page (26 December 2026). Two shapes; what is inside
 | Place | Right edge, full height, square | Centered, 16px corners, 1px hairline |
 | Edge | `$shadow-drawer` | Shadow LG |
 | Arrives | Slides in | Rises, or grows out of what opened it |
-| Leaves | Slides out | Goes at once; a locked card flies back to its sleeve |
+| Leaves | Slides out. A note rolls back up | Goes at once; a locked card flies back to its sleeve |
 | Also closes on | The page strip beside it | |
 
 - **Shared by both:** one dim, `$color-overlay-dim` (Ink at 55%, no blur). It arrives over `$overlay-in` (400ms) on the house curve; a fly out leaves over `$overlay-out` (200ms). The page behind holds still.
 - **Three ways out, always:** the close button at the top right, Escape, and a click outside. Each closes the top layer only. Focus starts on the title or the first control and returns to what opened it.
-- **One round control:** `OverlayButton` (44px, Paper, hairline) is every close, previous and next. A case study opened by its own address has no page behind it, so it says "All work" instead.
+- **One round control:** `OverlayButton` (44px, Paper, hairline) is every close, previous and next. A study or a note opened by its own address has no page behind it, so the button says "All work" or "All notes" instead.
+- **The site header comes too.** `SiteNav panel` is the first row of the reading panel, with the close button at its end. There is no second header.
+- **A note opens like the morning paper.** The sheet unrolls from the right over 720ms and the print stays where it is; only the roll travels, and it thins as it goes. It rolls back up in 260ms. Another note is laid over the last one in 400ms. No bounce, no folds, no perspective. Reduced motion shows the note at once.
 - **An arrow never changes the shape.** One set of arrows per overlay, and it moves between things of the same kind.
 - **On a phone** a fly out and a career pick fill the screen. A photo, a skill card and a password keep their margins.
-- **Exceptions:** the image viewer in a case study dims to 92%, because the picture is all there is to see. The skill card keeps its foil edge and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
+- **Exceptions:** the image viewer (`Lightbox`, in case studies and notes) dims to 92%, because the picture is all there is to see. The skill card keeps its foil edge and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
 - **Use this, not that:** a new overlay takes the tokens and `OverlayButton`; it never picks its own dim, blur or close. OVL001 in the steel curtain blocks a backdrop with its own colour or a blur.
 
 ### Cards / Containers
@@ -318,9 +341,16 @@ The idea the component exists to carry: **the system is not owned by Figma or by
 
 ### Skill tree
 
-The main view at /talent-tree/ starts with all 30 skills and ends on 91 points. Three branches sit beside six mastered cards, under the site header. Light or dark follows the browser until the switch in the header is pressed; the switch is the one thing this page adds to `SiteNav` (its `extra` slot). Ryan carries one tool a chapter, and there is no picker. On phones, branch buttons switch between Design, Technical and Code. Each skill opens its rank and evidence. Equipped abilities link to work from the same proof records. Where Ryan has named what a skill’s points were for (`learned` in history.ts), its card lists them and shows each one: Motion’s two run on the tree’s own Motion mark (`motionStudy.js`).
+The main view at /talent-tree/ is a story, so it opens at Level 1: one line ("I started with a pencil."), two sentences beside it, Ryan at LV 1 and one primary button, "Watch my story". There is no title card. "Jump to today" is the text link beside it. Three branches sit beside six mastered cards, under the site header. The story ends on "What’s next?" with 91 points earned and 91 squares still blank. It should never read as a career that is done.
 
-Watch me level up plays seven chapters in 35 seconds. Scrolling interrupts playback. With reduced motion, the same control advances one chapter at a time. Full build restores the completed tree. Fit the controls and tree together in one dynamic viewport. Scale the lettering independently and map its points back to the board as they land. On About, link the entire Level 16 preview to the tree. With reduced motion, show the finished preview immediately.
+- **One button.** Watch my story, Pause, Resume, Play from here, What’s next?, Replay: the same control, saying what it does next. At the end it steps back to secondary and "More about me" takes the primary. "Level up" belongs to the celebration, never to a control.
+- **Chapters.** Seven, 17 seconds in all and 26 on a phone. Each opens with its plain name; Ryan’s own word for it (Open, Designed, Box) sits under it in Orange Deep. Any chapter is a way in. Pressing anything else, scrolling or leaving the tab pauses the story where it is. With reduced motion the button goes a chapter at a time.
+- **Ryan.** One tool a chapter, no picker. Chapters 1 and 2 are the young one: no stubble, shirt out. Left alone at the opening for five seconds he gets bored and taps the pencil on the button (`fidget.js`), three times at most and never with reduced motion. His hands stay in front of the pencil, and its tip lands in front of the button.
+- **The light.** It opens in daylight for everyone. The sun on the ring turns the scene to night and back without stopping the story. Only the scene changes: the header is the site’s, day or night. The scene’s colours are the five `--nz-*` properties, registered so they cross together.
+- **The strip** is Ink for what was there and Signal Orange for the chapter on screen; it takes no other colour.
+- **Evidence is one press away.** "What I learned" opens the chapter’s own work and points. Each skill opens its rank; equipped abilities link to work from the same proof records. Where Ryan has named what a skill’s points were for (`learned` in history.ts), its card shows each one: Motion’s two run on the tree’s own Motion mark (`motionStudy.js`). "Compare motion" at Dive plays the mastery as it was first cut and as Ryan edited it (`compareMotion.js`).
+
+The controls and the tree fit one viewport on a desktop. Phones run in one column with the chapters fixed at the bottom. On About, link the entire Level 16 preview to the tree. With reduced motion, show the finished preview immediately. The tree and cards are styled in `_node-zero.scss`, the story over them in `_node-zero-story.scss`.
 
 ### Skill tree (version history)
 
@@ -364,12 +394,16 @@ How Ryan's own prompts appear anywhere the site or a prototype shows the convers
 - **Why:** it reads as a conversation, so the reader can tell Ryan's words from the narration at a glance, and the outcome label keeps the decision separate from the ask.
 
 ### Navigation
-- Top bar: wordmark left ("Ryan DeBoer"), text links, and a primary "Get in touch" pill right. Links are ink, hover to Signal Orange. Mobile collapses to a toggle that animates a selection-frame box. Nav is quiet and lets the hero lead.
+- **One header** (`SiteNav`, 27 December 2026): the wordmark, four links (About, Work, Notes, Résumé) and "Email me". The phone menu lists all six pages. The page you are on has the 7px orange square beside its name. No page draws its own header.
+- **One name per page.** `src/data/pages.ts` holds each page's name and address. Links, labels, tabs and headings read it: "Playground", never "My prototyping playground".
+- **One name line.** `RoleLine` prints `ROLE_LINE` from `src/data/site.ts` over every page's title; the résumé and About carry the longer `HEADLINE`.
+- **One way on.** `NextRow` is the last row before the footer: Home, About, Skill tree, Playground, Notes, Work, and round again.
+- **Results come before the work.** Three under the home intro (`PROOF`), three under a study's summary. A locked card shows the numbers that are already public, and its password prompt points to the résumé.
 
 ### Motion
 - Purposeful and reduced-motion-safe. The vocabulary: a highlight-sweep that "selects" then bolds key phrases, masked reveal-ins, the one-time card reveal, a hero typing/selection intro, and hand-drawn underline draws. Motion marks state or reveals once; it does not loop for attention.
 - **Ease out:** `--ease-out` / `$ease-out` is `cubic-bezier(0.2, 0.8, 0, 1)`, Derek Briggs's soft close. It leaves at once and lands long, so it is the curve for anything entering or moving into place: the project drawer, the about-desk fly-out, the skill tree sheet, reveals, the lightbox. Local curve names (`$fp-ease`, `--case-study-ease-out` and the rest) point at it rather than copying it. Hovers and colour changes stay on the `--transition-*` ease-in-out; springs, line draws, the hero intro and the iOS mock's sheet keep their own curves.
-- **The desk (documented exception to "reveals once"):** On my desk replays a short sequence each time an exhibit is chosen, because the switch is a state change. Both pieces stay flat in the overhead view. Each slides into place with a small turn over 400ms using the shared ease-out, without bounce or perspective. A soft cast shadow closes as the paper lands. Tape presses across from one end at 280ms. The pencil writes the question and draws the sketch (strokes 36ms apart, ease-in-out), the orange stroke last. At 1,100ms the live prototype slides onto the corner. After its tape lands, the "Open the full prototype" tag slides out from underneath (220ms), its arrow settling last at 1,860ms. Nothing crosses the exhibit list, beside the desk or under it, or meets the screen's edge; the cut-out waits for its prototype to load (up to 600ms more; slower than that, pencil hatching holds its place until it fades in), and a click on the sheet skips to the end, or plays it again at rest. The cut-out is a tease and a link; the full prototype opens on its own page. Beats are the `--desk-*` times on `.deskStage`. Reduced motion shows the resting desk.
+- **The desk (documented exception to "reveals once"):** On my desk replays a short sequence each time an exhibit is chosen, because the switch is a state change. Both pieces stay flat in the overhead view. Each slides into place with a small turn over 400ms using the shared ease-out, without bounce or perspective. A soft cast shadow closes as the paper lands. Tape presses across from one end at 280ms. The pencil writes the question and draws the sketch (strokes 36ms apart, ease-in-out), the orange stroke last. At 1,100ms the live prototype slides onto the corner. After its tape lands, the "Open the full prototype" tag slides out from underneath (220ms), its arrow settling last at 1,860ms. Nothing crosses the exhibit list, beside the desk or under it, or meets the screen's edge; the cut-out waits for its prototype to load (up to 600ms more; slower than that, pencil hatching holds its place until it fades in; if it doesn’t load, the hatching stays while the frame tries again after 1.5, 4 and 10 seconds, and whenever the reader comes back online or to the tab), and a click on the sheet skips to the end, or plays it again at rest. The cut-out is a tease and a link; the full prototype opens on its own page. Beats are the `--desk-*` times on `.deskStage`. Reduced motion shows the resting desk.
 
 ## Do's and Don'ts
 
@@ -394,7 +428,7 @@ The Atlas's scoped territory exception (muted blue, orange and sage, September 1
 
 ### Homepage spacing study — September 2026
 
-`--copy-max-width: 900px` is the standard maximum for copy blocks. The existing Sass `$container-text-width` alias resolves to this CSS token, so About, notes, case-study prose, page introductions, and `.copy-block` share one adjustable ceiling. Cards, sidebars, and split layouts remain constrained by their parent columns.
+`--copy-max-width: 900px` is the standard maximum for copy blocks. The existing Sass `$container-text-width` alias resolves to this CSS token, so About, case-study prose, page introductions, and `.copy-block` share one adjustable ceiling. Notes and case studies use the wider reading layout (Layout, above). Cards, sidebars, and split layouts remain constrained by their parent columns.
 
 The homepage hero is a deliberate narrower composition: 540px copy, a 64px column gap, and a 518px visual at the full desktop container width. Its eyebrow uses 0.08em tracking with a 6px gap to the headline; the headline uses 52px / 58px, weight 800, and −0.04em tracking. The heading scales from 44px to 52px between the tablet breakpoint and the full desktop container. Heading-to-body, body-to-location, and location-to-actions gaps are 12px. Paragraphs are separated by 16px. The existing responsive portrait order, animation, and heading height reservation remain in use.
 

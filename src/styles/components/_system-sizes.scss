@@ -7,20 +7,11 @@
 // ============================================
 
 .notes__body .sizes {
-  margin: $spacing-2xl 0;
-
   ol,
   ul {
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  figcaption {
-    margin-top: $spacing-md;
-    font-size: $font-size-body-sm;
-    line-height: 1.6;
-    color: $color-neutral-muted;
   }
 }
 

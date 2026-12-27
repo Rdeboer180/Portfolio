@@ -53,7 +53,7 @@ function LearnMore() {
             <SkillCharacter level={16} />
           </div>
           <div className="pick__copy">
-            <p className="tag">My skill tree</p>
+            <p className="tag">Skill tree</p>
             <h3>Sixteen years in seven chapters</h3>
             <p>Follow the jump from packaging to front-end code and design systems.</p>
             <span className="pick__open">Explore all 30 skills <i aria-hidden="true">→</i></span>
@@ -174,7 +174,7 @@ export default function CareerGrid() {
       <LearnMore />
       <div className="picks__playground">
         <div>
-          <h3>Prototyping playground</h3>
+          <h3>Playground</h3>
           <p>Change a wheel finish in WheelRack or make a pick in PlayDraft.</p>
         </div>
         <a className="text-link" href={PLAYGROUND_PATH}>Try the prototypes <i aria-hidden="true">→</i></a>

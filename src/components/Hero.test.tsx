@@ -2,6 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Hero from './Hero';
+import { LATEST, MASTERED, SKILLS, totalAt } from './talent/historyTree';
 
 const originalMatchMedia = window.matchMedia;
 beforeEach(() => {
@@ -51,7 +52,7 @@ test('notebook links stay inside the review site on every page', () => {
 test('the notebook changes the story, remembers picks and returns focus without resizing the pack', () => {
   const { container } = mountHero();
   const button = (name: RegExp) => screen.getByRole('button', { name });
-  const lift = button(/Open my playground/);
+  const lift = button(/Open the playground notebook/);
   const foil = container.querySelector<HTMLElement>('.newPack')!;
   const pose = foil.style.transform;
   fireEvent.click(lift);
@@ -90,12 +91,12 @@ test('reduced motion opens, switches cards and reseals without timers', () => {
   }
   fireEvent.click(screen.getByText('Reseal'));
   expect(turn).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.getByRole('button', { name: /Open my playground/ })).toBeVisible();
+  expect(screen.getByRole('button', { name: /Open the playground notebook/ })).toBeVisible();
 });
 
 test('a pack tap closes the notebook before a second tap opens the cards', () => {
   mountHero();
-  fireEvent.click(screen.getByRole('button', { name: /Open my playground/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Open the playground notebook/ }));
   const pack = screen.getByRole('button', { name: 'Return to the sealed pack' });
   fireEvent.click(pack);
   expect(screen.getByText('Reseal')).not.toBeVisible();
@@ -120,4 +121,42 @@ test('enabling reduced motion during playback settles the pack and releases its 
   preference.dispatchEvent(new Event('change'));
   expect(turn).toHaveAttribute('aria-expanded', 'false');
   expect(turn).toHaveAttribute('aria-disabled', 'false');
+});
+
+test('a fourth card shows only after all three have been in front, and leads back to the work', () => {
+  const { container } = mountHero();
+  const pack = container.querySelector<HTMLElement>('.packLayout')!;
+  const card = container.querySelector<HTMLElement>('.fourth')!;
+  const night = container.querySelector<HTMLElement>('.nightCopy')!;
+  const next = container.querySelector<HTMLElement>('#turn')!;
+  fireEvent.click(next);
+  fireEvent.click(next);
+  expect(card.dataset.found).toBeUndefined();
+  fireEvent.click(next);
+  expect(card.dataset.found).toBe('');
+
+  fireEvent.keyDown(card, { key: 'Enter' });
+  expect(pack).toHaveClass('is-turned');
+  expect(within(night).getByRole('heading', { name: 'I started with a pencil.' })).toHaveFocus();
+  expect(within(night).getByRole('link', { name: /See the work/ })).toHaveClass('btn--primary');
+  expect(within(night).getByRole('link', { name: /See the work/ })).toHaveAttribute('href', '#projects');
+
+  // The reset button puts this card away first, and leaves the pack open.
+  const reset = container.querySelector<HTMLElement>('.packReset')!;
+  expect(reset).toHaveTextContent('Back to cards');
+  fireEvent.click(reset);
+  expect(pack).not.toHaveClass('is-turned');
+  expect(pack).toHaveClass('open');
+  expect(card).toHaveFocus();
+  expect(reset).toHaveTextContent('Reseal');
+
+  fireEvent.click(card);
+  fireEvent.keyDown(night, { key: 'Escape' });
+  expect(pack).not.toHaveClass('is-turned');
+});
+
+test('the fourth card quotes the skill tree’s own totals', () => {
+  const { container } = mountHero();
+  const totals = Array.from(container.querySelectorAll('.fourth__stats b'), (b) => Number(b.textContent));
+  expect(totals).toEqual([SKILLS.length, MASTERED.length, totalAt(LATEST)]);
 });

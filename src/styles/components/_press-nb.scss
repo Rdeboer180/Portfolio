@@ -14,13 +14,12 @@
   a:where(:not(.btn, .text-link)):hover,button:where(:not(.btn, .segmented > button)):enabled:hover { color:var(--deep) }
   :where(:not(.btn)):focus-visible { outline:3px solid var(--o);outline-offset:3px }  // a .btn keeps its own ring, clear of the die-cut
   .press-nb__sheet { width:min(92%,1186px);margin:auto;padding:72px 0 }
-  .press-nb__title,h2,b { font:825 52px/1.05 'Hubot Sans',sans-serif;letter-spacing:-.045em }
-  h2 { font-size:32px;line-height:1.13;font-weight:750;letter-spacing:-.035em }
+  h2,b { font:750 32px/1.13 'Hubot Sans',sans-serif;letter-spacing:-.035em }
+  .press-nb__title { @include section-title }
   small,label,output,select { font:13px/1.4 Menlo,monospace;color:var(--d) }
   small { display:flex;gap:12px;align-items:center }
   small:before { content:'';background:var(--o);width:7px;height:7px;flex:none }
-  .all,.read { font-weight:600;border-bottom:1px solid;padding:4px 0;display:inline-block }
-  .read { font-size:15px }
+  .all { padding:4px 0;display:inline-block }
   .row { display:flex;align-items:center;gap:10px }
   .row { justify-content:space-between }
   // The page arrows are the system Pager (_pager.scss): square stickers, 16 Dec 2026.
@@ -33,16 +32,13 @@
   button,a,select { touch-action:manipulation }
   @media(max-width:760px) {
     .press-nb__sheet { padding:36px 0;width:90% }
-    .press-nb__title { font-size:37px }
-    h2 { font-size:24px }
+    article h2 { font-size:24px }
     small,label,select,output { font-size:11px }
     .all { font-size:14px }
   }
   & { background-color:var(--cool);background-image:radial-gradient(var(--line) .85px,transparent .85px);background-size:22px 22px }
   .press-nb__sheet { display:grid;grid-template-columns:30% 62%;justify-content:space-between;align-items:center;padding-block:76px }
   .intro .press-nb__title { margin:16px 0 24px }
-  // "notebook" is wider than the 30% column below about 930px
-  @media(min-width:761px) { .intro .press-nb__title { font-size:min(52px,5.6vw) } }
   .topics { margin-bottom:20px }
   .topics button { display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 0;border-top:1px solid var(--line);font-weight:600;min-height:44px }
   .topics button[aria-pressed=true] { color:var(--deep) }

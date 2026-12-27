@@ -132,7 +132,7 @@ const SkillMastery: React.FC = () => {
             <h2 id="capabilities-title" className="sm__title">Where {RYAN_INTAKE.years} years of practice went</h2>
             <p className="sm__sub">{TOTAL} points: four a year, plus my degree and the hours outside work.</p>
           </div>
-          <Link to="/talent-tree/" className="sm__explore">See my skill tree <span aria-hidden="true">→</span></Link>
+          <Link to="/talent-tree/" className="sm__explore text-link">Explore the skill tree <span aria-hidden="true">→</span></Link>
         </div>
         <div className="sm__lanes-grid">
           {lanes.map((lane) => (

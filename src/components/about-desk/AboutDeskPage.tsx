@@ -475,7 +475,7 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
               <Link to="/about" aria-current="page">About</Link>
               <Link to="/#projects">Work</Link>
               <Link to="/notes">Notes</Link>
-              <Link to="/resume">Resume</Link>
+              <Link to="/resume">Résumé</Link>
             </div>
           )}
           {hybrid ? (

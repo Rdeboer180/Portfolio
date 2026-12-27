@@ -8,7 +8,7 @@ import LoopVideo from './LoopVideo';
 import SealedReel from './SealedReel';
 import { SealedStillsProvider, useSealedStill } from '../utils/sealedStills';
 import { Project, ProjectImage, ProjectOverview as ProjectOverviewData } from '../data/projects';
-import { getHomeHref, getProjectsHref, HOME_TOP_STATE } from '../utils/homeSession';
+import { getProjectsHref } from '../utils/homeSession';
 import { PlayDraftStoreLink } from './PlayDraftRelease';
 import { playgroundHref, PLAYGROUND_CTA } from '../data/playground';
 import '../styles/components/_project-overview.scss';
@@ -33,7 +33,7 @@ const OverviewPrototype: React.FC<{ prototype: NonNullable<ProjectOverviewData['
     <h3 id={titleId}>{prototype.title}</h3>
     <p>{prototype.lead}</p>
     <Prototype />
-    <Link to={prototype.href} className="project-overview__prototype-link">{prototype.label} →</Link>
+    <Link to={prototype.href} className="project-overview__prototype-link text-link">{prototype.label} <i aria-hidden="true">→</i></Link>
   </section>;
 };
 
@@ -134,8 +134,6 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
     <article className={`project-overview${fromBinder ? ' project-overview--binder' : ''}`}>
       {fromBinder && <BinderTop slug={project.slug} id="project-walkthrough" sealed={project.sealedReel} />}
       <aside className="project-overview__rail">
-        <Link to={getHomeHref()} state={HOME_TOP_STATE} className="project-overview__home">Ryan DeBoer</Link>
-        <Link to={getProjectsHref()}>← All work</Link>
         <header>
           <p className="project-overview__eyebrow">{overview.category ?? (project.stream === 'professional' ? 'Professional work' : 'Independent work')} · {project.year}</p>
           <h1>{overview.title}</h1>
@@ -158,7 +156,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
         <div className="project-overview__tools">
           <p className="project-overview__eyebrow">Tools used</p>
           <ToolBucket slug={project.slug} tools={project.tools} />
-          <Link to="/talent-tree/" className="project-overview__tree">Where these sit in my skill tree <span aria-hidden="true">→</span></Link>
+          <Link to="/talent-tree/" className="project-overview__tree text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
         </div>
       </aside>
       <div className="project-overview__body">

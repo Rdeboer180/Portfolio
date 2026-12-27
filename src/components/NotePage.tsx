@@ -1,33 +1,31 @@
 import { reviewHref } from '../utils/reviewRoutes';
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import React from 'react';
+import { Navigate, useParams } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { AUTHOR } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { getNote, KIND_LABEL, nextNote } from '../data/notes';
+import { getNote, nextNote } from '../data/notes';
 import { NOTE_BODIES } from '../data/notesBodies';
 import Footer from './Footer';
+import NextRow from './NextRow';
 import { PlayDraftLaunch } from './PlayDraftRelease';
-import { preloadNotesPage } from '../utils/notePages';
 import NotesMast from './notes/NotesMast';
-import { NOTE_ART } from './notes/noteArt';
-import { arrive, leave } from './notes/artTravel';
+import NotesRail from './notes/NotesRail';
+import RoleLine from './RoleLine';
 import '../styles/styles.scss';
 import SiteNav from './SiteNav';
 
 // ============================================
-// Single note, the Sunday edition: the shared nameplate, a side column (the way
-// back, the art, the date line, any artifact) and the piece beside it.
+// Single note, the Sunday edition, laid out like a case study: the nameplate
+// with its date line across the top, the other notes down the left, and one
+// column that the headline, the deck, the byline and the piece all share.
+// It reads in the panel (App.tsx); only the Dive Club review build, which has
+// no panels, gives it a page of its own.
 // ============================================
 
-const dot = <span className="sunday-meta__dot"> · </span>;
-
-const NotePage: React.FC = () => {
+const NotePage: React.FC<{ panel?: boolean }> = ({ panel }) => {
   const { slug } = useParams<{ slug: string }>();
   const note = slug ? getNote(slug) : undefined;
-  const root = useRef<HTMLElement>(null);
-  const location = useLocation();
-  const navigate = useNavigate();
 
   usePageMeta(
     note
@@ -55,66 +53,32 @@ const NotePage: React.FC = () => {
       : { title: 'Notes | Ryan DeBoer' }
   );
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    arrive('note', el);
-    return () => leave('note', el, slug);
-  }, [slug]);
-  useEffect(() => {
-    const idle = setTimeout(preloadNotesPage, 1200);
-    return () => clearTimeout(idle);
-  }, []);
-
   if (!note) return <Navigate to="/notes" replace />;
 
-  const { art: Art, topic } = NOTE_ART[note.slug] ?? {};
   const next = nextNote(note);
-  // Opened from the index: go back to it, so the reader keeps their place.
-  const toIndex = (event: React.MouseEvent) => {
-    if (!location.state?.fromNotes || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    navigate(-1);
-  };
-  const allNotes = <Link to="/notes/" className="sunday-back" onClick={toIndex} data-arrives><i aria-hidden="true">←</i> All notes</Link>;
 
   return (
-    <article className="notes notes--single sunday" ref={root} key={note.slug} onPointerOver={preloadNotesPage}>
-      <SiteNav current="notes" />
-      <div className="sunday__page">
-        <NotesMast />
-        <div className={`sunday-note${Art ? ' sunday-note--art' : ''}`}>
-          <aside className="sunday-note__side" aria-label="About this note">
-            {allNotes}
-            {Art && <Art />}
-            <p className="sunday-meta" data-arrives>
-              <b>{topic ?? KIND_LABEL[note.kind]}</b>{dot}
-              <time dateTime={note.dateISO}>{note.date}</time>{dot}
-              <span>{note.status === 'draft' ? 'Draft' : note.read}</span>
-              {note.inProgress && <>{dot}<span>In progress</span></>}
-            </p>
-            {note.artifact && (
-              <a href={reviewHref(note.artifact.href)} className="text-link sunday-note__artifact" target="_blank" rel="noopener noreferrer">
-                {note.artifact.label}
-                <i aria-hidden="true">↗</i>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </aside>
-
-          <div className="sunday-note__piece" data-arrives>
-            <h1 className="sunday-note__title">{note.title}</h1>
-            <div className="notes__body">{NOTE_BODIES[note.slug]}</div>
-            {note.relatedProject === 'playdraft' && (
-              <div className="sunday-note__release"><PlayDraftLaunch context="note" /></div>
-            )}
-            <p className="sunday-rule">Next note</p>
-            <Link to={`/notes/${next.slug}/`} className="sunday-row sunday-row--next">
-              <span className="sunday-row__title">{next.title}</span>
-              <span className="sunday-meta sunday-row__read">{next.read}</span>
-              <i className="sunday-row__arrow" aria-hidden="true">→</i>
-            </Link>
-          </div>
+    <article className="notes notes--single sunday" key={note.slug}>
+      {!panel && <SiteNav current="notes" />}
+      <div className="sunday-note">
+        <NotesMast note={note} />
+        <NotesRail note={note} />
+        <div className="sunday-note__sheet">
+        <h1 className="sunday-note__title">{note.title}</h1>
+        <p className="sunday-note__dek">{note.dek}</p>
+        <RoleLine />
+        {note.artifact && (
+          <a href={reviewHref(note.artifact.href)} className="text-link sunday-note__artifact" target="_blank" rel="noopener noreferrer">
+            {note.artifact.label}
+            <i aria-hidden="true">↗</i>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+        <div className="notes__body">{NOTE_BODIES[note.slug]}</div>
+        {note.relatedProject === 'playdraft' && (
+          <div className="sunday-note__release"><PlayDraftLaunch context="note" /></div>
+        )}
+        <NextRow label="Next note" to={`/notes/${next.slug}/`} title={next.title} meta={next.read} />
         </div>
       </div>
       <Footer />

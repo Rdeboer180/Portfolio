@@ -17,7 +17,7 @@ test('the ten notebook links match the displayed picks and retain existing proje
   render(<CareerGrid />);
   const ids = Object.keys(CAREER) as PickId[];
   expect(ids).toHaveLength(10);
-  expect(screen.getByRole('link', { name: /My skill tree Sixteen years in seven chapters.*Explore all 30 skills/ })).toHaveAttribute('href', '/talent-tree/');
+  expect(screen.getByRole('link', { name: /Skill tree Sixteen years in seven chapters.*Explore all 30 skills/ })).toHaveAttribute('href', '/talent-tree/');
   expect(ids.slice(0, 3)).toEqual(['p01', 'early-work', 'p02']);
   expect(screen.getAllByRole('article').map(tile => tile.id)).toEqual(['fundamentals', ...ids, 'next']);
   ids.forEach((id, i) => expect(PICKS[id].tag).toMatch(`1.${String(i + 1).padStart(2, '0')} /`));

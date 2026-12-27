@@ -74,8 +74,8 @@
   &__contact { display: flex; flex-direction: column; gap: 2px; color: $color-text-secondary; font-size: $font-size-body-sm; overflow-wrap: anywhere; }
   &__password, &__start { white-space: nowrap; } // a phone wraps before a header label, never inside it
   &__start-link { display: inline-block; } // the open link drops to its own line whole, and only wraps where a line can't hold it
-  &__paper a { color: $color-primary-text; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  &__paper a:hover { text-decoration-thickness: 2px; }
+  &__paper a:not(.text-link) { color: $color-primary-text; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  &__paper a:not(.text-link):hover { text-decoration-thickness: 2px; }
   &__section { margin-top: $spacing-2xl; }
   &__section-title {
     display: flex;
@@ -119,8 +119,8 @@
   @media screen and (max-width: #{$breakpoint-md - 1}) {
     padding-bottom: 0;
     &__nav { position: static; flex-wrap: wrap; gap: $spacing-md; padding: $spacing-lg $spacing-xl; }
-    &__nav-actions { flex-wrap: wrap; justify-content: flex-start; gap: $spacing-md; }
-    &__vcard-btn { min-height: 44px; padding: 0; border: 0; background: transparent; }
+    &__toolbar { padding: $spacing-lg $spacing-xl; }
+    &__nav-actions { gap: $spacing-md; }
     &__canvas { padding: 0; }
     &__paper { padding: $spacing-2xl $spacing-xl $spacing-3xl; }
     &__contact { line-height: 1.6; }
@@ -134,7 +134,7 @@
     min-height: 0;
     padding: 0;
     background: $color-white;
-    &__nav, &__toolbar, .hero__nav { display: none !important; }
+    &__nav, &__toolbar, .hero__nav, .footer { display: none !important; }
     &__canvas { padding: 0; }
     &__paper { width: auto; max-width: none; margin: 0; padding: 0; font-size: 9.5pt; line-height: 1.32; }
     &__header { margin-bottom: 12pt; }

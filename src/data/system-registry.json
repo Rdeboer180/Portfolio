@@ -330,21 +330,6 @@
       ],
       "relatives": []
     },
-    "PressNav": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "this branch",
-      "path": "src/components/press/PressNav.tsx",
-      "blocks": [
-        "hero"
-      ],
-      "relatives": [
-        "SiteNav",
-        "Hero",
-        "HomepageTargeted"
-      ]
-    },
     "PressNotebook": {
       "size": "playground",
       "documented": null,
@@ -695,6 +680,95 @@
       "relatives": [
         "OverlayCard"
       ]
+    },
+    "Lightbox": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #101",
+      "path": "src/components/Lightbox.tsx",
+      "blocks": [
+        "cs-lightbox"
+      ],
+      "relatives": [
+        "CaseStudyPage"
+      ]
+    },
+    "FullSize": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #101",
+      "path": "src/components/notes/FullSize.tsx",
+      "blocks": [
+        "notes",
+        "sr-only"
+      ],
+      "relatives": [
+        "NotePage",
+        "NotesPage",
+        "PaperArtboardGallery"
+      ]
+    },
+    "FourthCard": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/FourthCard.tsx",
+      "blocks": [
+        "btn",
+        "card-light",
+        "fourth",
+        "night",
+        "tag"
+      ],
+      "relatives": [
+        "ArchiveCard",
+        "CaseStudyCard",
+        "Hero"
+      ]
+    },
+    "NextRow": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/NextRow.tsx",
+      "blocks": [
+        "next-row",
+        "sunday-meta",
+        "sunday-row",
+        "sunday-rule"
+      ],
+      "relatives": [
+        "NotePage",
+        "NotesPage"
+      ]
+    },
+    "RoleLine": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/RoleLine.tsx",
+      "blocks": [],
+      "relatives": []
+    },
+    "NotesRail": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/notes/NotesRail.tsx",
+      "blocks": [
+        "notes-rail"
+      ],
+      "relatives": [
+        "NotesPage",
+        "DeskNotes",
+        "NotesMast"
+      ]
     }
   },
   "patterns": {
@@ -833,11 +907,6 @@
       "introduced": "PR #87",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
     },
-    "sunday-back": {
-      "status": "proposed",
-      "introduced": "PR #87",
-      "stylesheet": "src/styles/components/_sunday-edition.scss"
-    },
     "sunday-brief": {
       "status": "proposed",
       "introduced": "PR #87",
@@ -902,6 +971,26 @@
       "status": "proposed",
       "introduced": "PR #98",
       "stylesheet": "src/styles/components/_overlay.scss"
+    },
+    "lab-demo": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_lab-demo.scss"
+    },
+    "notes-rail": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "next-row": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_wayfinding.scss"
+    },
+    "role-line": {
+      "status": "proposed",
+      "introduced": "this branch",
+      "stylesheet": "src/styles/components/_wayfinding.scss"
     }
   }
 }

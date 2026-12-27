@@ -17,17 +17,17 @@ const BOARDS: Block[][] = [
 ];
 const STARRED = [2, 3, 10];
 
-/** Ten concepts on one sheet: the dictation note's art, on the index and beside the note. */
+/** Ten concepts on one sheet: the dictation note's art, when it leads the index. */
 const NoteIdeas: React.FC = () => (
-  <div className="note-art note-ideas" data-note-art="ideas" aria-hidden="true">
-    <span className="note-ideas__cast" data-art-cast />
-    <svg className="note-ideas__sheet" data-art-body viewBox="0 0 340 226" focusable="false">
+  <div className="note-art note-ideas" aria-hidden="true">
+    <span className="note-ideas__cast" />
+    <svg className="note-ideas__sheet" viewBox="0 0 340 226" focusable="false">
       {BOARDS.map((blocks, i) => {
         const n = i + 1;
         const starred = STARRED.includes(n);
         return (
           <g key={n} transform={`translate(${18 + (i % 5) * 62.5} ${i < 5 ? 18 : 121})`}>
-            <g className={starred ? undefined : 'note-ideas__rest'} data-art-rest={starred ? undefined : ''}>
+            <g className={starred ? undefined : 'note-ideas__rest'}>
               <rect className="note-ideas__board" width="54" height="72" />
               {blocks.map(([x, y, w, h, weight]) => <rect key={`${x}-${y}`} className={`is-${weight}`} x={x} y={y} width={w} height={h} />)}
               <text y="84">{n}</text>

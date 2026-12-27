@@ -108,7 +108,7 @@ Snapshot: commit ${catalog.commit}, ${catalog.components.length} components, ${O
 
 ## About Ryan DeBoer
 - [About Ryan](${site}/about/): product design engineer in South Bend, Indiana. Design systems at Tire Rack, personal projects and how he works.
-- [Resume](${site}/resume/): roles and experience
+- [Résumé](${site}/resume/): roles and experience
 - [WheelRack](${site}/notes/prototyping-wheelrack-fitment/): prototyping wheel fitment in code
 - [Figma governance](${site}/work/figma-template-governance/): one template and four internal plugins
 - [PlayDraft](${site}/work/playdraft/): building a drafting app

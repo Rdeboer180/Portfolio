@@ -18,4 +18,4 @@ export const playgroundHref = (slug?: string) => {
 };
 
 // the case studies' closing link, in the same voice as "See this site’s own design system"
-export const PLAYGROUND_CTA = 'See my playground';
+export const PLAYGROUND_CTA = 'Open the playground';

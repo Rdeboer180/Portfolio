@@ -1025,14 +1025,8 @@ html.is-unlocked .cf-lock__open { display: contents; }
 }
 .v--m { font-size: calc(var(--cw) * .034); }
 .v--s { font-size: calc(var(--cw) * .03); line-height: 1.12; max-width: calc(var(--cw) * .3); }
-/* a protected study's figures stay behind the password (Ryan, 22 October):
-   until the site is unlocked each value reads as the lock, and the card's
-   description says "locked" in its place */
-.v__open { display: none; }
-.v__shut { display: inline-flex; vertical-align: middle; }
-.v__shut svg { width: calc(var(--cw) * .042); height: calc(var(--cw) * .042); stroke: var(--card-ink-2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-html.is-unlocked .v__shut { display: none; }
-html.is-unlocked .v__open { display: inline; }
+/* a protected study's figures show on its card, as its page shows them; only
+   the screens are behind the password (Ryan, 27 December; was locked from 22 October) */
 .cf-foot {
   display: flex; justify-content: space-between; align-items: center; gap: calc(var(--cw) * .03);
   margin-top: calc(var(--cw) * .02);
@@ -1617,11 +1611,11 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
 <main class="wrap lab">
   <section class="stage stage--holo" id="stage" aria-label="Binder">
     <nav class="sticker-sheet" aria-label="Playground and skill tree">
-      <a class="sticker sticker--tree" href="/talent-tree/" data-route aria-label="My skill tree">
+      <a class="sticker sticker--tree" href="/talent-tree/" data-route aria-label="Skill tree">
         <img src="stickers/skill-tree.webp" alt="" width="400" height="440" draggable="false">
         <span class="sticker__foil" aria-hidden="true"></span>
       </a>
-      <a class="sticker sticker--play" href="/prototypingPlayground/" data-route aria-label="My prototyping playground">
+      <a class="sticker sticker--play" href="/prototypingPlayground/" data-route aria-label="Playground">
         <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="tireSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#d6dce4"/><stop offset="1" stop-color="#8f9daf"/></linearGradient>
@@ -1768,7 +1762,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     </div>
     <p class="lock-dialog__note" id="lockNote" role="status" hidden>Incorrect password for this demo. <a id="lockSite" href="https://www.rdeboerdesigns.com/" target="_blank" rel="noopener">Unlock it on rdeboerdesigns.com ↗</a></p>
   </form>
-  <p class="lock-dialog__alt" id="lockAlt" hidden><span id="lockAskLine" hidden>No password? <a id="lockAskRyan" href="mailto:">Ask Ryan for it</a></span><button type="button" id="lockOverview">Read the overview without the screens</button></p>
+  <p class="lock-dialog__alt" id="lockAlt" hidden><a id="lockResume" href="/resume/" data-route>The password is on my résumé →</a><button type="button" id="lockOverview">Read the overview without the screens</button></p>
   <button type="button" class="overlay-button overlay-button--corner" id="lockClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </dialog>
 
@@ -1857,15 +1851,12 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   ];
 
   // ---- cards, from cards.js ----
-  // on a protected card both states are drawn and html.is-unlocked picks one
-  const valueHTML = (value, locked, shutText = svg(ICON.lock)) => (locked
-    ? `<span class="v__shut">${shutText}</span><span class="v__open">${esc(value)}</span>`
-    : esc(value));
-  const statRow = (s, k, locked) => `
+  // a protected card shows its numbers too: they are public, only the screens are not
+  const statRow = (s, k) => `
     <li>${svg(ROW_ICONS[k % 3])}
       <span class="l">${esc(s.primary)}</span>
       ${s.secondary ? `<span class="s">${esc(s.secondary)}</span>` : ''}
-      <span class="v v--${s.size}">${valueHTML(s.value, locked)}</span>
+      <span class="v v--${s.size}">${esc(s.value)}</span>
     </li>`;
   const frontHTML = (c, i) => `
     <div class="face face--front">
@@ -1884,7 +1875,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
         <img src="${c.hero}" alt="${esc(c.heroAlt)}" width="1280" height="800" decoding="async"${i >= 6 ? ' loading="lazy"' : ''}>
         ${c.locked ? `<figcaption class="cf-lock"><span class="cf-lock__shut">${svg(ICON.lock)}Password protected</span><span class="cf-lock__open">${svg(ICON.unlocked)}<span class="sr-only">Unlocked</span></span></figcaption>` : ''}
       </figure>
-      <ul class="cf-stats" aria-label="Highlights from the study">${c.stats.map((s, k) => statRow(s, k, c.locked)).join('')}</ul>
+      <ul class="cf-stats" aria-label="Highlights from the study">${c.stats.map(statRow).join('')}</ul>
       <footer class="cf-foot"><span>${esc(c.year)}</span><span>${esc(c.category)}</span></footer>
     </div>`;
   // The back is the intro video's first look: its poster, full bleed, under the foil.
@@ -1901,7 +1892,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   // makes its contents presentational): the title, the project type, the
   // years and the kind of work; its stats are its description (statsOf).
   const cardLabel = (c) => `${c.title}${c.subtitle ? `: ${c.subtitle}` : ''}. ${c.typeLabel}, ${c.year}, ${c.category}. Card ${c.index} of ${total}.${shut(c) ? ' Password protected.' : ' Opens the case study.'}`;
-  const statsOf = (c) => c.stats.map((x) => `${esc(x.primary)}${x.secondary ? ` (${esc(x.secondary)})` : ''}: ${valueHTML(x.value, c.locked, 'locked')}.`).join(' ');
+  const statsOf = (c) => c.stats.map((x) => `${esc(x.primary)}${x.secondary ? ` (${esc(x.secondary)})` : ''}: ${esc(x.value)}.`).join(' ');
 
   grid.innerHTML = CARDS.map((c, i) => `
     <div class="pocket${c.locked ? ' pocket--locked' : ''}${c.theme.tone === 'dark' ? ' pocket--dark' : ''}" data-card-slot data-i="${i}" data-slug="${c.slug}" style="--h:${c.theme.h};--s:${c.theme.s}">
@@ -4311,10 +4302,6 @@ void main(){
     if (ON_HOME) {
       dlgTitle.textContent = c.title;
       $('lockBody').textContent = 'The overview is open. Its screens include employer work, so they stay behind a password.';
-      // the site says where to write (CaseStudyBinder sets it); without it the line stays out
-      const mail = window.__binderEmail;
-      $('lockAskLine').hidden = !mail;
-      if (mail) $('lockAskRyan').href = `${mail}?subject=${encodeURIComponent(`Password for the ${c.title} case study`)}`;
       $('lockMeta').textContent = `${c.index} · ${c.typeLabel} · ${c.year}`;
       $('lockSub').textContent = c.subtitle || '';
       $('lockSub').hidden = !c.subtitle;

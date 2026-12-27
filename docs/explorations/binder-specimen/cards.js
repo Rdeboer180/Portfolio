@@ -24,9 +24,9 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "+6",
-        "size": "l",
-        "primary": "Dealer clients gained",
+        "value": "6 → 10",
+        "size": "m",
+        "primary": "Retail partners during the build",
         "secondary": ""
       },
       {
@@ -676,7 +676,7 @@ window.BINDER_CARDS = [
       "eyebrow": "Professional work · 2026",
       "title": "AEM Design System",
       "status": "Library published · 23 sets on Code Connect · 8 Dec 2026",
-      "role": "Senior Web/Product Designer / UX Engineer",
+      "role": "The system’s rules: Sass names on every variable, one approved list per slot. Claude Code built and checked.",
       "nav": [
         "Walkthrough",
         "Decisions",
@@ -941,8 +941,8 @@ window.BINDER_CARDS = [
         "frame": "preview",
         "focus": 0.5,
         "posterAt": 1.1,
-        "width": 1280,
-        "height": 720
+        "width": 1920,
+        "height": 1080
       }
     },
     "panel": {
@@ -1343,7 +1343,7 @@ window.BINDER_CARDS = [
     "index": "06",
     "title": "⌘ Taste",
     "subtitle": "A clipboard that learns your taste",
-    "titleSize": "m",
+    "titleSize": "l",
     "locked": false,
     "group": "product",
     "groupLabel": "Product design",
@@ -1384,21 +1384,21 @@ window.BINDER_CARDS = [
     "back": {
       "intro": {
         "src": "../../../public/images/work/command-taste/command-taste-film.mp4",
-        "poster": "../../../public/images/work/command-taste/command-taste-film-poster.jpg",
+        "poster": "../../../public/images/work/command-taste/command-taste-film-poster.jpg?v=20261220",
         "captions": null,
-        "caption": "Thirty seconds: browse, save, approve, split the Commander, reuse the rule.",
-        "alt": "Command Taste product film: browsing the clipboard history, starring a clip for later, approving a rule so only approved rules reach the AI, one Commander splitting into three specialists, and reusing the rule in the next AI project",
+        "caption": "The working app first, then the prompts and layout decisions behind it. Only rules I approve reach my agents.",
+        "alt": "Commander separates into Voice, Vision and Interaction cards with three highlighted rings. The film shows copying references, reviewing rules, organizing and deploying collections, then the exploration canvas and layout decisions behind the app.",
         "frame": "reel",
         "focus": 0.5,
         "posterAt": 0,
-        "width": 1280,
-        "height": 720
+        "width": 16,
+        "height": 9
       }
     },
     "panel": {
       "eyebrow": "Personal product · 2026",
       "title": "⌘ Taste",
-      "status": "iPhone app on TestFlight · Mac app in local testing",
+      "status": "Mac app live · iPhone app on TestFlight",
       "role": "Product design · Mac and iPhone app · Agent-assisted build",
       "nav": [
         "Walkthrough",
@@ -1407,8 +1407,8 @@ window.BINDER_CARDS = [
       ],
       "links": [
         {
-          "label": "Request a TestFlight invite",
-          "url": "mailto:rdeboer180@gmail.com?subject=Command%20Taste%20TestFlight%20invite"
+          "label": "Download for Mac",
+          "url": "https://overscrolltactics.com/commandTaste/CommandTaste.dmg"
         }
       ],
       "tools": [
@@ -1527,7 +1527,18 @@ window.BINDER_CARDS = [
             "height": 720
           },
           "images": [],
-          "wide": null,
+          "wide": {
+            "src": "../../../public/images/work/command-taste/inflight-canvas-tour.mp4",
+            "display": null,
+            "poster": "../../../public/images/work/command-taste/inflight-canvas-tour-poster.jpg",
+            "video": true,
+            "frame": null,
+            "crop": null,
+            "alt": "A tour of the Command Taste canvas in Inflight: the whole board zoomed out, then in on the three brain directions, out to the row of Add to Taste explorations, in on the send wave and the drop-on-the-brain frame, and in on the Premium rooms.",
+            "caption": "The Inflight canvas behind Command Taste: 62 frames, from the release audit to every Add to Taste direction.",
+            "width": 1280,
+            "height": 800
+          },
           "artboards": [],
           "gallery": [],
           "points": [],
@@ -1535,7 +1546,7 @@ window.BINDER_CARDS = [
         }
       ],
       "outcomeMetric": null,
-      "outcome": "The iPhone app is on TestFlight. The Mac app needs App Sandbox before it can go there too. I have no usage results yet. The code is private, so email me for an invite.",
+      "outcome": "The Mac app is a notarized download, and it updates itself. The iPhone app is on TestFlight. I have no usage results yet.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/command-taste/"
     }
@@ -1602,7 +1613,7 @@ window.BINDER_CARDS = [
       "eyebrow": "Professional work · 2024",
       "title": "Tire Categories",
       "status": "Live · 30+ category pages",
-      "role": "Senior Web/Product Designer / UX Engineer",
+      "role": "Page layout and template, icon suite, photo direction, chart motion and shared styles.",
       "nav": [
         "Walkthrough",
         "Decisions",
@@ -1784,7 +1795,7 @@ window.BINDER_CARDS = [
       "eyebrow": "Professional work · 2024–2026",
       "title": "AEM Retail Redesign",
       "status": "Homepage concepts in Figma · CSS overhaul in branch · Live components",
-      "role": "Senior Web/Product Designer / UX Engineer",
+      "role": "Component rules and edge cases in Figma, the Sass, and the author references.",
       "nav": [
         "Walkthrough",
         "Decisions",
@@ -2397,7 +2408,7 @@ window.BINDER_CARDS = [
       "eyebrow": "Professional work · 2023–Present",
       "title": "Landing Page System",
       "status": "Live · Governed AEM templates",
-      "role": "Senior Web/Product Designer / UX Engineer",
+      "role": "Page design and build, template patterns and authoring rules.",
       "nav": [
         "Walkthrough",
         "Decisions",

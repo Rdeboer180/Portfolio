@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FullSize } from './notes/FullSize';
 
 const ARTBOARDS = [
   ['direction', 'Direction and foundations', 1200, 1068],
@@ -21,6 +22,8 @@ export default function PaperArtboardGallery({ boards = ARTBOARDS, conversation 
   const [index, setIndex] = useState(0);
   const [key, label, width, height] = boards[index];
   const itemName = conversation ? 'capture' : 'artboard';
+  const src = `/images/notes/playdraft-system/${key}.png`;
+  const alt = conversation ? label : `PlayDraft design system: ${label}. Full Paper artboard.`;
   const move = (step: number) => setIndex(current => (current + step + boards.length) % boards.length);
 
   return (
@@ -35,11 +38,11 @@ export default function PaperArtboardGallery({ boards = ARTBOARDS, conversation 
         <span className="notes__artboard-count" aria-live="polite" aria-atomic="true">{index + 1} / {boards.length}</span>
       </div>
       <div className="notes__artboard-canvas">
-        <img src={`/images/notes/playdraft-system/${key}.png`} alt={conversation ? label : `PlayDraft design system: ${label}. Full Paper artboard.`} width={width} height={height} loading="lazy" />
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" />
       </div>
       <div className="notes__artboard-controls">
         <button type="button" onClick={() => move(-1)} aria-label={`Previous ${itemName}`}>← Previous</button>
-        <a href={`/images/notes/playdraft-system/${key}.png`} target="_blank" rel="noopener noreferrer">Open full size<span className="sr-only">: {label}, opens in a new tab</span></a>
+        <FullSize src={src} alt={alt}>Open full size<span className="sr-only">: {label}</span></FullSize>
         <button type="button" onClick={() => move(1)} aria-label={`Next ${itemName}`}>Next →</button>
       </div>
       <p className="notes__artboard-caption">{conversation ? `${label}. Original conversation capture.` : 'All nine artboards from the Paper review. Flip through the system, or choose a board above.'}</p>

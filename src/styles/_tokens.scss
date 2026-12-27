@@ -253,6 +253,7 @@
 
   // Widths (10 Nov 2026). Columns are layout; the measure is for reading.
   // - page: the site's content width, inside the common 1120-1280px band.
+  // - reading: a case study or a note with its left rail (@mixin reading-layout).
   // - wide: case-study shells, proof blocks, the résumé paper, system figures.
   // - copy: the column prose sections sit in (headings, intros, figures).
   // - measure: running text. 65ch keeps body copy near 65-75 characters a
@@ -263,6 +264,7 @@
   --reading-panel-width: 95vw;
   @media (min-width: vars.$breakpoint-lg) { --reading-panel-width: 92vw; }
   --container-max: 1186px;
+  --width-reading: 1480px;
   --width-wide: 960px;
   --copy-max-width: 900px;
   --measure: 65ch;

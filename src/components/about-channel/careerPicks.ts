@@ -1,3 +1,5 @@
+import { AVAILABILITY } from '../../data/site';
+
 // The words and pictures for the career top 10. Eras and client facts follow
 // data/archiveCards.ts and data/projects.ts; nothing here is new information.
 // Preserve the original project anchors when the displayed draft numbers change.
@@ -33,5 +35,5 @@ export const PICKS: Record<PickId, Pick> = {
   p08: { tag: '1.09 / After hours', title: 'My own data was sitting right there.', line: 'I have Type 1 diabetes. LoopStack compares what Loop predicted with what happened. Sample patient shown.', open: 'Try LoopStack', image: '/binder-home/heroes/loopstack.webp', alt: 'LoopStack’s dashboard with a sample patient’s data' },
   p09: { tag: '1.10 / Systems', title: 'An agent kept reaching for purple gradients.', line: 'So I wrote my judgment down once, as a skill it loads first.', open: 'See what it became' },
   video: { tag: 'How I work', title: 'I design in the build.', line: 'How I work through a finish that changes the size, in code.', open: `Watch, ${FILM_LENGTH}`, image: '/videos/about/wheel-detail.webp', alt: 'Ryan explaining a wheel selection beside the interface and its code' },
-  next: { tag: '1.11 / On the clock', title: 'What I’d draft next.', line: 'A brand system to create or evolve, or product design with engineers in the PR, the prototype and the build.', open: 'See the whole board' },
+  next: { tag: '1.11 / On the clock', title: 'What I’d draft next.', line: AVAILABILITY, open: 'See the whole board' },
 };

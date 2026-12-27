@@ -25,7 +25,7 @@ export const SketchPaper: React.FC<{ gutter: number }> = ({ gutter }) => {
       to={PLAYGROUND_HREF}
       className="sketch-paper"
       style={{ width, right: `calc(100% + ${Math.max(16, Math.min(64, gutter - width - 12))}px)` }}
-      aria-label="More of my work: the Prototyping Playground, with the install-day study these sketches are from"
+      aria-label="More of my work: the playground, with the install-day study these sketches are from"
     >
       <svg className="sketch-paper__sheet" viewBox="0 0 300 380" aria-hidden="true" focusable="false">
         <defs>

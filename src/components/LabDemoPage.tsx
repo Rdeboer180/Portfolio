@@ -7,12 +7,13 @@
 // The prototype playground uses the same shell at /prototypingPlayground (12 Nov 2026);
 // a hash on the page, such as #simplicity, is handed to the frame.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Footer from './Footer';
-import { EMAIL_HREF, SITE } from '../data/site';
+import NextRow from './NextRow';
+import SiteNav from './SiteNav';
+import { NOTES_BY_DATE } from '../data/notes';
+import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useMobileMenu } from '../hooks/useMobileMenu';
-import './labDemo.scss';
+import '../styles/components/_lab-demo.scss';
 
 export const FITMENT_DEMO_PATH = '/demo/tire-fitment';
 export const PLAYGROUND_DEMO_PATH = '/prototypingPlayground';
@@ -29,7 +30,7 @@ const DEMOS: Record<'fitment' | 'playground', Demo> = {
     path: PLAYGROUND_DEMO_PATH,
     src: '/lab/playground/',
     // rebuilt 28 Nov 2026 as short notes on what Ryan is exploring, each with something to play with
-    title: 'Restless, on purpose',
+    title: 'Playground',
     description: 'Short notes on what I’m exploring, from Paper and Inflight to my own agents, each with something to play with: a binder of case-study cards, a PlayDraft draft room, a sidewall decoder and more.',
   },
 };
@@ -46,19 +47,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
     ogType: 'website',
   });
   const frame = useRef<HTMLIFrameElement>(null);
-  // the nav is fixed, as on the homepage; the page starts below whatever height it has at this width
-  const nav = useRef<HTMLElement>(null);
-  const [navH, setNavH] = useState(84);
-  useEffect(() => {
-    const el = nav.current;
-    if (!el) return undefined;
-    const ro = new ResizeObserver(() => setNavH(Math.round(el.getBoundingClientRect().height)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   const [height, setHeight] = useState(1600);
-  const { open: navOpen, setOpen: setNavOpen, toggle } = useMobileMenu();
-
 
   // the frame takes the prototype's height whenever its page changes size
   const observer = useRef<ResizeObserver | null>(null);
@@ -85,7 +74,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
     if (target && frame.current) {
       const toTarget = () => {
         const top = frame.current!.getBoundingClientRect().top + target.getBoundingClientRect().top;
-        const navHeight = nav.current?.getBoundingClientRect().height ?? 84;
+        const navHeight = document.querySelector('.hero__nav')?.getBoundingClientRect().height ?? 84;
         window.scrollTo({ top: Math.max(0, window.scrollY + top - navHeight - 24) });
       };
       toTarget();
@@ -96,45 +85,8 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
   useEffect(() => () => observer.current?.disconnect(), []);
 
   return (
-    <div className="lab-demo" style={{ paddingTop: navH }}>
-      <nav ref={nav} className="hero__nav" aria-label="Primary">
-        <Link to="/" className="hero__nav-logo">Ryan DeBoer</Link>
-        <div className="hero__nav-links">
-          <Link to="/about">About</Link>
-          <Link to="/#projects">Work</Link>
-          <Link to="/notes">Notes</Link>
-          <Link to="/resume">Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
-          <button
-            type="button"
-            ref={toggle}
-            className={`hero__nav-toggle${navOpen ? ' hero__nav-toggle--open' : ''}`}
-            aria-expanded={navOpen}
-            aria-controls={navOpen ? "lab-demo-menu" : undefined}
-            aria-label={navOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setNavOpen((o) => !o)}
-          >
-            <span className="hero__nav-toggle-box" aria-hidden="true">
-              <span className="hero__nav-toggle-line" />
-              <span className="hero__nav-toggle-line" />
-              <span className="hero__nav-toggle-line" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--tl" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--tr" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--bl" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--br" />
-            </span>
-          </button>
-        </div>
-        {navOpen && (
-          <div id="lab-demo-menu" className="hero__nav-menu">
-            <Link to="/about" onClick={() => setNavOpen(false)}>About</Link>
-            <Link to="/#projects" onClick={() => setNavOpen(false)}>Work</Link>
-            <Link to="/notes" onClick={() => setNavOpen(false)}>Notes</Link>
-            <Link to="/resume" onClick={() => setNavOpen(false)}>Resume</Link>
-            <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>Email me</a>
-          </div>
-        )}
-      </nav>
+    <div className="lab-demo">
+      <SiteNav current={demo === 'playground' ? 'playground' : null} />
       <h1 className="sr-only">{D.title}</h1>
       <iframe
         ref={frame}
@@ -144,6 +96,9 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
         onLoad={onLoad}
         style={{ height }}
       />
+      {demo === 'playground'
+        ? <NextRow page to="/notes" title="Read Sunday notes" meta={`${NOTES_BY_DATE.length} notes`} />
+        : <NextRow page to="/prototypingPlayground/" title="Open the playground" meta="Prototypes" />}
       <Footer />
     </div>
   );

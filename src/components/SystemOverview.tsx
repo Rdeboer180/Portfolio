@@ -196,7 +196,7 @@ const SystemOverview: React.FC<{ onOpenCatalog: () => void }> = ({ onOpenCatalog
           </li>
         ))}
       </ul>
-      <button type="button" className="sysx__link-btn" onClick={onOpenCatalog}>
+      <button type="button" className="sysx__link-btn text-link" onClick={onOpenCatalog}>
         Every component, block and colour in the catalog &rarr;
       </button>
     </section>

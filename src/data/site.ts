@@ -22,3 +22,20 @@ export const SITE = {
 
 /** Ready-to-use mailto: href. */
 export const EMAIL_HREF = `mailto:${SITE.email}`;
+
+// ── Who Ryan is, in one line ────────────────────────────────────────────────
+/** The role, wherever a page names Ryan. */
+export const ROLE = 'Product Design Engineer';
+/** The name and role line at the top of a page (components/RoleLine.tsx). */
+export const ROLE_LINE = `${SITE.name} / ${ROLE}`;
+/** The longer line a hiring manager reads: the role, the title held, and how long. About and the résumé. */
+export const HEADLINE = `${ROLE} · Senior Web Designer at Tire Rack · 16 years in design`;
+/** Three results a visitor meets before scrolling (components/Hero.tsx). Each is public in its study. Phones leave out `more`. */
+export const PROOF = [
+  { value: '200+', label: 'design tokens', more: ', reused in Wholesale' },
+  { value: 'Up to 50%', label: 'conversion lift', more: ' on top pages, first month' },
+  { value: 'PlayDraft', label: 'on the App Store', more: '' },
+];
+/** What Ryan is open to. The footer, the FAQ and About's last pick all say it this way. */
+export const AVAILABILITY =
+  'Senior product design, design systems or design engineering, close to the build. Remote in the US.';

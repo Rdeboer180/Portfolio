@@ -1,0 +1,75 @@
+// ============================================
+// WAYFINDING (27 Dec 2026)
+// ============================================
+// What every page shares around its own middle: who this is (RoleLine), where
+// you are (the orange square in SiteNav) and where to go next (NextRow).
+
+// The square every small tag on the site starts with.
+@mixin tag-square($size: 7px) {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  background: $color-primary;
+}
+
+// ── Who: "Ryan DeBoer / Product Design Engineer" (components/RoleLine.tsx) ──
+.role-line {
+  margin: 0;
+  font: 13px/1.5 $font-family-mono;
+  color: $color-secondary-dark;
+
+  &::before { @include tag-square; margin-right: $spacing-sm; }
+  @media (max-width: #{$breakpoint-md - 1}) { font-size: $font-size-caption; }
+}
+
+// ── Where: the page's own link in the header and the phone menu ─────────────
+.hero__nav-links a[aria-current='page'],
+.hero__nav-menu a[aria-current='page'] {
+  &::before { @include tag-square; margin-right: $spacing-sm; }
+}
+
+// ── The header at the top of the reading panel (ProjectPanel.tsx) ───────────
+// It scrolls with nothing: the panel's first row, over the article's.
+.hero__nav.hero__nav--panel {
+  position: relative;
+  z-index: 20;
+  min-height: 68px;
+  box-sizing: border-box;
+  padding: $spacing-md $spacing-3xl;
+  background: $color-white;
+  border-bottom-color: $color-border-default;
+
+  .project-panel__back { margin: 0 auto 0 $spacing-xl; }
+
+  @media (max-width: #{$breakpoint-lg - 1}) {
+    padding-inline: $spacing-2xl;
+    .hero__nav-links { gap: $spacing-lg; }
+  }
+
+  // A phone keeps the name, the menu and the way out. Email is in the menu.
+  @media (max-width: $breakpoint-sm) {
+    padding-inline: $spacing-lg;
+    .hero__nav-links { gap: $spacing-sm; }
+    .hero__nav-cta { display: none; }
+    .project-panel__back { margin-left: 0; }
+    &:has(.project-panel__back) .hero__nav-logo { display: none; }
+  }
+}
+
+// ── Next: one row, the last thing before the footer (components/NextRow.tsx) ─
+.next-row {
+  // On its own at the end of a page; inside a column it takes the column's width.
+  &--page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding-x $spacing-4xl;
+  }
+
+  .sunday-row { border-bottom: 0; }
+
+  @media print { display: none; }
+}

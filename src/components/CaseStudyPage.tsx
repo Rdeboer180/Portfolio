@@ -18,95 +18,11 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import ProjectOverview from './ProjectOverview';
 import FramedViewport from './FramedViewport';
-import OverlayButton from './OverlayButton';
+import Lightbox, { LightboxState } from './Lightbox';
 import { ProjectContext } from './ProjectBrand';
 import WheelRackLibraryTour from './WheelRackLibraryTour';
 import BrandIntro from './BrandIntro';
 import '../styles/styles.scss';
-
-/* ─── Lightbox ─── */
-interface LightboxState { src: string; alt: string; index: number; }
-
-const Lightbox: React.FC<{
-  images: { src: string; alt: string }[];
-  current: LightboxState;
-  onClose: () => void;
-  onNav: (index: number) => void;
-  triggerRef?: React.RefObject<HTMLElement | null>;
-}> = ({ images, current, onClose, onNav, triggerRef }) => {
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const prevRef = useRef<HTMLButtonElement>(null);
-  const nextRef = useRef<HTMLButtonElement>(null);
-
-  // Move focus to close button on open; restore to trigger on close.
-  // Capture the trigger element at mount (it's stable for the lightbox's life)
-  // so the cleanup doesn't read a ref that may have changed.
-  useEffect(() => {
-    closeRef.current?.focus();
-    const trigger = triggerRef?.current;
-    return () => {
-      trigger?.focus();
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Keyboard: Escape/Arrows + Tab trap
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      // Closes the picture only: left alone, the study's own dialog took the
-      // same press and closed too.
-      if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
-      if (e.key === 'ArrowRight') { onNav((current.index + 1) % images.length); return; }
-      if (e.key === 'ArrowLeft') { onNav((current.index - 1 + images.length) % images.length); return; }
-
-      if (e.key === 'Tab') {
-        // Collect focusable buttons inside the dialog
-        const focusable: HTMLButtonElement[] = [closeRef.current!].filter(Boolean);
-        if (images.length > 1) {
-          if (prevRef.current) focusable.push(prevRef.current);
-          if (nextRef.current) focusable.push(nextRef.current);
-        }
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-        } else {
-          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-      }
-    };
-    document.addEventListener('keydown', handler);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', handler);
-      document.body.style.overflow = '';
-    };
-  }, [current.index, images.length, onClose, onNav]);
-
-  return (
-    <div
-      className="cs-lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Image lightbox"
-      onClick={onClose}
-    >
-      <OverlayButton glyph="close" label="Close lightbox" ref={closeRef} className="cs-lightbox__close" onClick={onClose} />
-      <div className="cs-lightbox__content" onClick={(e) => e.stopPropagation()}>
-        <img src={current.src} alt={current.alt} className="cs-lightbox__img" />
-      </div>
-      {images.length > 1 && (
-        <>
-          <OverlayButton glyph="previous" label="Previous image" ref={prevRef} className="cs-lightbox__prev" onClick={(e) => { e.stopPropagation(); onNav((current.index - 1 + images.length) % images.length); }} />
-          <OverlayButton glyph="next" label="Next image" ref={nextRef} className="cs-lightbox__next" onClick={(e) => { e.stopPropagation(); onNav((current.index + 1) % images.length); }} />
-          <div className="cs-lightbox__counter" aria-live="polite" aria-atomic="true">{current.index + 1} / {images.length}</div>
-        </>
-      )}
-    </div>
-  );
-};
-
 
 /* ─── Helpers ─── */
 const allLightboxImages = (project: Project): { src: string; alt: string }[] => {
@@ -190,16 +106,18 @@ const CaseStudyLocked: React.FC<{ onUnlock: () => void }> = ({ onUnlock }) => (
         protected because they include employer or client work.
       </p>
       <div className="cs__locked-actions">
-        <a href={`${EMAIL_HREF}?subject=${encodeURIComponent('Case study access')}`} className="cs__locked-request">
-          Request access
-        </a>
-        <button type="button" className="cs__locked-action" onClick={onUnlock}>
+        <button type="button" className="btn btn--primary btn--md" onClick={onUnlock}>
           Enter password
         </button>
+        <Link to="/resume" className="text-link">The password is on my résumé <i aria-hidden="true">→</i></Link>
       </div>
     </div>
   </section>
 );
+
+/** The three results a study opens on: its own numbers, every qualifier kept. */
+const leadMetrics = ({ metrics, leadMetrics: lead }: Project) =>
+  lead ? lead.flatMap((value) => metrics.filter((metric) => metric.value === value)) : metrics.slice(0, 3);
 
 /**
  * The beat — the one full-bleed moment a study earns. Mother-style scale
@@ -487,16 +405,19 @@ interface CaseStudyPageProps {
  * locked study they are the only place a visitor meets a decision behind the
  * numbers. Same redaction, no heading.
  */
-const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ project, locked }) => (
+const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ project, locked }) => {
+  // A locked page is short, and its header already shows the lead results.
+  const metrics = locked ? project.metrics.filter((metric) => !leadMetrics(project).includes(metric)) : project.metrics;
+  return (
   <>
-              <div className="cs__results-grid">
-                {project.metrics.map((metric) => (
+              {metrics.length > 0 && <div className="cs__results-grid">
+                {metrics.map((metric) => (
                   <div key={metric.label} className="cs__result-card">
                     <span className="cs__result-value">{redactClient(metric.value, locked)}</span>
                     <span className="cs__result-label">{redactClient(metric.label, locked)}</span>
                   </div>
                 ))}
-              </div>
+              </div>}
               {(project.outcomeNote || project.resultsNote) && (
                 <p className="cs__results-note">
                   {redactClient(project.outcomeNote || project.resultsNote || '', locked)}
@@ -510,7 +431,8 @@ const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ proje
                 </ul>
               )}
   </>
-);
+  );
+};
 
 const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false }) => {
   const projectIndex = projects.findIndex((p) => p.slug === slug);
@@ -689,11 +611,14 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           )}
           {!locked && project.ownership && <p className="cs__ownership">{project.ownership}</p>}
           {project.slug === 'playdraft' && <PlayDraftLaunch />}
-          <div className="cs__tags">
-            {project.tags.map((tag) => (
-              <span key={tag} className="cs__tag">{tag}</span>
+          <dl className="cs__lead-results" aria-label="Results">
+            {leadMetrics(project).map((metric) => (
+              <div key={metric.label}>
+                <dt>{redactClient(metric.label, locked)}</dt>
+                <dd>{redactClient(metric.value, locked)}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </header>
 
         {project.publicPreview && (
@@ -789,7 +714,7 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           <div className="cs__meta-item">
             <span className="cs__meta-label">Tools</span>
             <span className="cs__meta-value">{project.tools.join(', ')}</span>
-            <Link to="/talent-tree/" className="cs__meta-link">Where these sit in my skill tree <span aria-hidden="true">→</span></Link>
+            <Link to="/talent-tree/" className="cs__meta-link text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
           </div>
           <div className="cs__meta-item">
             <span className="cs__meta-label">Timeline</span>

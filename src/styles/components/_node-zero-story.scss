@@ -1,0 +1,564 @@
+@use '../variables' as *;
+
+// ============================================
+// SKILL TREE: the story layer (27 December 2026)
+// ============================================
+// What _node-zero.scss draws is the tree, the cards and Ryan. This is what tells
+// the story over it: the light, the words, the one button, the chapter's own links,
+// the two cuts at Dive, and Ryan getting bored before anyone presses play.
+// The scene is scaled as one drawing on wide windows and runs in one column on
+// phones (`.phone`, set by fit() in mount.js).
+
+// Registered so a change of light crosses the whole scene in step.
+@property --nz-bg { syntax: '<color>'; inherits: true; initial-value: white; }
+@property --nz-fg { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --nz-muted { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --nz-hair { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --nz-accent { syntax: '<color>'; inherits: true; initial-value: black; }
+
+.node-zero {
+  // ── The light ──────────────────────────────────────────────────────────────
+  // Day and night are two skies, and one fades over the other. The site header
+  // above the scene never changes.
+  #stage {
+    --nz-bg: var(--rd-paper);
+    --nz-fg: var(--rd-ink);
+    --nz-muted: var(--st);
+    --nz-hair: var(--rd-steel-light);
+    --nz-accent: var(--od);
+    background: var(--nz-bg);
+    color: var(--nz-fg);
+    transition: --nz-bg 550ms $ease-out, --nz-fg 550ms $ease-out, --nz-muted 550ms $ease-out,
+      --nz-hair 550ms $ease-out, --nz-accent 550ms $ease-out;
+  }
+  #stage.night {
+    --nz-bg: var(--rd-ink);
+    --nz-fg: var(--rd-paper);
+    --nz-muted: var(--rd-steel-light);
+    --nz-hair: rgb(80 85 95);
+    --nz-accent: rgb(255 137 93);
+  }
+
+  #sunset { --horizonX: 12%; }
+  #sky, #sunset {
+    inset: 0;
+    pointer-events: none;
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transition: opacity 550ms $ease-out;
+    }
+    &::after { opacity: 0; }
+  }
+  .night :is(#sky, #sunset) {
+    &::before { opacity: 0; }
+    &::after { opacity: 1; }
+  }
+  #sky::before {
+    background: linear-gradient(black 30%, transparent 92%),
+      url('../../images/press/level-16/world.jpg') center bottom / 100% auto no-repeat, black;
+    filter: invert(1) grayscale(1);
+    opacity: .3;
+  }
+  #sky::after {
+    background: radial-gradient(ellipse at 50% 54%, color-mix(in srgb, var(--tier) 19%, transparent), transparent 45%),
+      linear-gradient(var(--rd-ink) 15%, color-mix(in srgb, var(--rd-ink) 60%, transparent) 60%, transparent),
+      url('../../images/press/level-16/world.jpg') center bottom / 100% auto no-repeat, var(--rd-ink);
+  }
+  // Low sun by day, the chapter's own colour by night. It crosses the land with the story.
+  #sunset {
+    mask-image: linear-gradient(transparent 30%, black 58%, black 72%, transparent 89%);
+    &::before {
+      background: radial-gradient(ellipse 38% 26% at var(--horizonX) 72%, color-mix(in srgb, var(--gd) 22%, transparent), transparent),
+        radial-gradient(ellipse 48% 39% at 50% 71%, color-mix(in srgb, var(--tier) 17%, transparent), transparent);
+    }
+    &::after {
+      background: radial-gradient(ellipse 22% 32% at var(--horizonX) 72%, color-mix(in srgb, var(--tier) 21%, transparent), transparent),
+        radial-gradient(ellipse 38% 26% at 50% 78%, color-mix(in srgb, var(--or) 13%, transparent), transparent);
+      mix-blend-mode: screen;
+    }
+  }
+
+  #skyLight {
+    z-index: 3;
+    left: calc(50% - 125px * var(--span) - 31px);
+    top: 236px;
+    translate: 0 calc(var(--drop) + var(--offset));
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border: 2px solid var(--nz-hair);
+    border-radius: 50%;
+    background: var(--nz-bg);
+    box-shadow: 0 0 32px color-mix(in srgb, var(--gd) 22%, transparent);
+    svg {
+      grid-area: 1 / 1;
+      width: 48px;
+      height: 48px;
+      transition: opacity $overlay-in $ease-out, transform $overlay-in $ease-out;
+    }
+    &:is(:hover, :focus-visible) { border-color: var(--or); }
+    span {
+      position: absolute;
+      z-index: 8;
+      top: calc(100% + 5px);
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: var(--nz-fg);
+      color: var(--nz-bg);
+      font: 600 13px/16px var(--txt);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+    }
+    &:focus-visible span { opacity: 1; }
+    @media (hover: hover) { &:hover span { opacity: 1; } }
+  }
+  // The sun sets as the moon comes up.
+  #skyLight .luna, .night #skyLight .sunny {
+    opacity: 0;
+    transform: translateY(7px) scale(.65) rotate(-26deg);
+  }
+  .night #skyLight .luna { opacity: 1; transform: none; }
+
+  // ── The words ──────────────────────────────────────────────────────────────
+  // One line in one place: the intro, then each chapter's plain name, then the
+  // question it ends on. fonts() fits every one of them to the same width.
+  #me {
+    left: 3%;
+    top: 68px;
+    z-index: 2;
+    font: 13px/18px var(--mono);
+    color: var(--nz-muted);
+  }
+  #word, #intro, #question {
+    left: 3%;
+    top: 85px;
+    height: 84px;
+    font: 830 70px/78px var(--hub);
+    letter-spacing: -.045em;
+    white-space: nowrap;
+    b { color: var(--or); font-weight: inherit; }
+  }
+  #word { width: 65%; clip-path: inset(0); }
+  #intro, #question {
+    width: max-content;
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+  // Pressing play rolls the intro up and Chapter 1 in, the way the chapters roll.
+  // The row clips; only the words inside it move.
+  #intro {
+    overflow: clip;
+    span { display: block; }
+  }
+  :is(#word, #intro) span { transition: translate $overlay-in $ease-out; }
+  .opening #word {
+    visibility: hidden;
+    span { translate: 0 84px; }
+  }
+  #stage:not(.opening) #intro {
+    visibility: hidden;
+    transition: visibility 0s $overlay-in;
+    span { translate: 0 -84px; }
+  }
+  #subtitle {
+    left: 3%;
+    top: 161px;
+    font: 500 16px/20px var(--txt);
+    letter-spacing: -.02em;
+    color: var(--nz-muted);
+    strong {
+      margin-right: 12px;
+      font: 800 17px var(--hub);
+      letter-spacing: -.02em;
+      color: var(--nz-accent);
+      &::after {
+        content: '';
+        display: inline-block;
+        height: .86em;
+        margin-left: 12px;
+        border-right: 1px solid var(--nz-hair);
+        vertical-align: -2px;
+      }
+    }
+  }
+  #story {
+    left: 3%;
+    bottom: 162px;
+    width: min(33%, 455px);
+    font-size: 17px;
+    line-height: 1.4;
+    translate: 0 calc(var(--drop) * .4);
+    b {
+      margin-right: 10px;
+      font: 800 31px/40px var(--hub);
+      font-stretch: 110%;
+      letter-spacing: -.045em;
+    }
+    i { font: normal 13px var(--mono); color: var(--nz-muted); }
+    span { display: block; margin-top: 4px; text-wrap: balance; }
+  }
+  .night #story { text-shadow: 0 1px 4px var(--rd-ink); }
+
+  // ── Points and the skill in hand ───────────────────────────────────────────
+  #pts {
+    right: 40px;
+    top: 105px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 13px var(--mono);
+    color: var(--nz-muted);
+    .roll {
+      height: 60px;
+      font: 700 58px/60px var(--txt);
+      letter-spacing: -.03em;
+      color: var(--nz-fg);
+    }
+    span:last-child { width: 53px; line-height: 1.2; }
+  }
+  #recap {
+    right: 16.6%;
+    top: 106px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 268px;
+    border-right: 1px solid var(--nz-hair);
+    text-align: left;
+    small { font: 12px var(--mono); color: var(--nz-muted); }
+    strong { display: block; font: 750 21px var(--hub); }
+    svg { width: 30px; height: 30px; color: var(--nz-accent); }
+    &:hover strong { text-decoration: underline; }
+    .award {
+      display: grid;
+      gap: 3px;
+      small { color: var(--nz-accent); font: 600 12px var(--mono); letter-spacing: .045em; }
+      strong { font-size: 20px; letter-spacing: -.55px; }
+      b { color: var(--nz-accent); }
+      span { display: block; }
+      svg { display: inline-block; width: 21px; height: 21px; margin-right: 7px; vertical-align: -4px; }
+    }
+  }
+  // Dive opened a second skill to read, so the two share the row.
+  #stage:not(.phone):has(#gain:not([hidden])) #recap { top: 95px; }
+  .opening #recap { visibility: hidden; }
+  #stage #gain {
+    right: calc(16.6% + 222px);
+    top: 152px;
+    translate: 100% 0;
+    z-index: 4;
+    font-size: 14px;
+    b { color: var(--nz-accent); }
+  }
+  #up {
+    left: 53%;
+    top: 108px;
+    z-index: 5;
+    padding: 9px 17px;
+    border: 2px solid var(--or);
+    border-radius: 12px;
+    background: var(--rd-ink);
+    box-shadow: 0 3px 15px rgb(0 0 0 / .13);
+    color: rgb(255 174 50);
+    font: 900 32px/.98 var(--hub);
+    white-space: nowrap;
+    pointer-events: none;
+    em { font: 800 19px var(--hub); vertical-align: middle; color: white; }
+  }
+  #tally {
+    float: right;
+    margin-top: 2px;
+    font: 500 13px/20px var(--mono);
+    color: var(--nz-muted);
+  }
+
+  // ── One button runs it, and one link sits beside it ────────────────────────
+  #stage .text-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nz-fg);
+    font-size: inherit;
+    line-height: 1.4;
+    cursor: pointer;
+    white-space: nowrap;
+    &:hover { color: var(--nz-accent); }
+    // The line is thin; the target is not.
+    &::before { content: ''; position: absolute; inset: -13px -4px; }
+  }
+  #stage :is(#player, #acts, #cut, #readStep, #foil) .text-link { position: relative; }
+  #player {
+    left: 50%;
+    bottom: 110px;
+    translate: -50% 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xl;
+    white-space: nowrap;
+    font-size: 15px;
+    .text-link { justify-content: center; min-width: 122px; }
+  }
+  #watch {
+    gap: 10px;
+    min-width: 235px;
+    svg { flex: none; width: 13px; height: 13px; }
+    time {
+      flex: none;
+      padding-left: 10px;
+      border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+      font: 500 13px/16px var(--mono);
+      letter-spacing: 0;
+    }
+  }
+  #acts {
+    left: 3%;
+    bottom: 104px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xl;
+    height: 44px;
+    font-size: 14px;
+  }
+  #stage #inspectStep { color: var(--nz-accent); }
+  #tools {
+    display: flex;
+    gap: 11px;
+    font: 500 12px var(--txt);
+    white-space: nowrap;
+    b {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 6px;
+      border-radius: 5px;
+      background: var(--rd-ink);
+      color: rgb(255 135 91);
+    }
+  }
+  .night #tools b { background: rgb(58 65 79); }
+  #toSkills { display: none; }
+
+  // ── Compare motion: the same mastery, cut twice ────────────────────────────
+  #cut {
+    left: 3%;
+    bottom: 104px;
+    z-index: 7;
+    width: min(33%, 488px);
+    h2 { margin-bottom: 4px; font: 800 31px/1.16 var(--hub); letter-spacing: -.04em; }
+    p { max-width: 444px; font: 17px/1.4 var(--txt); text-wrap: pretty; }
+    [role='group'] { display: flex; align-items: center; gap: $spacing-md; height: 44px; margin-top: $spacing-md; }
+    [aria-pressed='true'] { color: var(--rd-orange-deep, #{$color-primary-dark}); }
+    font-size: 14px;
+    .text-link { margin-left: $spacing-sm; }
+  }
+  #readStep nav { display: flex; flex-wrap: wrap; gap: $spacing-sm $spacing-xl; margin-top: $spacing-md; font-size: 14px; }
+  .editing {
+    :is(#story, #acts) { visibility: hidden; }
+    :is(#trees .nd:not([data-skill='prototyping']), #links, #abil, .cd:not([data-skill='prototyping']), #eq) { opacity: .43; }
+    .nd[data-skill='prototyping'] { box-shadow: 0 0 0 3px var(--nz-bg), 0 0 0 5px var(--nz-accent); }
+    .cd[data-skill='prototyping'] { border: 2px solid var(--nz-accent); }
+  }
+  #trail { inset: 0; z-index: 6; pointer-events: none; }
+  .flying, .local, .sheen { position: absolute; }
+  .flying {
+    width: 84px;
+    height: 100px;
+    border: 2px solid var(--or);
+    border-radius: 9px;
+    background: var(--rd-paper);
+    box-shadow: 0 6px 20px rgb(0 0 0 / .3);
+    color: var(--rd-ink);
+    font: 720 12px/1 var(--hub);
+    letter-spacing: -.035em;
+    text-align: center;
+    svg { display: block; width: 32px; height: 32px; margin: 22px auto 12px; }
+  }
+  .local {
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--nz-accent);
+    border-radius: 50%;
+    box-shadow: 0 0 18px var(--or);
+  }
+  .sheen {
+    border-radius: 8px;
+    background: linear-gradient(110deg, transparent 28%, var(--nz-accent) 43%, white 48%, var(--nz-accent) 50%, transparent 65%) 0 0 / 285% 100%;
+    box-shadow: 0 0 17px var(--or);
+    mix-blend-mode: screen;
+  }
+  #cutPreview { display: none; }
+
+  // ── Waiting on you (fidget.js) ─────────────────────────────────────────────
+  // While he fidgets the redrawn cut-out stands in for the flat drawing.
+  #bored, #grip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% 97%;
+    .head { transform-origin: 192px 128px; }
+  }
+  // His hands go over the pencil, and the pencil over the button it taps. The strip
+  // of points keeps its place in front of his hair.
+  #grip { z-index: 3; }
+  #hero.bored { z-index: 6; pointer-events: none; }
+  #stage:has(#hero.bored) #pathway { z-index: 7; }
+  #hero.bored > i { visibility: hidden; }
+  #hero .held { transform-origin: 50% 5%; }
+
+  // ── The scaled drawing ─────────────────────────────────────────────────────
+  #stage:not(.phone) #hero {
+    top: auto;
+    bottom: 139px;
+    scale: calc(var(--bodySize) * var(--shrink) * .977);
+  }
+  #stage:not(.phone) #tip { top: auto; bottom: 109px; z-index: 7; }
+
+  // ── Phones: one column ─────────────────────────────────────────────────────
+  // Everything under the title moves down as the title grows (--wordDrop), and
+  // everything under the chapter leaves room for the longest one (--storyH).
+  #stage.phone {
+    --acts: calc(240px + var(--field) + var(--storyH));
+    height: calc(var(--acts) + 1240px + var(--wordDrop));
+    > :not(#me, #word, #intro, #question, #pts, #veil, #plinth, #readStep, #sky, #sunset, #dots, #trail) { margin-top: var(--wordDrop); }
+
+    #me { left: 15px; top: 62px; font-size: 12px; }
+    :is(#word, #intro, #question) {
+      left: 15px;
+      top: 80px;
+      height: calc(var(--title) * 1.2);
+      font-size: var(--title);
+      line-height: 1.12;
+    }
+    #word { width: calc(100% - 90px); }
+    #subtitle { left: 15px; top: 112px; font-size: 13px; line-height: 18px; }
+    #subtitle strong { margin-right: 8px; font-size: 14px; }
+    #subtitle strong::after { margin-left: 8px; }
+    #pts { right: 12px; top: 62px; scale: .5; transform-origin: 100% 50%; }
+    #pts span:last-child { width: 68px; font-size: 18px; }
+    #pathway { top: 142px; }
+    #horizon { top: 152px; }
+    :is(#sky, #sunset) {
+      height: calc(228px + var(--field) + var(--wordDrop));
+      mask-image: linear-gradient(black calc(100% - 64px), transparent);
+      &::before, &::after { background-size: auto, cover; }
+    }
+    #sky::after { background-size: auto, auto, cover; }
+    #sunset::before, #sunset::after { background-size: auto; }
+    #lv { top: 169px; left: calc(50% + 63px); }
+    #skyLight { top: 170px; left: calc(50% - 117px); translate: 0 var(--drop); width: 46px; height: 46px; }
+    #skyLight svg { width: 34px; height: 34px; }
+    #hero { top: calc(166px + var(--field) - 571px); transform-origin: 50% 100%; }
+    #moon { top: calc(167px + var(--field) * .32 - 200px); }
+    #up { left: 50%; top: 162px; padding: 4px 6px; font-size: 14px; }
+    #up em { font-size: 13px; }
+    #rays { top: 165px; }
+    #earnedNow { top: calc(111px + var(--field)); }
+
+    #player { top: calc(158px + var(--field)); bottom: auto; gap: 18px; height: 48px; }
+    #player { font-size: 14px; }
+    #player .text-link { min-width: 0; }
+    // Two buttons share the row at the end.
+    // Safari leaves the icon out of the button's own width.
+    &.ended #watch { flex: none; min-width: 108px; }
+    &.ended #watch time { display: none; }
+    #watch { min-width: min(200px, 52vw); padding-inline: $spacing-lg; }
+    #story {
+      left: 15px;
+      top: calc(234px + var(--field));
+      bottom: auto;
+      width: calc(100% - 30px);
+      font-size: 14px;
+      line-height: 1.38;
+      translate: none;
+    }
+    #story b { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
+    #story i { font-size: 12px; }
+    #acts { left: 15px; right: 15px; top: var(--acts); bottom: auto; gap: $spacing-lg; }
+    #tools { display: none; }
+    #toSkills { display: inline-flex; margin-left: auto; }
+    #recap { left: 14px; right: auto; top: calc(var(--acts) + 50px); width: calc(100% - 28px); height: 54px; border: 0; gap: 9px; }
+    &:has(#gain:not([hidden])) #recap { width: calc(100% - 140px); }
+    #recap strong { font-size: 16px; }
+    #recap .award strong { font-size: 14px; }
+    #recap .award span { display: inline-block; margin-right: 4px; }
+    #recap .award svg { display: none; }
+    #gain { right: 15px; top: calc(var(--acts) + 67px); translate: none; }
+    #cards { top: calc(var(--acts) + 122px); }
+    #eq { top: calc(var(--acts) + 383px); }
+    #abil { top: calc(var(--acts) + 423px); }
+    #trees { top: calc(var(--acts) + 550px); }
+
+    // The board is below the fold, so the two cuts play between two marks beside Ryan.
+    #cutPreview {
+      top: calc(145px + var(--field) * .51);
+      inset-inline: 6%;
+      z-index: 5;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      i {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 2px solid var(--rd-paper);
+        border-radius: 50%;
+        background: var(--or);
+        box-shadow: 0 0 0 3px var(--rd-ink);
+        color: white;
+      }
+      i:last-child { width: 54px; height: 64px; border-color: var(--or); border-radius: 6px; background: var(--rd-paper); color: var(--rd-ink); }
+      svg { width: 26px; height: 26px; }
+    }
+    &.editing #cutPreview { display: flex; }
+    &.editing :is(#recap, #gain) { visibility: hidden; }
+    #cut { left: 15px; top: calc(234px + var(--field)); bottom: auto; width: calc(100% - 30px); }
+    #cut h2 { font-size: 22px; }
+    #cut p { font-size: 14px; }
+    #cut .text-link { margin-left: auto; }
+
+    #plinth {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      height: 108px;
+      padding: 7px 4px;
+      overflow: hidden;
+    }
+    #plinth button:where(:not(.btn)) {
+      min-width: 0;
+      height: 46px;
+      gap: 1px;
+      font-size: 12px;
+      line-height: 14px;
+      letter-spacing: -.3px;
+      white-space: normal;
+    }
+    #plinth small { font-size: 11px; line-height: 12px; }
+    #readStep { bottom: 108px; max-height: calc(100dvh - 180px); }
+    #readStep h2 { font-size: 23px; }
+  }
+  // With the width for it, the chapters take one row and the scene gets the rest.
+  @media (min-width: 560px) {
+    #stage.phone {
+      #plinth { grid-template-columns: repeat(8, 1fr); height: 62px; }
+      #readStep { bottom: 62px; }
+    }
+  }
+  @media (max-width: 359px) {
+    #stage.phone {
+      #player { gap: $spacing-md; }
+      #watch { min-width: 0; font-size: 14px; }
+      #watch time { display: none; }
+      #subtitle { font-size: 12px; }
+      #plinth button:where(:not(.btn)) { font-size: 11px; }
+    }
+  }
+}

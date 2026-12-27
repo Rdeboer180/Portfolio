@@ -1,2 +1,5 @@
-/** Case studies open in the reading panel. Notes are pages of their own (23 December 2026). */
-export const isPanelRoute = (pathname: string) => /^\/work\/[^/]+\/?$/.test(pathname);
+/** What you read opens in the reading panel: case studies and notes. */
+export const isPanelRoute = (pathname: string) => /^\/(work|notes)\/[^/]+\/?$/.test(pathname);
+export const isNoteRoute = (pathname: string) => /^\/notes\/[^/]+\/?$/.test(pathname);
+/** The page behind a reading panel opened by its own address, and where it closes to. */
+export const panelHome = (pathname: string) => (isNoteRoute(pathname) ? '/notes' : '/#projects');

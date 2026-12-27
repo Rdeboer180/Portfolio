@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import LinkedInLink from '../components/LinkedInLink';
 import OutboundLink from '../components/OutboundLink';
 import PaperArtboardGallery from '../components/PaperArtboardGallery';
+import { NoteFigure } from '../components/notes/FullSize';
 import playdraft from './playdraft.json';
 import { SystemsBoard } from '../components/SystemsInPractice';
 import WheelRackFitmentPrototype from '../components/WheelRackFitmentPrototype';
@@ -17,11 +18,10 @@ import { CurtainReceipt, CurtainColourBar, CurtainMaterials, CurtainLadder, Curt
 // dates and the rest live in notes.tsx, which the homepage and the index read
 // without loading these.
 
-// Moment frame — the case-study insight-callout vocabulary, carried into
-// notes: one marked, quotable judgment per piece.
+// The one line to remember, set large behind an orange square: one per piece.
+// The marker names it for a screen reader; nobody else needs the label.
 const Callout: React.FC<{ marker: string; children: React.ReactNode }> = ({ marker, children }) => (
-  <aside className="notes__callout">
-    <span className="notes__callout-marker">{marker}</span>
+  <aside className="notes__callout" aria-label={marker}>
     <p className="notes__callout-text">{children}</p>
   </aside>
 );
@@ -294,16 +294,14 @@ changed.`}</code>
   'building-the-binder': (
     <>
       <p>Until 21 October, the case studies on my homepage were a grid of white cards: a header, an endorsement, filter chips, a pager, and a schematic or screenshot on each. It was clear and it was correct. It also looked like what anyone can now generate in an afternoon.</p>
-      <figure className="notes__figure">
-        <img src="/images/notes/building-the-binder/before-card-grid.webp" width="1600" height="1000" loading="lazy" alt="The old case-study section: a heading, an endorsement quote, filter chips and a row of white cards." />
-        <figcaption>Before: clear, correct, and indistinguishable from a template.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/building-the-binder/before-card-grid.webp" width={1600} height={1000} alt="The old case-study section: a heading, an endorsement quote, filter chips and a row of white cards.">
+        Before: clear, correct, and indistinguishable from a template.
+      </NoteFigure>
       <p>So I replaced it with a binder of collectible cards. Each study is a card in a clear sleeve, with the study&rsquo;s real numbers on the front, generated from the same data file the studies read, never typed by hand. Click one and it lifts out of its sleeve, turns over, and becomes the top of the study it stands for.</p>
       <p><strong>The default card is free now. The judgment about what goes on it isn&rsquo;t.</strong></p>
-      <figure className="notes__figure">
-        <img src="/images/notes/building-the-binder/after-binder.webp" width="1600" height="1000" loading="lazy" alt="The homepage binder: a dark binder with a spine that files work by discipline, rings, and holographic cards in clear sleeves." />
-        <figcaption>After: the spine files the work by discipline, and each card carries its study&rsquo;s numbers.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/building-the-binder/after-binder.webp" width={1600} height={1000} alt="The homepage binder: a dark binder with a spine that files work by discipline, rings, and holographic cards in clear sleeves.">
+        After: the spine files the work by discipline, and each card carries its study&rsquo;s numbers.
+      </NoteFigure>
 
       <h2>One lamp, not a shine per card</h2>
       <p>The first holographic pass put the same highlight on every card. That repetition is the tell of a template, so one lamp now hangs over the whole binder, and its glare crosses the cards as you move. The rule that came out of it: anything that follows the light belongs to the page, not to a card. The first build of that lamp ran at 29fps. Rebuilt on transforms, it held 60.</p>
@@ -313,10 +311,9 @@ changed.`}</code>
 
       <h2>The layers have to be real</h2>
       <p>The page, the sleeve&rsquo;s plastic, the card, the foil and the glare are separate layers. The foil is laid across the binder, so neighbouring cards continue one sheet instead of repeating it. The glare stops half a pixel inside each sleeve&rsquo;s weld: rounded to whole pixels, it drew a hairline I caught on review, and the capture checks now assert that half pixel.</p>
-      <figure className="notes__figure">
-        <img src="/images/notes/building-the-binder/layers-exploded.webp" width="1600" height="1171" loading="lazy" alt="A proof frame of the binder with the sleeves offset from the cards, showing the plastic, card and foil as separate layers." />
-        <figcaption>A proof frame with the sleeves pulled off their cards, to check the layers are really separate.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/building-the-binder/layers-exploded.webp" width={1600} height={1171} alt="A proof frame of the binder with the sleeves offset from the cards, showing the plastic, card and foil as separate layers.">
+        A proof frame with the sleeves pulled off their cards, to check the layers are really separate.
+      </NoteFigure>
 
       <h2>The look stayed; the cost went</h2>
       <p>When I asked why the standalone demo felt more fluid than the homepage, three agents audited it and agreed: the cost was the lamp&rsquo;s endless sway, not the look. It moved to the compositor and the glare stayed.</p>
@@ -419,19 +416,13 @@ changed.`}</code>
       <h2>Every section now has an address</h2>
       <p>The switch in the bottom corner offers the two tiers every AEM author works between. Publisher is the page as visitors see it. Author is the same page with its construction showing. In Author, each section below the fold is outlined and named by its resource type, the way AEM addresses a component. The FAQ is <code>core/wcm/components/accordion/v1</code>, because it is an accordion.</p>
       <p>The peer recommendations render locked, with the policy inherited from the template: verbatim, no paraphrase. That is a real rule of mine, and AEM gave me a way to state it without another sentence of copy.</p>
-      <figure className="notes__figure">
-        <a href="/images/notes/author-publisher/author-locked-component.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the locked recommendations component at full size">
-          <img src="/images/notes/author-publisher/author-locked-component.jpg" width={2880} height={1800} loading="lazy" alt="The homepage in Author mode. The peer recommendations section has a dashed outline, a lock, the resource type rdeboer/components/recommendation-list, and the policy Inherited from template: verbatim, no paraphrase." />
-        </a>
-        <figcaption>A locked component in Author. The policy carries the rule; the outline shows where it applies.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/author-publisher/author-locked-component.jpg" width={2880} height={1800} alt="The homepage in Author mode. The peer recommendations section has a dashed outline, a lock, the resource type rdeboer/components/recommendation-list, and the policy Inherited from template: verbatim, no paraphrase.">
+        A locked component in Author. The policy carries the rule; the outline shows where it applies.
+      </NoteFigure>
       <p>The Asset Panel docks on the left like AEM&rsquo;s asset finder, with every case study, every note, and the one Experience Fragment on the page. Employer studies show <em>Permission required</em>, and opening one raises the same unlock prompt the cards use. Page properties holds the page&rsquo;s search description, its template, how it was built, and the git commit it was built from, stamped at build time. Seven numbered annotations sit on the sections themselves and explain decisions the page cannot show.</p>
-      <figure className="notes__figure">
-        <a href="/images/notes/author-publisher/author-asset-panel.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Asset Panel view at full size">
-          <img src="/images/notes/author-publisher/author-asset-panel.jpg" width={2880} height={1800} loading="lazy" alt="The Asset Panel docked on the left of the homepage, listing case studies with thumbnails and metadata. Employer studies show a lock and Permission required. The author bar sits in the bottom corner." />
-        </a>
-        <figcaption>The Asset Panel docked beside the work. Locked studies read as DAM permissions instead of missing files.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/author-publisher/author-asset-panel.jpg" width={2880} height={1800} alt="The Asset Panel docked on the left of the homepage, listing case studies with thumbnails and metadata. Employer studies show a lock and Permission required. The author bar sits in the bottom corner.">
+        The Asset Panel docked beside the work. Locked studies read as DAM permissions instead of missing files.
+      </NoteFigure>
 
       <h2>Most of the three days were corrections</h2>
       <p>Two of the seven annotations overstated their sources. One said five accounts of my process had been cut, when they had been reconciled into one. Another named LinkedIn as the source of every recommendation, which nothing on the page established. Both turned up when each pin was checked against the document it cites, and both were corrected the same day.</p>
@@ -569,12 +560,9 @@ changed.`}</code>
       <p>I pushed for a middle ground. Home could still have a strong opening moment, but only one. When a draft needs your turn, that card takes the lead. Pack artwork stays recognizable. Characters represent people, rather than becoming another set of illustrations to generate for every draft choice.</p>
       <p>Some of the corrections were small and very specific. I asked to try the actual Big Shoulders Display font. We reduced the pack shields to 80% of their previous size without shrinking the whole card. Saving a custom pack also needed to work independently of hosting a game. People should be able to put an idea down and come back to it.</p>
 
-      <figure className="notes__figure">
-        <a href="/images/notes/playdraft-system/home.png" target="_blank" rel="noopener noreferrer">
-          <img src="/images/notes/playdraft-system/home.png" alt="Paper artboard showing the revised PlayDraft Home, Drafts, and Packs screens, with mascot avatars, textured pack shields, and gold actions." width={1380} height={1088} loading="lazy" />
-        </a>
-        <figcaption>The revised Home, Drafts, and Packs direction in Paper. The pack artwork and player identity survived the simplification. Open the image to inspect it at full size.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/playdraft-system/home.png" width={1380} height={1088} alt="Paper artboard showing the revised PlayDraft Home, Drafts, and Packs screens, with mascot avatars, textured pack shields, and gold actions.">
+        The revised Home, Drafts, and Packs direction in Paper. The pack artwork and player identity survived the simplification. Open the image to inspect it at full size.
+      </NoteFigure>
 
       <h2>The back and forth mattered</h2>
       <p>I worked through the direction with Astra, brought a Claude Fable review back into the thread, and used the wider Opus audit work as context. Passing work between models gave us more chances to question a decision. I still had to decide which feedback fit the game.</p>
@@ -624,21 +612,15 @@ changed.`}</code>
 
       <h2>Give the skill our component rules</h2>
       <p>The Figma-to-AEM demo got me thinking beyond copy edits. In the demo, Coworker evaluates a design against an existing template and maps it to the components that template allows. That connects directly to the component rules I already spend so much time building.</p>
-      <figure className="notes__figure">
-        <a href="/images/notes/aem-authoring/figma-to-aem.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Figma-to-AEM demo frame at full size">
-          <img src="/images/notes/aem-authoring/figma-to-aem.png" width="3490" height="1816" loading="lazy" alt="Adobe demo comparing a cycling page in Figma with its authored AEM page." />
-        </a>
-        <figcaption>A Figma design carried into AEM in Adobe's Coworker demo. Open any frame at full size.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/aem-authoring/figma-to-aem.png" width={3490} height={1816} alt="Adobe demo comparing a cycling page in Figma with its authored AEM page.">
+        A Figma design carried into AEM in Adobe's Coworker demo. Open any frame at full size.
+      </NoteFigure>
       <p>My <Link to="/work/aem-retail-redesign/">AEM component work</Link> covers variants, production styles, and authoring defaults. The <Link to="/work/landing-pages/">template system</Link> defines where authors can use them. I'll map Figma components to those AEM equivalents and provide approved references where the mapping is incomplete.</p>
       <p>A custom skill can hold the guidance we usually have to explain: which variant fits, which brand assets to use, and when to stop and ask. AEM permissions and policies still apply. I'll review what the agent produces against our component rules and the rendered page.</p>
       <p>I'm also studying Adobe's published <OutboundLink href="https://github.com/adobe/skills" kind="github" label={<><code>figma-to-content</code> skill</>} />. It targets document-based Edge Delivery Services content, a separate workflow from the Coworker demo. I'll assess what we can adapt to our system.</p>
-      <figure className="notes__figure">
-        <a href="/images/notes/aem-authoring/template-mapping.png" target="_blank" rel="noopener noreferrer" aria-label="Open the template evaluation frame at full size">
-          <img src="/images/notes/aem-authoring/template-mapping.png" width="3744" height="2594" loading="lazy" alt="Coworker evaluates a content-page template, identifies its allowed components, and proposes mappings from design blocks to Teaser, Separator, Text, and Title." />
-        </a>
-        <figcaption>The demo checks allowed components and existing header and footer Experience Fragments before proposing a page mapping.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/aem-authoring/template-mapping.png" width={3744} height={2594} alt="Coworker evaluates a content-page template, identifies its allowed components, and proposes mappings from design blocks to Teaser, Separator, Text, and Title.">
+        The demo checks allowed components and existing header and footer Experience Fragments before proposing a page mapping.
+      </NoteFigure>
 
       <h2>Then try the other direction</h2>
       <p>What interests me even more is working backward from our production AEM components into Figma. A designer choosing a teaser variant should see the same options an author has in AEM.</p>
@@ -647,12 +629,9 @@ changed.`}</code>
 
       <h2>Make the first pilot useful</h2>
       <p>Once access is confirmed, I'll bring a designer, an SEO teammate, and a content manager into the sandbox with one familiar landing page. We'll start with copy edits, then assess a draft built from an approved Figma design. I'll track time to a reviewed draft, requests for help, and corrections. The time I spend preparing the skill and component mapping counts too.</p>
-      <figure className="notes__figure">
-        <a href="/images/notes/aem-authoring/authored-page-summary.png" target="_blank" rel="noopener noreferrer" aria-label="Open the authored page summary at full size">
-          <img src="/images/notes/aem-authoring/authored-page-summary.png" width="5120" height="2880" loading="lazy" alt="Adobe Coworker summary lists nine authored components, four imported images, inherited header and footer fragments, and CTA links still needing real destinations." />
-        </a>
-        <figcaption>Adobe's demo lists what it created and flags placeholder CTA links that still need real destinations.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/aem-authoring/authored-page-summary.png" width={5120} height={2880} alt="Adobe Coworker summary lists nine authored components, four imported images, inherited header and footer fragments, and CTA links still needing real destinations.">
+        Adobe's demo lists what it created and flags placeholder CTA links that still need real destinations.
+      </NoteFigure>
       <p>Those placeholder links are a useful reminder of what still needs a person. I'll check the content and links as well as the component choices before anything is published.</p>
       <p>I want to see whether this makes an ordinary content update easier for someone who has avoided AEM for years. That will tell me more about the next step than the demo alone can.</p>
     </>
@@ -690,21 +669,18 @@ changed.`}</code>
       <p>I’ve been using my portfolio to explore a different way of working between the canvas and code. Paper gave me somewhere to try a direction, change the copy, and compare ideas before committing them to the site.</p>
       <p>The first question was about how I introduce myself. I’m applying for product design and systems roles, but my curiosity has taken me further into building. I wanted the opening to show that range without making someone sort through a collection of job titles to understand where I fit.</p>
       <p>We explored three directions in Paper, then combined the systems thinking with the creative builder angle. I moved the portrait, tried different headline treatments, and turned the layer panel into roles I can occupy. The shared product context stayed at the center of the systems story: decide what something needs to mean, build it, then bring what we learn back into the next decision.</p>
-      <figure className="notes__figure">
-        <img src="/images/notes/paper-exploration/paper-hero-exploration.webp" width="1345" height="2000" loading="lazy" alt="Early Paper concept pairing a portrait and roles panel with systems and creative builder copy." />
-        <figcaption>An early Paper direction. The composition brought systems thinking and the creative builder story together; the wording and hierarchy were still being explored.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/paper-exploration/paper-hero-exploration.webp" width={1345} height={2000} alt="Early Paper concept pairing a portrait and roles panel with systems and creative builder copy.">
+        An early Paper direction. The composition brought systems thinking and the creative builder story together; the wording and hierarchy were still being explored.
+      </NoteFigure>
       <p><strong>The useful part was having something concrete to disagree with.</strong> I could point at a frame, change it, and ask for a version with less copy. The tools helped generate and revise alternatives. I still had to decide which one sounded like me, which details earned their space, and what the page needed to communicate first.</p>
       <p>The mobile pass made that distinction clearer. We brought the hero into an editable frame so I could adjust it directly. That frame gave us the direction; the site's spacing and typography tokens governed the implementation. On smaller screens, the role panel and annotations came off the portrait. The image came first, followed by the product-design copy. The circle animation had to fit inside that composition instead of spilling into the next section.</p>
-      <figure className="notes__figure notes__figure--mobile">
-        <img src="/images/notes/paper-exploration/paper-mobile-direction.webp" width="390" height="1000" loading="lazy" alt="Edited mobile Paper frame with the portrait above the headline and product design introduction." />
-        <figcaption>My mobile direction in Paper. Removing the panels gave the portrait and introduction room; the site’s tokens still governed the final spacing.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/paper-exploration/paper-mobile-direction.webp" width={390} height={1000} phone alt="Edited mobile Paper frame with the portrait above the headline and product design introduction.">
+        My mobile direction in Paper. Removing the panels gave the portrait and introduction room; the site’s tokens still governed the final spacing.
+      </NoteFigure>
       <p>There was a cost to the exploration. I kept finding interesting things to explain, and the portfolio grew more talkative. A polished frame could make that feel resolved before the working page showed how much reading it asked of someone. The local preview was where spacing, motion, and the weight of the copy became easier to judge.</p>
-      <figure className="notes__figure">
-        <img src="/images/notes/paper-exploration/implemented-hero.webp" width="1440" height="1100" loading="lazy" alt="Implemented portfolio hero with Passionate Designer and Curious Builder headline, portrait and interactive roles panel." />
-        <figcaption>The implemented hero before this next editing pass. Motion and responsive behavior made the reading load easier to judge than a static frame.</figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/paper-exploration/implemented-hero.webp" width={1440} height={1100} alt="Implemented portfolio hero with Passionate Designer and Curious Builder headline, portrait and interactive roles panel.">
+        The implemented hero before this next editing pass. Motion and responsive behavior made the reading load easier to judge than a static frame.
+      </NoteFigure>
       <p>I’m still exploring this workflow. It hasn’t replaced Figma or become a rule for every project. It has given me another way to put a decision in front of me early and test whether it survives implementation.</p>
       <p>That same curiosity is part of why I keep <Link to="/work/playdraft/">building and evolving PlayDraft</Link>. The app brings a different set of constraints: behavior, edge cases, and a release that has to work beyond the frame. Paper helps me explore the direction. A working product tells me where it needs another pass.
 </p>
@@ -814,18 +790,11 @@ changed.`}</code>
       <p>
         Most of that is years out. Writing it down early helps us make room for it in the first version.
       </p>
-      <figure className="notes__figure">
-        <img
-          src="/images/notes/t1d-hub/logo-system.png"
-          alt="T1D Hub logo system: the primary lockup on white and the reversed lockup on navy. In both, a continuous glucose monitor trace runs through the wordmark, entering at the T and connecting across the 1 and D."
-          loading="lazy"
-        />
-        <figcaption>
-          The mark and the rule that governs it. A CGM trace runs through the wordmark, and it has
-          to stay connected in every configuration. That constraint is the whole idea: the line a
-          Type 1 reads every day is the line holding the name together.
-        </figcaption>
-      </figure>
+      <NoteFigure src="/images/notes/t1d-hub/logo-system.png" width={700} height={400} alt="T1D Hub logo system: the primary lockup on white and the reversed lockup on navy. In both, a continuous glucose monitor trace runs through the wordmark, entering at the T and connecting across the 1 and D.">
+        The mark and the rule that governs it. A CGM trace runs through the wordmark, and it has
+        to stay connected in every configuration. That constraint is the whole idea: the line a
+        Type 1 reads every day is the line holding the name together.
+      </NoteFigure>
       <p>
         I am a contributor to Brian's practice, not the owner of it, and the site has not
         launched yet. The part

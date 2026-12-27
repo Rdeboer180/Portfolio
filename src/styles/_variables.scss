@@ -254,6 +254,50 @@ $shadow-drawer: -8px 0 40px rgba(0, 0, 0, .12); // a fly out's left edge
 $hero-blend-mode: multiply;
 $hero-backdrop-blur: 2px;
 
+// The one section heading, on every page (27 December 2026). 40px on a desktop,
+// 28px on a phone. A page's own title and a card's title are not section heads.
+@mixin section-title {
+  font-family: $font-family-heading;
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: $font-weight-extrabold;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+// What a case study and a note share: a left rail beside the piece, and the
+// rail itself, which stays put and scrolls on its own.
+@mixin reading-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
+  gap: $spacing-4xl;
+  max-width: var(--width-reading);
+  margin: 0 auto;
+  padding: $spacing-3xl;
+}
+@mixin reading-rail {
+  position: sticky;
+  top: $spacing-xl;
+  align-self: start;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 6px 8px 6px 6px;
+  font-size: $font-size-body-sm;
+}
+
+// The one link, on its own line (.text-link) or inside a sentence: ink, a 1px
+// underline 3px below, Orange Deep on hover (27 December 2026).
+@mixin link {
+  color: $color-neutral-dark;
+  font-weight: $font-weight-semibold;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 200ms $ease-out;
+
+  &:hover { color: $color-primary-dark; }
+  &:focus-visible { outline: 2px solid $color-primary; outline-offset: 3px; border-radius: 2px; }
+}
+
 // Notes, asides and margin comments: set in the system's own type. Hand lettering,
 // drawn arrows and rotation read as stock AI design and are retired (October 2026);
 // commentary that is about the page, not part of it, belongs in Author mode.

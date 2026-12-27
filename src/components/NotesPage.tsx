@@ -1,15 +1,14 @@
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
-import { Link, useLocation, useNavigationType } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { ARCHIVE, FRONT_COLUMN, KIND_LABEL, LEAD } from '../data/notes';
 import { preloadNotePage } from '../utils/notePages';
-import { savedScroll } from '../utils/scrollMemory';
 import Footer from './Footer';
+import NextRow from './NextRow';
 import SiteNav from './SiteNav';
 import NotesMast from './notes/NotesMast';
 import { NOTE_ART } from './notes/noteArt';
-import { arrive, leave } from './notes/artTravel';
 import '../styles/styles.scss';
 
 // ============================================
@@ -22,8 +21,6 @@ const Lead = NOTE_ART[LEAD.slug]?.art;
 
 const NotesPage: React.FC = () => {
   const location = useLocation();
-  const returning = useNavigationType() === 'POP';
-  const root = useRef<HTMLElement>(null);
   usePageMeta({
     title: 'Notes | Ryan DeBoer on craft, systems, and care',
     description:
@@ -32,52 +29,37 @@ const NotesPage: React.FC = () => {
     ogImage: `${SITE.portfolioUrl}/images/hero/ryan-deboer-og-2026.jpg`,
   }, location.key);
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    // Back returns the reader to the row they left, before the art lands.
-    const y = returning ? savedScroll(location.key) : undefined;
-    if (y !== undefined) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
-    const slug = arrive('index', el);
-    // PageShell moves focus to <main> on a navigation; hand it on to the link.
-    if (slug && returning) {
-      setTimeout(() => el?.isConnected && el.querySelector<HTMLElement>(`a[href$="/notes/${slug}/"]`)?.focus({ preventScroll: true }), 60);
-    }
-    return () => leave('index', el);
-    // One arrival per visit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // The note is ready before the click, so the art can go straight there.
+  // The note is ready before the click, so the panel arrives with it.
   useEffect(() => {
     const idle = setTimeout(preloadNotePage, 1200);
     return () => clearTimeout(idle);
   }, []);
 
   return (
-    <article className="notes sunday" ref={root} onPointerOver={preloadNotePage} onFocus={preloadNotePage}>
+    <article className="notes sunday" onPointerOver={preloadNotePage} onFocus={preloadNotePage}>
       <SiteNav current="notes" />
       <div className="sunday__page">
-        <NotesMast index />
+        <NotesMast />
 
         <div className="sunday__front">
           <section className="sunday-lead" aria-label="The lead">
             <div className="sunday-lead__art">
-              <div className="sunday-lead__stage" data-art-stage aria-hidden="true">
+              <div className="sunday-lead__stage" aria-hidden="true">
                 {NOTE_ART[LEAD.slug]?.desk}
-                <span className="sunday-lead__pencil"><img data-desk="pencil" src="/images/notes/sunday/pencil.svg" width="286" height="16" alt="" /></span>
+                <span className="sunday-lead__pencil"><img src="/images/notes/sunday/pencil.svg" width="286" height="16" alt="" /></span>
               </div>
               {Lead && <Lead />}
             </div>
             <p className="sunday-rule">The lead</p>
             <p className="sunday-meta"><b>{NOTE_ART[LEAD.slug]?.topic ?? KIND_LABEL[LEAD.kind]}</b> · <time dateTime={LEAD.dateISO}>{LEAD.date}</time> · {LEAD.read}</p>
-            <h2 className="sunday-lead__title"><Link to={`/notes/${LEAD.slug}/`} state={{ fromNotes: true }}>{LEAD.title}</Link></h2>
+            <h2 className="sunday-lead__title"><Link to={`/notes/${LEAD.slug}/`}>{LEAD.title}</Link></h2>
             <p className="sunday-lead__dek">{LEAD.dek}</p>
             <span className="sunday-lead__go" aria-hidden="true">Read the note <i>→</i></span>
           </section>
 
           <section className="sunday__column" aria-label="Also on the front">
             {FRONT_COLUMN.map((note) => (
-              <Link key={note.slug} to={`/notes/${note.slug}/`} state={{ fromNotes: true }} className="sunday-brief">
+              <Link key={note.slug} to={`/notes/${note.slug}/`} className="sunday-brief">
                 <span className="sunday-meta"><time dateTime={note.dateISO}>{note.date}</time> · {note.read}</span>
                 <h3 className="sunday-brief__title">{note.title}</h3>
                 <p className="sunday-brief__dek">{note.dek}</p>
@@ -91,7 +73,7 @@ const NotesPage: React.FC = () => {
           <ul className="sunday-archive">
             {ARCHIVE.map((note) => (
               <li key={note.slug}>
-                <Link to={`/notes/${note.slug}/`} state={{ fromNotes: true }} className="sunday-row">
+                <Link to={`/notes/${note.slug}/`} className="sunday-row">
                   <time className="sunday-meta" dateTime={note.dateISO}>{note.dateISO.slice(0, 7)}</time>
                   <span className="sunday-row__title">{note.title}</span>
                   <span className="sunday-meta sunday-row__read">{note.status === 'draft' ? 'Draft' : note.read}</span>
@@ -101,6 +83,7 @@ const NotesPage: React.FC = () => {
             ))}
           </ul>
         </section>
+        <NextRow to="/#projects" title="Systems, products, and tools I’ve shipped" meta="Case studies" />
       </div>
       <Footer />
     </article>

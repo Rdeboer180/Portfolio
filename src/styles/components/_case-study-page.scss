@@ -202,18 +202,37 @@
     figcaption span { display: block; margin-top: $spacing-xs; color: $color-neutral-muted; font-weight: $font-weight-regular; }
   }
 
-  &__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $spacing-sm;
-  }
+  // Three of the study's own results, read before its first picture. A locked
+  // study shows them too: they are already public.
+  &__lead-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: $spacing-xl 0 0;
+    border-block: 1px solid $color-secondary-light;
 
-  &__tag {
-    font-size: $font-size-caption;
-    color: $color-neutral-standard;
-    padding: 4px $spacing-md;
-    border: 1px solid $color-neutral-light;
-    border-radius: $radius-full;
+    > div {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      padding: $spacing-lg $spacing-lg $spacing-lg 0;
+      + div { padding-left: $spacing-lg; border-left: 1px solid $color-secondary-light; }
+    }
+
+    dd {
+      margin: 0;
+      font: #{$font-weight-extrabold} clamp(26px, 3vw, 36px)/1.1 $font-family-heading;
+      letter-spacing: -0.035em;
+      color: $color-neutral-dark;
+    }
+    dt { margin-top: $spacing-xs; font-size: $font-size-body-sm; line-height: 1.45; color: $color-neutral-standard; }
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: minmax(0, 1fr);
+      > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: baseline; gap: $spacing-md; padding: $spacing-md 0; }
+      > div + div { padding-left: 0; border-left: 0; border-top: 1px solid $color-secondary-light; }
+      > div dd { grid-column: 1; grid-row: 1; font-size: 24px; }
+      > div dt { grid-column: 2; grid-row: 1; margin: 0; }
+    }
   }
 
   // ==========================================
@@ -818,16 +837,8 @@
 
   &__install-link {
     font-size: $font-size-body-sm;
-    font-weight: $font-weight-semibold;
-    color: $color-neutral-dark;
-    text-decoration: none;
     word-break: break-word;
-
-    &:hover,
-    &:focus-visible {
-      color: $color-primary;
-      text-decoration: underline;
-    }
+    @include link;
   }
 
   &__install-caption {
@@ -1071,14 +1082,7 @@
   }
 
   // The tools, read back against the skill tree.
-  &__meta-link {
-    font-size: $font-size-caption;
-    font-weight: $font-weight-bold;
-    color: $color-primary-dark;
-    text-decoration: none;
-
-    &:hover { text-decoration: underline; text-underline-offset: 3px; }
-  }
+  &__meta-link { font-size: $font-size-caption; }
 
   // LEGACY: Approach
   &__approach {
@@ -1211,21 +1215,7 @@
 
   &__continue-mail {
     font-size: $font-size-caption;
-    font-weight: $font-weight-semibold;
-    color: $color-neutral-dark;
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      color: $color-primary;
-      text-decoration: underline;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $color-primary;
-      outline-offset: 2px;
-      border-radius: 2px;
-    }
+    @include link;
   }
 
   // ==========================================
@@ -1683,50 +1673,6 @@
     align-items: center;
     justify-content: center;
     gap: $spacing-md $spacing-xl;
-  }
-
-  .cs__locked-request {
-    font-family: $font-family-heading;
-    font-size: 14px;
-    font-weight: $font-weight-bold;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $color-primary-dark;
-    text-decoration: none;
-    border-bottom: 1px solid rgba($color-primary, 0.3);
-    transition: border-color 160ms ease;
-
-    &:hover { border-color: $color-primary-dark; }
-
-    &:focus-visible {
-      outline: 2px solid $color-primary;
-      outline-offset: 3px;
-    }
-  }
-
-  .cs__locked-action {
-    appearance: none;
-    border: 0;
-    cursor: pointer;
-    height: 44px;
-    padding: 0 28px;
-    border-radius: 10px;
-    // $color-primary-dark: white on the brand orange is 3.91:1, short of AA at 14px
-    background: $color-primary-dark;
-    color: #fff;
-    font-family: $font-family-heading;
-    font-size: 14px;
-    font-weight: $font-weight-bold;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    transition: background-color 160ms ease;
-
-    &:hover { background: #a22a01; }
-
-    &:focus-visible {
-      outline: 2px solid $color-primary;
-      outline-offset: 3px;
-    }
   }
 }
 

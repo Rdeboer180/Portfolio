@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { verifyPassword } from '../utils/unlock';
 import { rememberSealKeyFor } from '../utils/sealedMedia';
-import { EMAIL_HREF } from '../data/site';
 import OverlayButton from './OverlayButton';
 
 type Variant = 'case-study' | 'site';
@@ -172,7 +172,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
         <p>{copy.body}</p>
 
         {!showPassword ? (
-          <div className="password-modal__buttons">
+          <div className="password-modal__buttons" data-button-row>
             <button
               ref={unlockBtnRef}
               className="btn btn--primary btn--md"
@@ -197,7 +197,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
               aria-label="Password"
               autoFocus
             />
-            <div className="password-modal__buttons">
+            <div className="password-modal__buttons" data-button-row>
               <button type="submit" className="btn btn--primary btn--md">
                 Unlock
               </button>
@@ -212,11 +212,9 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
             {error && <p className="password-modal__error" role="alert">{error}</p>}
           </form>
         )}
-        {study && (
-          <p className="password-modal__ask">
-            No password? <a href={`${EMAIL_HREF}?subject=${encodeURIComponent(`Password for the ${study} case study`)}`}>Ask Ryan for it</a>
-          </p>
-        )}
+        <p className="password-modal__ask">
+          <Link to="/resume" className="text-link" onClick={onDismiss}>The password is on my résumé <i aria-hidden="true">→</i></Link>
+        </p>
       </div>
     </div>
   );

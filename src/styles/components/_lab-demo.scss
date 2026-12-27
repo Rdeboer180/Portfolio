@@ -1,8 +1,10 @@
-// The fitment demo page (LabDemoPage): the homepage's fixed nav over a frame
+@import '../variables';
+
+// The playground and the fitment demo (LabDemoPage): the site header over a frame
 // that runs the prototype at its full height, then the site footer.
 .lab-demo {
   min-height: 100vh;
-  background: #fff;
+  background: $color-white;
 }
 .lab-demo__frame {
   display: block;

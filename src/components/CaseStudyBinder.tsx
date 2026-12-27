@@ -5,7 +5,6 @@ import { BINDER_VERSION } from '../data/binderVersion';
 import { useNavigate } from 'react-router-dom';
 import { useUnlock } from '../context/UnlockContext';
 import { isReviewPath, reviewHref } from '../utils/reviewRoutes';
-import { EMAIL_HREF } from '../data/site';
 
 // The case studies as the collectible binder, lying open under the hero
 // (docs/explorations/binder-specimen). build-home.mjs writes the
@@ -23,7 +22,6 @@ declare global {
     __binderOverview?: (slug: string) => void;
     __binderUnlocked?: (password?: string) => void;
     /** Where a visitor without the password can write: a mailto href. */
-    __binderEmail?: string;
     binder?: { unlock?: (on?: boolean) => void };
   }
 }
@@ -122,7 +120,6 @@ const build = (el: HTMLDivElement, attempt = 0) => {
     window.__binderCss = css;
     window.__binderNavigate = openStudy;
     window.__binderOverview = openOverview;
-    window.__binderEmail = EMAIL_HREF;
     // The script's page is the shadow root, and its root element the host:
     // the classes it sets there (binder-open, is-unlocked) are :host() rules.
     const doc = new Proxy(document, {

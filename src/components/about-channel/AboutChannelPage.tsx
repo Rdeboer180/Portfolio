@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import SiteNav from '../SiteNav';
 import Footer from '../Footer';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { arriveAtHash } from '../../utils/arriveAtHash';
 import { profileJsonLd } from '../../data/seo';
 import { SITE } from '../../data/site';
 import { channelMarkup } from './channelMarkup';
@@ -76,10 +77,8 @@ const AboutChannelPage: React.FC = () => {
     el.innerHTML = channelMarkup;
     archive.replaceChildren();
     const stop = startChannel(KIT, archive);
-    // A lazy route can mount after the browser has already tried the fragment.
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target && window.self !== window.top) window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
-    return () => { stop(); };
+    const letGo = arriveAtHash();
+    return () => { letGo(); stop(); };
   }, []);
 
   return (

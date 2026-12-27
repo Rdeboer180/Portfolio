@@ -13,7 +13,7 @@ $pd-gold: $career-pd-gold;
 .about-channel {
   .picks { width: min(1360px, 100% - 48px); margin-inline: auto; padding: 88px 0 96px; }
   .picks__head { margin-bottom: 28px; }
-  .picks__head h2 { margin: 0; font: 800 clamp(28px, 2.8vw, 40px)/1.08 var(--rd-heading); letter-spacing: -.035em; color: var(--rd-ink); text-wrap: balance; }
+  .picks__head h2 { margin: 0; @include section-title; color: var(--rd-ink); text-wrap: balance; }
   .picks__head .lead { margin-top: 10px; }
 
   .pickRow { display: grid; gap: 0 20px; margin-bottom: 20px; grid-template-columns: var(--cols); grid-template-rows: minmax(var(--h, 330px), 1fr) auto; }
@@ -25,7 +25,8 @@ $pd-gold: $career-pd-gold;
   .pickRow .pick__art:has(.fitLive) { display: grid; }
   .pickRow .snapLay { max-width: 100%; }
 
-  .picks .pick { position: relative; border: 1px solid var(--rd-border); transition: border-color .4s cubic-bezier(.2, .8, 0, 1); display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; background: var(--rd-paper); scroll-margin: 90px; }
+  // The page already keeps 96px clear for the header, so a direct link only adds the handles' room.
+  .picks .pick { position: relative; border: 1px solid var(--rd-border); transition: border-color .4s cubic-bezier(.2, .8, 0, 1); display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; background: var(--rd-paper); scroll-margin: 8px; }
   .pickRow .pick:is(:hover, :focus-within, :target) { border-color: var(--rd-signal); }
   .pickRow .pick::before { content: ''; position: absolute; pointer-events: none; z-index: 1; inset: -4px; color: var(--rd-steel); background: linear-gradient(currentColor 0 0) 0 0 / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 100% 0 / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 7px 7px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / 7px 7px no-repeat; }
   .pickRow .pick:is(:hover, :focus-within, :target)::before { color: var(--rd-signal); }
@@ -373,7 +374,7 @@ $pd-gold: $career-pd-gold;
     padding: 40px 32px 32px;
     border: 2px solid var(--rd-signal);
     background: radial-gradient(rgb(27 27 27 / .2) 1px, transparent 1px) 0 0 / 16px 16px var(--rd-cool);
-    scroll-margin: 128px;
+    scroll-margin: 40px;
     // Eight handles, centred on the line.
     &::before {
       content: '';

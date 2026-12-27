@@ -16,131 +16,129 @@
   .footer {
     margin-top: auto;
   }
+}
 
-  // ── Article body ──────────────────────────────────────────────────────────
-  &__body {
-    width: 100%;
-    max-width: $container-text-width;
-    margin: 0 auto;
-    padding: $spacing-lg $container-padding-x 0;
-    counter-reset: note-section;
-
-    // Prose rules skip embedded components (.note-embed: the prototypes),
-    // which carry their own type; :where keeps the specificity unchanged.
-    p:where(:not(.note-embed *)),
-    li:where(:not(.note-embed *)) {
-      font-size: $font-size-body;
-      line-height: 1.7;
-      color: $color-neutral-standard;
-      max-width: $measure;
-    }
-
-    p:where(:not(.note-embed *)) {
-      margin: 0 0 $spacing-xl;
-    }
-
-    // Numbered section heads — the case-study section-number vocabulary.
-    // Sections in a piece are a real sequence; the number encodes it.
-    h2 {
-      font-family: $font-family-heading;
-      font-size: $font-size-h5;
-      font-weight: $font-weight-bold;
-      color: $color-neutral-dark;
-      margin: $spacing-2xl 0 $spacing-lg;
-
-      &::before {
-        counter-increment: note-section;
-        content: counter(note-section, decimal-leading-zero) ' — ';
-        font-size: $font-size-caption;
-        font-weight: $font-weight-bold;
-        color: $color-primary;
-        letter-spacing: 0.04em;
-        vertical-align: 2px;
-      }
-    }
-
-    ul:where(:not(.note-embed *)) {
-      margin: 0 0 $spacing-xl;
-      padding-left: $spacing-xl;
-    }
-
-    li:where(:not(.note-embed *)) {
-      margin-bottom: $spacing-sm;
-    }
-
-    a:where(:not(.note-embed *)) {
-      color: $color-primary-dark;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-
-      &:hover,
-      &:focus-visible {
-        color: $color-primary;
-      }
-    }
-
-    blockquote {
-      margin: 0 0 $spacing-xl;
-      padding-left: $spacing-lg;
-      border-left: 3px solid $color-primary;
-
-      p { margin-bottom: $spacing-sm; }
-    }
-
-    pre {
-      background: $color-neutral-dark;
-      color: #e8e8e8;
-      border-radius: $radius-md;
-      padding: $spacing-xl;
-      overflow-x: auto;
-      margin: 0 0 $spacing-xl;
-
-      code {
-        font-family: $font-family-mono;
-        font-size: 13px;
-        line-height: 1.6;
-        white-space: pre;
-        // Reset the global inline-code chip (light bg + padding) — inside a
-        // dark pre it renders as a light band behind every line of code.
-        background: none;
-        color: inherit;
-        padding: 0;
-        border-radius: 0;
-      }
-    }
-  }
-
-  // ── Callout — the case-study insight-callout moment frame ────────────────
-  &__callout {
-    background: $color-primary-light;
-    border-left: 3px solid $color-primary;
-    border-radius: 0 $card-border-radius-lg $card-border-radius-lg 0;
-    padding: $spacing-xl $spacing-2xl;
-    margin: $spacing-2xl 0;
-    max-width: $container-text-width;
-  }
-
-  &__callout-marker {
-    display: block;
-    font-family: $font-family-primary;
-    font-size: 11px;
-    font-weight: $font-weight-bold;
-    color: $color-primary;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: $spacing-sm;
-  }
-
-  &__callout-text {
-    font-family: $font-family-heading;
-    font-size: $font-size-body-lg;
-    line-height: $line-height-body-lg;
-    font-weight: $font-weight-medium;
+// ── The piece ───────────────────────────────────────────────────────────────
+// One column (27 December 2026), as wide as a case study's: .sunday-note sets it and
+// everything in the body fills it, so text, pictures and code share both edges.
+// 24px between paragraphs, 48 around anything that isn't prose, 64 over a head.
+// Nothing in a note sets its own width or outer margin.
+.notes__body {
+  > p,
+  > ul:not([class]),
+  > ol:not([class]),
+  > blockquote p {
+    margin: 0 0 $spacing-xl;
+    font-size: 20px;
+    line-height: 32px;
     color: $color-neutral-dark;
-    margin: 0;
-    max-width: none;
+    text-wrap: pretty;
   }
 
+  > ul:not([class]),
+  > ol:not([class]) { padding-left: $spacing-xl; }
+
+  > ol:not([class]) { list-style: decimal; }
+
+  > ul:not([class]) {
+    > li {
+      position: relative;
+
+      &::before { content: ''; position: absolute; left: -$spacing-xl; top: 13px; width: 6px; height: 6px; background: $color-primary; }
+    }
+  }
+
+  > :is(ul, ol):not([class]) > li { margin-bottom: $spacing-sm; }
+
+  > h2 {
+    margin: $spacing-4xl 0 $spacing-lg;
+    font-family: $font-family-heading;
+    font-size: $font-size-h3;
+    font-weight: $font-weight-bold;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: $color-neutral-dark;
+    text-wrap: balance;
+  }
+
+  // Not prose: figures, prototypes, code, quotes, the callout, the modules below.
+  > :is(figure, div, section, aside, pre, blockquote, .notes__graveyard) { margin: $spacing-3xl 0; }
+
+  > :first-child { margin-top: 0; }
+
+  a:where(:not(.note-embed *, .notes__zoom, .btn)) { @include link; }
+
+  blockquote {
+    padding-left: $spacing-lg;
+    border-left: 3px solid $color-primary;
+
+    p:last-child { margin-bottom: 0; }
+  }
+
+  // a long path in the text breaks rather than leaving the column on a phone
+  code { overflow-wrap: anywhere; }
+
+  pre {
+    padding: $spacing-xl;
+    overflow-x: auto;
+    color: $color-neutral-light;
+    background: $color-neutral-dark;
+    border-radius: $card-border-radius;
+
+    code {
+      font-family: $font-family-mono;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre;
+      // Reset the global inline-code chip (light bg + padding) — inside a
+      // dark pre it renders as a light band behind every line of code.
+      background: none;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+    }
+  }
+
+  // One caption, under every figure.
+  figcaption {
+    margin-top: $spacing-md;
+    font-size: $font-size-body-sm;
+    line-height: 22px;
+    color: $color-secondary-dark;
+  }
+
+  // The one line to remember: large, behind the system's orange square.
+  .notes__callout { position: relative; padding-left: $spacing-xl; }
+  .notes__callout::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; background: $color-primary; }
+  .notes__callout-text {
+    margin: 0;
+    font: #{$font-weight-bold} 26px/34px $font-family-heading;
+    letter-spacing: -0.02em;
+    color: $color-neutral-dark;
+    text-wrap: balance;
+  }
+
+  // Narrower than the column: centred on Cool Paper, so the edges still match.
+  .notes__figure--plate,
+  .curtain--receipt {
+    padding: $spacing-2xl;
+    text-align: center;
+    background: $color-secondary-lightest;
+    border-radius: $card-border-radius;
+  }
+
+  @media (max-width: #{$breakpoint-md - 1}) {
+    > p,
+    > ul:not([class]),
+    > ol:not([class]),
+    > blockquote p { font-size: 18px; line-height: 29px; }
+    > ul:not([class]) > li::before { top: 11px; }
+    > h2 { margin: $spacing-3xl 0 $spacing-md; font-size: 25px; }
+    .notes__callout::before { top: 11px; }
+    .notes__callout-text { font-size: 22px; line-height: 29px; }
+    .notes__figure--plate,
+    .curtain--receipt { padding: $spacing-lg; }
+  }
 }
 
 // ============================================
@@ -159,8 +157,6 @@
   // The <s> on each dead name carries the state without relying on color.
   .notes__graveyard {
     list-style: none;
-    max-width: $container-text-width;
-    margin: $spacing-2xl 0;
     padding: 0 0 0 $spacing-xl;
     border-left: 1px solid $color-neutral-light;
   }
@@ -243,7 +239,6 @@
 
   .notes__branch-verdict {
     margin: 0;
-    max-width: $container-text-width;
     font-size: $font-size-body-sm;
     line-height: 1.6;
     color: $color-neutral-standard;
@@ -253,8 +248,6 @@
   .notes__turn {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    max-width: $container-text-width;
-    margin: $spacing-2xl 0;
     background: $color-secondary-lightest;
     border: 1px solid $color-border-default;
     border-radius: $card-border-radius;
@@ -319,8 +312,6 @@
 
   // ── Term split — dictionary treatment for a two-part name ────────────────
   .notes__split {
-    max-width: $container-text-width;
-    margin: $spacing-2xl 0;
     border-top: 2px solid $color-neutral-dark;
   }
 
@@ -387,11 +378,6 @@
   // Reuses the graveyard's rail geometry on purpose: same kind of
   // relationship, drawn the same way. The open slot is a hollow node — an
   // honest empty state instead of a tidier list of two.
-  .notes__umbrella {
-    max-width: $container-text-width;
-    margin: $spacing-2xl 0;
-  }
-
   .notes__umbrella-head {
     display: flex;
     align-items: baseline;
@@ -535,15 +521,10 @@
 
 // ── In-body figure ──────────────────────────────────────────────────────────
 // Notes are prose first, so an image has to earn its place and then behave like
-// prose: it holds the reading column rather than breaking out of it, sits on a
-// hairline card so a light artwork does not float on the page, and takes a
-// caption in the same voice as the body.
+// prose: it holds the column, sits on a hairline so a light artwork does not
+// float on the page, and opens full size on a click (notes/FullSize.tsx).
 .notes__body .notes__figure {
-  margin: $spacing-2xl 0;
-  max-width: $container-text-width;
-
-  img,
-  video {
+  img {
     display: block;
     width: 100%;
     height: auto;
@@ -551,22 +532,16 @@
     border-radius: $card-border-radius;
   }
 
-  figcaption {
-    margin-top: $spacing-md;
-    font-size: $font-size-body-sm;
-    line-height: 1.6;
-    color: $color-neutral-muted;
-  }
+  &--plate img { width: min(300px, 100%); margin-inline: auto; }
 }
 
-.notes__body .notes__figure--mobile {
-  max-width: 390px;
-  margin-inline: auto;
+.notes__zoom {
+  display: block;
+  cursor: zoom-in;
+  border-radius: $card-border-radius;
 }
 
 .notes__artboard-gallery {
-  margin: $spacing-2xl 0;
-
   &--chat .notes__artboard-canvas {
     background: $color-white;
     border: 1px solid $color-border-default;
