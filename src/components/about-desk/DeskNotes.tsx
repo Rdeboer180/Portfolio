@@ -161,7 +161,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
     <>
       <h3>The skill tree sketch</h3>
       <h2 id="desk-note-title">The skill tree</h2>
-      <p>My skill tree, drawn out: where my points sit across design, the technical work that connects it, and code. The class it computes is {RYAN_CLASS_SHORT}.</p>
+      <p>The skill tree, drawn out: where my points sit across design, the technical work that connects it, and code. The class it computes is {RYAN_CLASS_SHORT}.</p>
       <div className="note__links" data-button-row="">
         <Link className="btn btn--primary btn--md" to="/talent-tree/">Open the skill tree</Link>
       </div>
@@ -205,7 +205,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
   // the trackpad opens the playground: how the work starts now, and the four prototypes built there
   pad: () => (
     <>
-      <h3>The trackpad · the prototype playground</h3>
+      <h3>The trackpad · the playground</h3>
       <h2 id="desk-note-title">The canvas isn’t where I start anymore</h2>
       <p className="note__dek">The way I work changes almost daily now. I used to open a Figma file first and hand engineering a picture of the work.</p>
       <p>Now I start in a sibling repo, next to production, and build from production’s own components. The prototype carries every state and its handoff notes, and design and engineering check it from both sides. Figma is still in the loop. It just isn’t the first step.</p>

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { PROTECTED_WORK } from '../data/protectedWork';
 import { useUnlock } from '../context/UnlockContext';
-import { isPanelRoute } from '../utils/panelRoutes';
+import { isNoteRoute, isPanelRoute, panelHome } from '../utils/panelRoutes';
 import { isUnlocked } from '../utils/unlock';
 
 /** Preserve the source page for every internal reading link, including prose links. */
@@ -41,8 +41,8 @@ export function usePanelNavigation(enabled = true) {
       const state = isPanelRoute(location.pathname) ? {
         ...location.state,
         readingDepth: (location.state?.readingDepth ?? 0) + 1,
-        previousReading: 'project',
-        readingOrigin: location.state?.readingOrigin ?? '/#projects',
+        previousReading: isNoteRoute(location.pathname) ? 'note' : 'project',
+        readingOrigin: location.state?.readingOrigin ?? panelHome(location.pathname),
       } : {
         readingDepth: 0,
         // the homepage binder asked for this study (CaseStudyBinder): its top is the binder's
@@ -68,6 +68,9 @@ export function usePanelNavigation(enabled = true) {
         return;
       }
       opened.current = location.key;
+      // Closing hands focus back to this link. Safari never focuses a clicked
+      // link, and the notebook's drag stops other browsers doing it.
+      if (!anchor.dataset.fromBinder) anchor.focus({ preventScroll: true });
       navigate(href, { state });
     };
     document.addEventListener('click', open, true);

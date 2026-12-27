@@ -253,9 +253,9 @@
 
   // Widths (10 Nov 2026). Columns are layout; the measure is for reading.
   // - page: the site's content width, inside the common 1120-1280px band.
+  // - reading: a case study or a note with its left rail (@mixin reading-layout).
   // - wide: case-study shells, proof blocks, the résumé paper, system figures.
   // - copy: the column prose sections sit in (headings, intros, figures).
-  // - note: the one column a note's text, pictures and code all share.
   // - measure: running text. 65ch keeps body copy near 65-75 characters a
   //   line: the 45-75 typographic range (Bringhurst; Baymard puts the
   //   optimum at 50-75), under WCAG 1.4.8's 80-character ceiling.
@@ -264,9 +264,9 @@
   --reading-panel-width: 95vw;
   @media (min-width: vars.$breakpoint-lg) { --reading-panel-width: 92vw; }
   --container-max: 1186px;
+  --width-reading: 1480px;
   --width-wide: 960px;
   --copy-max-width: 900px;
-  --width-note: 720px;
   --measure: 65ch;
   --gutter: clamp(16px, 2.5vw + 8px, 32px);
   --container-px: var(--gutter);

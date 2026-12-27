@@ -1,5 +1,6 @@
 import React, { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AVAILABILITY } from '../data/site';
 
 // Got questions? as five figures (canvas "Got questions: four takes", F2,
 // 10 Nov 2026). The questions a hiring manager may still have after the
@@ -36,10 +37,7 @@ const FIGURES: Figure[] = [
       </>
     ),
     answer: (
-      <p>
-        Senior product design or design engineering, where design and the build sit close together: design
-        systems, products, and the AI tooling around them.
-      </p>
+      <p>{AVAILABILITY}</p>
     ),
   },
   {

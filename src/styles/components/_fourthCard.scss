@@ -1,0 +1,319 @@
+@use '../variables' as v;
+
+// The pack's hidden fourth card, and what the hero does while it is up.
+// Card sizes are in the pack's own 646 by 720 stage.
+.pocketHero {
+  .packLayout.wrap { position: relative; isolation: isolate; }
+
+  .fourth {
+    --turn: 870ms;
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 68px;
+    width: 350px;
+    height: 497px;
+    margin-left: -175px;
+    z-index: 1;
+    perspective: 1300px;
+    // Tucked behind the right-hand card, with one corner clear of it.
+    transform: translate(121px, 32px) rotate(1deg) scale(.83);
+    transition: transform 460ms v.$ease-out, z-index 0s 200ms;
+    outline: none;
+
+    // Only the corner that shows takes the pointer.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -22px 0 auto 40%;
+      height: 64px;
+      z-index: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    &:hover, &:focus-visible { transform: translate(126px, 2px) rotate(3deg) scale(.83); }
+    &:focus-visible .fourth__back { outline: 4px solid var(--rd-signal-orange); outline-offset: 4px; }
+  }
+
+  .unwrapped .fourth[data-found] {
+    display: block;
+    animation: fourth-peek 520ms v.$ease-out 480ms backwards;
+  }
+
+  .is-turned .fourth[data-found] {
+    transform: translate(0, -12px) rotate(2.7deg) scale(1.12);
+    transition: transform var(--turn) v.$ease-out, z-index 0s 90ms;
+    z-index: 8;
+    &::before { inset: 0; height: auto; }
+    &:focus-visible .fourth__face { outline: 4px solid var(--rd-orange-soft); outline-offset: 5px; }
+  }
+
+  .fourth__card {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 420ms cubic-bezier(.45, 0, .2, 1);
+  }
+  .is-turned .fourth__card {
+    transform: rotateY(-180deg);
+    transition: transform 520ms cubic-bezier(.45, 0, .2, 1) 90ms;
+  }
+
+  .fourth__back, #cards .fourth__face {
+    position: absolute;
+    inset: 0;
+    padding: 5px;
+    border-radius: 17px;
+    backface-visibility: hidden;
+    box-shadow: 0 2px 4px rgb(27 27 27 / .2), 0 18px 32px rgb(27 27 27 / .22);
+  }
+
+  .fourth__back {
+    background: linear-gradient(var(--rd-ink), var(--rd-ink)) content-box, var(--sticker-foil);
+    color: var(--rd-paper);
+
+    .fourth__row { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+    b { font-size: 24px; color: var(--rd-signal-orange); }
+    span { font: 600 14px/1 Menlo, monospace; text-transform: uppercase; }
+    strong {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 900 150px/1 'Hubot Sans', sans-serif;
+      text-shadow: 3px 5px 0 var(--rd-orange-deep);
+    }
+  }
+
+  #cards .fourth__face { background: var(--pack-spectrum); overflow: hidden; }
+  #cards .fourth .fourth__face, #cards.ready .fourth .fourth__face[data-lit] { transform: rotateY(180deg); }
+
+  .fourth__print {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    color: var(--rd-paper);
+    background: radial-gradient(ellipse 80% 56% at 50% 42%, var(--rd-orange-deep), color-mix(in srgb, var(--rd-orange-deep) 28%, var(--rd-ink)) 48%, var(--rd-ink) 82%);
+    > * { position: absolute; }
+    b { font-family: 'Hubot Sans', sans-serif; line-height: 1; }
+  }
+  .fourth__giant {
+    inset: 46px 0 auto;
+    text-align: center;
+    font: 900 240px/1 'Hubot Sans', sans-serif;
+    letter-spacing: -.1em;
+    text-indent: -.1em;
+    transform: skewX(-10deg);
+    color: transparent;
+    background: repeating-linear-gradient(-44deg, transparent 0 3px, rgb(255 255 255 / .17) 3px 4px), linear-gradient(var(--rd-signal-orange), var(--rd-signal-orange));
+    background-clip: text;
+    filter: drop-shadow(3px 4px 0 var(--rd-ink));
+  }
+  .fourth__burst {
+    inset: 50px 0 110px;
+    background: repeating-conic-gradient(from 19deg, color-mix(in srgb, var(--rd-orange-soft) 34%, transparent) 0 2deg, transparent 4deg 12deg);
+    mask: radial-gradient(ellipse 73% 55%, black 12%, transparent);
+  }
+  .fourth__inlay {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--rd-orange-soft);
+    opacity: .55;
+  }
+  .fourth__print .skill-character {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    width: 226px;
+    translate: -50% 0;
+    filter: drop-shadow(4px 8px 9px rgb(27 27 27 / .7));
+  }
+  .fourth__cape {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, var(--rd-orange-soft) 19%, var(--rd-orange-deep) 22%, var(--rd-signal-orange) 25%, var(--rd-orange-deep) 32%, var(--rd-signal-orange) 58%, var(--rd-orange-deep) 68%, var(--rd-signal-orange) 74%, var(--rd-orange-soft) 79%);
+    clip-path: polygon(34% 27%, 65% 27%, 75% 48%, 86% 79%, 74% 83%, 54% 76%, 19% 80%, 24% 56%);
+  }
+  .fourth__crown {
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    b { font-size: 34px; font-stretch: 125%; font-style: italic; letter-spacing: -.04em; }
+    b:last-child { margin-left: auto; font-size: 24px; font-stretch: 100%; font-style: normal; color: var(--rd-orange-soft); }
+    span { font: 600 12px/1 Menlo, monospace; }
+  }
+  .fourth__level {
+    left: 24px;
+    top: 250px;
+    display: grid;
+    justify-items: center;
+    transform: skewX(-10deg);
+    text-shadow: 1px 2px 4px var(--rd-ink);
+    span { font: 700 11px/1.4 Menlo, monospace; text-transform: uppercase; letter-spacing: .1em; }
+    b { font-size: 37px; font-weight: 900; }
+  }
+  .fourth__name {
+    inset: 348px 0 auto;
+    text-align: center;
+    font: 850 37px/1.1 'Hubot Sans', sans-serif;
+    font-stretch: 112%;
+    letter-spacing: -.035em;
+    transform: skewX(-9deg);
+    text-shadow: 0 1px 2px var(--rd-ink);
+    span { color: var(--rd-signal-orange); }
+  }
+  .fourth__stats {
+    inset: 399px 7px auto;
+    height: 44px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    span { display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 12px/1 'Hubot Sans', sans-serif; }
+    b { font-size: 21px; }
+  }
+  .fourth__role {
+    inset: 449px 0 auto;
+    text-align: center;
+    font: 650 11px/28px Menlo, monospace;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+  }
+
+  // The other three step back and hand the stage over.
+  #cards.ready .dcard {
+    transition: transform .44s v.$ease-out, translate .3s v.$ease-out, scale .4s v.$ease-out, opacity .3s v.$ease-out .1s;
+  }
+  .is-turned #cards.ready .dcard { opacity: 0 !important; scale: .86; transition-delay: 0s; }
+  .is-turned .cue { opacity: 0 !important; }
+  &:has(.is-turned) .packLayout.wrap { border-color: transparent; }
+
+  // The night. It sits behind the pack and the words, over the desk.
+  .night {
+    --x: 75%;
+    --y: 50%;
+    --r: 1200px;
+    position: absolute;
+    inset: 0 calc(50% - 50vw) -1px;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .night[data-fade='black'] {
+    background:
+      radial-gradient(ellipse 300px 360px at var(--x) var(--y), color-mix(in srgb, var(--rd-signal-orange) 27%, black), transparent),
+      radial-gradient(color-mix(in srgb, var(--rd-steel) 35%, black) .65px, transparent 1px) 0 0 / 11px 11px,
+      black;
+    clip-path: circle(0 at var(--x) var(--y));
+    transition: clip-path 460ms cubic-bezier(.4, 0, .2, 1);
+
+    // One thin orange line leads the dark out, and goes before it lands.
+    .night__edge {
+      position: absolute;
+      left: calc(var(--x) - var(--r));
+      top: calc(var(--y) - var(--r));
+      width: calc(var(--r) * 2);
+      height: calc(var(--r) * 2);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, transparent 96.4%, color-mix(in srgb, var(--rd-signal-orange) 34%, transparent) 97%, transparent 97.6% 99%, var(--rd-signal-orange) 99.7%);
+      scale: 0;
+      opacity: 0;
+    }
+  }
+  .is-turned .night[data-fade='black'] {
+    clip-path: circle(var(--r) at var(--x) var(--y));
+    transition: clip-path 760ms cubic-bezier(.4, 0, .2, 1) 420ms;
+    .night__edge { scale: 1; opacity: 0; transition: scale 760ms cubic-bezier(.4, 0, .2, 1) 420ms; animation: night-edge 760ms linear 420ms; }
+  }
+
+  // The other way: the desk stays and one lamp stays on the card.
+  .night[data-fade='lamp'] {
+    --pool: 520px;
+    --dusk: color-mix(in srgb, var(--rd-orange-deep) 24%, var(--rd-ink));
+    @media (max-width: 799px) { --pool: 250px; }
+    opacity: 0;
+    transition: opacity 420ms v.$ease-out;
+    .night__edge {
+      position: absolute;
+      left: calc(var(--x) - 2600px);
+      top: calc(var(--y) - 2600px);
+      width: 5200px;
+      height: 5200px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--rd-orange-tint) 70%, transparent) calc(var(--pool) * .36), color-mix(in srgb, var(--dusk) 34%, transparent) calc(var(--pool) * .52), color-mix(in srgb, var(--dusk) 70%, transparent) calc(var(--pool) * .68), color-mix(in srgb, var(--rd-ink) 86%, transparent) calc(var(--pool) * .88), color-mix(in srgb, var(--rd-ink) 94%, transparent) var(--pool));
+      scale: 1.7;
+      transition: scale 420ms v.$ease-out;
+    }
+  }
+  .is-turned .night[data-fade='lamp'] {
+    opacity: 1;
+    transition: opacity 620ms v.$ease-out 300ms;
+    .night__edge { scale: 1; transition: scale 900ms v.$ease-out 300ms; }
+  }
+
+  // The words change places, and never overlap.
+  .head, .packLayout .actions { transition: opacity 260ms v.$ease-out 200ms; }
+  .is-turned :is(.head, .actions, .head > *) { opacity: 0; transition: opacity 220ms v.$ease-out 60ms; }
+  .nightCopy {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 160ms v.$ease-out, visibility 0s 160ms;
+    color: var(--rd-paper);
+    text-align: left;
+
+    .tag { color: var(--rd-steel-light); }
+    h2 {
+      margin: 21px 0;
+      font: 820 clamp(36px, 4vw, 58px)/1.03 'Hubot Sans', sans-serif;
+      letter-spacing: -.054em;
+      color: var(--rd-paper);
+      outline: none;
+      span { display: block; color: var(--rd-signal-orange); }
+    }
+    p { max-width: 460px; font-size: 18px; line-height: 1.48; color: var(--rd-steel-light); }
+    a:not(.btn) { @include v.link; color: var(--rd-paper); font-size: 14px; &:hover { color: var(--rd-orange-soft); } }
+  }
+  .nightCopy__actions { display: flex; align-items: center; gap: 22px; margin-top: 32px; }
+  .is-turned .nightCopy {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 320ms v.$ease-out 860ms;
+  }
+
+  @media (min-width: 800px) {
+    .nightCopy { grid-area: 1 / 1; }
+  }
+  @media (max-width: 799px) {
+    .fourth { transform: translate(119px, 32px) rotate(1deg) scale(.83); }
+    .is-turned .fourth[data-found] { transform: translate(0, -20px) rotate(2.7deg) scale(1.04); }
+    .nightCopy {
+      position: absolute;
+      inset: 24px 0 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      a { pointer-events: auto; }
+      h2 { margin: 14px 0; font-size: clamp(27px, 8.9vw, 45px); }
+      p { font-size: 14px; }
+    }
+  }
+  // A phone gives the way to the work the width; a small tablet keeps its size.
+  @media (max-width: v.$breakpoint-sm) {
+    .nightCopy__actions .btn { flex: 1; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fourth, .night__edge { animation: none !important; }
+  }
+}
+
+@keyframes fourth-peek {
+  from { transform: translate(70px, 64px) rotate(1deg) scale(.83); }
+}
+@keyframes night-edge {
+  0%, 100% { opacity: 0; }
+  14%, 70% { opacity: 1; }
+}

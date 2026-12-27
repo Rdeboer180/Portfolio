@@ -1,11 +1,12 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import '../styles/components/_project-panel.scss';
 import { useUnlock } from '../context/UnlockContext';
-import { getHomeHref, HOME_TOP_STATE } from '../utils/homeSession';
+import { isNoteRoute, panelHome } from '../utils/panelRoutes';
 import ReadingErrorBoundary from './ReadingErrorBoundary';
 import DismissStrip from './DismissStrip';
 import OverlayButton from './OverlayButton';
+import SiteNav from './SiteNav';
 
 const readingPositions = new Map<string, number>();
 
@@ -19,11 +20,19 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
   const closing = useRef(false);
   const exitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const finishExit = useRef<(() => void) | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
   const { dismissPrompt } = useUnlock();
   const location = useLocation();
   const [stateReady, setStateReady] = useState(fromNavigation);
   const panelState = stateReady ? location.state : null;
+  const note = isNoteRoute(location.pathname);
+  const origin = panelHome(location.pathname);
+  // What the reader goes back to: the notes, the work, or whichever page a link was on.
+  const behind = panelState?.backgroundLocation?.pathname.replace(/(.)\/$/, '$1') ?? panelState?.readingOrigin ?? origin;
+  const back = behind === '/notes' ? 'all notes' : behind.startsWith('/#') || (behind === '/' && !note) ? 'all work' : 'the page';
+  // Going from one note to another lays the next one on the same paper.
+  const turned = note && navigationType === 'PUSH' && panelState?.previousReading === 'note';
   // Mid-slide the panel is not a target for the pointer: the second click of
   // a double-click on a card lands on the backdrop or the dismiss strip beside
   // the arriving panel and shut it at once. The phase is 'open' for the whole
@@ -40,7 +49,7 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
       finishExit.current = null;
       clearTimeout(exitTimer.current);
       if (location.state?.backgroundLocation) navigate(-((location.state?.readingDepth ?? 0) + 1));
-      else navigate(location.state?.readingOrigin ?? '/#projects', { replace: true });
+      else navigate(location.state?.readingOrigin ?? origin, { replace: true });
     };
     finishExit.current = finish;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
@@ -95,6 +104,8 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
     // binder's card is inside one, and its host div can't take focus back.
     let target = document.activeElement as HTMLElement | null;
     while (target?.shadowRoot?.activeElement) target = target.shadowRoot.activeElement as HTMLElement;
+    // Strict mode runs this twice, and the second time focus is already in here.
+    if (el.contains(target)) target = opener.current; else opener.current = target;
     const overflow = document.body.style.overflow;
     const scroll = location.state?.returnScroll ?? window.scrollY;
     const backgroundPath = location.state?.backgroundLocation?.pathname;
@@ -139,7 +150,10 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
           const card = slug ? document.querySelector('.case-binder__host')?.shadowRoot?.querySelector<HTMLElement>(`.pocket[data-slug="${slug}"] .card`) : null;
           (card ?? document.querySelector<HTMLElement>('#main-content'))?.focus({ preventScroll: true });
         }
-        if (window.location.pathname === backgroundPath && !toTop) {
+        // Only the entry the panel was opened from: a link in the panel's header
+        // to the same page is a visit of its own, and starts where it says.
+        const sameEntry = (window.history.state?.key ?? 'default') === location.state?.backgroundLocation?.key;
+        if (window.location.pathname === backgroundPath && sameEntry && !toTop) {
           if (returnMeta) {
             document.title = returnMeta.title;
             document.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]').forEach(meta => meta.remove());
@@ -191,11 +205,11 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
-  return <dialog open={initialDirect.current} onKeyDown={trapFocus} ref={dialog} className="project-panel" data-phase={phase} onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === 'transform' && closing.current) finishExit.current?.(); }} aria-label="Project case study" onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left) closeByPointer(); } }}>
+  return <dialog open={initialDirect.current} onKeyDown={trapFocus} ref={dialog} className={`project-panel${note ? ' project-panel--paper' : ''}`} data-phase={phase} onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === 'transform' && closing.current) finishExit.current?.(); }} aria-label={note ? 'Note' : 'Project case study'} onCancel={event => { event.preventDefault(); close(); }} onClick={event => { if (event.target === event.currentTarget) { const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left) closeByPointer(); } }}>
     {/* First in DOM order because it sits first visually, left of everything. The
         backdrop click above stays as the fallback below 850px, where the strip
         button is not shown, and during the slide in or out. */}
-    <DismissStrip label="Back to all work" open={phase === 'open'} onDismiss={closeByPointer} width="var(--panel-width)">
+    <DismissStrip label={`Back to ${back}`} open={phase === 'open'} onDismiss={closeByPointer} width="var(--panel-width)">
       <span className="project-panel__peel" aria-hidden="true">
         <span className="project-panel__peel-shadow"><span /></span>
         <span className="project-panel__peel-flap">
@@ -204,19 +218,20 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
         </span>
       </span>
     </DismissStrip>
-    <header className="project-panel__header">
-      <div className="project-panel__identity">
-        <Link to={getHomeHref()} state={HOME_TOP_STATE} className="project-panel__name">Ryan DeBoer</Link>
-        {panelState?.previousReading && <button className="project-panel__back" onClick={() => navigate(-1)}>← Previous {panelState.previousReading}</button>}
-      </div>
-      {/* Over a page it closes; opened by its own address there is no page
-          behind it, so the button says where it goes instead. */}
-      {panelState?.backgroundLocation
-        ? <OverlayButton glyph="close" label="Close case study" onClick={close} />
-        : <button type="button" className="btn btn--secondary btn--md" onClick={close}>All work</button>}
-    </header>
+    {/* The site's own header, with the way out at its end. Over a page it closes;
+        opened by its own address there is no page behind it, so the button says
+        where it goes instead. */}
+    <SiteNav
+      current={note ? 'notes' : 'work'}
+      panel
+      back={panelState?.previousReading && <button type="button" className="project-panel__back" onClick={() => navigate(-1)}>← Previous {panelState.previousReading}</button>}
+      end={panelState?.backgroundLocation
+        ? <OverlayButton glyph="close" label={note ? 'Close note' : 'Close case study'} onClick={close} />
+        : <button type="button" className="btn btn--secondary btn--md" onClick={close}>{note ? 'All notes' : 'All work'}</button>}
+    />
+    {note && <span className="project-panel__roll" aria-hidden="true" />}
     <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
-    <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">Loading case study…</p>}><div key={location.pathname} className="project-panel__content">{children}</div></Suspense></ReadingErrorBoundary></div>
+    <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">Loading…</p>}><div key={location.pathname} className={`project-panel__content${turned ? ' project-panel__content--turned' : ''}`}>{children}</div></Suspense></ReadingErrorBoundary></div>
     {overlay}
   </dialog>;
 }

@@ -32,17 +32,9 @@
 .case-binder__title {
   max-width: $container-text-width;
   text-wrap: balance;
-  font-family: $font-family-heading;
-  font-size: $font-size-h2;
-  font-weight: $font-weight-bold;
+  @include section-title;
   color: $color-neutral-dark;
-  letter-spacing: -0.02em;
-  line-height: $line-height-h2;
   margin: 0;
-
-  @media (max-width: $breakpoint-md) {
-    font-size: $font-size-h3;
-  }
 }
 
 // The title, with a margin note in Ryan's hand pointing down at the binder

@@ -137,7 +137,7 @@ export default function HeroNotebook() {
         id="lift"
         aria-controls="heroSketch"
         aria-expanded="false"
-        aria-label="Open my playground notebook"
+        aria-label="Open the playground notebook"
       >
         <span className="note">
           What if you could
@@ -177,7 +177,7 @@ export default function HeroNotebook() {
             <path d="M21 33Q27 37 39 33M120 22h20l-8 -6M140 22L132 29" className="accent" />
           </svg>
         </span>
-        <span className="go">My playground ↗</span>
+        <span className="go">Playground ↗</span>
       </button>
       <section id="heroSketch" aria-label="Try the sketch" aria-hidden="true">
         <header>

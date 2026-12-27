@@ -1,11 +1,13 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { EMAIL_HREF } from '../data/site';
-import { useMobileMenu } from '../hooks/useMobileMenu';
+import { PROOF, ROLE_LINE } from '../data/site';
+import SiteNav from './SiteNav';
 import { mountPocketPack } from './pocketPack';
+import { FourthCard, FourthNight } from './FourthCard';
 import HeroNotebook from './HeroNotebook';
 import '../styles/components/pocketHero.scss';
 import '../styles/components/_heroNotebook.scss';
+import '../styles/components/_fourthCard.scss';
 
 // The sealed pack, torn edges and folds all sample this same texture.
 const PACK_ART = '/images/press/hero-pack.webp';
@@ -19,10 +21,6 @@ const Hero: React.FC = () => {
       return;
     return mountPocketPack(root.current);
   }, []);
-  const { open: navOpen, setOpen: setNavOpen, toggle } = useMobileMenu();
-  // Work scrolls to the binder and asks nothing (canvas N1): a locked card
-  // offers its overview first, so the nav no longer raises the password prompt.
-  const handleWorkNav = () => setNavOpen(false);
   return (
     <section
       id="intro"
@@ -37,66 +35,13 @@ const Hero: React.FC = () => {
           so the browser requests only the texture it will paint. */}
       <link rel="preload" as="image" href={PHONE_PACK_ART} media="(max-width: 799px)" fetchPriority="high" />
       <link rel="preload" as="image" href={PACK_ART} media="not all and (max-width: 799px)" fetchPriority="high" />
-      <nav className="hero__nav" aria-label="Primary">
-        <div className="hero__nav-logo">Ryan DeBoer</div>
-        <div className="hero__nav-links">
-          <Link to="/about">About</Link>
-          <a href="#projects" onClick={handleWorkNav}>
-            Work
-          </a>
-          <Link to="/notes">Notes</Link>
-          <Link to="/resume">Resume</Link>
-          <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">
-            Email me
-          </a>
-          {/* Mobile-only menu toggle — three "layer rows" that morph to an X;
-              the open state reads as selected (corner handles + orange), the
-              same grammar as the selection-frame cards. */}
-          <button
-            type="button"
-            ref={toggle}
-            className={`hero__nav-toggle${navOpen ? ' hero__nav-toggle--open' : ''}`}
-            aria-expanded={navOpen}
-            aria-controls={navOpen ? "hero-nav-menu" : undefined}
-            aria-label={navOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setNavOpen((o) => !o)}
-          >
-            <span className="hero__nav-toggle-box" aria-hidden="true">
-              <span className="hero__nav-toggle-line" />
-              <span className="hero__nav-toggle-line" />
-              <span className="hero__nav-toggle-line" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--tl" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--tr" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--bl" />
-              <span className="hero__nav-toggle-handle hero__nav-toggle-handle--br" />
-            </span>
-          </button>
-        </div>
-        {navOpen && (
-          <div id="hero-nav-menu" className="hero__nav-menu">
-            <Link to="/about" onClick={() => setNavOpen(false)}>
-              About
-            </Link>
-            <a href="#projects" onClick={handleWorkNav}>
-              Work
-            </a>
-            <Link to="/notes" onClick={() => setNavOpen(false)}>
-              Notes
-            </Link>
-            <Link to="/resume" onClick={() => setNavOpen(false)}>
-              Resume
-            </Link>
-            <a href={EMAIL_HREF} className="hero__nav-menu-cta" onClick={() => setNavOpen(false)}>
-              Email me
-            </a>
-          </div>
-        )}
-      </nav>
+      <SiteNav home />
 
       <div className="wrap packLayout" ref={root}>
+        <FourthNight />
         <div className="pitch">
           <div className="head">
-            <div className="tag">Ryan DeBoer / Product Design Engineer</div>
+            <div className="tag">{ROLE_LINE}</div>
             <h1>
               <span>Passionate Designer</span>
               <br />
@@ -139,6 +84,13 @@ const Hero: React.FC = () => {
                 </div>
               </div>
             </div>
+            <ul className="proof">
+              {PROOF.map(({ value, label, more }) => (
+                <li key={value}>
+                  <b>{value}</b> <span>{label}<i>{more}</i></span>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="actions" data-button-row="">
             <button className="btn btn--primary btn--lg" id="turn">
@@ -251,6 +203,7 @@ const Hero: React.FC = () => {
                     <span className="card-light" aria-hidden="true" />
                   </div>
                 </div>
+                <FourthCard />
               </div>
 
               <div className="caption">
@@ -288,7 +241,7 @@ const Hero: React.FC = () => {
             >
               <path d="M3 11a9 9 0 1 1 3 8M3 4v7h7" />
             </svg>
-            Reseal
+            <span>Reseal</span>
           </button>
           <span className="hand cue">Tap the pack to open ↑</span>
         </div>

@@ -427,14 +427,7 @@
 
 // Contextual proof stays in the reading flow; underline and focus remain visible.
 .hero--contract .hero-intro__copy .about__inline-link,
-.about--integrated .about__inline-link {
-  color: var(--color-text-secondary);
-  font-weight: var(--weight-semibold);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  &:hover, &:focus-visible { color: var(--color-primary-dark); }
-}
+.about--integrated .about__inline-link { @include link; }
 
 .hero--contract ~ .about--integrated .ink-ground::after {
   opacity: 1;

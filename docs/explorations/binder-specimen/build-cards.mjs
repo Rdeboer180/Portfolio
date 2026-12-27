@@ -118,7 +118,7 @@ const CARD_ROWS = {
     { value: '13', label: 'Pre-built packs in the catalog · Movies, GOAT Athletes, Sitcoms and more' },
     { value: '37', label: 'Components in the design system · React Native, reviewed in Paper' },
   ],
-  wheelrack: [{ value: '+6', label: 'Dealer clients gained' }, null, null],
+  wheelrack: [{ value: '6 → 10', label: 'Retail partners during the build' }, null, null],
   'tire-categories': [
     { value: 'Up to +50%', label: 'Initial conversion lift' },
     { value: 'Up to +400%', label: 'Initial growth vs. month prior' },
@@ -230,7 +230,7 @@ const introFor = (project) => {
     };
   }
   const poster = reel?.poster ?? src.replace(/\.mp4$/, '-poster.jpg');
-  for (const f of [src, poster]) if (!existsSync(join(repo, 'public', f))) throw new Error(`Missing intro media ${f}`);
+  for (const f of [src, poster]) if (!existsSync(join(repo, 'public', f.split('?')[0]))) throw new Error(`Missing intro media ${f}`);
   const size = imageSize(join(repo, 'public', poster)) ?? { width: 16, height: 9 };
   return {
     src: `../../../public${src}`,

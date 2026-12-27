@@ -1,10 +1,11 @@
-// "02 / Writing: My notebook". The published notes on a spiral pad: pick a
+// "02 / Writing: Sunday notes". The published notes on a spiral pad: pick a
 // topic, then turn, drag or flick the pages (notebookMotion.ts). Each page
 // opens its note.
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { NOTEBOOK, NOTE_LABELS } from './pressData';
 import { mountNotebook } from './notebookMotion';
+import { preloadNotePage } from '../../utils/notePages';
 
 const fmt = (n: number) => String(n).padStart(2, '0');
 const TOPICS = (Object.keys(NOTE_LABELS) as (keyof typeof NOTE_LABELS)[])
@@ -16,11 +17,11 @@ const PressNotebook: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => (root.current ? mountNotebook(root.current, NOTEBOOK, NOTE_LABELS) : undefined), []);
   return (
-    <section className="press-nb" id="notes" aria-labelledby="notebook-title">
+    <section className="press-nb" id="notes" aria-labelledby="notebook-title" onPointerOver={preloadNotePage} onFocus={preloadNotePage}>
       <div className="press-nb__sheet" ref={root}>
         <div className="intro">
           <small>02 / Writing</small>
-          <h2 className="press-nb__title" id="notebook-title">My notebook</h2>
+          <h2 className="press-nb__title" id="notebook-title">Sunday notes</h2>
           <div className="topics">
             {TOPICS.map((t, i) => (
               <button key={t.key} type="button" data-key={t.key} aria-pressed={i === 0}><span>{t.title}</span><em>{fmt(t.count)}</em></button>

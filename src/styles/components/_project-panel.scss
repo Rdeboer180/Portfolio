@@ -34,27 +34,6 @@
   &__article { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
   &::backdrop { background: $color-overlay-dim; }
   --panel-header-height: 68px;
-  &__header {
-    position: relative;
-    top: 0;
-    z-index: 20;
-    min-height: var(--panel-header-height);
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $spacing-xl;
-    padding: $spacing-md $spacing-3xl;
-    background: $color-white;
-    border-bottom: 1px solid $color-border-default;
-  }
-  &__name {
-    font-family: $font-family-primary;
-    font-weight: $font-weight-bold;
-    color: $color-text-primary;
-    text-decoration: none;
-    &:focus-visible { outline: 2px solid $color-primary-text; outline-offset: 3px; }
-  }
   &__loading { padding: $spacing-3xl; }
 }
 @media (prefers-reduced-motion: reduce) { .project-panel { transform: none; transition: none; &::backdrop { transition: none; } } }
@@ -154,6 +133,54 @@
   .project-panel[data-phase], .project-panel__peel { transition: none; }
 }
 
+// ── A note arrives like the morning paper ───────────────────────────────────
+// It comes rolled up and is laid flat from the right: the roll crosses the page
+// and gets thinner as the paper leaves it. The print never moves. The panel
+// slides as every panel does, and what is on it slides back by the same amount,
+// so only the edge travels. Closing rolls it up again.
+$paper-in: 720ms;
+$paper-out: 260ms;
+// Paper has some weight: it starts slower than a panel and lands as softly.
+$paper-ease: cubic-bezier(.4, 0, .1, 1);
+.project-panel__roll {
+  position: absolute;
+  inset: 0 auto 0 -2px; // two over the edge, so a half pixel never shows the print beside it
+  z-index: 21; // over the header, which is printed on the sheet too
+  width: clamp(56px, 7vw, 104px);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  // the round of the roll, then the back page's print going round it
+  background:
+    linear-gradient(90deg, rgba($color-neutral-dark, .24), rgba($color-neutral-dark, .05) 26%, rgba($color-white, .75) 50%, rgba($color-neutral-dark, .03) 74%, rgba($color-neutral-dark, .2)),
+    linear-gradient(rgba($color-neutral-dark, .34) 12px, transparent 12px) 34% 40px / 34% 196px repeat-y,
+    linear-gradient(transparent 28px, rgba($color-secondary-lightest, 0) 28px, rgba($color-secondary-lightest, 0) 150px, $color-secondary-lightest 150px) 34% 40px / 34% 196px repeat-y,
+    repeating-linear-gradient(transparent 0 7px, rgba($color-neutral-dark, .14) 7px 9px) 34% 0 / 34% 100% no-repeat,
+    repeating-linear-gradient(transparent 0 7px, rgba($color-neutral-dark, .11) 7px 9px) 84% 0 / 22% 100% no-repeat,
+    $color-secondary-lightest;
+  box-shadow: 12px 0 24px -4px rgba($color-neutral-dark, .3);
+}
+.project-panel--paper {
+  &, &[data-phase] { transition-duration: $paper-in; transition-timing-function: $paper-ease; }
+  > :is(.hero__nav, .project-panel__article) { transition: transform $paper-in $paper-ease; }
+  .project-panel__roll { transition: transform $paper-in cubic-bezier(.6, 0, .4, 1); }
+  &:not([data-phase='open']) {
+    > :is(.hero__nav, .project-panel__article) { transform: translateX(-100%); }
+    .project-panel__roll { transform: none; }
+  }
+  &[data-phase='closing'] {
+    &, > :is(.hero__nav, .project-panel__article), .project-panel__roll { transition-duration: $paper-out; }
+  }
+}
+// The next note is laid over the last one from the same side.
+.project-panel__content--turned .sunday-note__sheet { animation: next-note 400ms $ease-out; }
+@keyframes next-note { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 -32px); } }
+@media (prefers-reduced-motion: reduce) {
+  .project-panel--paper { &, &[data-phase], > :is(.hero__nav, .project-panel__article), .project-panel__roll { transition: none; } }
+  .project-panel__roll { display: none; }
+  .project-panel__content--turned .sunday-note__sheet { animation: none; }
+}
+
 // The backdrop holds its one veil (.48) while the pointer is over the strip;
 // it no longer lightens to .28 (Ryan, 11 November: one overlay, the darker).
 // The drawer's 8px nudge aside on hover (22 October) gave way to the peel,
@@ -161,17 +188,15 @@
 
 // Every project shares the panel header, including locked and legacy views.
 .project-panel {
-  .project-overview__home, .cs__nav { display: none; }
+  .cs__nav { display: none; }
   .project-overview { padding-top: $spacing-xl; }
-  .project-overview__rail { top: $spacing-xl; max-height: calc(100dvh - var(--panel-header-height) - #{$spacing-3xl}); }
+  :is(.project-overview__rail, .notes-rail) { top: $spacing-xl; max-height: calc(100dvh - var(--panel-header-height) - #{$spacing-3xl}); }
   .project-overview section, .project-overview details { scroll-margin-top: $spacing-xl; }
   .cs > .cs__container { padding-top: $spacing-xl; }
-  @media (max-width: #{$breakpoint-lg - 1}) { &__header { padding-inline: $spacing-2xl; } }
 }
 
 .project-panel {
   @media (max-width: #{$breakpoint-lg - 1}) {
-    &__header { padding-inline: $spacing-lg; gap: $spacing-md; }
     .project-overview { display: block; padding: $spacing-xl; }
     .project-overview__rail { position: static; max-height: none; overflow: visible; padding: 0; margin-bottom: $spacing-2xl; gap: $spacing-lg; }
     .project-overview__rail nav { display: flex; flex-wrap: wrap; gap: $spacing-md; }
@@ -192,17 +217,13 @@
 .reading-panel-open #main-content *::before,
 .reading-panel-open #main-content *::after { animation-play-state: paused !important; }
 
-.project-panel__identity { display: flex; align-items: center; gap: $spacing-xl; min-width: 0; }
 .project-panel__back {
   border: 0; background: transparent; color: $color-primary-text;
-  font: inherit; text-align: left; min-height: 44px; padding: $spacing-xs 0;
+  font: inherit; font-size: $font-size-body-sm; text-align: left; min-height: 44px; padding: $spacing-xs 0;
   cursor: pointer;
   &:focus-visible { outline: 2px solid $color-primary-text; outline-offset: 3px; }
 }
 .project-panel__content { animation: reading-content-in 140ms ease-out; }
 .project-panel__content h1:focus { outline: none; }
 @keyframes reading-content-in { from { opacity: .65; } to { opacity: 1; } }
-@media (max-width: #{$breakpoint-lg - 1}) {
-  .project-panel__identity:has(.project-panel__back) .project-panel__name { display: none; }
-}
 @media (prefers-reduced-motion: reduce) { .project-panel__content { animation: none; } }

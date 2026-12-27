@@ -10,11 +10,58 @@ import { EXHIBITS, Exhibit, snippetSrc } from './pressData';
 import { SketchSheet } from './deskSketches';
 
 /**
+ * True once a frame holds its prototype. A load that failed is a browser error page (its document is
+ * out of reach) or this site's own shell (#root), answering for an address it doesn't have.
+ */
+const holds = (frame?: HTMLIFrameElement | null) => {
+  const doc = frame?.contentDocument;
+  return !!doc && doc.readyState === 'complete' && doc.URL !== 'about:blank' && !doc.getElementById('root');
+};
+/** How long to wait before each new try at a prototype that didn't load. */
+const RETRY_MS = [1500, 4000, 10000];
+
+/**
  * One exhibit, drawn at its natural width and scaled to fill the cut-out's width, cropped to the top
  * of the page: a tease, never the whole thing.
  */
-const ScaledSnippet: React.FC<{ ex: Exhibit; onReady: (frame: HTMLIFrameElement) => void }> = ({ ex, onReady }) => {
+const ScaledSnippet: React.FC<{ ex: Exhibit; onReady: (frame: HTMLIFrameElement) => void; onFail: () => void }> = ({ ex, onReady, onFail }) => {
   const frame = useRef<HTMLIFrameElement>(null);
+  // each try is a new frame, so none of them lands in the reader's Back button
+  const [attempt, setAttempt] = useState(0);
+  const failed = useRef(false);
+  const retry = useRef<number | undefined>(undefined);
+  const again = useCallback(() => { window.clearTimeout(retry.current); failed.current = false; setAttempt((n) => n + 1); }, []);
+  const settle = (f: HTMLIFrameElement) => {
+    failed.current = !holds(f);
+    if (!failed.current) { onReady(f); return; }
+    onFail();
+    if (attempt < RETRY_MS.length) retry.current = window.setTimeout(again, RETRY_MS[attempt]);
+  };
+  // Firefox fires no load for a failed one, and any frame can fail before React is listening: look for the error page
+  useEffect(() => {
+    const look = window.setInterval(() => {
+      const f = frame.current;
+      if (f && !f.contentDocument && !failed.current) settle(f);
+      if (failed.current || holds(f)) window.clearInterval(look);
+    }, 1500);
+    return () => window.clearInterval(look);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt]);
+  // back online, or back to this tab: try once more. Safari reports no failed load, so an empty frame counts too.
+  useEffect(() => {
+    const back = () => {
+      if (document.visibilityState !== 'visible') return;
+      const empty = frame.current?.contentDocument?.URL === 'about:blank';
+      if (failed.current || (empty && document.readyState === 'complete')) again();
+    };
+    window.addEventListener('online', back);
+    document.addEventListener('visibilitychange', back);
+    return () => {
+      window.clearTimeout(retry.current);
+      window.removeEventListener('online', back);
+      document.removeEventListener('visibilitychange', back);
+    };
+  }, [again]);
   const { width } = ex;
   const fit = useCallback(() => {
     const f = frame.current;
@@ -32,16 +79,17 @@ const ScaledSnippet: React.FC<{ ex: Exhibit; onReady: (frame: HTMLIFrameElement)
     const ro = new ResizeObserver(fit);
     ro.observe(screen);
     return () => ro.disconnect();
-  }, [fit]);
+  }, [fit, attempt]);
   return (
     <iframe
+      key={attempt}
       ref={frame}
       src={snippetSrc(ex)}
       title={`${ex.title} prototype`}
       loading="lazy"
       tabIndex={-1}
       aria-hidden
-      onLoad={(e) => onReady(e.currentTarget)}
+      onLoad={(e) => settle(e.currentTarget)}
     />
   );
 };
@@ -58,10 +106,7 @@ const beat = (stage: HTMLElement | null, name: string, fallback: number) => {
   return v.endsWith('ms') ? n : n * 1000;
 };
 /** True once the frame holds its prototype, including one that loaded before React was listening. */
-const holdsPrototype = (stage: HTMLElement | null) => {
-  const doc = stage?.querySelector('iframe')?.contentDocument;
-  return !!doc && doc.readyState === 'complete' && doc.URL !== 'about:blank';
-};
+const holdsPrototype = (stage: HTMLElement | null) => holds(stage?.querySelector('iframe'));
 
 const PressDesk: React.FC = () => {
   // what is picked in the list, and what is lying on the desk: a pick shows in the list at once,
@@ -114,6 +159,9 @@ const PressDesk: React.FC = () => {
     if (phase === 'paste' || phase === 'rest') frame.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: still() ? 0 : 200 });
   };
 
+  // no prototype to show: the hatching holds its place while the frame tries again
+  const onFail = () => { loaded.current = false; setHatched(true); };
+
   // first arrival: clear the desk while it is still below the screen, then play as it comes up
   useEffect(() => {
     const stage = room.current;
@@ -153,8 +201,8 @@ const PressDesk: React.FC = () => {
     <section className="bench" id="play" aria-labelledby="play-title">
       <div className="wrap">
         <div>
-          <span className="meta">03 / Playground</span>
-          <h2 id="play-title">On my desk</h2>
+          <span className="meta">03 / Prototypes</span>
+          <h2 id="play-title">Playground</h2>
           <p className="restless">Restless, on purpose. Ruthlessly curious.</p>
           <div className="catalog">
             {EXHIBITS.map((e, i) => (
@@ -186,7 +234,7 @@ const PressDesk: React.FC = () => {
             <span className="deskProof__lift" />
             <span className="deskProof__card">
               <span className="deskProof__rest" />
-              <span className={`deskProof__shot${hatched ? ' is-hatched' : ''}`}><ScaledSnippet ex={ex} onReady={onReady} /></span>
+              <span className={`deskProof__shot${hatched ? ' is-hatched' : ''}`}><ScaledSnippet ex={ex} onReady={onReady} onFail={onFail} /></span>
               <span className="deskTape" />
             </span>
           </Link>

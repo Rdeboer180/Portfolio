@@ -20,13 +20,8 @@
   &__back {
     display: inline-block;
     font-size: $font-size-body-sm;
-    color: $color-primary;
     margin-bottom: $spacing-lg;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    @include link;
   }
 
   &__title {

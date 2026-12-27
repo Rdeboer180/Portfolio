@@ -1,12 +1,7 @@
 @import '../variables';
 
 .project-overview {
-  display: grid;
-  grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
-  gap: $spacing-4xl;
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: $spacing-3xl;
+  @include reading-layout;
   color: $color-text-primary;
   font-family: $font-family-primary;
   line-height: 1.6;
@@ -20,16 +15,10 @@
   section, details { scroll-margin-top: $spacing-xl; }
 
   &__rail {
-    position: sticky;
-    top: $spacing-xl;
-    align-self: start;
+    @include reading-rail;
     display: flex;
     flex-direction: column;
     gap: $spacing-xl;
-    max-height: calc(100dvh - 48px);
-    overflow-y: auto;
-    padding: 6px 8px 6px 6px;
-    font-size: $font-size-body-sm;
     header p { margin: $spacing-md 0 0; }
     h1 { font-size: $font-size-h1; margin: $spacing-sm 0; }
     nav { display: grid; gap: $spacing-sm; }
@@ -39,11 +28,10 @@
     // the rail the ring sits 3px out, inside the rail's 6px gutter.
     a:focus-visible { outline-offset: 3px; border-radius: 2px; }
   }
-  &__home { font-weight: 700; text-decoration: none; }
   &__eyebrow { font-family: $font-family-mono !important; font-size: $font-size-caption; font-weight: 400; color: $color-text-secondary; }
   &__tools { padding-top: $spacing-2xl; border-top: 1px solid $color-border-default; ul { list-style: none; padding: 0; margin: 0; font-size: $font-size-caption; } }
   // The tools, read back against the skill tree: one quiet link under the list.
-  &__tree { display: inline-block; margin-top: $spacing-md; font-size: $font-size-caption; font-weight: 600; color: $color-primary-dark; text-decoration: none; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+  &__tree { margin-top: $spacing-md; font-size: $font-size-caption; }
   &__body { min-width: 0; }
   &__opening img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: $color-secondary-lightest; }
   &__opening video, &__decision video { display: block; width: 100%; max-height: 620px; background: $color-neutral-dark; }
@@ -294,7 +282,7 @@
     .fp { grid-template-columns: 1fr; padding: $spacing-md; }
   }
 }
-.project-overview__prototype-link { font-size: $font-size-body-sm; font-weight: 600; }
+.project-overview__prototype-link { font-size: $font-size-body-sm; }
 
 // The page resets figure margins; the live prototype keeps its space above the links.
 .project-overview .proto { margin-bottom: $spacing-xl; }

@@ -15,6 +15,8 @@ import OverlayButton from './OverlayButton';
 import snapshot from '../data/system-snapshot.json';
 import '../styles/styles.scss';
 import SiteNav from './SiteNav';
+import NextRow from './NextRow';
+import Footer from './Footer';
 
 const STICKER_GLYPHS = ['typography', 'ui-design', 'animation', 'research', 'tokenization', 'component-libraries', 'accessibility', 'git-github', 'ship', 'agentic-design', 'code', 'react'];
 
@@ -1044,6 +1046,8 @@ const DesignSystem: React.FC = () => {
       {activeSection === 'molecules' && <MoleculesContent initial={initial} />}
       {activeSection === 'catalog' && <SystemCatalogExplorer />}
     </div>
+    <NextRow page to="/notes/how-this-site-works/" title="How this site works" meta="Note" />
+    <Footer />
     </>
   );
 };

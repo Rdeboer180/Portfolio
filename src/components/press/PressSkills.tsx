@@ -127,12 +127,12 @@ export default function PressSkills() {
     <section className="skills" id="skill-tree" aria-labelledby="skills-title" ref={section}>
       <div className="wrap">
         <div>
-          <small>04　 /　 My skill tree</small>
+          <small>04　 /　 Skill tree</small>
           <h2 id="skills-title">I drew my résumé as a skill tree<span>.</span></h2>
           <p>It started with a pencil sketch. Sixteen years of design decisions gave me a way to fill it in.</p>
-          <Link to="/talent-tree/" className="btn btn--secondary btn--md">Explore my skill tree →</Link>
+          <Link to="/talent-tree/" className="btn btn--secondary btn--md">Explore the skill tree →</Link>
         </div>
-        <Link className="skill-paper" to="/talent-tree/" aria-label="Explore my skill tree at level 16">
+        <Link className="skill-paper" to="/talent-tree/" aria-label="Explore the skill tree at level 16">
           <PaperTree />
         </Link>
       </div>

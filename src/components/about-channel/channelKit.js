@@ -11,13 +11,6 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,u)=>{const A=rgb(a),B=rgb(b);u=clamp(u);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')+')'};
 const each=(a,f)=>a.map(f).join('');
 
-/* site chrome: the one nav and the one footer */
-const LINKS=[['About','/about'],['Work','/#projects'],['Notes','/notes'],['Resume','/resume']];
-function nav(cur){const a=each(LINKS,l=>`<a href='${l[1]}'${l[0].toLowerCase()===cur?` aria-current='page'`:''}>${l[0]}</a>`);
-return `<div class='site-nav' role='navigation' aria-label='Primary'><a class='site-nav__logo' href='/'>Ryan DeBoer</a><div class='site-nav__links'>${a}<a class='btn btn--secondary btn--md' href='#contact'>Email me</a><details class='site-nav__menu'><summary aria-label='Menu'><i></i><i></i><i></i></summary><div>${a}</div></details></div></div>`}
-function footer(){return `<div class='site-footer' role='contentinfo' id='contact'><div class='site-footer__in'><div class='site-footer__top'><div><span class='site-footer__eyebrow'>Get in touch</span><p class='site-footer__lead'>I’m open to remote product design, design systems, and design engineering roles in the US. If my work fits what your team needs, I would be glad to talk.</p></div><div class='site-footer__actions' data-button-row><a class='btn btn--primary btn--md' href='#contact'>Email me</a><a class='btn btn--secondary btn--md' href='#contact'>Connect on LinkedIn</a></div></div><div class='site-footer__bottom'><p>© 2026 Ryan DeBoer</p><div class='site-footer__links'><a href='/notes'>Notes</a><a href='/prototypingPlayground/'>Playground</a><a href='/talent-tree/'>Skill tree</a><a href='/design-system'>Design system</a><a href='/sitemap'>Site index</a></div></div></div></div>`}
-function chrome(cur){$$('[data-kit=nav]').forEach(el=>{el.outerHTML=nav(cur)});$$('[data-kit=footer]').forEach(el=>{el.outerHTML=footer()})}
-
 /* the Game Boy Color from the About desk: the drawing in src/components/about-desk/PropDrawings.tsx, part for part */
 const BODY='M14 0H234A14 14 0 0 1 248 14V398A26 26 0 0 1 222 424H26A26 26 0 0 1 0 398V14A14 14 0 0 1 14 0Z',WORD='T10 GAMES';
 function gbcSvg(p){
@@ -151,6 +144,6 @@ const runs={};
 function play(key,dur,fn,done){cancelAnimationFrame(runs[key]);delete runs[key];if(still()){fn(dur);if(done)done();return}const t0=performance.now();const tick=now=>{const ms=Math.min(dur,Math.max(0,now-t0));fn(ms);if(ms<dur)runs[key]=requestAnimationFrame(tick);else{delete runs[key];if(done)done()}};runs[key]=requestAnimationFrame(tick)}
 function halt(){Object.keys(runs).forEach(k=>{cancelAnimationFrame(runs[k]);delete runs[k]})}
 const busy=k=>k in runs;
-return {$,$$,clamp,bez,out,pop,soft,mix,each,still,nav,footer,chrome,gbcSvg,mountGbc,boot,BOOT_MS,pdr,rowsAt,draftAt,no,play,halt,busy,GAMES,CAT};
+return {$,$$,clamp,bez,out,pop,soft,mix,each,still,gbcSvg,mountGbc,boot,BOOT_MS,pdr,rowsAt,draftAt,no,play,halt,busy,GAMES,CAT};
 })();
 export default KIT;

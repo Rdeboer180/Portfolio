@@ -217,6 +217,8 @@ export interface Project {
   // Drives the Shipped / Self-Built chips on cards + case-study heroes.
   stream?: 'professional' | 'passion';
   metrics: ProjectMetric[];
+  /** The three results the header shows, by value, when they are not the first three. */
+  leadMetrics?: string[];
   /** See ProjectBeat — at most one per study, by design. */
   beat?: ProjectBeat;
   /**
@@ -574,7 +576,7 @@ const projects: Project[] = [
     openerSchematic: true,
     year: '2023 to 2024 design · 2026 launch',
     tags: ['Product Design', 'Design Systems', 'Responsive', 'Storybook'],
-    role: 'Senior Web/Product Designer / UX Engineer',
+    role: 'Design system, product design and behavior specs. Our React developer built it.',
     tools: ['Figma', 'Tokens Studio', 'Storybook', 'HTML/CSS'],
     timeline: '~4 months dedicated across 12+ months, including API delays',
     featured: '/images/work/wheelrack/CS_thumbnail_wheelrack_designSystem_safe.jpg',
@@ -732,6 +734,7 @@ const projects: Project[] = [
       { value: '50+', label: 'Storybook-integrated components' },
       { value: '6 → 10', label: 'Partners during the build; multiple contributing factors' },
     ],
+    leadMetrics: ['6 → 10', '200+', '50+'],
   },
 
   // =============================================
@@ -767,7 +770,7 @@ const projects: Project[] = [
     },
     year: '2024',
     tags: ['UX/UI Design', 'Wireframing', 'Component Design', 'Modular Design', 'SEO Optimization', 'Icon System Implementation'],
-    role: 'Senior Web/Product Designer / UX Engineer',
+    role: 'Page layout and template, icon suite, photo direction, chart motion and shared styles.',
     tools: ['Figma', 'FigJam', 'HTML/CSS', 'Adobe Creative Suite'],
     timeline: '2 months',
     featured: '/images/work/tire-categories/CS_thumbnail_TireCategories_safe.jpg',
@@ -1129,7 +1132,7 @@ const projects: Project[] = [
     },
     year: '2013\u2013Present',
     tags: ['AEM', 'Content Strategy', 'SEO', 'Photography Direction', 'CMS', 'Component Design', 'Modular Design', 'Adobe Target'],
-    role: 'Senior Web/Product Designer / AEM Content Strategist',
+    role: 'Fragment architecture, content authoring and deployment, documentation and training.',
     tools: ['Adobe Experience Manager', 'Adobe Target', 'Figma', 'HTML/SCSS', 'Adobe Creative Suite'],
     timeline: '10+ years',
     featured: '/images/work/seasonal-content-system/CS_thumbnail_AEM_Winterization_safe.jpg',
@@ -1414,7 +1417,7 @@ const projects: Project[] = [
     cardHook: 'Reusable AEM templates, authoring rules, and template permissions help junior designers ship. Complex pages moved from about a month to 1\u20132 weeks.',
     year: '2023\u2013Present',
     tags: ['UX/UI Design', 'Front-End Development', 'CMS'],
-    role: 'Senior Web/Product Designer / UX Engineer',
+    role: 'Page design and build, template patterns and authoring rules.',
     tools: ['AEM', 'Figma', 'HTML/CSS', 'Adobe Creative Suite', 'ChatGPT'],
     timeline: 'Ongoing (50+ landing pages)',
     featured: '/images/work/landing-pages/CS_thumbnail_landing-pages_safe.jpg',
@@ -1566,7 +1569,7 @@ const projects: Project[] = [
     cardHook: 'Figma now uses the code’s own names: 129 variables match the Sass one to one, across 44 component sets and 23 sets on Code Connect. Three weeks over the Figma MCP connection.',
     year: '2026',
     tags: ['AEM Design System', 'Design Systems', 'Figma MCP', 'Code Connect', 'Claude Code', 'Variables', 'Component Governance', 'AEM', 'Figma'],
-    role: 'Senior Web/Product Designer / UX Engineer',
+    role: 'The system’s rules: Sass names on every variable, one approved list per slot. Claude Code built and checked.',
     tools: ['Figma', 'Figma MCP', 'Claude Code', 'Code Connect', 'AEM', 'Sass'],
     timeline: 'Three weeks · 17 Nov to 8 Dec 2026 · The same job took four months by hand in 2021',
     timeToLive: 'Published in Figma on 8 December 2026, with 23 sets linked to their AEM component folders on main.',
@@ -1691,7 +1694,7 @@ const projects: Project[] = [
     cardHook: 'The homepage had more redesign ideas than tests. Each concept now carries its hypothesis, its data and its place in the test calendar, and the research comes back to the components in Figma and the Sass branch.',
     year: '2024–2026',
     tags: ['Redesign', 'Homepage Exploration', 'Data-Led Design', 'UX Research', 'AEM', 'UX Engineering', 'Sass', 'Figma'],
-    role: 'Senior Web/Product Designer / UX Engineer',
+    role: 'Component rules and edge cases in Figma, the Sass, and the author references.',
     tools: ['AEM', 'Figma', 'Figma MCP', 'Sass', 'HTML/CSS', 'Git'],
     timeline: 'Rebuild ~12 months · CSS overhaul ongoing · Homepage exploration ongoing',
     featured: '/images/work/aem-component-system/CS_thumbnail_AEM_componentSystemRebuild_safe.jpg',

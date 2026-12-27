@@ -78,7 +78,7 @@ const DraftLists: React.FC = () => {
         ))}
       </ul>
       <p className="draft-lists__more">
-        Also on the desk: <NoteLink note="pad" id="playground">my prototype playground</NoteLink> · <NoteLink note="loop" id="loop">my Loop build</NoteLink>
+        Also on the desk: <NoteLink note="pad" id="playground">the playground</NoteLink> · <NoteLink note="loop" id="loop">my Loop build</NoteLink>
       </p>
     </aside>
   );
@@ -248,7 +248,7 @@ export const WorkPanel: React.FC<{ wiki: Wiki }> = ({ wiki }) => (
         {TOOL_GROUPS.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.tools}</dd></div>)}
       </dl>
       <Link className="more text-link" to="/talent-tree">Open the skill tree <i aria-hidden="true">→</i></Link>
-      <p className="about-desk__onthedesk">Open <NoteLink note="tree" id="tree-tools">my skill tree</NoteLink></p>
+      <p className="about-desk__onthedesk">Open <NoteLink note="tree" id="tree-tools">the skill tree</NoteLink></p>
     </section>
     <section aria-labelledby="about-desk-words">
       <p className="label">[ Strengths ]</p>

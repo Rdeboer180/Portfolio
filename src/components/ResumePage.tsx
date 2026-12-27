@@ -5,6 +5,8 @@ import { SITE } from '../data/site';
 import { SEARCH_META } from '../data/seo';
 import { RESUME, ResumeBullet, ResumeEntry } from '../data/resume';
 import { usePageMeta } from '../hooks/usePageMeta';
+import Footer from './Footer';
+import NextRow from './NextRow';
 import SiteNav from './SiteNav';
 
 const CONTACT = {
@@ -76,7 +78,7 @@ const ResumePage: React.FC = () => {
       <SiteNav current="resume" />
       {/* The page's own actions, under the shared header (11 November 2026). */}
       <div className="resume-page__toolbar">
-        <div className="resume-page__nav-actions">
+        <div className="resume-page__nav-actions" data-button-row>
           <a className="btn btn--primary btn--md resume-page__download-btn" href={RESUME.downloadHref} download={RESUME.downloadFilename}>Download résumé <span className="resume-page__download-format">PDF</span></a>
           <button className="btn btn--secondary btn--md resume-page__vcard-btn" onClick={handleDownloadVCard}>Save contact</button>
         </div>
@@ -102,7 +104,7 @@ const ResumePage: React.FC = () => {
           <section className="resume-page__section">
             <h2 className="resume-page__section-title">Skills</h2>
             {RESUME.skills.map(skill => <p key={skill.label}><strong>{skill.label}:</strong> {skill.text}</p>)}
-            <p>The same skills, weighted by where sixteen years went: <Link to="/talent-tree/">my skill tree</Link>.</p>
+            <p>The same skills, weighted by where sixteen years went: <Link to="/talent-tree/" className="text-link">the skill tree</Link>.</p>
           </section>
 
           <section className="resume-page__section">
@@ -134,6 +136,8 @@ const ResumePage: React.FC = () => {
           </section>
         </article>
       </div>
+      <NextRow page to="/#projects" title="Systems, products, and tools I’ve shipped" meta="Case studies" />
+      <Footer />
     </div>
   );
 };

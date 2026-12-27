@@ -7,6 +7,7 @@ import FAQ from '../FAQ';
 import Hero from '../Hero';
 import Testimonials from '../Testimonials';
 import CaseStudyBinder from '../CaseStudyBinder';
+import NextRow from '../NextRow';
 import PressCraft from './PressCraft';
 import PressSystem from './PressSystem';
 import PressNotebook from './PressNotebook';
@@ -52,6 +53,7 @@ const PressHome: React.FC = () => {
         <PressSkills />
       </div>
       <FAQ />
+      <NextRow page to="/about" title="Ten picks that shaped how I work" meta="About" />
     </div>
   );
 };

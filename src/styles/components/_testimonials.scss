@@ -40,12 +40,8 @@
   }
 
   &__lede {
-    font-family: $font-family-heading;
-    font-size: $font-size-h2;
-    font-weight: $font-weight-bold;
+    @include section-title;
     color: $color-neutral-dark;
-    line-height: $line-height-h2;
-    letter-spacing: -0.02em;
     margin: $spacing-sm 0 0;
   }
 

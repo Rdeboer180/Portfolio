@@ -19,7 +19,7 @@
 }
 
 // ── The piece ───────────────────────────────────────────────────────────────
-// One column (27 December 2026): NotePage sets the width (--width-note) and
+// One column (27 December 2026), as wide as a case study's: .sunday-note sets it and
 // everything in the body fills it, so text, pictures and code share both edges.
 // 24px between paragraphs, 48 around anything that isn't prose, 64 over a head.
 // Nothing in a note sets its own width or outer margin.
@@ -66,12 +66,7 @@
 
   > :first-child { margin-top: 0; }
 
-  a:where(:not(.note-embed *, .notes__zoom)) {
-    color: $color-primary-dark;
-
-    &:hover,
-    &:focus-visible { color: $color-primary; }
-  }
+  a:where(:not(.note-embed *, .notes__zoom, .btn)) { @include link; }
 
   blockquote {
     padding-left: $spacing-lg;

@@ -38,7 +38,7 @@ const PressReview: React.FC = () => {
               </button>
             ))}
           </div>
-          <a className="link" href={RECOMMENDATIONS_HREF} target="_blank" rel="noopener noreferrer">Read the full recommendations ↗</a>
+          <a className="text-link" href={RECOMMENDATIONS_HREF} target="_blank" rel="noopener noreferrer">Read the full recommendations ↗</a>
           <p className="gradeNote">The quotes are theirs. The grade is my nod to the cards in my binder.</p>
         </div>
         <article className="slab" aria-live="polite" ref={slab}>

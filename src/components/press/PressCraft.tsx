@@ -22,8 +22,8 @@ const PressCraft: React.FC = () => {
         <div>
           <h2 id="craft-title">Craft<i>.</i> Care<i>.</i> Curiosity<i>.</i></h2>
           <p>AI made the first draft cheap. It’s a good starting point and a poor finish line.</p>
-          <p><Link className="draftNote" to="/notes/visual-problem-solver/">My mentor’s question</Link> takes a little longer, and I take it to everything I build. When I set design direction, I want the answer to be a principle the team can use when I’m out of the room.</p>
-          <p>On <Link className="draftNote" to="/notes/simplifying-playdraft-without-losing-the-game/">PlayDraft</Link>, that meant getting friends into a draft with fewer decisions up front. I cut the store. I kept the avatars because they help you spot yourself in the lineup.</p>
+          <p><Link className="text-link" to="/notes/visual-problem-solver/">My mentor’s question</Link> takes a little longer, and I take it to everything I build. When I set design direction, I want the answer to be a principle the team can use when I’m out of the room.</p>
+          <p>On <Link className="text-link" to="/notes/simplifying-playdraft-without-losing-the-game/">PlayDraft</Link>, that meant getting friends into a draft with fewer decisions up front. I cut the store. I kept the avatars because they help you spot yourself in the lineup.</p>
         </div>
         <aside ref={note} className={draw ? 'draw' : undefined} onAnimationEnd={() => setDraw(false)}>
           <span className="hand hand--aside">The cost of good has never been cheaper.</span>

@@ -1,5 +1,7 @@
+import { HEADLINE } from './site';
+
 /** Product Designer master (template v2), approved by Ryan on December 16, 2026.
- * Copied word for word from Masters_v2/Product_Designer.json in Ryan's applications folder (outside this repo).
+ * The headline is the site's own (data/site.ts), in the PDF too, since December 27; the rest is copied word for word from Masters_v2/Product_Designer.json in Ryan's applications folder (outside this repo).
  * public/Ryan-DeBoer-Resume.pdf is the same master built with "public": true, which drops the phone.
  * Keep this copy aligned with that PDF when replacing the master.
  */
@@ -30,8 +32,8 @@ export const RESUME: {
   selectedNote: string;
   recommendations: ResumeQuote[];
 } = {
-  "title": "Senior Product Designer - Complex Flows, Systems & Coded Prototypes",
-  "downloadHref": "/Ryan-DeBoer-Resume.pdf?v=2026-12-16",
+  "title": HEADLINE,
+  "downloadHref": "/Ryan-DeBoer-Resume.pdf?v=2026-12-27",
   "downloadFilename": "Ryan_DeBoer_Product_Designer_Resume.pdf",
   "startHere": "/lab/fitment-confidence/",
   "summary": "I design clear product experiences for complex shopping and decision-making workflows, including WheelRack, the dealer tool I led from vehicle selection through checkout. More than a decade at Tire Rack spans product design, reusable systems, and hands-on web implementation. I use analytics, stakeholder input, and working prototypes to make decisions, then stay through QA. My current workflow combines Claude Code and Figma MCP with direct review of design, behavior, and implementation.",

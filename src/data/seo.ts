@@ -13,7 +13,7 @@ export const SEARCH_META = {
     description: 'Product design engineer: design systems carried from Figma into production code and AEM, plus agentic prototyping with Claude Code. 12+ years at Tire Rack.',
   },
   resume: {
-    title: 'Ryan DeBoer Resume | Design Systems, AEM & Product Design',
+    title: 'Ryan DeBoer Résumé | Design Systems, AEM & Product Design',
     description: 'Design engineering, agentic prototyping, design systems and Adobe Experience Manager (AEM), with product design and UX/UI work. 12+ years at Tire Rack.',
   },
 } as const;

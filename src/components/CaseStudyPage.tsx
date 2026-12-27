@@ -106,16 +106,18 @@ const CaseStudyLocked: React.FC<{ onUnlock: () => void }> = ({ onUnlock }) => (
         protected because they include employer or client work.
       </p>
       <div className="cs__locked-actions">
-        <a href={`${EMAIL_HREF}?subject=${encodeURIComponent('Case study access')}`} className="cs__locked-request">
-          Request access
-        </a>
-        <button type="button" className="cs__locked-action" onClick={onUnlock}>
+        <button type="button" className="btn btn--primary btn--md" onClick={onUnlock}>
           Enter password
         </button>
+        <Link to="/resume" className="text-link">The password is on my résumé <i aria-hidden="true">→</i></Link>
       </div>
     </div>
   </section>
 );
+
+/** The three results a study opens on: its own numbers, every qualifier kept. */
+const leadMetrics = ({ metrics, leadMetrics: lead }: Project) =>
+  lead ? lead.flatMap((value) => metrics.filter((metric) => metric.value === value)) : metrics.slice(0, 3);
 
 /**
  * The beat — the one full-bleed moment a study earns. Mother-style scale
@@ -403,16 +405,19 @@ interface CaseStudyPageProps {
  * locked study they are the only place a visitor meets a decision behind the
  * numbers. Same redaction, no heading.
  */
-const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ project, locked }) => (
+const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ project, locked }) => {
+  // A locked page is short, and its header already shows the lead results.
+  const metrics = locked ? project.metrics.filter((metric) => !leadMetrics(project).includes(metric)) : project.metrics;
+  return (
   <>
-              <div className="cs__results-grid">
-                {project.metrics.map((metric) => (
+              {metrics.length > 0 && <div className="cs__results-grid">
+                {metrics.map((metric) => (
                   <div key={metric.label} className="cs__result-card">
                     <span className="cs__result-value">{redactClient(metric.value, locked)}</span>
                     <span className="cs__result-label">{redactClient(metric.label, locked)}</span>
                   </div>
                 ))}
-              </div>
+              </div>}
               {(project.outcomeNote || project.resultsNote) && (
                 <p className="cs__results-note">
                   {redactClient(project.outcomeNote || project.resultsNote || '', locked)}
@@ -426,7 +431,8 @@ const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ proje
                 </ul>
               )}
   </>
-);
+  );
+};
 
 const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false }) => {
   const projectIndex = projects.findIndex((p) => p.slug === slug);
@@ -605,11 +611,14 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           )}
           {!locked && project.ownership && <p className="cs__ownership">{project.ownership}</p>}
           {project.slug === 'playdraft' && <PlayDraftLaunch />}
-          <div className="cs__tags">
-            {project.tags.map((tag) => (
-              <span key={tag} className="cs__tag">{tag}</span>
+          <dl className="cs__lead-results" aria-label="Results">
+            {leadMetrics(project).map((metric) => (
+              <div key={metric.label}>
+                <dt>{redactClient(metric.label, locked)}</dt>
+                <dd>{redactClient(metric.value, locked)}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </header>
 
         {project.publicPreview && (
@@ -705,7 +714,7 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           <div className="cs__meta-item">
             <span className="cs__meta-label">Tools</span>
             <span className="cs__meta-value">{project.tools.join(', ')}</span>
-            <Link to="/talent-tree/" className="cs__meta-link">Where these sit in my skill tree <span aria-hidden="true">→</span></Link>
+            <Link to="/talent-tree/" className="cs__meta-link text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
           </div>
           <div className="cs__meta-item">
             <span className="cs__meta-label">Timeline</span>

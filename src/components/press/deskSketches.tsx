@@ -113,7 +113,7 @@ export const SketchSheet: React.FC<{ id: string }> = ({ id }) => {
           <path key={k.d} d={k.d} pathLength={1} className={k.o ? 'is-o' : undefined} style={{ '--i': place[i] } as React.CSSProperties} />
         ))}
         {s.labels.map(([x, y, t], i) => (
-          <text key={t} x={x} y={y} style={{ '--i': pencil - s.labels.length + i } as React.CSSProperties}>{t}</text>
+          <text key={`${t}-${x}`} x={x} y={y} style={{ '--i': pencil - s.labels.length + i } as React.CSSProperties}>{t}</text>
         ))}
       </svg>
       <ol className="deskSheet__notes">

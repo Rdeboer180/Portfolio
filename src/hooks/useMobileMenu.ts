@@ -12,6 +12,7 @@ export function useMobileMenu() {
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();   // the menu closes first, not the panel under it
       setOpen(false);
       toggle.current?.focus({ preventScroll: true });
     };

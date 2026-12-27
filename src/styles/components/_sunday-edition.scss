@@ -1,8 +1,7 @@
 // ============================================
 // Notes, the Sunday edition (23 December 2026): the index and the note page.
-// A nameplate between two ink rules, hairline columns, dated lines, and one
-// object, the stopwatch, which travels from the lead into its note
-// (components/notes/watchTravel.ts).
+// A nameplate between two ink rules, hairline columns and dated lines. The
+// index is the front page. A note is one column in the reading panel.
 // ============================================
 
 @import '../variables';
@@ -66,6 +65,25 @@
     a { color: inherit; }
     a:hover { color: $color-primary-dark; }
     &--right { justify-self: end; }
+  }
+
+  // Over a note: the name across the column, the date line between hairline and rule.
+  &--note {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    padding: $spacing-md 0 0;
+    margin-bottom: $spacing-3xl;
+  }
+  &--note &__name { font-size: clamp(40px, 12.6vw, 88px); line-height: 1.24; }
+  &__folio {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing-lg;
+    width: 100%;
+    margin-top: $spacing-sm;
+    padding: $spacing-sm 0;
+    border-top: 1px solid $color-neutral-dark;
   }
 }
 
@@ -235,40 +253,35 @@
   &__arrow { justify-self: end; font-style: normal; font-size: 20px; line-height: 1; color: $color-primary-dark; transition: transform 200ms $ease-out; }
 
   &:hover &__title { color: $color-primary-dark; }
-  &:hover &__arrow { transform: translateX(-4px); }
+  &:hover &__arrow { transform: translateX(3px); }
 }
 
 // ── The note ────────────────────────────────────────────────────────────────
-.sunday-back {
-  display: inline-flex;
-  align-items: center;
-  gap: $spacing-xs;
-  min-height: 44px;
-  font-weight: $font-weight-semibold;
-  color: $color-neutral-dark;
-
-  i { font-style: normal; transition: transform 200ms $ease-out; }
-  &:hover i { transform: translateX(-3px); }
-}
-
+// Laid out like a case study (@mixin reading-layout): the nameplate across the
+// top, the other notes in the left rail, the piece in the column beside them.
 .sunday-note {
-  max-width: var(--width-note);
-  margin-inline: auto;
+  @include reading-layout;
+  width: 100%;
+  row-gap: 0;
+  padding-top: $spacing-xl;
 
-  // the way back, and what this is
-  &__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    column-gap: $spacing-xl;
-    margin-bottom: $spacing-2xl;
-    padding-bottom: $spacing-sm;
-    border-bottom: 1px solid $color-neutral-light;
+  > .sunday-mast { grid-column: 1 / -1; }
+
+  &__sheet {
+    position: relative;
+    min-width: 0;
+
+    // the hairline between two newspaper columns
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 (-$spacing-2xl);
+      border-left: 1px solid $color-secondary-light;
+    }
   }
 
   &__title {
-    margin: 0 0 $spacing-xl;
+    margin: 0 0 $spacing-lg;
     font-family: $font-family-heading;
     font-size: clamp(34px, 4.2vw, 50px);
     font-weight: $font-weight-extrabold;
@@ -279,24 +292,84 @@
     overflow-wrap: break-word;
   }
 
-  // The art lands on the same paper it lay on in the index. Nothing clips it:
-  // it flies in from there (notes/artTravel.ts).
-  &__art {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    height: 300px;
-    margin-bottom: $spacing-3xl - $spacing-sm;
-    background: $color-secondary-lightest;
-    border-radius: $card-border-radius;
+  // the deck: what the headline leaves out
+  &__dek {
+    margin: 0 0 $spacing-xl;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: $color-neutral-standard;
+    text-wrap: pretty;
   }
 
-  .note-ideas { --sheet: 268px; }
-  .note-ideas__rest { opacity: 0.3; }
+  .role-line {
+    margin-bottom: $spacing-2xl;
+    padding-bottom: $spacing-lg;
+    border-bottom: 1px solid $color-secondary-light;
+  }
+
+  // The first letter drops three lines into the opening paragraph, as in print.
+  .notes__body > p:first-child::first-letter {
+    float: left;
+    margin: 7px 10px 0 -2px;
+    font-family: $font-family-heading;
+    font-size: 84px;
+    font-weight: $font-weight-extrabold;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: $color-neutral-dark;
+  }
+
   &__artifact { margin-bottom: $spacing-xl; }
   &__release { margin-top: $spacing-3xl; }
   .sunday-rule { margin-top: $spacing-4xl; }
+}
+
+// ── The rail: every month is an issue ───────────────────────────────────────
+.notes-rail {
+  @include reading-rail;
+
+  details { border-top: 1px solid $color-secondary-light; }
+  details:last-child { border-bottom: 1px solid $color-secondary-light; }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 40px;
+    font: #{$font-size-caption}/1.5 $font-family-mono;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-neutral-standard;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { color: $color-primary-dark; }
+    &:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; border-radius: 2px; }
+  }
+  details[open] > summary { color: $color-neutral-dark; }
+  &__count { color: $color-secondary-dark; }
+
+  ul { margin: 0; padding: 0 0 $spacing-md; list-style: none; }
+
+  a {
+    position: relative;
+    display: block;
+    padding: $spacing-sm 0 $spacing-sm $spacing-lg;
+    line-height: 1.35;
+    color: $color-neutral-standard;
+    text-decoration: none;
+    text-wrap: pretty;
+
+    &:hover { color: $color-primary-dark; }
+    // The header marks the page you are on with the same square.
+    &[aria-current] {
+      font-weight: $font-weight-semibold;
+      color: $color-neutral-dark;
+      &::before { content: ''; position: absolute; left: 0; top: 14px; width: 7px; height: 7px; background: $color-primary; }
+    }
+  }
 }
 
 // ── The ten concepts ────────────────────────────────────────────────────────
@@ -413,6 +486,14 @@
     &__front { grid-template-columns: minmax(0, 1fr); row-gap: $spacing-3xl; }
     &__column { padding: $spacing-xl 0 0; border-left: 0; border-top: 1px solid $color-secondary-light; }
   }
+
+  // No room for a rail: the piece takes the sheet, as a case study's does.
+  .sunday-note {
+    display: block;
+    padding: $spacing-xl;
+    &__sheet::before { display: none; }
+  }
+  .notes-rail { display: none; }
 }
 
 // ── Phone ───────────────────────────────────────────────────────────────────
@@ -429,6 +510,9 @@
     &__name { grid-column: 1 / -1; grid-row: 1; justify-self: center; font-size: clamp(38px, 13.4vw, 88px); }
     &__ear { font-size: 11px; letter-spacing: 0.03em; }
     &__ear--right { text-align: right; }
+
+    &--note { grid-template-columns: minmax(0, 1fr); gap: 0; padding: $spacing-sm 0 0; margin-bottom: $spacing-2xl; }
+    &--note &__name { font-size: clamp(35px, 11.8vw, 88px); }
   }
 
   .sunday-lead {
@@ -455,20 +539,16 @@
   }
 
   .sunday-note {
-    &__top { margin-bottom: $spacing-xl; }
-    &__art { height: 240px; margin-bottom: $spacing-2xl; }
-    .note-watch { --watch: 0.8; }
+    &__dek { font-size: 18px; }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sunday-lead .note-art,
   .sunday-lead__go i,
-  .sunday-row__arrow,
-  .sunday-back i { transition: none; }
+  .sunday-row__arrow { transition: none; }
   .sunday-lead:hover .note-watch { transform: rotate(9deg); }
   .sunday-lead:hover .note-ideas { transform: rotate(-4deg); }
   .sunday-lead:hover .sunday-lead__go i,
-  .sunday-row:hover .sunday-row__arrow,
-  .sunday-back:hover i { transform: none; }
+  .sunday-row:hover .sunday-row__arrow { transform: none; }
 }
