@@ -288,7 +288,7 @@ const SkillHistory: React.FC = () => {
       <div className="skill-history__inner">
         <div className="skill-history__lead">
           <div className="skill-history__intro">
-            <h1>My skill tree, <span><span data-total="">{totalAt(LATEST)}</span> points in.</span></h1>
+            <h1>Skill tree, <span><span data-total="">{totalAt(LATEST)}</span> points in.</span></h1>
             <p><ClassLabel primary={CLASS_PRIMARY} secondary={CLASS_SECONDARY} /></p>
           </div>
           <section className="skill-history__mastered">

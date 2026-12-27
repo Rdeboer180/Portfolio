@@ -2,9 +2,12 @@ import { HISTORY } from '../../../data/talent/history';
 import outfits from '../../../images/press/level-16/outfits.webp';
 import chapters from './chapters.json';
 import { RYAN_NODE_NOTES } from '../../../data/talent/ryan';
+import { mountCompare } from './compareMotion';
+import { mountFidget } from './fidget';
 import { runStudy, studyMarkup } from './motionStudy';
 import { carried, held, names } from './tools';
 import { shell } from './shell';
+import { reviewHref } from '../../../utils/reviewRoutes';
 const RYAN = ((d) => {
   const all = d.trees.flatMap((t) => t.skills.map((s) => ({ ...s, tree: t.id }))),
     by = Object.fromEntries(all.map((s) => [s.id, s]));
@@ -105,7 +108,6 @@ export function mountNodeZero(host) {
       stage = $('#stage'),
       rm = matchMedia('(prefers-reduced-motion: reduce)');
     let p = 0,
-      goal = 0,
       clock = 0,
       raf = 0,
       last = 0,
@@ -114,17 +116,14 @@ export function mountNodeZero(host) {
       to = 0,
       scene = false,
       picked = null,
-      inside = false,
-      t0 = 0,
-      p0 = 0,
-      dur = 1;
+      inside = false;
     function fit() {
       const { w, h, bar, phone } = room(),
         z = phone ? 1 : Math.min(w / 1440, h / (900 - BAR)),
         width = w / z,
         height = h / z + BAR,
         span = phone ? 1 : width / 1440,
-        wordScale = Math.min(0.54, (w - 115) / 795);
+        title = Math.max(28, Math.min(56, w * 0.0875));
       stage.classList.toggle('phone', phone);
       Object.assign(stage.style, {
         width: width + 'px',
@@ -145,9 +144,9 @@ export function mountNodeZero(host) {
         nav: bar + 'px',
         field: Math.max(230, Math.min(405, h * 0.45)) + 'px',
         fieldN: Math.max(230, Math.min(405, h * 0.45)) / 320,
-        wordScale,
-        /* how far the big word outgrows its phone row, so the row of points starts under it */
-        wordDrop: Math.max(0, 138 * wordScale - 48) + 'px',
+        title: title + 'px',
+        /* phones: how far the scene starts below the title, which grows with the screen */
+        wordDrop: 14 + Math.max(0, title * 1.15 - 39) + 'px',
       }))
         stage.style.setProperty('--' + name, v);
       $$('.nd,.th').forEach((el) => {
@@ -155,7 +154,10 @@ export function mountNodeZero(host) {
         el.style.left = el.dataset.initial * span + 'px';
       });
     }
-    listen(window, 'resize', fit);
+    listen(window, 'resize', () => {
+      fit();
+      o.fonts();
+    });
     fit();
     const S = () => {
       const a = Math.floor(p + 1e-6),
@@ -191,27 +193,16 @@ export function mountNodeZero(host) {
         b.toggleAttribute('data-past', k <= cur);
         k === cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
       });
-      $$('[data-next]').forEach((b) => b.setAttribute('aria-disabled', cur >= N && !o.wrap));
-      $$('[data-prev]').forEach((b) => b.setAttribute('aria-disabled', cur <= 0));
       $$('[data-skill]').forEach((e) => e.toggleAttribute('data-picked', e.dataset.skill === picked));
     }
     function loop(n) {
-      if (!veil.hidden) {
-        t0 += n - last;
-        last = n;
-        raf = frame(loop);
-        return;
-      }
       const dt = Math.min(0.05, (n - last) / 1000);
       last = n;
-      clock += dt;
-      const x = clamp((n - t0) / 1000 / dur);
-      if (p !== goal) {
-        p = x >= 1 ? goal : p0 + (goal - p0) * (Math.abs(goal - p0) > 1 ? ease(x) : x);
+      if (veil.hidden) {
+        clock += dt;
+        draw();
       }
-      draw();
-      if (p !== goal || (o.idle && inside && !rm.matches && !scene)) raf = frame(loop);
-      else raf = 0;
+      raf = inside && !rm.matches && !scene ? frame(loop) : 0;
     }
     function wake() {
       if (!raf && !scene) {
@@ -219,37 +210,12 @@ export function mountNodeZero(host) {
         raf = frame(loop);
       }
     }
-    function go(k) {
-      k = clamp(k, 0, N);
-      scene = false;
-      if (rm.matches || k < p || k - p > 1.01) {
-        p = goal = k;
-        draw();
-        return;
-      }
-      if (k === goal && p === goal) return;
-      goal = k;
-      p0 = p;
-      t0 = performance.now();
-      dur = Math.min(2.65, Math.max(0.35, move * Math.pow(Math.abs(goal - p0), 0.55)));
-      wake();
-    }
     function pick(id) {
       if (id === picked) return;
       picked = id;
       $$('[data-skill]').forEach((e) => e.toggleAttribute('data-picked', e.dataset.skill === id));
       o.pick && o.pick(id, S());
     }
-    listen(stage, 'click', (e) => {
-      const g = e.target.closest('[data-go]'),
-        n = e.target.closest('[data-next]'),
-        v = e.target.closest('[data-prev]'),
-        k = e.target.closest('[data-skill]');
-      if (g) go(+g.dataset.go);
-      else if (n) go(cur >= N && o.wrap ? 0 : goal + 1);
-      else if (v) go(goal - 1);
-      else if (k) pick(k.dataset.skill);
-    });
     listen(stage, 'pointerover', (e) => {
       const k = e.target.closest('[data-skill]');
       if (k && e.pointerType !== 'touch') pick(k.dataset.skill);
@@ -276,12 +242,13 @@ export function mountNodeZero(host) {
     listen(stage, 'pointerenter', () => {
       inside = true;
       scene = false;
-      if (o.idle && !rm.matches) wake();
+      if (!rm.matches) wake();
     });
     listen(stage, 'pointerleave', () => {
       inside = false;
     });
-    const first = 1.3,
+    /* the first chapter waits for the intro line to clear */
+    const first = 1.6,
       step = hold + move,
       clicks = Array.from({ length: N }, (_, i) => first + i * step);
     function seek(t) {
@@ -290,7 +257,7 @@ export function mountNodeZero(host) {
       raf = 0;
       clock = t;
       const k = clicks.filter((start) => t >= start).length;
-      p = goal = k ? k - 1 + clamp((t - clicks[k - 1]) / move) : 0;
+      p = k ? k - 1 + clamp((t - clicks[k - 1]) / move) : 0;
       pick(null);
       draw();
     }
@@ -306,11 +273,12 @@ export function mountNodeZero(host) {
     return {
       jump(k) {
         scene = false;
-        p = goal = k;
+        p = k;
         draw();
         marks();
       },
-      go,
+      /* when a chapter has settled, on the story's clock */
+      landing: (k) => (k ? clicks[k - 1] + move : 0),
       pick,
       seek,
     };
@@ -425,7 +393,7 @@ export function mountNodeZero(host) {
     'beforeend',
     S.map(
       (s, i) =>
-        `<button data-go="${i}" aria-label="Level ${s.lv}, ${s.word}"><small>${s.lv}</small>${s.word}</button>`
+        `<button data-go="${i}" aria-label="Chapter ${i + 1} of 7, ${s.title}, level ${s.lv}"><small>LV ${s.lv}</small><span>${s.title}</span></button>`
     ).join('')
   );
   const AI = {
@@ -449,18 +417,19 @@ export function mountNodeZero(host) {
   const PU = $$('.pu');
   $('#pts pre').textContent = [...Array(TOTAL + 1).keys()].join('\n');
   $('#lv pre').textContent = S.map((s) => s.lv).join('\n');
-  const mk = (q, d) => {
-      $(q).innerHTML = S.map((s) => `<span aria-hidden="true">${s.word.toUpperCase() + d}</span>`).join('');
+  /* the plain name of the chapter leads; Ryan's own word is printed huge behind it */
+  const mk = (q, text) => {
+      $(q).innerHTML = S.map((s) => `<span aria-hidden="true">${text(s)}</span>`).join('');
       return $$(q + ' span');
     },
-    W = mk('#word', '<b>.</b>'),
-    GH = mk('#ghost', '.');
+    W = mk('#word', (s) => s.title + '<b>.</b>'),
+    GH = mk('#ghost', (s) => s.word.toUpperCase() + '.');
   const H = { cols: 4, rows: 2, w: 384, h: 512, scale: 1.115 },
     HE = $$('#hero i'),
     put = HE.map((e) => K.sprite(e, outfits, H)),
     OFF = [0, 0, 0, 0, 0, 0, 0],
     fr = (k, f) => {
-      put[k](f === 2 ? 0 : f);
+      put[k](f);
       HE[k].dataset.suit = f;
       HE[k].style.top = OFF[f] + 'px';
     };
@@ -480,7 +449,6 @@ export function mountNodeZero(host) {
     told = -1;
   function tip() {
     const t = $('#tip');
-    $('#note').style.visibility = pk ? 'hidden' : '';
     $('#tr').setAttribute('d', pk ? 'M' + N[pk].pts.join('L') : '');
     if (!pk) {
       t.style.visibility = 'hidden';
@@ -500,6 +468,7 @@ export function mountNodeZero(host) {
   }
   const stage = $('#stage'),
     veil = $('#veil'),
+    sunset = $('#sunset'),
     motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sets = [
     'Photoshop|Illustrator',
@@ -522,7 +491,7 @@ export function mountNodeZero(host) {
         k < 0
           ? S.map((s, i) =>
               s.points[id]
-                ? '<button data-stop="' + i + '">' + s.name + ' +' + s.points[id] + ' ↗</button>'
+                ? '<button data-stop="' + i + '">' + s.name + ' +' + s.points[id] + ' →</button>'
                 : ''
             ).join('')
           : Object.entries(RYAN.abil[k].needs)
@@ -536,7 +505,7 @@ export function mountNodeZero(host) {
                   Math.min(v, R(cur, key)) +
                   '/' +
                   v +
-                  ' ↗</button>'
+                  ' →</button>'
               )
               .join('');
     foot.innerHTML =
@@ -564,7 +533,7 @@ export function mountNodeZero(host) {
   stage.insertAdjacentHTML(
     'beforeend',
     '<div id="pathway" aria-hidden="true">' +
-      route.map((id) => '<i class="lane' + N[id].j + '">' + RYAN.icon(id) + '</i>').join('') +
+      route.map((id) => '<i>' + RYAN.icon(id) + '</i>').join('') +
       '<b></b></div><div id="up"></div>'
   );
   const spaces = $$('#pathway i'),
@@ -578,7 +547,12 @@ export function mountNodeZero(host) {
   function countFX(F, T, u, mid, whole, fraction) {
     if (whole !== seen) {
       seen = whole;
-      spaces.forEach((el, j) => el.classList.toggle('visited', j < whole));
+      /* the open chapter's points are orange; the ones before it are ink */
+      const opened = T ? RYAN.total(T - 1) : 0;
+      spaces.forEach((el, j) => {
+        el.classList.toggle('visited', j < whole);
+        el.classList.toggle('fresh', j < whole && j >= opened);
+      });
     }
     const hop = Math.sin(fraction * Math.PI);
     chip.style.left = ((whole - 0.5 + fraction) * 100) / TOTAL + '%';
@@ -676,8 +650,8 @@ export function mountNodeZero(host) {
   }
   let currentRank = '';
   function summary(i) {
-    /* Dive rests on what comes next: Motion. Its mastery is announced on the way in. */
-    let id = ['typography', 'typography', 'typography', 'cms', 'prototyping', 'tokens', 'motion'][i],
+    /* Dive rests on the skill it mastered; what comes next rests on one still growing. */
+    let id = ['typography', 'typography', 'typography', 'cms', 'prototyping', 'tokens', ending > 0.4 ? 'motion' : 'prototyping'][i],
       r = N[id].was;
     if (currentRank === id + r) return;
     currentRank = id + r;
@@ -689,7 +663,7 @@ export function mountNodeZero(host) {
       r +
       '/5</small><strong>' +
       RYAN.skill(id).name +
-      ' ↗</strong></span>';
+      ' →</strong></span>';
     $('#recap').onclick = () => {
       card(CD[six.indexOf(id)] || N[id].el);
       originEl = $('#recap');
@@ -700,8 +674,6 @@ export function mountNodeZero(host) {
     sheet.onload = () => sheet.classList.add('loaded');
     if (sheet.complete && sheet.naturalWidth) sheet.onload();
     equip(i);
-    if (stage.classList.contains('phone')) $('#plinth').scrollLeft = Math.max(0, i * 64 - 130);
-    $('#advance').textContent = i === 6 ? 'What’s next? →' : 'Level up →';
     stage.style.setProperty(
       '--tier',
       ['#99a2b2', '#aeb8c4', '#38ad66', '#4fa6ec', '#a271ef', '#50b9ff', '#ff6715'][i]
@@ -753,10 +725,7 @@ export function mountNodeZero(host) {
     timeline.pick(null);
   }
   function card(el) {
-    if (replayOn) {
-      pauseRun();
-      chooseStep(cur);
-    }
+    pause();
     const id = el.dataset.skill,
       k = AB.indexOf(el),
       a = k >= 0 ? RYAN.abil[k] : RYAN.skill(id),
@@ -860,21 +829,36 @@ export function mountNodeZero(host) {
   horizon.setAttribute('aria-hidden', 'true');
   horizon.innerHTML = '<i></i>'.repeat(route.length);
   $('#pathway').after(horizon);
-  $('#word').insertAdjacentHTML('afterend', '<h1 id="question">What’s next<b>?</b></h1>');
-  $('#plinth').insertAdjacentHTML('beforeend', '<button id="ahead"><small>+</small>What’s next?</button>');
+  $('#word').insertAdjacentHTML('afterend', '<h1 id="question" aria-label="What’s next?">What’s next<b aria-hidden="true">?</b></h1>');
+  $('#plinth').insertAdjacentHTML('beforeend', '<button id="ahead"><small>+</small><span>What’s next?</span></button>');
   const rise = $('#question'),
     ahead = $('#ahead'),
     diveBtn = $('[data-go="6"]');
   let ending = 0,
-    waiting = false,
-    readyAt = 0,
-    endFrame = 0;
+    endFrame = 0,
+    /* false until the story is started: the page opens on the intro line at Level 1 */
+    started = false;
+  const narrow = room().phone,
+    scEnd = narrow ? 26.7 : 17.4;
+  /* the words beside Ryan, a chapter at a time; one past the last is the open end */
+  function tell(i) {
+    const s = S[i] || {
+      name: 'Still learning.',
+      date: '',
+      line: 'How much of my taste can I teach an agent before it stops surprising me?',
+    };
+    $('#story b').textContent = s.name;
+    $('#story i').textContent = s.date;
+    $('#story span').textContent = s.line;
+  }
   function finish(p) {
+    const over = p > 0.4;
     ending = p;
+    stage.classList.toggle('ended', over);
     const t = ease(seg(p, 0, 0.68)),
       push = ease(seg(p, 0.19, 0.88)),
       reveal = seg(p, 0.3, 1);
-    rise.style.transform = 'translateY(' + (1 - t) * 120 + 'px)';
+    rise.style.transform = 'translateY(' + (1 - t) * 120 + 'px) scaleX(' + (rise.z || 1) + ')';
     rise.style.opacity = t;
     $('#word').style.transform = 'translateY(' + -115 * t + 'px)';
     $('#word').style.opacity = 1 - t;
@@ -884,39 +868,22 @@ export function mountNodeZero(host) {
     stage.style.setProperty('--shrink', 1 - push * 0.054);
     horizon.style.opacity = Math.min(1, reveal * 5);
     horizon.style.clipPath = 'inset(0 ' + (100 - reveal * 100) + '% 0 0)';
-    ahead.toggleAttribute('data-on', p > 0.4);
+    ahead.toggleAttribute('data-on', over);
     if (cur === 6) {
-      diveBtn.toggleAttribute('data-on', p <= 0.4);
-      diveBtn.toggleAttribute('aria-current', p <= 0.4);
+      diveBtn.toggleAttribute('data-on', !over);
+      over ? diveBtn.removeAttribute('aria-current') : diveBtn.setAttribute('aria-current', 'step');
     }
-    if (p > 0.4) ahead.setAttribute('aria-current', 'step');
+    if (over) ahead.setAttribute('aria-current', 'step');
     else ahead.removeAttribute('aria-current');
-    if (p > 0.4) {
-      $('#advance').textContent = 'Replay ↻';
-      $('#story b').textContent = 'Still learning.';
-      $('#story i').textContent = '';
-      $('#story span').textContent =
-        'Every time I build something, I find another skill I want to get better at.';
-      $('#tools').style.visibility = 'hidden';
-    } else {
-      $('#tools').style.visibility = '';
-      if (cur === 6) {
-        $('#advance').textContent = 'What’s next? →';
-        $('#story b').textContent = S[6].name;
-        $('#story i').textContent = S[6].date;
-        $('#story span').textContent =
-          'After 150+ hours of Dive Club and Dive Radio, I’m testing design decisions in code with Claude and Codex.';
-      }
-    }
+    if (over || cur === 6) tell(over ? S.length : 6);
+    if (p > 0) summary(6);
+    sync();
   }
   function cancelEnd() {
-    clearTimeout(readyAt);
     cancel(endFrame);
-    waiting = false;
   }
   function roll() {
     cancelEnd();
-    waiting = true;
     if (motion.matches) {
       finish(1);
       return;
@@ -929,38 +896,9 @@ export function mountNodeZero(host) {
     }
     endFrame = frame(tick);
   }
-  function follow(p, s) {
-    if (s.scene || inspecting || ending > 0) return;
-    if (p < 6) {
-      if (ending || waiting) {
-        cancelEnd();
-        finish(0);
-      }
-      return;
-    }
-    if (!waiting && !ending) {
-      waiting = true;
-      readyAt = setTimeout(function check() {
-        if (!veil.hidden) {
-          readyAt = setTimeout(check, 300);
-          return;
-        }
-        roll();
-      }, 780);
-    }
-  }
-  stage.insertAdjacentHTML(
-    'beforeend',
-    '<div id="rays" aria-hidden="true"></div><div id="earnedNow" aria-hidden="true"></div><button id="toSkills" aria-controls="cards">Explore skills　↓</button>'
-  );
+  stage.insertAdjacentHTML('beforeend', '<div id="rays" aria-hidden="true"></div><div id="earnedNow" aria-hidden="true"></div>');
   const rays = $('#rays'),
-    award = $('#earnedNow'),
-    toSkills = $('#toSkills');
-  toSkills.onclick = () => {
-    showDetails(false);
-    $('#cards').scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
-    CD[0].focus({ preventScroll: true });
-  };
+    award = $('#earnedNow');
   let lastFlight = -1;
   const actor = $('#hero');
   actor.insertAdjacentHTML(
@@ -1163,17 +1101,84 @@ export function mountNodeZero(host) {
       ')';
     stage.style.setProperty('--power', alpha);
   }
-  $('#plinth').insertAdjacentHTML('beforeend', '<button id="again">↻ Replay</button>');
-  stage.insertAdjacentHTML(
-    'beforeend',
-    '<div id="moves"><button id="inspectStep" aria-expanded="false" aria-controls="readStep">Chapter details ↓</button><button id="advance" data-next>Level up →</button></div><section id="readStep" hidden></section>'
-  );
   const readStep = $('#readStep'),
     inspectStep = $('#inspectStep'),
-    again = $('#again');
-  let inspecting = false,
-    runId = 0,
-    replayOn = false;
+    watch = $('#watch'),
+    today = $('#today'),
+    more = $('#more'),
+    gain = $('#gain'),
+    compare = $('#compare'),
+    skyLight = $('#skyLight');
+  /* where something sits in the scene's own pixels, whatever the scene is scaled to */
+  function place(el) {
+    const scene = stage.getBoundingClientRect(),
+      z = scene.width / stage.offsetWidth || 1,
+      box = el.getBoundingClientRect();
+    return {
+      x: (box.left + box.width / 2 - scene.left) / z,
+      y: (box.top + box.height / 2 - scene.top) / z,
+      w: box.width / z,
+      h: box.height / z,
+    };
+  }
+  const study = mountCompare({
+    $, $$, stage, skill: N.prototyping.el, card: CD[5], icon: RYAN.icon('prototyping'), place, seg, frame, cancel, motion,
+  });
+  const fidget = mountFidget({ $, $$, stage, watch, seg, ease, frame, cancel, motion, listen });
+  let runId = 0,
+    /* the story's clock: running, held where it was, or parked at a chapter */
+    playing = false,
+    paused = false,
+    elapsed = 0,
+    synced = '';
+  const SYMBOL = {
+    play: 'M3 1L15 8 3 15Z',
+    pause: 'M2 1h4v14H2zm8 0h4v14h-4Z',
+    again: 'M1 1v6h6L4.8 4.8A5 5 0 1 1 3.2 9h-2a7 7 0 1 0 2.15-5.6Z',
+  };
+  /* One button runs the story, and says what it will do next. */
+  function sync() {
+    const over = ending > 0.4,
+      dive = told === 6 && !over,
+      still = motion.matches,
+      mastered = CD.filter((c) => c.classList.contains('on')).length;
+    const mode = playing ? 'pause' : !started ? 'start' : over ? 'again' : paused ? 'resume' : dive ? 'next' : 'here';
+    const timed = !still && mode !== 'next';
+    const left = Math.max(1, Math.round(mode === 'start' || mode === 'again' ? scEnd : scEnd - elapsed));
+    const key = [mode, still, over ? 7 : told, mastered, timed && left].join();
+    if (key === synced) return;
+    synced = key;
+    const label = {
+      start: still ? 'Start at level 1' : 'Watch my story',
+      pause: 'Pause',
+      resume: still ? 'Next chapter' : 'Resume',
+      here: still ? 'Next chapter' : 'Play from here',
+      next: 'What’s next?',
+      again: still ? 'Start over' : 'Replay',
+    }[mode];
+    $('span', watch).textContent = label;
+    $('path', watch).setAttribute('d', SYMBOL[mode] || SYMBOL.play);
+    $('time', watch).hidden = !timed;
+    $('time', watch).textContent = '0:' + String(left).padStart(2, '0');
+    watch.setAttribute('aria-label', label + (timed && mode !== 'pause' ? ', ' + left + ' seconds' : ''));
+    /* at the end the way on is the main button, and Replay steps back */
+    watch.classList.toggle('btn--primary', mode !== 'again');
+    watch.classList.toggle('btn--secondary', mode === 'again');
+    more.className = mode === 'again' ? 'btn btn--primary btn--lg' : 'text-link';
+    more.hidden = !(dive || over);
+    today.hidden = dive || over;
+    inspectStep.hidden = !started;
+    inspectStep.innerHTML = (over ? 'A rule I’m testing' : dive ? 'What I built' : 'What I learned') + ' <i>↑</i>';
+    compare.hidden = !dive || playing;
+    gain.hidden = !dive || playing;
+    $('#tools').hidden = over || !started;
+    $('#tally').textContent = mastered + '/6';
+    if (started) $('#subtitle').innerHTML = over
+      ? '<strong>Beyond Dive</strong>16 years in design'
+      : '<strong>' + S[told].word + '</strong>Chapter ' + (told + 1) + ' of 7';
+  }
+  more.setAttribute('href', reviewHref(more.dataset.route));
+  const way = (to, text) => '<a class="text-link" data-route="' + to + '" href="' + reviewHref(to) + '">' + text + ' <i>→</i></a>';
   function showDetails(open) {
     readStep.hidden = !open;
     inspectStep.setAttribute('aria-expanded', open);
@@ -1187,10 +1192,20 @@ export function mountNodeZero(host) {
       '<button id="closeStep" aria-label="Close details">×</button><div><small>' +
       (next ? 'WHAT’S NEXT?' : 'LV ' + s.lv + '　/　' + s.word.toUpperCase() + '　/　' + names[carried[i]]) +
       '</small><h2>' +
-      $('#story b').textContent +
+      (next ? 'Keep the glow on the skill.' : i === 6 ? 'How I work with agents.' : s.name) +
       '</h2><p>' +
-      $('#story span').textContent +
-      '</p></div><div><small>' +
+      (next
+        ? 'That’s the rule I’d give an agent for this tree. But if you move a card into a collection, seeing where it lands might be the whole point. How do I teach it when to make that call?'
+        : s.evidence) +
+      '</p><nav aria-label="Go deeper">' +
+      (next
+        ? '<button id="seeChoice" class="text-link">See the two versions <i>→</i></button>'
+        : i === 6
+        ? way('/design-system/', 'See the rules my agents use') + way('/prototypingPlayground/', 'Open the playground')
+        : i === 5
+        ? way('/design-system/', 'Explore my design system')
+        : '') +
+      '</nav></div><div><small>' +
       (next ? 'SKILLS WITH ROOM TO GROW' : '+' + count + ' POINTS　/　' + entries.length + ' SKILLS') +
       '</small><div class="chips">' +
       (next
@@ -1212,6 +1227,12 @@ export function mountNodeZero(host) {
         )
         .join('') +
       '</div></div>';
+    if (next)
+      $('#seeChoice').onclick = () => {
+        chooseStep(6);
+        showDetails(false);
+        study.show(0);
+      };
     $('#closeStep').onclick = () => {
       showDetails(false);
       inspectStep.focus({ preventScroll: true });
@@ -1224,13 +1245,16 @@ export function mountNodeZero(host) {
         })
     );
   }
-  function pauseRun() {
+  function pause() {
+    if (!playing) return;
     cancel(runId);
-    replayOn = false;
-    again.textContent = '↻ Replay';
+    playing = false;
+    paused = !ending;
+    /* the last screen was already arriving: let it land */
+    if (ending) finish(1);
+    sync();
   }
   function highlight(i) {
-    inspecting = true;
     stage.classList.add('inspecting');
     const pts = S[i].points;
     NL.forEach((n) => n.el.classList.toggle('changed', !!pts[n.id]));
@@ -1270,103 +1294,142 @@ export function mountNodeZero(host) {
           });
       });
   }
-  function chooseStep(i) {
-    if (stage.classList.contains('phone')) host.scrollIntoView({ block: 'start', behavior: 'instant' });
-    pauseRun();
+  function toTop() {
+    host.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  function resetView() {
+    cancel(runId);
     cancelEnd();
-    finish(0);
-    waiting = true;
-    timeline.pick(null);
+    study.close();
+    playing = paused = false;
+    if (!started) {
+      started = true;
+      fidget.stop();
+      stage.classList.remove('opening');
+      tell(told);
+    }
+    stage.classList.remove('inspecting');
     instantStart = -1;
+  }
+  function chooseStep(i) {
+    if (stage.classList.contains('phone')) toTop();
+    resetView();
+    elapsed = timeline.landing(i);
+    finish(0);
+    timeline.pick(null);
     timeline.jump(i);
     playGust(i);
     highlight(i);
-    $('#advance').textContent = i === 6 ? 'What’s next? →' : 'Level up →';
+    sync();
     if (!readStep.hidden) showDetails(true);
   }
-  function resetView() {
-    cancelEnd();
-    finish(0);
-    inspecting = false;
-    stage.classList.remove('inspecting');
-    showDetails(false);
-  }
-  function replay() {
-    host.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (replayOn) {
-      pauseRun();
-      chooseStep(cur);
-      return;
-    }
-    resetView();
-    if (motion.matches) {
-      chooseStep(0);
-      return;
-    }
-    replayOn = true;
-    again.textContent = 'Ⅱ Pause';
-    const start = performance.now();
-    function tick(n) {
-      if (!replayOn) return;
-      let time = (n - start) / 1000;
-      sc.seek(Math.min(scEnd, time));
-      if (time < scEnd) runId = frame(tick);
-      else pauseRun();
-    }
-    runId = frame(tick);
-  }
   function upcoming() {
-    pauseRun();
+    if (stage.classList.contains('phone')) toTop();
     resetView();
-    waiting = true;
+    showDetails(false);
+    elapsed = scEnd;
+    finish(0);
     timeline.jump(6);
-    waiting = true;
     roll();
   }
+  let playedAt = 0;
+  function play() {
+    if (playing) return pause();
+    const over = ending > 0.4;
+    if (motion.matches) return !started || over ? chooseStep(0) : cur === 6 ? upcoming() : chooseStep(cur + 1);
+    if (started && !over && !paused && cur === 6) return upcoming();
+    const from = started && !over ? elapsed : 0;
+    resetView();
+    showDetails(false);
+    toTop();
+    playedAt = window.scrollY;
+    playing = true;
+    const start = performance.now() - from * 1000;
+    function tick(n) {
+      if (!playing) return;
+      elapsed = clamp((n - start) / 1000, 0, scEnd);
+      if (elapsed >= scEnd) playing = false;
+      timeline.seek(elapsed);
+      finish(seg(elapsed, scEnd - 2.42, scEnd - 1.7));
+      if (playing) runId = frame(tick);
+    }
+    tick(performance.now());
+  }
+  watch.onclick = play;
+  today.onclick = () => {
+    showDetails(false);
+    chooseStep(6);
+    /* the link is gone at today's chapter; the button it sat beside is not */
+    watch.focus({ preventScroll: true });
+  };
+  gain.onclick = () => {
+    card(N.motion.el);
+    originEl = gain;
+  };
+  compare.onclick = () => {
+    showDetails(false);
+    study.show(0);
+  };
   inspectStep.onclick = () => {
-    if (!inspecting && ending < 0.4) chooseStep(cur);
+    study.close();
     showDetails(readStep.hidden);
     if (!readStep.hidden) $('#closeStep').focus({ preventScroll: true });
   };
+  $('#toSkills').onclick = () => {
+    showDetails(false);
+    $('#cards').scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
+    CD[0].focus({ preventScroll: true });
+  };
+  /* The light belongs to the scene. It opens in daylight for everyone, and
+     changing it leaves the story running. */
+  skyLight.onclick = () => {
+    const label = stage.classList.toggle('night') ? 'Switch to daylight' : 'Switch to night';
+    skyLight.setAttribute('aria-label', label);
+    $('span', skyLight).textContent = label;
+  };
+  /* Anything else pressed, a scroll away or another tab holds the story where it is. */
   listen(
     stage,
     'click',
     (e) => {
-      let b = e.target.closest('[data-go],#ahead,#advance,#again,#pathway i');
-      if (!b) {
-        if (replayOn && e.target.closest('button')) {
-          pauseRun();
-          chooseStep(cur);
-        }
-        return;
-      }
+      if (e.target.closest('#watch,#skyLight')) return;
+      if (e.target.closest('button,a')) pause();
+      const b = e.target.closest('[data-go],#ahead,#pathway i');
+      if (!b) return;
       e.stopImmediatePropagation();
-      if (b === again || (b.id === 'advance' && ending > 0.4)) return replay();
-      if (b === ahead || (b.id === 'advance' && cur === 6)) return upcoming();
-      if (b.matches('[data-go]')) return chooseStep(+b.dataset.go);
-      if (b.matches('i')) {
-        let j = spaces.indexOf(b);
-        return chooseStep(S.findIndex((_, k) => RYAN.total(k) > j));
-      }
-      pauseRun();
-      resetView();
-      timeline.go(cur + 1);
+      if (b === ahead) upcoming();
+      else chooseStep(b.matches('i') ? S.findIndex((_, k) => RYAN.total(k) > spaces.indexOf(b)) : +b.dataset.go);
     },
     true
   );
+  listen(window, 'scroll', () => {
+    if (Math.abs(window.scrollY - playedAt) > 30) pause();
+  });
+  listen(document, 'visibilitychange', () => {
+    if (document.hidden) pause();
+  });
+  listen(motion, 'change', () => {
+    pause();
+    sync();
+  });
   listen(
     window,
     'keydown',
     (e) => {
       if (!veil.hidden || e.altKey || e.metaKey || e.ctrlKey) return;
-      if (e.key === 'Escape' && !readStep.hidden) {
-        showDetails(false);
-        inspectStep.focus();
+      if (e.key === 'Escape') {
+        if (study.open) study.close(true);
+        else if (!readStep.hidden) {
+          showDetails(false);
+          inspectStep.focus({ preventScroll: true });
+        }
         return;
       }
       let k =
         e.key === 'ArrowRight'
-          ? cur + 1
+          ? started
+            ? cur + 1
+            : 0
           : e.key === 'ArrowLeft'
           ? ending > 0.4
             ? 6
@@ -1386,31 +1449,36 @@ export function mountNodeZero(host) {
     },
     true
   );
-  finish(0);
-
-  const narrow = room().phone,
-    scEnd = narrow ? 26.4 : 17.1;
   const timeline = kit({
-    wrap: true,
     move: narrow ? 2.65 : 1.35,
     hold: narrow ? 1.2 : 0.9,
-    idle: true,
-    tail: [],
     fonts() {
-      W.forEach((w) => {
+      const room = stage.classList.contains('phone') ? window.innerWidth - 112 : 620;
+      [...W, rise, $('#intro')].forEach((w) => {
         let a = 75,
-          b = 125;
-        w.style.fontStretch = '125%';
-        if (w.offsetWidth > 790) {
+          b = 112;
+        w.style.fontStretch = b + '%';
+        if (w.offsetWidth > room) {
           for (let i = 0; i < 7; i++) {
             const m = (a + b) / 2;
             w.style.fontStretch = m + '%';
-            w.offsetWidth > 790 ? (b = m) : (a = m);
+            w.offsetWidth > room ? (b = m) : (a = m);
           }
           w.style.fontStretch = a + '%';
         }
-        w.z = Math.min(1, 790 / w.offsetWidth);
+        w.z = Math.min(1, room / w.offsetWidth);
       });
+      $('#intro').style.transform = 'scaleX(' + $('#intro').z + ')';
+      /* Phones run in one column, so the rows below leave room for the longest chapter. */
+      const story = $('#story'),
+        now = story.innerHTML;
+      let tallest = story.offsetHeight;
+      for (let i = 0; i <= S.length; i++) {
+        tell(i);
+        tallest = Math.max(tallest, story.offsetHeight);
+      }
+      story.innerHTML = now;
+      stage.style.setProperty('--storyH', tallest + 'px');
     },
     stop(i) {
       cur = i;
@@ -1421,7 +1489,8 @@ export function mountNodeZero(host) {
       tip();
     },
     render(p, s) {
-      follow(p, s);
+      /* the light on the land travels with the story */
+      sunset.style.setProperty('--horizonX', 12 + p * 12.6 + '%');
       const mid = s.u < 1,
         u = mid ? s.u : 1,
         F = s.from,
@@ -1447,19 +1516,8 @@ export function mountNodeZero(host) {
       }
       if (now !== told) {
         told = now;
-        const o = S[now];
-        $('#word').setAttribute('aria-label', o.word);
-        $('#story b').textContent = o.name;
-        $('#story i').textContent = o.date;
-        $('#story span').textContent = [
-          'I started with a pencil, then opened Photoshop and Illustrator.',
-          o.line,
-          o.line,
-          o.line,
-          'At HOW, Smashing, An Event Apart and Config, I kept asking how other designers worked.',
-          o.line,
-          'After 150+ hours of Dive Club and Dive Radio, I’m testing design decisions in code with Claude and Codex.',
-        ][now];
+        $('#word').setAttribute('aria-label', S[now].title + '.');
+        if (started) tell(now);
       }
       /* 2 its points land on the tree, then run the paths home into Ryan */
       let start = RYAN.total(F),
@@ -1543,22 +1601,15 @@ export function mountNodeZero(host) {
       });
     },
   });
-  const seek0 = timeline.seek,
-    sc = {};
-  sc.seek = (t) => {
-    inspecting = false;
-    stage.classList.remove('inspecting');
-    showDetails(false);
-    cancelEnd();
-    if (!veil.hidden) dismiss();
-    seek0(t);
-    finish(motion.matches ? +(t >= scEnd - 2.42) : seg(t, scEnd - 2.42, scEnd - 1.7));
-  };
+  /* Opens at Level 1 with one line and one button (Ryan, 27 December 2026): it is a
+     story, so it starts at the start. The end keeps a blank row, so it never reads as finished. */
+  timeline.jump(0);
+  finish(0);
 
   return () => {
     controller.abort();
+    fidget.stop();
     if (header) header.inert = false;
-    clearTimeout(readyAt);
     frames.forEach(cancel);
     host.replaceChildren();
   };

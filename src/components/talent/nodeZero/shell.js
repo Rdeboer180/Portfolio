@@ -1,13 +1,12 @@
 import outfits from '../../../images/press/level-16/outfits.webp';
-// The page is saved once at build time, so this runs before it is first drawn:
-// a dark browser never sees the light page flash, or the other way round.
-// TalentTreePage takes over from here.
-const early = `<script>(function(s,n){s.classList.toggle('night',n);var p=s.closest('.talent-page');if(p)p.classList.toggle('talent-page--night',n)})(document.currentScript.parentElement,matchMedia('(prefers-color-scheme: dark)').matches)</script>`;
-export const shell = `<div id="stage" class="night">${early}
-<div id="sky"></div><div id="ghost" class="reel" aria-hidden="true"></div><div id="dots"></div>
+import { ROLE_LINE } from '../../../data/site';
+export const shell = `<div id="stage" class="opening">
+<div id="sky"></div><div id="sunset"></div><div id="ghost" class="reel" aria-hidden="true"></div><div id="dots"></div>
+<h1 id="intro" aria-label="I started with a pencil."><span>I started with a pencil<b>.</b></span></h1>
 <h1 id="word" class="reel"></h1>
-<p id="story"><b></b><i></i><span></span></p>
-<p id="me"><b>My skill tree.</b>Ryan DeBoer</p>
+<p id="story"><b>Here’s how I leveled up.</b><i></i><span>16 years later I prototype in code and teach agents what to keep.</span></p>
+<p id="me" class="role-line">${ROLE_LINE}</p>
+<p id="subtitle"><strong>My skill tree</strong>Seven chapters, Level 1 to 16</p>
 <div id="pts" role="img"><span class="roll" aria-hidden="true"><pre></pre></span><span>points earned</span></div>
 <svg id="moon" width="400" height="400" viewBox="-200 -200 400 400" aria-hidden="true"><clipPath id="mc"><circle r="150"/></clipPath>
 <g clip-path="url(#mc)"><rect x="-150" y="-150" width="300" height="300" fill="#535d6f"/><circle cx="-14" cy="-16" r="152" fill="#6b7689"/><circle id="mf" r="150" fill="#fff" opacity="0"/></g>
@@ -16,12 +15,20 @@ export const shell = `<div id="stage" class="night">${early}
 <path d="M-178-11h20v22h-20zM158-11h20v22h-20z" fill="#f2b632" stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round"/></svg>
 <svg id="links" width="1440" height="900" aria-hidden="true"></svg>
 <div id="trees"></div>
-<section id="cards" aria-label="Mastered"><h2>Mastered</h2><div></div></section>
+<section id="cards" aria-label="Mastered"><h2>Mastered<small id="tally"></small></h2><div></div></section>
 <div id="hero" role="img" aria-label="Cartoon Ryan resting both hands on a giant pencil"><i><img alt="" fetchpriority="high" src="${outfits}"></i><i></i></div>
 <div id="lv" role="img"><small>LV</small><span class="roll" aria-hidden="true"><pre></pre></span></div>
-<nav id="plinth" aria-label="Pick a level"><div id="xp"><i></i></div></nav>
+<nav id="plinth" aria-label="Pick a chapter"><div id="xp"><i></i></div></nav>
+<button id="skyLight" aria-label="Switch to night">
+<svg class="sunny" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13" fill="var(--gd)" stroke="var(--or)" stroke-width="2"/><path stroke="var(--or)" stroke-linecap="round" stroke-width="3" d="M24 2v4m0 36v4M2 24h4m36 0h4M8 8l3 3m26 26 3 3M8 40l3-3m26-26 3-3"/></svg>
+<svg class="luna" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="lunar" cx=".67" cy=".3" r=".76"><stop stop-color="white"/><stop offset=".67" stop-color="var(--sl)"/><stop offset="1" stop-color="var(--dim)"/></radialGradient></defs><path fill="url(#lunar)" d="M26 5a19 19 0 1 0 17 24A16 16 0 0 1 26 5Z"/><path fill="white" d="M35 5q.7 8 7 8-6.3.6-7 8-.6-7.4-7-8 6.4-.5 7-8m8 13q.4 4 4 4-3.6.4-4 4-.4-3.6-4-4 3.6-.4 4-4"/><g fill="var(--st)" opacity=".21"><circle cx="15" cy="30" r="3"/><circle cx="21" cy="35" r="1.6"/></g></svg>
+<span aria-hidden="true">Switch to night</span></button>
 <div id="eq">Abilities</div><div id="abil"></div>
 <div id="fx" aria-hidden="true"></div>
-<p id="note"><svg viewBox="0 0 22 30"><path d="M11 28C9 20 10 11 12 3M4 10l8-8 7 9"/></svg>pick a skill</p>
 <div id="tip" role="status"></div>
-<button id="recap"></button><div id="tools"></div><div id="veil" hidden role="dialog" aria-modal="true" aria-labelledby="ct"></div></div>`;
+<button id="recap"></button><button id="gain" class="text-link" hidden>Motion <b>+2</b> <i>→</i></button>
+<div id="player"><button id="watch" class="btn btn--primary btn--lg"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor"/></svg><span></span><time aria-hidden="true"></time></button><button id="today" class="text-link">Jump to today <i>→</i></button><a id="more" data-route="/about/" hidden>More about me <i>→</i></a></div>
+<div id="acts"><button id="inspectStep" class="text-link" aria-expanded="false" aria-controls="readStep"></button><button id="compare" class="text-link" aria-expanded="false" aria-controls="cut">Compare motion</button><div id="tools"></div><button id="toSkills" class="text-link" aria-controls="cards">Explore skills <i>↓</i></button></div>
+<section id="cut" hidden><h2></h2><p aria-live="polite"></p><div role="group" aria-label="Compare the two versions"><button data-cut="0" class="btn btn--secondary btn--sm">First pass</button><button data-cut="1" class="btn btn--secondary btn--sm">My edit</button><button id="closeCut" class="text-link">Back to Dive</button></div></section>
+<section id="readStep" hidden></section>
+<div id="veil" hidden role="dialog" aria-modal="true" aria-labelledby="ct"></div></div>`;

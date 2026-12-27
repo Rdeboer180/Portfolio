@@ -1,8 +1,9 @@
 // The skill tree as a version history, /talent-tree/.
 // Run: CI=true npx react-scripts test --watchAll=false src/components/talent
 //
-// Guards what the page is built around: it is Ryan's tree, finished and read
-// only, on first render (what the prerender saves and a crawler reads); a
+// Guards what the page is built around. The story opens at Level 1 with one
+// button, can be held and picked up anywhere, and ends on what comes next. The
+// version history is Ryan's tree, finished and read only, on first render; a
 // version, a skill or an ability can be opened by press or by key; and what a
 // skill says about Ryan's work is the text and the links in ryan.ts. The motion
 // is timed by requestAnimationFrame, driven by hand here.
@@ -21,10 +22,6 @@ let frames: FrameRequestCallback[] = [];
 let now = 0;
 let reduced = false;
 let dark = false;
-let browserTheme: (() => void)[] = [];
-
-/** The browser goes light or dark while the page is open. */
-const browserGoes = (to: 'light' | 'dark') => act(() => { dark = to === 'dark'; browserTheme.forEach((tell) => tell()); });
 
 /** Run the page's clock for `seconds`. */
 const run = (seconds: number) => act(() => {
@@ -36,11 +33,23 @@ const run = (seconds: number) => act(() => {
   }
 });
 
+/** Run a test with timeouts on a clock it moves; frames stay in run()'s hands. */
+const onTheClock = (test: () => void) => {
+  const { requestAnimationFrame, cancelAnimationFrame } = window;
+  jest.useFakeTimers();
+  Object.assign(window, { requestAnimationFrame, cancelAnimationFrame });
+  jest.spyOn(performance, 'now').mockImplementation(() => now);
+  try { test(); } finally {
+    jest.useRealTimers();
+    Object.assign(window, { requestAnimationFrame, cancelAnimationFrame });
+  }
+};
+const wait = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
+
 beforeEach(() => {
   frames = [];
   reduced = false;
   dark = false;
-  browserTheme = [];
   jest.spyOn(performance, 'now').mockImplementation(() => now);
   window.requestAnimationFrame = (f) => { frames.push(f); return frames.length; };
   window.cancelAnimationFrame = () => { frames = []; };
@@ -51,8 +60,7 @@ beforeEach(() => {
     },
     media: q, onchange: null,
     addListener() {}, removeListener() {}, dispatchEvent() { return false; },
-    addEventListener(_: string, f: () => void) { if (q.includes('color-scheme')) browserTheme.push(f); },
-    removeEventListener(_: string, f: () => void) { browserTheme = browserTheme.filter((x) => x !== f); },
+    addEventListener() {}, removeEventListener() {},
   })) as unknown as typeof window.matchMedia;
   Element.prototype.scrollIntoView = () => {};
 });
@@ -76,12 +84,77 @@ const version = (name: string) => list().getByRole('button', { name: new RegExp(
 const chips = (state = '') => layers(`[data-tree="wide"] .skill-history__chip${state}`).length;
 
 describe('the skill tree, /talent-tree/', () => {
+  it('opens at Level 1 with an intro line and one button', () => {
+    mountTree();
+    expect(screen.getByRole('heading', { name: 'I started with a pencil.' })).toBeVisible();
+    expect(box('#me')).toHaveTextContent('Ryan DeBoer / Product Design Engineer');
+    expect(box('#subtitle')).toHaveTextContent('My skill tree');
+    expect(box('#story')).toHaveTextContent('16 years later I prototype in code');
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
+    expect(box('#pts')).toHaveAttribute('aria-label', '2 points earned');
+    expect(screen.getByRole('button', { name: 'Watch my story, 17 seconds' })).toHaveClass('btn--primary');
+    expect(screen.getByRole('button', { name: /Jump to today/ })).toBeVisible();
+    expect(box('#stage')).toHaveClass('opening');
+    expect(box('#inspectStep').hidden).toBe(true);
+  });
+
+  it('plays to the end, then hands over to About with the next row still blank', () => {
+    mountTree();
+    fireEvent.click(box('#watch'));
+    run(1);
+    expect(box('#stage')).not.toHaveClass('opening');
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
+    expect(box('#story')).toHaveTextContent('High school');
+    run(27);
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 16');
+    expect(screen.getByRole('heading', { name: 'What’s next?' })).toBeVisible();
+    expect(box('#story')).toHaveTextContent('Still learning.');
+    expect(layers('#pathway .visited')).toHaveLength(91);
+    expect(layers('#horizon i')).toHaveLength(91);
+    const more = screen.getByRole('link', { name: /More about me/ });
+    expect(more).toHaveAttribute('href', '/about/');
+    expect(more).toHaveClass('btn--primary');
+    expect(screen.getByRole('button', { name: /^Replay/ })).toHaveClass('btn--secondary');
+  });
+
+  it('pauses where it is, picks up from there, and plays from any chapter', () => {
+    mountTree();
+    fireEvent.click(box('#watch'));
+    run(7);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+    const held = box('#pts').getAttribute('aria-label');
+    run(5);
+    expect(box('#pts')).toHaveAttribute('aria-label', held);
+    fireEvent.click(screen.getByRole('button', { name: /^Resume/ }));
+    run(4);
+    expect(box('#pts')).not.toHaveAttribute('aria-label', held);
+    // opening a chapter holds the story, and it can go on from there
+    fireEvent.click(box('[data-go="4"]'));
+    expect(screen.getByRole('heading', { name: 'Conferences.' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: /^Play from here/ }));
+    run(3);
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 12');
+  });
+
+  it('jumps to today, where the way on is What’s next', () => {
+    mountTree();
+    fireEvent.click(box('#today'));
+    expect(screen.getByRole('heading', { name: 'Prototyping.' })).toBeVisible();
+    expect(box('#lv')).toHaveAttribute('aria-label', 'Level 16');
+    expect(box('#today').hidden).toBe(true);
+    expect(box('#watch')).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'What’s next?' }));
+    run(1);
+    expect(box('#story')).toHaveTextContent('Still learning.');
+  });
+
   it('starts with a pencil, equips the carton and lets people inspect the chapter', () => {
     mountTree();
-    expect(screen.getByRole('heading', { name: 'Open' })).toBeVisible();
+    fireEvent.click(box('[data-go="0"]'));
+    expect(screen.getByRole('heading', { name: 'First sketch.' })).toBeVisible();
     expect(layers('#trees .nd')).toHaveLength(30);
     expect(layers('#hero .held')).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Level 3, Box' }));
+    fireEvent.click(box('[data-go="2"]'));
     expect(box('#hero i')).toHaveAttribute('data-suit', '2');
     fireEvent.click(box('#inspectStep'));
     expect(box('#readStep')).toHaveTextContent('Round 2');
@@ -93,41 +166,67 @@ describe('the skill tree, /talent-tree/', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('gets bored after five seconds, and stops for good once the story starts', () => onTheClock(() => {
+    mountTree();
+    act(() => { box('#hero i img').dispatchEvent(new Event('load')); });
+    wait(4900);
+    expect(layers('#bored')).toHaveLength(0);
+    wait(200);
+    expect(layers('#bored')).toHaveLength(1);
+    // a key means someone is here: he straightens up and the wait starts again
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(layers('#bored')).toHaveLength(0);
+    wait(5100);
+    expect(layers('#bored')).toHaveLength(1);
+    fireEvent.click(box('#watch'));
+    expect(layers('#bored')).toHaveLength(0);
+    wait(30000);
+    expect(layers('#bored')).toHaveLength(0);
+  }));
+
+  it('waits still when motion is reduced', () => onTheClock(() => {
+    reduced = true;
+    mountTree();
+    act(() => { box('#hero i img').dispatchEvent(new Event('load')); });
+    wait(30000);
+    expect(layers('#bored')).toHaveLength(0);
+  }));
+
   it('has the site header, and no tool to pick', () => {
     mountTree();
     const header = within(screen.getByRole('navigation', { name: 'Primary' }));
-    ['About', 'Work', 'Notes', 'Resume', 'Email me'].forEach((name) => {
+    ['About', 'Work', 'Notes', 'Résumé', 'Email me'].forEach((name) => {
       expect(header.getAllByRole('link', { name })[0]).toBeVisible();
     });
+    expect(header.queryByRole('button', { name: /mode|night|daylight/ })).toBeNull();
     expect(layers('#banner, #gearname, #choose, [data-tool]')).toHaveLength(0);
   });
 
-  it('follows the browser between light and dark until the switch is pressed', () => {
+  it('opens in daylight for everyone, and the sun beside Ryan turns it to night', () => {
     dark = true;
     mountTree();
     const scene = box('#stage');
-    expect(scene).toHaveClass('night');
-    browserGoes('light');
     expect(scene).not.toHaveClass('night');
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    fireEvent.click(box('#watch'));
+    run(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to night' }));
     expect(scene).toHaveClass('night');
-    expect(box('.talent-page')).toHaveClass('talent-page--night');
-    browserGoes('dark');
-    browserGoes('light');
-    expect(scene).toHaveClass('night');
-    // the same scene, not a fresh one: a chapter in progress survives the switch
+    expect(screen.getByRole('button', { name: 'Switch to daylight' })).toBeVisible();
+    // the same scene, and the story keeps playing through the change
     expect(box('#stage')).toBe(scene);
-    expect(layers('#trees .nd')).toHaveLength(30);
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeVisible();
   });
 
   it('names the two motion skills Dive added, and shows either one', () => {
     reduced = true;
     mountTree();
+    // before Dive the skill has neither study
+    fireEvent.click(box('[data-go="0"]'));
     fireEvent.click(box('.nd[data-skill="motion"]'));
     expect(layers('[data-study]')).toHaveLength(0);
     fireEvent.keyDown(window, { key: 'Escape' });
     fireEvent.click(box('[data-go="6"]'));
-    fireEvent.click(box('#recap'));
+    fireEvent.click(box('#gain'));
     const card = within(screen.getByRole('dialog'));
     expect(screen.getByRole('dialog')).toHaveTextContent('3 / 5');
     const feel = card.getByRole('button', { name: /Expressive motion/ });
@@ -138,23 +237,41 @@ describe('the skill tree, /talent-tree/', () => {
     expect(box('.study')).toHaveAttribute('data-show', 'light');
   });
 
-  it('shows all six masteries and an open next chapter without motion', () => {
+  it('compares the two cuts of the mastery at Dive, and goes back', () => {
+    mountTree();
+    fireEvent.click(box('[data-go="6"]'));
+    fireEvent.click(screen.getByRole('button', { name: 'Compare motion' }));
+    expect(screen.getByRole('heading', { name: 'My eye followed the card.' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'My edit' }));
+    expect(screen.getByRole('heading', { name: 'I kept the glow.' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'My edit' })).toHaveAttribute('aria-pressed', 'true');
+    // a study of the motion, not a way to earn anything
+    expect(box('#pts')).toHaveAttribute('aria-label', '91 points earned');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(box('#cut').hidden).toBe(true);
+    expect(box('#compare')).toHaveFocus();
+  });
+
+  it('goes a chapter at a time when motion is reduced', () => {
     reduced = true;
     mountTree();
+    fireEvent.click(screen.getByRole('button', { name: 'Start at level 1' }));
+    expect(screen.getByRole('heading', { name: 'First sketch.' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
+    expect(screen.getByRole('heading', { name: 'Design school.' })).toBeVisible();
     fireEvent.click(box('[data-go="6"]'));
     expect(layers('#cards .cd.on')).toHaveLength(6);
     expect(box('#pts')).toHaveAttribute('aria-label', '91 points earned');
     expect(box('#hero i')).toHaveAttribute('data-suit', '6');
     fireEvent.click(box('#ahead'));
     expect(box('#story')).toHaveTextContent('Still learning.');
-    expect(layers('#horizon i')).toHaveLength(91);
-    fireEvent.click(box('#again'));
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
     expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
   });
 
   it('opens finished: 91 points, six mastered, four abilities, seven versions', () => {
     mount();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('My skill tree, 91 points in.');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Skill tree, 91 points in.');
     expect(screen.getByRole('link', { name: 'Visual Problem Solver' }).getAttribute('href')).toBe('/notes/visual-problem-solver/');
     expect(layers('[data-slot] strong').length).toBe(6);
     expect(layers('.skill-history__unlocks .is-open').length).toBe(4);
