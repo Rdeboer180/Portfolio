@@ -48,3 +48,18 @@ test('after the last try it waits for the reader to come back online', () => {
   act(() => { window.dispatchEvent(new Event('online')); });
   expect(frame()).not.toBe(last);
 });
+
+test('a page being saved by the build keeps the desk as it first renders', () => {
+  const page = window as Window & { __PORTFOLIO_PRERENDER__?: boolean };
+  page.__PORTFOLIO_PRERENDER__ = true;
+  try {
+    const { frame, hatched } = desk();
+    const first = frame();
+    load(first, null);
+    act(() => { jest.advanceTimersByTime(20000); });
+    expect(hatched()).toBe(false);
+    expect(frame()).toBe(first);
+  } finally {
+    delete page.__PORTFOLIO_PRERENDER__;
+  }
+});
