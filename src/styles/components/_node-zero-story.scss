@@ -466,7 +466,8 @@
     #player { font-size: 14px; }
     #player .text-link { min-width: 0; }
     // Two buttons share the row at the end.
-    &.ended #watch { min-width: 0; }
+    // Safari leaves the icon out of the button's own width.
+    &.ended #watch { flex: none; min-width: 108px; }
     &.ended #watch time { display: none; }
     #watch { min-width: min(200px, 52vw); padding-inline: $spacing-lg; }
     #story {
