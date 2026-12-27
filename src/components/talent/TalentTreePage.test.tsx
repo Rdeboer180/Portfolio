@@ -44,7 +44,7 @@ const onTheClock = (test: () => void) => {
     Object.assign(window, { requestAnimationFrame, cancelAnimationFrame });
   }
 };
-const wait = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
+const elapse = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
 
 beforeEach(() => {
   frames = [];
@@ -169,18 +169,18 @@ describe('the skill tree, /talent-tree/', () => {
   it('gets bored after five seconds, and stops for good once the story starts', () => onTheClock(() => {
     mountTree();
     act(() => { box('#hero i img').dispatchEvent(new Event('load')); });
-    wait(4900);
+    elapse(4900);
     expect(layers('#bored')).toHaveLength(0);
-    wait(200);
+    elapse(200);
     expect(layers('#bored')).toHaveLength(1);
     // a key means someone is here: he straightens up and the wait starts again
     fireEvent.keyDown(window, { key: 'Tab' });
     expect(layers('#bored')).toHaveLength(0);
-    wait(5100);
+    elapse(5100);
     expect(layers('#bored')).toHaveLength(1);
     fireEvent.click(box('#watch'));
     expect(layers('#bored')).toHaveLength(0);
-    wait(30000);
+    elapse(30000);
     expect(layers('#bored')).toHaveLength(0);
   }));
 
@@ -188,7 +188,7 @@ describe('the skill tree, /talent-tree/', () => {
     reduced = true;
     mountTree();
     act(() => { box('#hero i img').dispatchEvent(new Event('load')); });
-    wait(30000);
+    elapse(30000);
     expect(layers('#bored')).toHaveLength(0);
   }));
 
