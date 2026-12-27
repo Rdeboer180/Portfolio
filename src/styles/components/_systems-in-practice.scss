@@ -1152,6 +1152,8 @@
   background: transparent;
 
   .sip__stage { margin: 0; }
+  .sip__note { max-width: none; }
+  .sip__body { margin-top: $spacing-xl; }
 }
 
 // "Watch how I work": the About desk's video, played straight in a dialog

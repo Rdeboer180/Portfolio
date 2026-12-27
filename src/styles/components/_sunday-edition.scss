@@ -252,23 +252,25 @@
 }
 
 .sunday-note {
-  display: grid;
-  grid-template-columns: 276px minmax(0, 1fr);
-  column-gap: $spacing-4xl;
-  align-items: start;
+  max-width: var(--width-note);
+  margin-inline: auto;
 
-  &__side { position: relative; z-index: 2; }
-  .note-watch { margin: $spacing-3xl 0 $spacing-3xl $spacing-md; }
-  .note-ideas { --sheet: 268px; margin: $spacing-xl 0 $spacing-2xl; }
-  .note-ideas__rest { opacity: 0.3; }
-  &:not(&--art) &__side .sunday-meta { margin-top: $spacing-lg; }
-  &__artifact { margin-top: $spacing-xl; font-size: 15px; }
-  &__piece { min-width: 0; max-width: 780px; }
+  // the way back, and what this is
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: $spacing-xl;
+    margin-bottom: $spacing-2xl;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid $color-neutral-light;
+  }
 
   &__title {
     margin: 0 0 $spacing-xl;
     font-family: $font-family-heading;
-    font-size: clamp(32px, 4.3vw, 52px);
+    font-size: clamp(34px, 4.2vw, 50px);
     font-weight: $font-weight-extrabold;
     line-height: 1.04;
     letter-spacing: -0.035em;
@@ -277,25 +279,24 @@
     overflow-wrap: break-word;
   }
 
-  &__release { margin-top: $spacing-3xl; }
-
-  .notes__body {
-    max-width: none;
-    padding: 0;
-
-    > p:where(:not(.note-embed *)),
-    > ul li:where(:not(.note-embed *)),
-    > ol li:where(:not(.note-embed *)) { font-size: $font-size-body-lg; color: $color-neutral-dark; }
-
-    > h2 {
-      margin: $spacing-3xl 0 $spacing-lg;
-      font-size: clamp(25px, 2.6vw, 30px);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-
-      &::before { content: none; }
-    }
+  // The art lands on the same paper it lay on in the index. Nothing clips it:
+  // it flies in from there (notes/artTravel.ts).
+  &__art {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    height: 300px;
+    margin-bottom: $spacing-3xl - $spacing-sm;
+    background: $color-secondary-lightest;
+    border-radius: $card-border-radius;
   }
+
+  .note-ideas { --sheet: 268px; }
+  .note-ideas__rest { opacity: 0.3; }
+  &__artifact { margin-bottom: $spacing-xl; }
+  &__release { margin-top: $spacing-3xl; }
+  .sunday-rule { margin-top: $spacing-4xl; }
 }
 
 // ── The ten concepts ────────────────────────────────────────────────────────
@@ -406,27 +407,11 @@
   }
 }
 
-// ── Tablet: one column, the art beside the date line ────────────────────────
+// ── Tablet: the index in one column ─────────────────────────────────────────
 @media (max-width: #{$breakpoint-lg - 1}) {
   .sunday {
     &__front { grid-template-columns: minmax(0, 1fr); row-gap: $spacing-3xl; }
     &__column { padding: $spacing-xl 0 0; border-left: 0; border-top: 1px solid $color-secondary-light; }
-  }
-
-  .sunday-note {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: $spacing-xl;
-
-    &__side { display: flex; flex-wrap: wrap; align-items: center; column-gap: $spacing-2xl; }
-    .sunday-back { flex-basis: 100%; }
-    &--art .sunday-meta { flex: 1; }
-    &:not(&--art) &__side .sunday-meta { margin-top: $spacing-sm; }
-    &--art .sunday-meta > * { display: block; }
-    &--art .sunday-meta__dot { display: none; }
-    .note-watch { --watch: 0.62; margin: $spacing-lg 0 $spacing-xl $spacing-sm; }
-    .note-ideas { --sheet: 200px; margin: $spacing-md 0 $spacing-lg $spacing-xs; }
-    &__artifact { flex-basis: 100%; min-height: 44px; margin-top: 0; align-items: center; }
-    &__piece { max-width: none; }
   }
 }
 
@@ -469,10 +454,10 @@
     &--next &__arrow { grid-row: 1; }
   }
 
-  .sunday-note .notes__body {
-    > p:where(:not(.note-embed *)),
-    > ul li:where(:not(.note-embed *)),
-    > ol li:where(:not(.note-embed *)) { font-size: 17px; }
+  .sunday-note {
+    &__top { margin-bottom: $spacing-xl; }
+    &__art { height: 240px; margin-bottom: $spacing-2xl; }
+    .note-watch { --watch: 0.8; }
   }
 }
 

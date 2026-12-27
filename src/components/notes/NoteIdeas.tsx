@@ -17,7 +17,7 @@ const BOARDS: Block[][] = [
 ];
 const STARRED = [2, 3, 10];
 
-/** Ten concepts on one sheet: the dictation note's art, on the index and beside the note. */
+/** Ten concepts on one sheet: the dictation note's art, on the index and at the top of the note. */
 const NoteIdeas: React.FC = () => (
   <div className="note-art note-ideas" data-note-art="ideas" aria-hidden="true">
     <span className="note-ideas__cast" data-art-cast />

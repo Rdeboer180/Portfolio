@@ -5,15 +5,6 @@
 // ============================================
 
 .notes__body .curtain {
-  margin: $spacing-2xl 0;
-
-  figcaption {
-    margin-top: $spacing-md;
-    font-size: $font-size-body-sm;
-    line-height: 1.6;
-    color: $color-neutral-muted;
-  }
-
   ul { margin: 0; padding: 0; list-style: none; }
   p { margin: 0; }
 
@@ -27,7 +18,8 @@
   &__frame {
     position: relative;
     max-width: 400px;
-    margin-inline: 4px;
+    margin-inline: auto;
+    text-align: left;
     padding: 10px;
     border: 1px solid $color-primary;
   }

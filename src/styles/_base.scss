@@ -36,7 +36,7 @@ html {
 
 // The page holds still behind an open dialog. One rule for every overlay, so
 // a new one can't forget it.
-html:has(dialog:modal, .node-zero #veil:not([hidden])) { overflow: hidden; }
+html:has(dialog:modal, .cs-lightbox, .node-zero #veil:not([hidden])) { overflow: hidden; }
 
 body {
   font-family: $font-family-primary;

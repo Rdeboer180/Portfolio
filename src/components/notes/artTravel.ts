@@ -73,7 +73,7 @@ function fly(art: HTMLElement, from: NonNullable<Departure['art']>, page: Page) 
     [{ transform: 'none', opacity: 1 }, { transform: `translateY(${22 * lift}px) scale(1.12)`, opacity: 0.45, offset: 0.42 }, { transform: 'none', opacity: 1 }],
     { duration: FLIGHT, easing: 'ease-in-out' },
   );
-  // Ten concepts leave the index. Beside the note only the starred ones stay strong.
+  // Ten concepts leave the index. In the note only the starred ones stay strong.
   art.querySelectorAll('[data-art-rest]').forEach((board) => {
     board.animate([{ opacity: page === 'note' ? 1 : 0.3 }, {}], { duration: 360, delay: FLIGHT - 260, easing: SOFT, fill: 'backwards' });
   });

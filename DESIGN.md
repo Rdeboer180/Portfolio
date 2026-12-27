@@ -195,7 +195,7 @@ Use LevelType for a single short statement that doubles as artwork. The skill tr
 - **Display** (Hubot Sans, 800, 38px, line-height 1.25, tracking -0.02em): Page and hero headlines. The hero scales larger via clamp; 38px is the token ceiling for standard H1s.
 - **Headline** (Hubot Sans, 700, 34px, line-height 1.25, tracking -0.02em): Section titles (H2).
 - **Title** (Hubot Sans, 700, 22px-30px): Sub-section and card titles. Card titles often drop to 16px-17px semibold in dense grids.
-- **Body** (Inter, 400, 16px, line-height 1.6): Reading text. Hold the reading column near 900px (the shared `--copy-max-width` ceiling; narrower columns still constrain it).
+- **Body** (Inter, 400, 16px, line-height 1.6): Reading text. Hold the reading column near 900px (the shared `--copy-max-width` ceiling; narrower columns still constrain it). Notes read larger, in their own column.
 - **Label** (Hubot Sans, 700, 14px, tracking 0.08em, UPPERCASE): Eyebrows, badges, and micro-labels. Buttons use the same face at weight 800.
 - **Mono** (Menlo, 400, 14px): System markers (e.g. `CONTEXT LAYER`), status chips like `[ Essay ]`, and code blocks in notes.
 - **Annotation** (Caveat, 600, ~20px): Handwritten margin marks only.
@@ -209,7 +209,16 @@ Use LevelType for a single short statement that doubles as artwork. The skill tr
 
 ## Layout
 
-A single centered column system. `max-width: 1186px` for full sections, a `900px` text column for reading (About narrative, notes, FAQ answers), and a `960px` wide column for case-study shells and proof blocks. Horizontal padding is 32px. Vertical rhythm between homepage sections is a uniform 96px (`$section-pad-y`), which is the primary device that keeps long pages calm.
+A single centered column system. `max-width: 1186px` for full sections, a `900px` text column for reading (About narrative, FAQ answers), and a `960px` wide column for case-study shells and proof blocks. Horizontal padding is 32px. Vertical rhythm between homepage sections is a uniform 96px (`$section-pad-y`), which is the primary device that keeps long pages calm.
+
+**The One Column Rule** (27 December 2026). A note is one column, `--width-note` (720px), centred under the Sunday nameplate, and everything in it fills that column: the row with the way back and the date, the title, the art, text, pictures, code, prototypes. Two edges, all the way down.
+
+- **Text:** 20px on 32px, about 74 characters a line; 18px on 29px on a phone. The title is 50px.
+- **Space:** 24px between paragraphs, 48px around anything that isn't prose, 64px over a heading. `.notes__body` sets it once; a figure brings no width or outer margin of its own.
+- **Pictures:** `NoteFigure`. 12px corners, a 14px caption under it, full size on a click. A phone opens the file itself, which zooms.
+- **Narrower than the column** (a phone screen, a receipt): centred on Cool Paper, so the edges still match.
+- **The line to remember:** one per note, 26px Hubot Sans Bold behind an orange square. It replaced the pink box.
+- **Use this, not that:** don't let a picture break out wider than the text, and don't hang a side column on a note.
 
 Grids are a 12-column model with 24px-32px gutters. Card grids step down responsively: 3 columns to 2 (`≤1024px`) to 1 (`≤640px`). Breakpoints: 480 / 640 / 768 / 1024 / 1280 / 1536px. Mobile is treated as a real product state (stacked, static positioning replaces sticky, padding tightens), not a scaled crop.
 
@@ -295,7 +304,7 @@ Anything that opens over the page (26 December 2026). Two shapes; what is inside
 - **One round control:** `OverlayButton` (44px, Paper, hairline) is every close, previous and next. A case study opened by its own address has no page behind it, so it says "All work" instead.
 - **An arrow never changes the shape.** One set of arrows per overlay, and it moves between things of the same kind.
 - **On a phone** a fly out and a career pick fill the screen. A photo, a skill card and a password keep their margins.
-- **Exceptions:** the image viewer in a case study dims to 92%, because the picture is all there is to see. The skill card keeps its foil edge and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
+- **Exceptions:** the image viewer (`Lightbox`, in case studies and notes) dims to 92%, because the picture is all there is to see. The skill card keeps its foil edge and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
 - **Use this, not that:** a new overlay takes the tokens and `OverlayButton`; it never picks its own dim, blur or close. OVL001 in the steel curtain blocks a backdrop with its own colour or a blur.
 
 ### Cards / Containers
@@ -394,7 +403,7 @@ The Atlas's scoped territory exception (muted blue, orange and sage, September 1
 
 ### Homepage spacing study — September 2026
 
-`--copy-max-width: 900px` is the standard maximum for copy blocks. The existing Sass `$container-text-width` alias resolves to this CSS token, so About, notes, case-study prose, page introductions, and `.copy-block` share one adjustable ceiling. Cards, sidebars, and split layouts remain constrained by their parent columns.
+`--copy-max-width: 900px` is the standard maximum for copy blocks. The existing Sass `$container-text-width` alias resolves to this CSS token, so About, case-study prose, page introductions, and `.copy-block` share one adjustable ceiling. Notes have their own, narrower column (The One Column Rule). Cards, sidebars, and split layouts remain constrained by their parent columns.
 
 The homepage hero is a deliberate narrower composition: 540px copy, a 64px column gap, and a 518px visual at the full desktop container width. Its eyebrow uses 0.08em tracking with a 6px gap to the headline; the headline uses 52px / 58px, weight 800, and −0.04em tracking. The heading scales from 44px to 52px between the tablet breakpoint and the full desktop container. Heading-to-body, body-to-location, and location-to-actions gaps are 12px. Paragraphs are separated by 16px. The existing responsive portrait order, animation, and heading height reservation remain in use.
 

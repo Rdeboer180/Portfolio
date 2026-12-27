@@ -16,8 +16,8 @@ import '../styles/styles.scss';
 import SiteNav from './SiteNav';
 
 // ============================================
-// Single note, the Sunday edition: the shared nameplate, a side column (the way
-// back, the art, the date line, any artifact) and the piece beside it.
+// Single note, the Sunday edition: the shared nameplate, then one column that
+// everything shares: the way back and the date line, the title, any art, the piece.
 // ============================================
 
 const dot = <span className="sunday-meta__dot"> · </span>;
@@ -76,23 +76,26 @@ const NotePage: React.FC = () => {
     event.preventDefault();
     navigate(-1);
   };
-  const allNotes = <Link to="/notes/" className="sunday-back" onClick={toIndex} data-arrives><i aria-hidden="true">←</i> All notes</Link>;
 
   return (
     <article className="notes notes--single sunday" ref={root} key={note.slug} onPointerOver={preloadNotesPage}>
       <SiteNav current="notes" />
       <div className="sunday__page">
         <NotesMast />
-        <div className={`sunday-note${Art ? ' sunday-note--art' : ''}`}>
-          <aside className="sunday-note__side" aria-label="About this note">
-            {allNotes}
-            {Art && <Art />}
-            <p className="sunday-meta" data-arrives>
+        <div className="sunday-note">
+          <div className="sunday-note__top" data-arrives>
+            <Link to="/notes/" className="sunday-back" onClick={toIndex}><i aria-hidden="true">←</i> All notes</Link>
+            <p className="sunday-meta">
               <b>{topic ?? KIND_LABEL[note.kind]}</b>{dot}
               <time dateTime={note.dateISO}>{note.date}</time>{dot}
               <span>{note.status === 'draft' ? 'Draft' : note.read}</span>
               {note.inProgress && <>{dot}<span>In progress</span></>}
             </p>
+          </div>
+          <h1 className="sunday-note__title" data-arrives>{note.title}</h1>
+          {Art && <div className="sunday-note__art"><Art /></div>}
+
+          <div data-arrives>
             {note.artifact && (
               <a href={reviewHref(note.artifact.href)} className="text-link sunday-note__artifact" target="_blank" rel="noopener noreferrer">
                 {note.artifact.label}
@@ -100,10 +103,6 @@ const NotePage: React.FC = () => {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
-          </aside>
-
-          <div className="sunday-note__piece" data-arrives>
-            <h1 className="sunday-note__title">{note.title}</h1>
             <div className="notes__body">{NOTE_BODIES[note.slug]}</div>
             {note.relatedProject === 'playdraft' && (
               <div className="sunday-note__release"><PlayDraftLaunch context="note" /></div>
