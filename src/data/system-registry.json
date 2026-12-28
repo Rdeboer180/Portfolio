@@ -1070,6 +1070,11 @@
       "status": "proposed",
       "introduced": "PR #105",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "pressed": {
+      "status": "proposed",
+      "introduced": "PR #106",
+      "stylesheet": "src/styles/components/_pressed-paper.scss"
     }
   }
 }
