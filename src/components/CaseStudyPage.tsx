@@ -11,7 +11,7 @@ import LinkedInLink from './LinkedInLink';
 import OutboundLink, { outboundKind } from './OutboundLink';
 import { PlayDraftDownload, PlayDraftLaunch } from './PlayDraftRelease';
 import { useUnlock } from '../context/UnlockContext';
-import { SITE, EMAIL_HREF } from '../data/site';
+import { SITE } from '../data/site';
 import { playgroundHref, PLAYGROUND_CTA } from '../data/playground';
 import { AUTHOR } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -112,7 +112,7 @@ const CaseStudyLocked: React.FC<{ onUnlock: () => void }> = ({ onUnlock }) => (
         <button type="button" className="btn btn--primary btn--md" onClick={onUnlock}>
           Enter password
         </button>
-        <a href={reviewHref('/resume/')} target="_blank" rel="noopener" className="text-link">It’s on my résumé <i aria-hidden="true">↗</i><span className="sr-only"> (opens in a new tab)</span></a>
+        <a href={reviewHref('/resume/')} target="_blank" rel="noopener noreferrer" className="text-link">It’s on my résumé <i aria-hidden="true">↗</i><span className="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>

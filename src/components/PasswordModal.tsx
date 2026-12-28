@@ -175,7 +175,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
           <div className="password-modal__field">
             <label htmlFor="pwd-field">Password</label>
             {/* A new tab, so the field is still open when they come back with it. */}
-            <a href={reviewHref('/resume/')} target="_blank" rel="noopener" className="text-link">
+            <a href={reviewHref('/resume/')} target="_blank" rel="noopener noreferrer" className="text-link">
               It’s on my résumé <i aria-hidden="true">↗</i><span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
