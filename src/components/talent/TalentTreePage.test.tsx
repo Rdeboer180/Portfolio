@@ -12,7 +12,7 @@ import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import TalentTreePage from '../TalentTreePage';
 import SkillHistory from './SkillHistory';
 import { HISTORY } from '../../data/talent/history';
@@ -163,6 +163,28 @@ describe('the skill tree, /talent-tree/', () => {
     fireEvent.click(box('#today'));
     expect(box('#lv')).toHaveAttribute('aria-label','Level 16');
     expect(box('#watch')).toHaveFocus();
+  });
+
+  it('respects the reading panel when it handles a project link from a skill card', () => {
+    render(
+      <MemoryRouter initialEntries={['/talent-tree/']}>
+        <Routes>
+          <Route path="/talent-tree/" element={<TalentTreePage />} />
+          <Route path="/work/:slug" element={<p>Project page</p>} />
+        </Routes>
+      </MemoryRouter>
+    );
+    fireEvent.click(box('#cards .cd'));
+    const link = within(screen.getByRole('dialog')).getByRole('link', { name: /Heatherwood/ });
+    document.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true });
+    fireEvent.click(link);
+    expect(screen.queryByText('Project page')).not.toBeInTheDocument();
+    fireEvent.keyDown(box('.talent-page .skip-link'), { key: 'Escape' });
+    expect(screen.getByRole('dialog')).toBeVisible();
+
+    // A link the reading panel leaves alone still goes through the router.
+    fireEvent.click(link);
+    expect(screen.getByText('Project page')).toBeVisible();
   });
 
   it('can inspect any portrait without changing the selected chapter',()=>{

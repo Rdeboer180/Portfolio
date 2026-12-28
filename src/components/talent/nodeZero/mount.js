@@ -90,7 +90,16 @@ export function mountNodeZero(host, { level = 16, navigate }) {
       const { route } = link.dataset;
       link.href = reviewHref(route);
       link.onclick = (event) => {
-        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        // The portfolio can already have opened a reading panel or an unlock prompt in capture.
+        if (
+          event.defaultPrevented ||
+          event.button ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
         event.preventDefault();
         navigate(route);
       };
@@ -443,6 +452,10 @@ export function mountNodeZero(host, { level = 16, navigate }) {
       f.style.removeProperty('--shine');
     };
   }
+  // A project or password dialog above the tree owns the keyboard until it closes.
+  const outsideScene = (event) =>
+    host.closest('[inert]') ||
+    (event.target instanceof Element && event.target !== document.body && !host.contains(event.target));
   veil.onclick = (e) => {
     if (e.target === veil) dismiss();
   };
@@ -450,7 +463,7 @@ export function mountNodeZero(host, { level = 16, navigate }) {
     window,
     'keydown',
     (e) => {
-      if (veil.hidden) return;
+      if (veil.hidden || outsideScene(e)) return;
       if (e.key === 'Escape') {
         e.stopImmediatePropagation();
         dismiss();
@@ -1019,14 +1032,7 @@ export function mountNodeZero(host, { level = 16, navigate }) {
     window,
     'keydown',
     (e) => {
-      if (
-        !veil.hidden ||
-        e.altKey ||
-        e.metaKey ||
-        e.ctrlKey ||
-        header?.contains(e.target instanceof Node ? e.target : null)
-      )
-        return;
+      if (!veil.hidden || e.altKey || e.metaKey || e.ctrlKey || outsideScene(e)) return;
       if (e.key === 'Escape') {
         if (!readStep.hidden) exitDetails();
         else if (study.open) study.close(true);
