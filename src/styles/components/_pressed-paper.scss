@@ -1,0 +1,66 @@
+// Pressed paper: the card finish for the pack and the skill tree. Three stocks,
+// all mixed from the brand's own tokens, lit by one lamp up and to the left.
+// The ridges are drawn by utils/pressedPaper.ts.
+.pressed {
+  --press-edge: linear-gradient(
+    160deg,
+    var(--rd-paper),
+    color-mix(in srgb, var(--rd-steel-dark) 34%, transparent) 45%,
+    color-mix(in srgb, var(--rd-steel-dark) 50%, transparent)
+  );
+  --press-cut: rgb(255 255 255 / .9);
+  --press-rule: rgb(27 27 27 / .16);
+  --press-sheen: rgb(255 255 255 / .9);
+  --press-lift: 0 1px 1px rgb(60 70 82 / .28), 0 5px 9px -4px rgb(60 70 82 / .3),
+    0 16px 24px -10px rgb(60 70 82 / .3), 0 34px 46px -22px rgb(60 70 82 / .36);
+  isolation: isolate;
+  color: var(--rd-ink);
+  border: 1.25px solid transparent;
+  background: var(--press-stock) padding-box, var(--press-edge) border-box;
+}
+.pressed--cool {
+  --press-stock: linear-gradient(178deg, var(--rd-paper), var(--rd-cool-paper) 40%, var(--rd-steel-light) 78%,
+    color-mix(in srgb, var(--rd-steel) 37%, var(--rd-steel-light)));
+}
+.pressed--steel {
+  --press-stock: linear-gradient(178deg, color-mix(in srgb, var(--rd-steel-light) 70%, var(--rd-cool-paper)),
+    color-mix(in srgb, var(--rd-steel) 14%, var(--rd-steel-light)) 38%,
+    color-mix(in srgb, var(--rd-steel) 40%, var(--rd-steel-light)) 78%,
+    color-mix(in srgb, var(--rd-steel) 54%, var(--rd-steel-light)));
+  --press-cut: rgb(255 255 255 / .6);
+  --press-rule: rgb(27 27 27 / .24);
+}
+.pressed--peach {
+  --press-stock: linear-gradient(178deg, color-mix(in srgb, var(--rd-signal-orange) 6%, var(--rd-paper)),
+    color-mix(in srgb, var(--rd-signal-orange) 17%, var(--rd-paper)) 40%,
+    color-mix(in srgb, var(--rd-signal-orange) 34%, var(--rd-paper)) 78%,
+    color-mix(in srgb, var(--rd-signal-orange) 48%, var(--rd-paper)));
+  --press-sheen: rgb(255 255 255 / .75);
+  --press-rule: rgb(27 27 27 / .24);
+}
+// Behind the words, in front of the stock.
+.pressed__ridges,
+.pressed__lamp {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: no-repeat bottom / 100% 100%;
+}
+.pressed__lamp { background: radial-gradient(circle 330px at 30% 0, var(--press-sheen), transparent 72%); }
+
+// The light that follows a pointer: only the ridges near it catch it.
+.pressed > .card-light--pressed,
+.pressed__lit {
+  background: no-repeat bottom / 100% 100%;
+  mask-image: radial-gradient(
+    circle 230px at calc(50% + var(--light-x, 0%)) calc(50% + var(--light-y, 0%)),
+    black,
+    transparent
+  );
+}
+.pressed > .card-light--pressed {
+  z-index: 0;
+  &::before,
+  &::after { content: none; }
+}

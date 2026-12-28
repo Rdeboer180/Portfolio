@@ -4,7 +4,7 @@
 // 91 points sit in three isometric sheets; the panel beside them is the career,
 // saved one version at a time. Press a version and the tree goes back to it,
 // every point returning to the row that earned it. Six skills at 5 hold the
-// cards, edged like the home pack.
+// cards, on the home pack's pressed paper.
 //
 // The resting page is all here in markup. historyMotion.ts moves it.
 // ============================================
@@ -13,6 +13,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DIVE_CHANNEL, DIVE_STORY, HISTORY, NEXT_VERSION } from '../../data/talent/history';
 import { PROTECTED_WORK } from '../../data/protectedWork';
+import { PAPERS } from '../../utils/pressedPaper';
 import { RYAN_CLASS_LABEL, RYAN_NODE_NOTES, RYAN_NODE_PROOF } from '../../data/talent/ryan';
 import { TREES } from '../../data/talent/trees';
 import ProjectLink from '../ProjectLink';
@@ -294,14 +295,14 @@ const SkillHistory: React.FC = () => {
           <section className="skill-history__mastered">
             <h2>Mastered <span data-mastered="">{`${MASTERED.length} of ${MASTERED.length}`}</span></h2>
             <ol>
-              {MASTERED.map((p) => {
+              {MASTERED.map((p, i) => {
                 const s = SKILLS[p.skill];
                 return (
                   <li key={s.id} data-slot="">
                     <Glyph name={s.glyph} size={28} />
-                    <div className="skill-history__card">
+                    <div className={`skill-history__card pressed pressed--${PAPERS[i % PAPERS.length]}`}>
                       <div className="skill-history__face">
-                        <Glyph name={s.glyph} size={28} accent="skill-history__accent" />
+                        <Glyph name={s.glyph} size={28} />
                         <strong>{s.name}</strong>
                       </div>
                     </div>

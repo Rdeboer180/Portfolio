@@ -10,8 +10,6 @@
 
 $sh-line: var(--rd-steel-light);
 // The home pack's card edge (pocketHero.scss, --foil), its two ends in Steel so
-// the edge holds against white.
-$sh-foil: linear-gradient(117deg, var(--rd-steel), var(--rd-paper) 20%, var(--rd-orange-soft) 38%, var(--rd-steel-light) 60%, var(--rd-paper) 82%, var(--rd-steel));
 
 @mixin sh-heading($size, $tracking: -0.03em, $line: 1.25) {
   font-family: $font-family-heading;
@@ -159,9 +157,7 @@ $sh-foil: linear-gradient(117deg, var(--rd-steel), var(--rd-paper) 20%, var(--rd
     position: absolute;
     inset: -1px;
     z-index: 4;
-    padding: 2.5px;
     border-radius: 7px;
-    background: $sh-foil;
     box-shadow: 0 1px 3px rgb(27 27 27 / 0.14), 0 10px 20px rgb(27 27 27 / 0.13);
   }
 
@@ -171,11 +167,7 @@ $sh-foil: linear-gradient(117deg, var(--rd-steel), var(--rd-paper) 20%, var(--rd
     align-items: center;
     justify-content: center;
     height: 100%;
-    border-radius: 5px;
-    background: var(--rd-paper);
-    color: var(--rd-ink);
-
-    svg { width: 26px; height: 26px; }
+    svg { width: 26px; height: 26px; filter: drop-shadow(0 1px 0 var(--press-cut)); }
 
     strong {
       position: absolute;
@@ -185,13 +177,7 @@ $sh-foil: linear-gradient(117deg, var(--rd-steel), var(--rd-paper) 20%, var(--rd
       clip-path: inset(50%);
       white-space: nowrap;
     }
-
-    li:nth-child(2n):not(:last-child) > div > & { background: var(--rd-ink); color: var(--rd-paper); }
-    li:nth-child(3) > div > &,
-    li:nth-child(5) > div > & { background: var(--rd-orange-tint); }
   }
-
-  &__accent { stroke: var(--rd-signal-orange); }
 
   // ---- the version bar, below 1024px --------------------------------------
 
@@ -555,7 +541,7 @@ $sh-foil: linear-gradient(117deg, var(--rd-steel), var(--rd-paper) 20%, var(--rd
       li > svg { left: 5px; top: 26px; width: 28px; height: 28px; transform: none; }
     }
 
-    &__card { padding: 3px; border-radius: 9px; }
+    &__card { border-radius: 9px; }
     &__face {
       align-items: flex-start;
       justify-content: flex-end;

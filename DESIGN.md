@@ -271,15 +271,6 @@ Flat foil stickers (a trial for review, 11 November 2026; simplified the same da
 ### Sticker icons
 `HoloSticker` draws a talent glyph as a die-cut foil sticker: a steel kiss-cut edge, the white die-cut following the shape (interiors filled), the brand orange foil, a gloss from the upper left and the 1.8 ink line on top, with a drop shadow down and right. Decorative by default; pass `label` where it stands alone. A wrapper with `.holo-sticker-host` makes it answer hover.
 
-### The hidden fourth card
-
-The home pack says three cards inside. `FourthCard` is the fourth, and nothing on the page mentions it. Once all three have been in front, one dark corner shows behind the stack. Hover lifts it; a press turns it over, the three step back, and the hero goes dark behind it.
-
-- **The work stays first.** "See the work" is the only button while the card is up. The skill tree is a text link.
-- **Motion:** CSS moves it, `fourthCardMotion.js` only decides when. The turn takes 870ms and the dark follows it out from the card; the words change over once and never overlap. Going back takes 460ms. Reduced motion swaps the two states.
-- **Way back:** the pack's own reset button ("Back to cards"), a press on the card, or Escape. Focus returns to the card.
-- **On trial, two fades:** the hero fades to black, or `?fade=lamp` keeps the desk and leaves one lamp on the card. Keep one and delete the other.
-
 ### About page
 
 See [Components → About](/design-system/?component=AboutChannelPage) for the live examples.
@@ -318,7 +309,7 @@ Anything that opens over the page (26 December 2026). Two shapes; what is inside
 - **A note opens like the morning paper.** The sheet unrolls from the right over 720ms and the print stays where it is; only the roll travels, and it thins as it goes. It rolls back up in 260ms. Another note is laid over the last one in 400ms. No bounce, no folds, no perspective. Reduced motion shows the note at once.
 - **An arrow never changes the shape.** One set of arrows per overlay, and it moves between things of the same kind.
 - **On a phone** a fly out and a career pick fill the screen. A photo, a skill card and a password keep their margins.
-- **Exceptions:** the image viewer (`Lightbox`, in case studies and notes) dims to 92%, because the picture is all there is to see. The skill card keeps its foil edge and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
+- **Exceptions:** the image viewer (`Lightbox`, in case studies and notes) dims to 92%, because the picture is all there is to see. The skill card keeps its pressed paper and 20px corners, because it is a card. The hero notebook opens where it lies on the page, so it is not an overlay.
 - **Use this, not that:** a new overlay takes the tokens and `OverlayButton`; it never picks its own dim, blur or close. OVL001 in the steel curtain blocks a backdrop with its own colour or a blur.
 
 ### Cards / Containers
@@ -367,13 +358,23 @@ The main view at /talent-tree/ is a story, so it opens at Level 1: one line ("I 
 
 The controls and the tree fit one viewport on a desktop. Phones run in one column with the chapters fixed at the bottom. On About, link the entire Level 16 preview to the tree. With reduced motion, show the finished preview immediately. The tree and cards are styled in `_node-zero.scss`, the story over them in `_node-zero-story.scss`.
 
+### Pressed paper (the pack and the skill tree)
+
+The finish on the pack's three cards, the six mastered tiles and every opened skill card. `.pressed` in `_pressed-paper.scss`, the ridges in `utils/pressedPaper.ts`.
+
+- **Three stocks:** Cool, Steel and Peach, light at the top and deeper at the foot, each mixed from the brand tokens. Never a dark face.
+- **Ridges:** a blind emboss, white over a groove, one curve per subject: a peak for product design, three steps for systems, a wave for code. A skill always gets the same curve.
+- **One lamp,** up and to the left. Under a pointer the light moves to it and only the ridges near it catch. A card turns half as far as foil does, with no flecks or rainbow. With reduced motion nothing moves.
+- **Ink:** words are Ink on every stock, 4.5:1 or better over the darkest groove. Orange is for RD, the full stop and nothing else.
+- **Keep foil for** the binder. Case study cards do not use this finish.
+
 ### Skill tree (version history)
 
 The keyboard link “Read the version history” opens the alternate view (`SkillHistory`, `historyTree.ts`, `historyMotion.ts`). The career as a file's version history: seven saved versions beside the tree they built.
 
 - **The drawing:** three white isometric sheets, one stack per skill, one chip per point. Every position is worked out from the skill data in `historyTree.ts`; nothing is placed by hand. A phone gets its own narrower drawing. Both are in the page and CSS shows one, so the saved HTML is right at every width.
 - **Chips:** Steel for points already there, Signal Orange for the ones this version added, Ink with a foil edge for the fifth. An empty skill is a flat outline.
-- **Mastered cards:** the home pack's foil edge at 3px on Paper, Ink and Orange Tint faces, with one stroke of the icon in orange. They stay on screen under the nav on phones.
+- **Mastered cards:** the home pack's pressed paper, without ridges at this size. They stay on screen under the nav on phones.
 - **Motion:** a point leaves its own square in the history and lands on its skill in 720ms on `$ease-out`; a fifth point sends the card to the rack. Nothing fades in, so a point is always in one place. Any press interrupts any other. "Watch it grow" runs all seven in 18 seconds. Reduced motion jumps.
 - **Data:** `src/data/talent/history.ts` holds what each version added, and its test keeps the seven equal to `RYAN_ALLOCATION`. How the points split between versions is an estimate; the totals are not.
 - **Use this, not that:** to change a level, edit `RYAN_ALLOCATION` and the version that earned it. Never type a count into the page.

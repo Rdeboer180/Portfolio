@@ -2,7 +2,6 @@ import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Hero from './Hero';
-import { LATEST, MASTERED, SKILLS, totalAt } from './talent/historyTree';
 
 const originalMatchMedia = window.matchMedia;
 beforeEach(() => {
@@ -121,42 +120,4 @@ test('enabling reduced motion during playback settles the pack and releases its 
   preference.dispatchEvent(new Event('change'));
   expect(turn).toHaveAttribute('aria-expanded', 'false');
   expect(turn).toHaveAttribute('aria-disabled', 'false');
-});
-
-test('a fourth card shows only after all three have been in front, and leads back to the work', () => {
-  const { container } = mountHero();
-  const pack = container.querySelector<HTMLElement>('.packLayout')!;
-  const card = container.querySelector<HTMLElement>('.fourth')!;
-  const night = container.querySelector<HTMLElement>('.nightCopy')!;
-  const next = container.querySelector<HTMLElement>('#turn')!;
-  fireEvent.click(next);
-  fireEvent.click(next);
-  expect(card.dataset.found).toBeUndefined();
-  fireEvent.click(next);
-  expect(card.dataset.found).toBe('');
-
-  fireEvent.keyDown(card, { key: 'Enter' });
-  expect(pack).toHaveClass('is-turned');
-  expect(within(night).getByRole('heading', { name: 'I started with a pencil.' })).toHaveFocus();
-  expect(within(night).getByRole('link', { name: /See the work/ })).toHaveClass('btn--primary');
-  expect(within(night).getByRole('link', { name: /See the work/ })).toHaveAttribute('href', '#projects');
-
-  // The reset button puts this card away first, and leaves the pack open.
-  const reset = container.querySelector<HTMLElement>('.packReset')!;
-  expect(reset).toHaveTextContent('Back to cards');
-  fireEvent.click(reset);
-  expect(pack).not.toHaveClass('is-turned');
-  expect(pack).toHaveClass('open');
-  expect(card).toHaveFocus();
-  expect(reset).toHaveTextContent('Reseal');
-
-  fireEvent.click(card);
-  fireEvent.keyDown(night, { key: 'Escape' });
-  expect(pack).not.toHaveClass('is-turned');
-});
-
-test('the fourth card quotes the skill tree’s own totals', () => {
-  const { container } = mountHero();
-  const totals = Array.from(container.querySelectorAll('.fourth__stats b'), (b) => Number(b.textContent));
-  expect(totals).toEqual([SKILLS.length, MASTERED.length, totalAt(LATEST)]);
 });
