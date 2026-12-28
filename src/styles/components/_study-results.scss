@@ -1,0 +1,70 @@
+@import '../variables';
+
+// ── The three results a study opens on (StudyResults.tsx) ───────────────────
+.study-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin: $spacing-xl 0;
+  border-block: 1px solid $color-secondary-light;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-lg;
+    &:first-child { padding-left: 0; }
+    + div { border-left: 1px solid $color-secondary-light; }
+  }
+
+  dd {
+    order: -1;
+    margin: 0;
+    font: #{$font-weight-extrabold} clamp(24px, 2.6vw, 32px)/1.1 $font-family-heading;
+    letter-spacing: -0.035em;
+    color: $color-neutral-dark;
+  }
+  dt { margin-top: $spacing-sm; font-size: $font-size-body-sm; line-height: 1.45; color: $color-neutral-standard; }
+
+  &__from { color: $color-neutral-muted; }
+  &__to { white-space: nowrap; }
+
+  // Two bars on one scale, before over after, under the label. Only for a before and
+  // an after in the same unit: a duration, never a count of partners or an "up to".
+  dd#{&}__chart { order: 1; }
+  &__scale { display: grid; gap: 3px; margin-top: $spacing-md; }
+  &__bar {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    transform-origin: left;
+    animation: study-results-grow 800ms cubic-bezier(0.2, 0.8, 0, 1) 300ms backwards;
+    background: repeating-linear-gradient(135deg, $color-primary 0 2px, rgba($color-primary, 0.25) 2px 5px);
+    b { display: block; height: 100%; background: $color-primary; }
+    &--before { background: $color-secondary; animation-delay: 100ms; }
+  }
+
+  @media (max-width: #{$breakpoint-md - 1}) {
+    grid-template-columns: minmax(0, 1fr);
+    > div { padding: $spacing-md 0; }
+    > div + div { border-left: 0; border-top: 1px solid $color-secondary-light; }
+    dt { margin-top: $spacing-xs; }
+  }
+  @media (prefers-reduced-motion: reduce) { &__bar { animation: none; } }
+}
+
+@keyframes study-results-grow { from { transform: scaleX(0); } }
+
+// ── The offer a study closes on (StudyAsk.tsx) ──────────────────────────────
+.study-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md $spacing-xl;
+  margin-top: $spacing-3xl;
+  padding-top: $spacing-xl;
+  border-top: 1px solid $color-secondary-light;
+
+  p { margin: 0; font: #{$font-weight-bold} 20px/1.35 $font-family-heading; letter-spacing: -0.02em; color: $color-neutral-dark; }
+  @media (max-width: $breakpoint-sm) { .btn { width: 100%; } }
+}

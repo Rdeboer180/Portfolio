@@ -78,74 +78,45 @@ const CURRENT_ALT = {
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
-/** "Label: detail" style metric labels become a bold line and a muted line. */
-const splitLabel = (label) => {
-  for (const sep of [' · ', ': ', '; ']) {
-    const i = label.indexOf(sep);
-    if (i > 0) return [cap(label.slice(0, i)), cap(label.slice(i + sep.length))];
-  }
-  const paren = label.match(/^(.*?)\s*\((.+)\)$/);
-  if (paren) return [cap(paren[1]), cap(paren[2])];
-  const comma = label.indexOf(', ');
-  if (comma > 0 && label.length > 42) return [cap(label.slice(0, comma)), cap(label.slice(comma + 2))];
-  return [cap(label), ''];
-};
-
-const valueSize = (value) => (value.length <= 5 ? 'l' : value.length <= 10 ? 'm' : 's');
 // Every header holds two lines: a one-line title over its subtitle, or a
 // title alone that may wrap. That keeps the art windows level across a row.
 const titleSize = (title, subtitle) => {
   if (!subtitle) return 'w';
-  return title.length <= 12 ? 'l' : title.length <= 18 ? 'm' : 'n';
+  return title.length <= 12 ? 'l' : title.length <= 18 ? 'm' : title.length <= 20 ? 'n' : 'x';
 };
 // A value may wrap between words, never inside "4–5/day" or "Owner-managed".
 const joinValue = (value) => value.replace(/(\S)([–\-/])(?=\S)/g, '$1⁠$2⁠');
-const stat = (metric) => {
-  const [primary, secondary] = splitLabel(metric.label);
-  return { value: joinValue(metric.value), size: valueSize(metric.value), primary, secondary };
-};
+const stat = (metric) => ({ value: joinValue(metric.value), label: cap(metric.label) });
 
-// Card copy Ryan set for the binder (20 October), in place of what the study
-// gives. A row is kept from the study's metrics (null) or set here; the
-// study does not state these yet, so before this ships it should.
-// PlayDraft's counts come from the app's own code at b95fd0b (24 August
-// 2026): its live pack catalog (PACK_IDS less HIDDEN_PACK_IDS, Custom
-// aside) and src/components/ui; "reviewed in Paper" is the PlayDraft note's
-// nine artboards. The rest are Ryan's numbers.
+// The three results on a card's front, short enough to read at 12px on a 270px
+// card: a value of 12 characters, a label of two lines. Each is a figure its study
+// opens on, with its window or estimate in the label (28 December 2026: the third
+// ones are picks from Ryan's mentor and hiring-manager reviews).
 const CARD_ROWS = {
-  playdraft: [
-    null,
-    { value: '13', label: 'Pre-built packs in the catalog · Movies, GOAT Athletes, Sitcoms and more' },
-    { value: '37', label: 'Components in the design system · React Native, reviewed in Paper' },
-  ],
-  wheelrack: [{ value: '6 → 10', label: 'Retail partners during the build' }, null, null],
-  'tire-categories': [
-    { value: 'Up to +50%', label: 'Initial conversion lift' },
-    { value: 'Up to +400%', label: 'Initial growth vs. month prior' },
-    { value: '36', label: 'Icons scaled into a governed sitewide sprite library' },
-  ],
-  // only the system work: what three weeks over the MCP connection added (Ryan, 8 Dec 2026;
-  // the figures are the AEM design system overview's of that day). The 60% load
-  // figure went back to the redesign, aem-retail-redesign, with its metrics.
-  'aem-component-system': [
-    { value: '44', label: 'Component sets · 129 variables tied to CSS names' },
-    { value: '23', label: 'Sets linked to code via Code Connect' },
-    { value: '3 wks', label: 'Over MCP · The same job took four months in 2021' },
-  ],
-  heatherwood: [{ value: '4+', label: 'Weekly hours saved' }, { value: '+600%', label: 'Service inquiry lift' }, null],
-  // the Shortcut card (Ryan, 16 Dec 2026): reach, structure, and who stays in control
-  'command-taste': [
-    { value: '1', label: 'Shortcut to open from anywhere' },
-    { value: '3', label: 'Boards for Paste, Saved and Taste' },
-    { value: '0', label: 'Rules shared without approval' },
-  ],
+  wheelrack: [{ value: '6 → 12', label: 'Retail partners on the platform' }, { value: '200+', label: 'Tokens behind 50+ components' }, { value: 'June 2026', label: 'Dealer platform launched' }],
+  playdraft: [{ value: 'Launched', label: 'On the iOS App Store' }, { value: '12 weeks', label: 'First logo sketch to TestFlight' }, { value: '133', label: 'Components across 59 screens' }],
+  'aem-component-system': [{ value: '4 mo → 3 wks', label: 'By hand, then with Claude Code' }, { value: '44', label: 'Component sets, 23 linked to code' }, { value: '129', label: 'Variables that share the CSS names' }],
+  loopstack: [{ value: '90 days', label: 'Of real glucose history behind it' }, { value: '3–4 weeks', label: 'Concept to working build' }, { value: 'Zero', label: 'Dosing directives in the app' }],
+  'design-enablement': [{ value: '40+ hrs/mo', label: 'Of routine work saved, my estimate' }, { value: '3 → 1', label: 'Steps to check a photo crop' }, { value: 'Zero', label: 'Serious errors on the pilot page' }],
+  'command-taste': [{ value: '1 week', label: 'First commit to TestFlight' }, { value: '185', label: 'Built-in clues for sorting a save' }, { value: '33', label: 'Design checks, from voice to type' }],
+  'tire-categories': [{ value: 'Up to +50%', label: 'Top-page conversion vs. prior month' }, { value: 'Up to +400%', label: 'Search entries vs. prior month' }, { value: '32 → 100+', label: 'Icons in one shared set' }],
+  'aem-retail-redesign': [{ value: '60%', label: 'Faster page loads, WebPageTest' }, { value: '10+', label: 'Shared components in production' }, { value: '3', label: 'Homepage concepts with a hypothesis' }],
+  'bolus-binder': [{ value: 'Live', label: 'Brand on the clinic’s own site' }, { value: '5 recordings', label: 'Of Dr. Huber, the source for new copy' }, { value: '12', label: 'Color tokens in the design system' }],
+  'landing-pages': [{ value: '1–2 weeks', label: 'Per complex page, was ~1 month' }, { value: '50+', label: 'Landing pages I designed and built' }, { value: '2', label: 'Junior designers build on it, I review' }],
+  'figma-template-governance': [{ value: '15+', label: 'Designers it is built for' }, { value: '4', label: 'Internal Figma plugins' }],
+  'overscroll-tactics': [{ value: '~3 weeks', label: 'Mark to shipped intro' }, { value: '2', label: 'Places it ships: web and PlayDraft' }, { value: '~2.2s', label: 'Full intro, once per cold launch' }],
+  heatherwood: [{ value: '4–5 a day', label: 'Inquiries, was 3–4 a month, rough count' }, { value: 'Owner-run', label: 'No agency needed for updates' }, { value: '~4 months', label: 'First meeting to brand and site' }],
 };
-const rowsFor = (project) => {
-  const own = (project.metrics ?? []).slice(0, 3);
-  return (CARD_ROWS[project.slug] ?? own).map((row, k) => row ?? own[k]).filter(Boolean);
-};
+const rowsFor = (project) => CARD_ROWS[project.slug] ?? (project.metrics ?? []).slice(0, 3);
 // and a card's name, where the study's card title says more than Ryan wants
 const CARD_TITLE = { 'landing-pages': 'AEM Landing Governance' };
+// and its subtitle, where the study's is too long for one 12px line (about 24 characters)
+const CARD_SUBTITLE = {
+  wheelrack: 'Design system to product',
+  'aem-component-system': 'One name, Figma to code',
+  'command-taste': 'A clipboard that learns',
+  'bolus-binder': 'Brand system and app',
+};
 // and a card's footer, where the study's eyebrow isn't what the card should say
 // (the ⌘ Taste study keeps "Personal product"; Ryan, 16 Dec 2026)
 const CARD_CATEGORY = { 'command-taste': 'Product design' };
@@ -358,6 +329,11 @@ mkdirSync(join(here, 'heroes'), { recursive: true });
 // The binder holds twelve. Figma template gave its sleeve to Command Taste
 // (Ryan, 14 Dec 2026); the study itself stays on the site.
 const OFF_BINDER = new Set(['figma-template-governance']);
+/** A locked study's words say "my employer", as its page does; this file is public. */
+const noName = (value) => JSON.parse(JSON.stringify(value)
+  .replace(/Tire Rack/g, (_, at, all) => (/("|[.!?] )$/.test(all.slice(0, at)) ? 'My employer' : 'my employer'))
+  .replace(/ on tirerack\.com/g, ' on my employer’s site'));
+const unnamed = (panel) => noName({ ...panel, links: panel.links.filter((l) => !/tirerack\.com/.test(l.url)) });
 const cards = P.orderedProjects().filter((project) => !OFF_BINDER.has(project.slug)).map((project, i) => {
   const locked = project.stream === 'professional';
   const hero = heroBySlug.get(HERO_FROM[project.slug] ?? project.slug);
@@ -369,7 +345,8 @@ const cards = P.orderedProjects().filter((project) => !OFF_BINDER.has(project.sl
   const heroSource = override ? 'supplied file' : artwork ? `artwork v${artwork.version}` : 'web copy';
   const alt = CURRENT_ALT[project.slug] ?? hero?.alt ?? '';
 
-  const [title, subtitle = ''] = (CARD_TITLE[project.slug] ?? P.cardTitleFor(project)).split(/:\s+/);
+  const [title, studySubtitle = ''] = (CARD_TITLE[project.slug] ?? P.cardTitleFor(project)).split(/:\s+/);
+  const subtitle = CARD_SUBTITLE[project.slug] ?? studySubtitle;
   const titleClass = titleSize(title, subtitle);
   const group = groupsFor(project)[0] ?? 'client';
   if (!TYPE[project.slug]) throw new Error(`build-cards: ${project.slug} has no project type (TYPE)`);
@@ -398,8 +375,8 @@ const cards = P.orderedProjects().filter((project) => !OFF_BINDER.has(project.sl
   };
 
   const intro = introFor(project);
-  if (intro) card.back = { intro };
-  card.panel = panelFor(project);
+  if (intro) card.back = { intro: locked ? noName(intro) : intro };
+  card.panel = locked ? unnamed(panelFor(project)) : panelFor(project);
   return card;
 });
 

@@ -17,6 +17,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px
 .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--ink);color:#fff;font:800 12px/1 -apple-system,sans-serif}
 h1{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:16px 0 6px}
 p{margin:0;color:var(--slate)}
+p a{display:inline-block;padding:4px 0;color:var(--ink);text-underline-offset:3px}
 label{display:block;font-weight:600;font-size:14px;margin:20px 0 6px}
 input{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9ced3;border-radius:9px;background:#fff;color:var(--ink)}
 input:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
@@ -38,6 +39,7 @@ button[disabled]{opacity:.6;cursor:progress}
     <button id="go" type="submit">Open</button>
     <p class="err" id="err" role="alert"></p>
   </form>
+  <p><a href="/resume/">The password is on my résumé</a> · <a href="/">Portfolio</a></p>
 </main>
 <script>
 (() => {

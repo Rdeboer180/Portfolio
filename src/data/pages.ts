@@ -10,12 +10,12 @@ import { PLAYGROUND_PATH } from './playground';
 export type PageKey = 'about' | 'work' | 'playground' | 'tree' | 'notes' | 'resume';
 
 export const PAGES: Record<PageKey, { name: string; path: string }> = {
-  about: { name: 'About', path: '/about' },
+  about: { name: 'About', path: '/about/' },
   work: { name: 'Work', path: '/#projects' },
   playground: { name: 'Playground', path: PLAYGROUND_PATH },
   tree: { name: 'Skill tree', path: '/talent-tree/' },
-  notes: { name: 'Notes', path: '/notes' },
-  resume: { name: 'Résumé', path: '/resume' },
+  notes: { name: 'Notes', path: '/notes/' },
+  resume: { name: 'Résumé', path: '/resume/' },
 };
 
 /** The bar holds four links (Ryan, 27 December 2026); the phone's menu holds all six. */

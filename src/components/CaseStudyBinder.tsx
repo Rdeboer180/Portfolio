@@ -77,6 +77,10 @@ const pointStickers = (el: HTMLDivElement) => {
   el.shadowRoot?.querySelectorAll<HTMLAnchorElement>('a[data-route]').forEach((link) => {
     link.setAttribute('href', reviewHref(link.dataset.route || '/'));
   });
+  // The cards are links too; their own click is the binder's (it flies the card out).
+  el.shadowRoot?.querySelectorAll<HTMLAnchorElement>('.pocket[data-slug] a.card').forEach((link) => {
+    link.setAttribute('href', reviewHref(`/work/${link.closest<HTMLElement>('.pocket')?.dataset.slug}/`));
+  });
 };
 
 // once a visit: a returning homepage (or a strict-mode remount) reuses it
@@ -133,12 +137,13 @@ const build = (el: HTMLDivElement, attempt = 0) => {
       },
     });
     window.mountBinder?.(doc);
+    el.classList.add('is-ready');
     lightPockets(el);
     root.querySelectorAll<HTMLAnchorElement>('a[data-route]').forEach((link) => {
       const to = link.getAttribute('href') ?? '/';
       link.dataset.route = to;
       link.addEventListener('click', (e) => {
-        if (!routerNavigate || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (!routerNavigate || link.target === '_blank' || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         routerNavigate(to);
       });

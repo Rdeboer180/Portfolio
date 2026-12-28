@@ -49,13 +49,15 @@
 // beside it. Both grow from the corner, 0 to 96px, over 400ms on the house
 // curve, and lay flat again the same way. The cut's polygon runs out over
 // the strip to the left, so the strip button (inside the dialog) stays drawn
-// and hoverable.
+// and hoverable. The cut starts 2px past the panel's left edge, on the same
+// fold line: 92vw rarely ends on a whole pixel, and a cut that stopped at the
+// edge left the panel's half pixel behind as a light line up the gap.
 .project-panel__peel { display: none; }
 
 @media (min-width: $breakpoint-lg) {
   // The slide and the cut share the overlay's 400ms; closing, the slide goes in 200ms.
   .project-panel[data-phase] {
-    clip-path: polygon(-100vw 0, 0 0, 0 0, 0 0, 100% 0, 100% 100%, -100vw 100%);
+    clip-path: polygon(-100vw 0, -2px 0, -2px 2px, 0 0, 100% 0, 100% 100%, -100vw 100%);
     transition: transform $overlay-in $ease-out, clip-path 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
   }
   .project-panel[data-phase='closing'] { transition-duration: $overlay-out, 400ms, 400ms; }
@@ -64,7 +66,7 @@
   // while the corner is peeled (the backdrop carries the depth there).
   .project-panel[data-phase='open']:has(> .dismiss-strip:hover),
   .project-panel[data-phase='open']:has(> .dismiss-strip:focus-visible) {
-    clip-path: polygon(-100vw 0, 0 0, 0 96px, 96px 0, 100% 0, 100% 100%, -100vw 100%);
+    clip-path: polygon(-100vw 0, -2px 0, -2px 98px, 96px 0, 100% 0, 100% 100%, -100vw 100%);
     box-shadow: none;
   }
 
@@ -109,7 +111,9 @@
   .project-panel__peel-paper {
     position: absolute;
     inset: 0;
-    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    // Runs 2px past the fold, where the panel's own cut trims it: two cuts on
+    // the same line soften each edge pixel twice, and the fold came out jagged.
+    clip-path: polygon(100% -2px, 100% 100%, -2px 100%);
     // the back of the page: a little darker at the fold, lightest at the corner, as a curl catches light
     background: linear-gradient(135deg, #e4e7ea 50%, #f3f4f6 64%, #ffffff 100%);
   }
@@ -161,7 +165,9 @@ $paper-ease: cubic-bezier(.4, 0, .1, 1);
   box-shadow: 12px 0 24px -4px rgba($color-neutral-dark, .3);
 }
 .project-panel--paper {
-  &, &[data-phase] { transition-duration: $paper-in; transition-timing-function: $paper-ease; }
+  // Only the slide is paper. The corner's cut and shadow keep the peel's 400ms,
+  // or the flap turns over before the gap behind it has opened.
+  &, &[data-phase] { transition-duration: $paper-in, 400ms, 400ms; transition-timing-function: $paper-ease, var(--ease-out), var(--ease-out); }
   > :is(.hero__nav, .project-panel__article) { transition: transform $paper-in $paper-ease; }
   .project-panel__roll { transition: transform $paper-in cubic-bezier(.6, 0, .4, 1); }
   &:not([data-phase='open']) {
@@ -169,7 +175,8 @@ $paper-ease: cubic-bezier(.4, 0, .1, 1);
     .project-panel__roll { transform: none; }
   }
   &[data-phase='closing'] {
-    &, > :is(.hero__nav, .project-panel__article), .project-panel__roll { transition-duration: $paper-out; }
+    > :is(.hero__nav, .project-panel__article), .project-panel__roll { transition-duration: $paper-out; }
+    transition-duration: $paper-out, 400ms, 400ms;
   }
 }
 // The next note is laid over the last one from the same side.

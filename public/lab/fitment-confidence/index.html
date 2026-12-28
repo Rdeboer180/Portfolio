@@ -680,6 +680,7 @@ html.fc-embed-full #pdp{overflow-y:auto;overscroll-behavior:contain;padding-top:
   .pnav__list a[aria-current="page"]{color:#fff}
   .pnav__list a[aria-current="page"]::after{content:'';position:absolute;left:11px;right:11px;bottom:0;height:3px;background:#f03d01;border-radius:2px 2px 0 0}
   .pnav__first{margin-left:10px;padding-left:10px;border-left:1px solid #3a3d46}
+  .pnav__cv{flex:none;padding:16px 0;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
   .pnav a:focus-visible{outline:2px solid #f03d01;outline-offset:-2px;border-radius:4px}
   @media (max-width:760px){.pnav__home span{display:none}.pnav__in{gap:8px;padding:0 10px}.pnav__list a{padding:16px 9px}}
   `;
@@ -687,7 +688,7 @@ html.fc-embed-full #pdp{overflow-y:auto;overscroll-behavior:contain;padding-top:
   const nav = document.createElement('nav');
   nav.className = 'pnav'; nav.setAttribute('aria-label', 'Experience Systems Lab');
   nav.innerHTML = `<div class="pnav__in"><a class="pnav__home" href="https://www.rdeboerdesigns.com/"><b>RD</b><span>Ryan DeBoer</span></a><ul class="pnav__list">${items.map(i =>
-    `<li${i.first ? ' class="pnav__first"' : ''}><a href="${i.href}"${i.id === tab ? ' aria-current="page"' : ''}>${i.label}</a></li>`).join('')}</ul></div>`;
+    `<li${i.first ? ' class="pnav__first"' : ''}><a href="${i.href}"${i.id === tab ? ' aria-current="page"' : ''}>${i.label}</a></li>`).join('')}</ul><a class="pnav__cv" href="https://www.rdeboerdesigns.com/resume/">Résumé</a></div>`;
   document.body.prepend(nav);
 
   // In-page links follow the same scope: the hub and other companies' demos are never offered
@@ -941,6 +942,7 @@ html.fc-embed-full #pdp{overflow-y:auto;overscroll-behavior:contain;padding-top:
       <li>Which retailers and dealer platforms accept a front and rear size in one hand-off today?</li>
     </ol></div>
   </div>
+  <p>I’m Ryan, a product design engineer. <a href="https://www.rdeboerdesigns.com/resume/">See my résumé</a> or <a href="mailto:rdeboer180@gmail.com">email me</a>.</p>
   <div class="nextdemo"><a href="https://www.rdeboerdesigns.com/">← Ryan DeBoer</a><a href="../wheelrack-handoff/">Next: WheelRack, shipped work →</a></div>
 </div></section>
 </main>

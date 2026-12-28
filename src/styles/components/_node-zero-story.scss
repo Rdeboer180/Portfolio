@@ -442,7 +442,7 @@
     #subtitle strong { margin-right: 8px; font-size: 14px; }
     #subtitle strong::after { margin-left: 8px; }
     #pts { right: 12px; top: 62px; scale: .5; transform-origin: 100% 50%; }
-    #pts span:last-child { width: 68px; font-size: 18px; }
+    #pts span:last-child { width: 90px; font-size: 24px; line-height: 26px; }
     #pathway { top: 142px; }
     #horizon { top: 152px; }
     :is(#sky, #sunset) {
@@ -481,7 +481,7 @@
     }
     #story b { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
     #story i { font-size: 12px; }
-    #acts { left: 15px; right: 15px; top: var(--acts); bottom: auto; gap: $spacing-lg; }
+    #acts { left: 15px; right: 15px; top: calc(var(--acts) - 12px); bottom: auto; gap: $spacing-lg; }
     #tools { display: none; }
     #toSkills { display: inline-flex; margin-left: auto; }
     #recap { left: 14px; right: auto; top: calc(var(--acts) + 50px); width: calc(100% - 28px); height: 54px; border: 0; gap: 9px; }

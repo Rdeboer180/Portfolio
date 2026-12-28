@@ -329,6 +329,21 @@ Anything that opens over the page (26 December 2026). Two shapes; what is inside
 - **Internal Padding:** 24px-32px (`$spacing-xl` to `$spacing-2xl`).
 - **Selection-frame variant:** on scroll-into-view, the four corner handles fade in once (staggered across a grid) and then stay put. The perimeter itself does not animate — the craft signal is the vernacular, not motion (see _selection-frame.scss, which says the same thing); on hover the border warms to a 45%-orange tint. This is the card expression of the selection-frame vernacular.
 
+### Study results and study ending (28 December 2026)
+- **Every study opens on three results**, drawn by `StudyResults`: value in Hubot Sans, label in Inter, hairline above, below and between. They sit right under the title and its one-line thesis, before who the client is. The first three `metrics` in `src/data/projects.ts` are the ones shown, so order them by what a hiring reader checks first: the change, then the scale, then the time or team.
+- **A number on a homepage card is stated in the study it opens.** Card rows live in `CARD_ROWS` (`docs/explorations/binder-specimen/build-cards.mjs`), three per card and one on a small card. The card's name is its only heavy type: a figure is Inter 600, never larger than the name, on hairline rows over one soft pane, with no boxes or icons.
+- **Keep the qualifier with the number:** its window ("first month"), its source ("WebPageTest") or "estimated" goes in the label, not in a footnote.
+- **Bars only for a before and after in the same unit.** Pass `span`; both bars are drawn to one scale and a range is hatched to its high end. The bars go under the label. No bar for a count, a percentage, an "up to" or a mix of units. Write "Zero", not a lone 0.
+- **Every study ends the same way,** with `StudyAsk`: one line and an Email me sticker. Nothing else asks for a click there.
+- **Email address:** `CopyEmail` shows it as text with a Copy button, for people whose browser opens no mail app.
+
+### Flat objects that go into something (28 December 2026)
+The About page's CD (`imacScene.js`, `.g3Feed`) is the pattern for any plate, card or tape that a machine takes:
+- **One plane, one cut.** The object lies flat at the height of the opening and its box is cut off at that line, so the part that is in is hidden and the part that is out stays in front.
+- **Two hands.** A push to about halfway, a beat, then the machine pulls the rest. The machine gives a hair, once.
+- **Light stays, print turns.** The label spins to line up; the sheen does not. A shadow gathers under the object and leaves with it.
+- **Put `perspective()` in the transform,** not on a parent that hides its overflow: Safari ignores it there.
+
 ### Ecosystem Node
 The card used on the homepage's How I work board (section 03) (and documented live under Molecules → Ecosystem Node). One shape, three tiers, and the tier is carried by structure rather than by a category colour:
 - **Hub** (Shared Product Context): paper, 1px Ink border, and the `selection-frame` corner handles. It reads as the primary object on the board without taking a hue.

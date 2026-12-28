@@ -281,8 +281,17 @@
   .g3Slot { position: absolute; top: 1.6cqw; left: 23cqw; width: 32cqw; height: 2.9cqw; border-radius: 1.5cqw; background: linear-gradient(transparent 40%, #{$color-neutral-dark} 40% 60%, transparent 60%) 50% / 88% 100% no-repeat, linear-gradient($g3-slot, $g3-slot-edge 40%, #{$g3-mouse-base}); box-shadow: 0 .15cqw .3cqw rgb(255 255 255 / .8), inset 0 0 .4cqw rgb(0 40 0 / .6); }
   .g3Light { position: absolute; top: 5cqw; right: 17.5cqw; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: $g3-led; box-shadow: 0 0 1.4cqw rgb(168 230 60 / .9), inset 0 0 0 .3cqw rgb(255 255 255 / .7); }
   // everything above this box's top edge is inside the machine
-  .g3Feed { position: absolute; z-index: 2; left: 32cqw; top: 55.4cqw; width: 36cqw; height: 46cqw; overflow: hidden; pointer-events: none; perspective: 160cqw; }
-  #opening .g3Disc { position: absolute; left: 3cqw; top: 0; width: 30cqw; height: 30cqw; max-width: none; border-radius: 50%; opacity: 0; }
+  // The feed's top edge is the slot line and cuts off whatever is past it.
+  .g3Feed { position: absolute; z-index: 2; left: 14cqw; top: 55.5cqw; width: 72cqw; height: 48cqw; opacity: 0; overflow: hidden; pointer-events: none; }
+  .g3Disc { position: absolute; left: 50%; top: 0; width: 27cqw; height: 27cqw; margin: -13.5cqw; transform-origin: 50% -30.5cqw; transform-style: preserve-3d; }
+  // the edge of the plate, the printed face, then light that stays put while it turns
+  .g3Disc > * { position: absolute; inset: 0; border-radius: 50%; }
+  .g3Disc > i { transform: translateZ(-.42cqw); background: radial-gradient(circle, transparent 0 13%, $g3-tube 13.5% 14.5%, #{$color-secondary} 15%); }
+  .g3Disc > b { transform: translateZ(.02cqw); background: conic-gradient(from 18deg, rgb(94 108 124 / .3), rgb(255 255 255 / .7) 8%, rgb(94 108 124 / .3) 17%, transparent 30% 42%, rgb(94 108 124 / .26) 50%, rgb(255 255 255 / .7) 58%, rgb(94 108 124 / .26) 66%, transparent 78% 92%, rgb(94 108 124 / .3)); mask: radial-gradient(circle, transparent 0 20%, #{$color-black} 20.5%); box-shadow: inset 0 0 0 .12cqw rgb(255 255 255 / .8); }
+  #opening .g3Disc img { width: 100%; height: 100%; max-width: none; border-radius: 50%; }
+  .g3Under { position: absolute; left: 50%; top: .3cqw; width: 28cqw; height: 5.4cqw; margin-left: -14cqw; opacity: 0; background: radial-gradient(50% 100% at 50% 0, rgb(20 34 12 / .5), transparent); }
+  .g3Lip { position: absolute; left: 50%; top: 0; width: 28.2cqw; height: 1.3cqw; margin-left: -14.1cqw; opacity: 0; background: linear-gradient(rgb(12 20 8 / .62), transparent); }
+  .g3Cast { position: absolute; z-index: 2; left: 33cqw; top: 73cqw; width: 34cqw; height: 11cqw; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgb(14 20 10 / .85), rgb(14 20 10 / .5) 55%, transparent); }
   .g3Cord { pointer-events: none; position: absolute; left: 0; top: 60cqw; width: 100cqw; height: 40cqw; overflow: visible; }
   .g3Cord path { fill: none; stroke: #{$color-notebook-rule}; stroke-width: .9; }
   .g3Keys { position: absolute; z-index: 1; left: 1cqw; top: 70.5cqw; width: 78cqw; height: 23cqw; display: grid; grid-template-columns: 1fr 19%; gap: 1.6cqw; padding: 1.2cqw 1.5cqw 2.2cqw; transform: perspective(120cqw) rotateX(38deg); transform-origin: 50% 0; border-radius: 1.4cqw 1.4cqw 2cqw 2cqw; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .5) 0 2px, rgb(225 230 216 / .5) 2px 3px), #{$color-secondary-light}; box-shadow: 0 .5cqw #{$g3-keyboard-lip}, 0 1.1cqw #{$g3-keyboard-base}, .45cqw 1.65cqw .75cqw rgb(20 30 16 / .32); }
@@ -431,7 +440,8 @@
     .g3Slot { left: 29cqw; }
     .g3Name { top: 69.3cqw; }
     .g3Chin { top: 72.5cqw; }
-    .g3Feed { top: 68.4cqw; }
+    .g3Feed { top: 68.5cqw; }
+    .g3Cast { top: 85cqw; }
     .g3Cord { top: 73cqw; }
     .g3Keys { top: 83.5cqw; width: 74cqw; }
     .g3Puck { top: 89cqw; }

@@ -1,5 +1,5 @@
 import { reviewHref } from "../../utils/reviewRoutes";
-// "One system, from sketch to production": the SystemSizes figure (the site's
+// The system section, led by its result (28 December 2026): the SystemSizes figure (the site's
 // own sizes__ styles), made something to try. Each layer of the source opens
 // to say what it does, and the drift loop runs one real question: my cards
 // got a second link, so does it need its own style?
@@ -25,12 +25,12 @@ const PressSystem: React.FC = () => {
   return (
     <section className="wrap how" aria-labelledby="how-title">
       <div className="sysIntro">
-        <span className="meta">How I work / Design systems</span>
-        <h2 id="how-title">One system, from sketch to production</h2>
-        <p>Cheryl and I used the <a href={reviewHref('/work/wheelrack/')}>WheelRack library</a> across ten retail partners. For Tire Rack’s retail redesign, I matched the <a href={reviewHref('/work/aem-component-system/')}>AEM component library</a> to the names in our Sass.</p>
+        <span className="meta">Design systems</span>
+        <h2 id="how-title">A component library in three weeks. By hand, it took four months.</h2>
+        <p>Claude Code built this <a href={reviewHref('/work/aem-component-system/')}>AEM library</a> to my rules: 44 component sets, named to match the code. The <a href={reviewHref('/work/wheelrack/')}>WheelRack library</a> I built with Cheryl is themed for twelve retail partners.</p>
         <p>On this site, my agents flag changes. I decide what belongs in the system. Take the links on my cards. Do they need their own style?</p>
         <div className="systemLinks">
-          <Link className="btn btn--secondary btn--md" to="/design-system">Open the live system →</Link>
+          <Link className="btn btn--secondary btn--md" to="/design-system/">Open the live system →</Link>
         </div>
       </div>
       <figure className="sizes sizes--source">

@@ -64,8 +64,8 @@ const PageProperties: React.FC = () => {
           </dl>
           <nav className="page-props__links" aria-label="About this page">
             <a href="/notes/how-this-site-works/" onClick={close}>How this page was built</a>
-            <a href="/design-system" onClick={close}>Design system</a>
-            <a href="/sitemap" onClick={close}>Site index</a>
+            <a href="/design-system/" onClick={close}>Design system</a>
+            <a href="/sitemap/" onClick={close}>Site index</a>
           </nav>
           <button type="button" className="page-props__close" onClick={close}>Close</button>
         </div>

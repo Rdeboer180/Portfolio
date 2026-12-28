@@ -969,6 +969,13 @@
   .packLayout .story [aria-live] {
     min-height: 81px;
   }
+  // Under 1051px the closing line stays put (pocketPack.js), so the rule hugs
+  // it: no room is held for the longer lines the desktop trades in.
+  @media (max-width: 1050px) {
+    .packLayout .story,
+    .packLayout .story [aria-live] { min-height: 0; }
+    .packLayout .story p[aria-hidden='true'] { display: none; }
+  }
   .packLayout .story p {
     text-wrap: pretty;
   }
@@ -1106,7 +1113,11 @@
       translate: 0 0;
     }
   }
-  @media (max-width: 799px) {
+  // The narrowest tablets: the notebook comes in, so the screen never cuts it.
+  @media (min-width: 720px) and (max-width: 833px) {
+    .packLayout .visual .sheet { right: calc(50% - 190px); }
+  }
+  @media (max-width: 719px) {
     .packLayout.wrap .visual {
       height: 390px;
     }

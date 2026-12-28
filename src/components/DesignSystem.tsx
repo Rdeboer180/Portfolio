@@ -1033,7 +1033,7 @@ const DesignSystem: React.FC = () => {
           <span>{snapshot.components} components</span>
           <span>{snapshot.tokens} colour tokens</span>
           <span>{snapshot.sections} rule sections</span>
-          <span>{snapshot.rawColours} raw colours to absorb</span>
+          <span>{snapshot.rawColours} colors to move onto tokens</span>
         </p>
       </header>
 

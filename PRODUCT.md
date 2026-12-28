@@ -39,7 +39,7 @@ Ryan builds design systems that live across Figma, production code, and the tool
 
 ## Evidence on Hand
 
-- Ten public case studies at /work/* (two more render direct-link only, noindexed) (WheelRack, Tire Categories, AEM component system, Tire Rack Winter, Heatherwood, Landing Pages, Design Enablement, LoopStack, PlayDraft), several with real metrics (e.g. +400% category entry and +50% conversion; 200+ design tokens and 50+ Storybook components; partner adoption 6 to 10).
+- Ten public case studies at /work/* (two more render direct-link only, noindexed) (WheelRack, Tire Categories, AEM component system, Tire Rack Winter, Heatherwood, Landing Pages, Design Enablement, LoopStack, PlayDraft), several with real metrics (e.g. +400% category entry and +50% conversion; 200+ design tokens and 50+ Storybook components; retail partners 6 to 12).
 - Named, attributed testimonials from managers, peers, and a principal front-end developer.
 - Fifteen published notes; a live /design-system token page; the ryan-design-taste skill published as a downloadable Markdown artifact.
 - Real metrics and quotes only. Future work must never fabricate numbers, testimonials, or endorsements, and must keep every quote attributable.

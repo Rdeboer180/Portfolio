@@ -37,7 +37,7 @@ const NotFoundPage: React.FC = () => {
         <Link className="btn btn--primary btn--md" to="/#projects">
           See the work
         </Link>
-        <Link className="btn btn--secondary btn--md" to="/notes">
+        <Link className="btn btn--secondary btn--md" to="/notes/">
           Read the notes
         </Link>
         <a className="not-found__contact" href={EMAIL_HREF}>

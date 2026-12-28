@@ -137,7 +137,7 @@ const NOTES: Record<string, (p: NoteProps) => React.ReactNode> = {
       <h3>South Bend, Saturdays</h3>
       <h2 id="desk-note-title">My GOAT athletes</h2>
       <PlayDraftIntro topic="athletes" />
-      <p>Home is South Bend, Indiana, and in the fall Saturdays belong to Notre Dame. Drafted from PlayDraft’s GOAT Athletes pack.</p>
+      <p>Home is just outside South Bend, Indiana, and in the fall Saturdays belong to Notre Dame. Drafted from PlayDraft’s GOAT Athletes pack.</p>
       <DraftRoom spec={DRAFTS.goat} />
       <FromPlayDraft />
     </>

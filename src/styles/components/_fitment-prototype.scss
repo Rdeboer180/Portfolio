@@ -70,6 +70,7 @@ $fp-mark: #fff1c9;
 .fp-switch {
   margin-left: auto;
   display: inline-flex;
+  min-height: 24px;
   align-items: center;
   gap: 6px;
   cursor: pointer;
@@ -150,6 +151,7 @@ $fp-mark: #fff1c9;
 
 .fp-radio {
   display: inline-flex;
+  min-height: 24px;
   align-items: center;
   gap: 6px;
   cursor: pointer;

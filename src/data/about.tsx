@@ -190,7 +190,7 @@ export const processBeats: ProcessBeat[] = [
       'patterns, and the rules written down for people and agents alike. A polished answer to the ' +
       'wrong question is still wrong.',
     cost: 'I spent six weeks on studio names before I asked which question a name had to answer.',
-    evidence: { label: 'The design system this site runs on, live', to: '/design-system' },
+    evidence: { label: 'The design system this site runs on, live', to: '/design-system/' },
     relation: 'Leads to 02.',
   },
   {
@@ -205,7 +205,7 @@ export const processBeats: ProcessBeat[] = [
     cost: 'Stay in the file and the screen gets built twice, the second time after someone approved the first.',
     evidence: {
       label: 'PlayDraft: Figma to React Native to TestFlight in twelve weeks',
-      to: '/work/playdraft',
+      to: '/work/playdraft/',
     },
     relation: 'Two-way with 03: exploring and learning trade places as often as the work needs.',
   },
@@ -218,7 +218,7 @@ export const processBeats: ProcessBeat[] = [
       'orange that fails contrast at 14px. I stay through QA and after launch. When I report ' +
       'results, I separate what we measured from what I think contributed.',
     cost: 'PlayDraft\u2019s competitive clock is thirty seconds. The notification that shipped told players they had two minutes.',
-    evidence: { label: 'Eight times my first idea was wrong', to: '/notes/eight-wrong-first-drafts' },
+    evidence: { label: 'Eight times my first idea was wrong', to: '/notes/eight-wrong-first-drafts/' },
     relation: 'Two-way with 02. Leads to 04.',
   },
   {
@@ -230,7 +230,7 @@ export const processBeats: ProcessBeat[] = [
       'Writing the judgment down once, as a skill the agent loads before any visual work, did. ' +
       'The system has done its job when the team makes the next good decision without me in the room.',
     cost: 'Someone rebuilds the same component, and the product ships both versions.',
-    evidence: { label: 'A design-taste system an agent can follow', to: '/notes/ryan-design-taste-skill' },
+    evidence: { label: 'A design-taste system an agent can follow', to: '/notes/ryan-design-taste-skill/' },
     relation: 'Returns to 01. The loop has no finish line.',
   },
 ];
@@ -370,7 +370,7 @@ export const strengthRows: StrengthRow[] = [
       {
         kind: 'artifact',
         label: 'Two files keep the brand from drifting',
-        to: '/notes/governance-in-markdown',
+        to: '/notes/governance-in-markdown/',
       },
     ],
   },

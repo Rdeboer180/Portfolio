@@ -48,7 +48,7 @@ const WhyMe: React.FC = () => (
           </p>
           {/* The way to the About page, as a secondary button that says whose page it is:
               Ryan's face (a 96px, 4 KB crop of the hero photo) and "More about me". */}
-          <Link to="/about" className="btn btn--secondary btn--md why-me__more">
+          <Link to="/about/" className="btn btn--secondary btn--md why-me__more">
             <img className="why-me__more-face" src="/images/hero/ryan-deboer-avatar-96.jpg" alt="" width={24} height={24} loading="lazy" decoding="async" />
             More about me <span aria-hidden="true">→</span>
           </Link>

@@ -20,7 +20,7 @@ const PressNotebook: React.FC = () => {
     <section className="press-nb" id="notes" aria-labelledby="notebook-title" onPointerOver={preloadNotePage} onFocus={preloadNotePage}>
       <div className="press-nb__sheet" ref={root}>
         <div className="intro">
-          <small>02 / Writing</small>
+          <small>Writing</small>
           <h2 className="press-nb__title" id="notebook-title">Sunday notes</h2>
           <div className="topics">
             {TOPICS.map((t, i) => (
@@ -32,7 +32,7 @@ const PressNotebook: React.FC = () => {
               {TOPICS.map((t) => <option key={t.key} value={t.key}>{t.title}</option>)}
             </select>
           </label>
-          <Link className="all text-link" to="/notes">All notes <i aria-hidden="true">→</i></Link>
+          <Link className="all text-link" to="/notes/">All notes <i aria-hidden="true">→</i></Link>
         </div>
         <div className="pad">
           <div className="book">

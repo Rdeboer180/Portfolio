@@ -34,7 +34,7 @@
 
   &__tag {
     font-family: $font-family-mono;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
     color: $color-secondary-dark;
   }
@@ -89,7 +89,7 @@
     margin: 0 0 $spacing-md;
     font-size: $font-size-body-sm;
 
-    dt { font-family: $font-family-mono; font-size: 11px; color: $color-neutral-muted; padding-top: 2px; }
+    dt { font-family: $font-family-mono; font-size: 12px; color: $color-neutral-muted; padding-top: 2px; }
     dd { margin: 0; color: $color-neutral-standard; }
   }
 
@@ -257,7 +257,7 @@
     border: 1px solid $color-neutral-light;
     border-radius: $radius-sm;
     font-family: $font-family-mono;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
     color: $color-neutral-standard;
     white-space: nowrap;
@@ -275,7 +275,7 @@
     max-width: var(--width-wide);
     margin: 0 0 $spacing-2xl;
 
-    dt { font-family: $font-family-mono; font-size: 11px; color: $color-secondary-dark; margin-bottom: $spacing-xs; }
+    dt { font-family: $font-family-mono; font-size: 12px; color: $color-secondary-dark; margin-bottom: $spacing-xs; }
     dd { margin: 0; font-size: $font-size-body; line-height: 1.6; color: $color-neutral-dark; }
   }
 
@@ -424,7 +424,7 @@
   &__row-label {
     margin: $spacing-sm 0 $spacing-xs;
     font-family: $font-family-mono;
-    font-size: 11px;
+    font-size: 12px;
     color: $color-secondary-dark;
   }
 

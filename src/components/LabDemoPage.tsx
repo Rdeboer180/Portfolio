@@ -97,7 +97,7 @@ const LabDemoPage: React.FC<{ demo?: keyof typeof DEMOS }> = ({ demo = 'fitment'
         style={{ height }}
       />
       {demo === 'playground'
-        ? <NextRow page to="/notes" title="Read Sunday notes" meta={`${NOTES_BY_DATE.length} notes`} />
+        ? <NextRow page to="/notes/" title="Read Sunday notes" meta={`${NOTES_BY_DATE.length} notes`} />
         : <NextRow page to="/prototypingPlayground/" title="Open the playground" meta="Prototypes" />}
       <Footer />
     </div>

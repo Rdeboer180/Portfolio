@@ -2,6 +2,8 @@ import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useParams, useLocation, useNavigate, useNavigationType, Navigate } from 'react-router-dom';
 import PageShell from './components/PageShell';
 import { isPanelRoute, panelHome } from './utils/panelRoutes';
+import projects from './data/projects';
+import { getNote } from './data/notes';
 import { isReviewPath, REVIEW_BASE } from './utils/reviewRoutes';
 import { usePanelNavigation } from './hooks/usePanelNavigation';
 import { useFocusOnPress } from './hooks/useFocusOnPress';
@@ -173,9 +175,14 @@ function CaseStudyRoute() {
   const { slug } = useParams<{ slug: string }>();
   return (
     <PageShell>
-      <CaseStudyPage slug={slug ?? ''} />
+      {projects.some((p) => p.slug === slug) ? <CaseStudyPage slug={slug ?? ''} /> : <NotFoundPage />}
     </PageShell>
   );
+}
+
+function NoteRoute() {
+  const { slug } = useParams<{ slug: string }>();
+  return <PageShell>{getNote(slug ?? '') ? <NotePage /> : <NotFoundPage />}</PageShell>;
 }
 
 /**
@@ -260,7 +267,7 @@ function AppRoutes() {
         {/* 22 Dec 2026, on trial: About as a set of drafts. The desk page stays at /about-desk to compare. */}
         <Route path="/about" element={<PageShell><AboutChannelPage /></PageShell>} />
         <Route path="/about-desk" element={<PageShell><AboutDeskPage key="about" variant="hybrid" flavor="c" /></PageShell>} />
-        <Route path="/about-desk/*" element={<Navigate to="/about" replace />} />
+        <Route path="/about-desk/*" element={<Navigate to="/about/" replace />} />
         <Route path="/resume" element={<PageShell><ResumePage /></PageShell>} />
         {/* Preserve the case-study URLs linked from the approved resume PDF. */}
         <Route path="/wheelrack" element={<Navigate to="/work/wheelrack/" replace />} />
@@ -276,11 +283,11 @@ function AppRoutes() {
             host ever allows one. */}
         <Route
           path="/work/tire-rack-winter"
-          element={<Navigate to="/work/seasonal-content-system" replace />}
+          element={<Navigate to="/work/seasonal-content-system/" replace />}
         />
         <Route path="/work/:slug" element={<CaseStudyRoute />} />
         <Route path="/notes" element={<PageShell><NotesPage /></PageShell>} />
-        <Route path="/notes/:slug" element={<PageShell><NotePage /></PageShell>} />
+        <Route path="/notes/:slug" element={<NoteRoute />} />
         <Route path="/sitemap" element={<PageShell><SitemapPage /></PageShell>} />
         {/* the Tire Fitment Prototype under the site's own nav and footer; the trackpad on /about opens it */}
         <Route path="/demo/tire-fitment" element={<PageShell><LabDemoPage /></PageShell>} />
@@ -300,7 +307,7 @@ function AppRoutes() {
         <Route path="*" element={<PageShell><NotFoundPage /></PageShell>} />
       </Routes>
       {background && <ProjectPanel fromNavigation={readingReady} overlay={<UnlockChrome />}><Routes key={location.pathname} location={location}>
-        <Route path="/work/tire-rack-winter" element={<Navigate to="/work/seasonal-content-system" replace />} />
+        <Route path="/work/tire-rack-winter" element={<Navigate to="/work/seasonal-content-system/" replace />} />
         <Route path="/work/:slug" element={<PanelCaseStudy />} />
         <Route path="/notes/:slug" element={<NotePage panel />} />
       </Routes></ProjectPanel>}

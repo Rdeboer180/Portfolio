@@ -202,39 +202,6 @@
     figcaption span { display: block; margin-top: $spacing-xs; color: $color-neutral-muted; font-weight: $font-weight-regular; }
   }
 
-  // Three of the study's own results, read before its first picture. A locked
-  // study shows them too: they are already public.
-  &__lead-results {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: $spacing-xl 0 0;
-    border-block: 1px solid $color-secondary-light;
-
-    > div {
-      display: flex;
-      flex-direction: column-reverse;
-      justify-content: flex-end;
-      padding: $spacing-lg $spacing-lg $spacing-lg 0;
-      + div { padding-left: $spacing-lg; border-left: 1px solid $color-secondary-light; }
-    }
-
-    dd {
-      margin: 0;
-      font: #{$font-weight-extrabold} clamp(26px, 3vw, 36px)/1.1 $font-family-heading;
-      letter-spacing: -0.035em;
-      color: $color-neutral-dark;
-    }
-    dt { margin-top: $spacing-xs; font-size: $font-size-body-sm; line-height: 1.45; color: $color-neutral-standard; }
-
-    @media (max-width: $breakpoint-sm) {
-      grid-template-columns: minmax(0, 1fr);
-      > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: baseline; gap: $spacing-md; padding: $spacing-md 0; }
-      > div + div { padding-left: 0; border-left: 0; border-top: 1px solid $color-secondary-light; }
-      > div dd { grid-column: 1; grid-row: 1; font-size: 24px; }
-      > div dt { grid-column: 2; grid-row: 1; margin: 0; }
-    }
-  }
-
   // ==========================================
   // Featured Image
   // ==========================================
@@ -1568,45 +1535,6 @@
 // Two-stream taxonomy (hero) + internal artifacts
 // ============================================
 
-// Eyebrow row grows a stream chip + full stream name beside "Case Study"
-.cs .cs__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: $spacing-sm;
-}
-
-.cs__stream-chip {
-  font-family: $font-family-mono;
-  font-size: 10px;
-  font-weight: $font-weight-medium;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: $radius-full;
-  padding: 3px 9px;
-  white-space: nowrap;
-
-  &--professional {
-    background: $color-primary-light;
-    color: $color-primary-dark;
-    border: 1px solid rgba($color-primary, 0.35);
-  }
-
-  &--passion {
-    background: $color-white;
-    color: $color-primary;
-    border: 1px dashed $color-primary;
-  }
-}
-
-.cs__stream-name {
-  font-family: $font-family-mono;
-  font-size: $font-size-caption;
-  letter-spacing: 0.06em;
-  color: $color-neutral-muted;
-  text-transform: none;
-}
-
 // Non-link artifact chips (internal tooling — nothing public to link)
 .cs__artifact-chip {
   font-family: $font-family-primary;
@@ -1789,3 +1717,6 @@
 
   &:first-child { margin-top: 0; }
 }
+
+// The kind of work and its years, over the title: the overview's own line (_project-overview.scss).
+.cs .cs__eyebrow { display: block; font: 400 #{$font-size-caption}/1.5 $font-family-mono; letter-spacing: 0; color: $color-text-secondary; }

@@ -6,7 +6,7 @@ type Brand = { name: string; src?: string; wordmark?: boolean };
 
 const BRANDS: Record<string, Brand> = {
   wheelrack: { name: 'WheelRack' },
-  playdraft: { name: 'PlayDraft', src: '/images/brands/playdraft-on-white.svg' },
+  playdraft: { name: 'PlayDraft', src: '/images/brands/playdraft-on-white.webp' },
   heatherwood: { name: 'Heatherwood Equestrian Academy', src: '/images/brands/heatherwood.svg', wordmark: true },
   loopstack: { name: 'LoopStack', src: '/images/brands/loopstack.svg' },
   // The study leads with the clinic brand; the app icon stays in the app's own captures.

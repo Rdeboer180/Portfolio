@@ -11,6 +11,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
+  padding-block: 4px; // 24px or taller on its own line
   font-family: $font-family-primary;
   @include link;
 

@@ -30,7 +30,7 @@ const SelectedWork: React.FC = () => {
           {orderedProjects().map((project, index) => (
             <Link
               key={project.slug}
-              to={`/work/${project.slug}`}
+              to={`/work/${project.slug}/`}
               className={`selected-work__card ${['wheelrack', 'seasonal-content-system', 'landing-pages'].includes(project.slug) ? 'selected-work__card--reverse' : ''}`}
             >
               <div className="selected-work__card-body">

@@ -2,7 +2,7 @@ import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import '../styles/components/_project-panel.scss';
 import { useUnlock } from '../context/UnlockContext';
-import { isNoteRoute, panelHome } from '../utils/panelRoutes';
+import { isNoteRoute, panelHome, panelTitle } from '../utils/panelRoutes';
 import ReadingErrorBoundary from './ReadingErrorBoundary';
 import DismissStrip from './DismissStrip';
 import OverlayButton from './OverlayButton';
@@ -231,7 +231,7 @@ export default function ProjectPanel({ children, overlay, fromNavigation = false
     />
     {note && <span className="project-panel__roll" aria-hidden="true" />}
     <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
-    <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">Loading…</p>}><div key={location.pathname} className={`project-panel__content${turned ? ' project-panel__content--turned' : ''}`}>{children}</div></Suspense></ReadingErrorBoundary></div>
+    <div ref={scroller} className="project-panel__article"><ReadingErrorBoundary key={location.pathname}><Suspense fallback={<p className="project-panel__loading" role="status">{`Opening ${panelTitle(location.pathname) ?? 'the page'}…`}</p>}><div key={location.pathname} className={`project-panel__content${turned ? ' project-panel__content--turned' : ''}`}>{children}</div></Suspense></ReadingErrorBoundary></div>
     {overlay}
   </dialog>;
 }

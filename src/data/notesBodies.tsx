@@ -645,6 +645,7 @@ changed.`}</code>
   ),
   'steering-into-aem': (
     <>
+      <p><em>Updated November 26, 2026: the Author view described here is switched off. The last paragraph says why.</em></p>
       <p>Since I started this portfolio, I have wanted it to show how I think, what I can do, and what I am good at. The constraint has never changed. My strongest case studies are employer work, so they sit behind a password, and the work cannot do the heavy lifting on its own. The page around it has to.</p>
       <p>So I keep adding and refining, and I keep watching that no single section gets too loud. One thing the page had never shown was AEM. It mentioned twelve years of it in prose on page after page and showed none of it, even after I wrote about where AEM authoring is heading, including Adobe&rsquo;s Experience Workspace, in <Link to="/notes/aem-meeting-authors-where-they-work/">AEM is starting to meet authors where they work</Link>. Everything a visitor could see spoke Figma: selection frames, a layers panel, spec annotations around the portrait.</p>
       <p>The push came from <a href="https://jessa.art" target="_blank" rel="noopener noreferrer">Jessa Wolfe&rsquo;s portfolio</a>, which she built as a living design canvas. Her post about it made a point I agree with: AI can get a build started, and taste decides whether anyone loves it. I did not want her canvas. I wanted my own vernacular, and the one I know best is the authoring environment.</p>
@@ -683,7 +684,8 @@ changed.`}</code>
 
       <h2>What Claude did, and what I decided</h2>
       <p>Claude researched the reference, proposed most of the AEM mapping, built the components, tested them at desktop and phone widths, and ran the deploys. I set the rules, chose AEM over another canvas, and made the calls that shaped how it feels: Publisher instead of Preview, Asset Panel instead of Side Panel, a docked panel instead of an overlay, cards that run white to their bottom edge, and WheelRack filed under Product Design, where it belongs as a full design system and a 0 to 1 product.</p>
-      <p>I do not know yet how many people will find the switch. The ones I hope find it have authored in AEM themselves, and I suspect they will recognize the locked component before they read a word of it. If that is you, switch to Author in the bottom corner of the <Link to="/">homepage</Link> and tell me what I got wrong.</p>
+      <p>I do not know yet how many people will find the switch. The ones I hope find it have authored in AEM themselves, and I suspect they will recognize the locked component before they read a word of it.</p>
+      <p>That was the problem with it. For everyone else the switch was noise, so on November 26 I turned it off. The code is still there, and it comes back the next time I&rsquo;m talking with a team that works in AEM.</p>
     </>
   ),
   'visual-problem-solver': (
@@ -748,7 +750,7 @@ changed.`}</code>
 
       <h2>At a larger company, the system has to be findable first</h2>
       <p>On a site I run alone, a comment on my own PR is enough. In a larger organization those tools have to reach everyone: anyone should be able to see what exists, reference it accurately, and build inside it, on a canvas or in the browser. A component nobody can find gets rebuilt, and every rebuild is drift.</p>
-      <p>That&rsquo;s why the inventory here is public. The <a href="/system/catalog.json">system catalog</a> is the same list the review reads, and the <Link to="/design-system">live system</Link> draws the reviewer on the board.</p>
+      <p>That&rsquo;s why the inventory here is public. The <a href="/system/catalog.json">system catalog</a> is the same list the review reads, and the <Link to="/design-system/">live system</Link> draws the reviewer on the board.</p>
       <p>A playground makes wrong things fast. An idea from it isn&rsquo;t a contribution until it passes the same review as everything else.</p>
 
       <h2>One level deeper: a last gate nothing talks its way past</h2>
@@ -782,7 +784,7 @@ changed.`}</code>
       <p>
         <Link to="/work/playdraft/">PlayDraft</Link> is the public study where the whole loop is
         visible: Figma, a token-governed build, Maestro QA, and the{' '}
-        <Link to="/design-system">live system</Link>.
+        <Link to="/design-system/">live system</Link>.
       </p>
     </>
   ),
@@ -1322,7 +1324,7 @@ changed.`}</code>
       <p>
         I keep a running file of decisions that went the wrong way first. Not bugs exactly. Decisions:
         the moment where I had a clear, confident answer and something measurable
-        disagreed with it. Eight of them came out of <Link to="/work/playdraft">PlayDraft</Link> in
+        disagreed with it. Eight of them came out of <Link to="/work/playdraft/">PlayDraft</Link> in
         one stretch of build work. Six were caught before a player ever saw them. Two were not.
       </p>
       <p>
@@ -1680,8 +1682,8 @@ excluded    Angle brackets, pixel grids, terminal type,
       <h2>Consistency you can verify</h2>
       <p>
         This is the same move as the rest of the site. The{' '}
-        <Link to="/design-system">design system</Link> renders every token on a live page. The{' '}
-        <Link to="/notes/ryan-design-taste-skill">design-taste skill</Link> encodes the judgment
+        <Link to="/design-system/">design system</Link> renders every token on a live page. The{' '}
+        <Link to="/notes/ryan-design-taste-skill/">design-taste skill</Link> encodes the judgment
         behind it. PRODUCT.md and DESIGN.md close the loop: the record a person reads and the
         record an agent reads are the same record. If a value isn&rsquo;t in them, new work
         doesn&rsquo;t get to use it.
@@ -1713,7 +1715,7 @@ excluded    Angle brackets, pixel grids, terminal type,
         The foundation is a small token system. A primary orange with light, muted, and dark
         roles. Two neutral ramps, an 8-step spacing scale, a radius set I actually stuck to.
         All of it lives on a page you can open right now:{' '}
-        <Link to="/design-system">the design system</Link> renders every token the site
+        <Link to="/design-system/">the design system</Link> renders every token the site
         consumes. If a value isn&rsquo;t on that page, the site doesn&rsquo;t use it. That rule
         has caught me more than once.
       </p>
@@ -1750,9 +1752,9 @@ excluded    Angle brackets, pixel grids, terminal type,
         hiring-manager lens, dead-link sweeps, image consistency checks. They draft, too. But
         every visual direction starts from a reference I picked, every finding gets verified
         before it ships, and the judgment layer is documented in{' '}
-        <Link to="/notes/ryan-design-taste-skill">my note on the installable design-taste skill</Link> so the tools
+        <Link to="/notes/ryan-design-taste-skill/">my note on the installable design-taste skill</Link> so the tools
         inherit my standards instead of their defaults. The brand rules themselves live in{' '}
-        <Link to="/notes/governance-in-markdown">my note on the two files an agent reads before it builds</Link>.
+        <Link to="/notes/governance-in-markdown/">my note on the two files an agent reads before it builds</Link>.
       </p>
       <p>
         AI speeds up exploration. I stay responsible for the decisions, the details, and the
@@ -1815,7 +1817,7 @@ SYSTEM_RIGOR      how strongly output maps to tokens + production
       </Callout>
       <p>
         You can read the rules, then look at{' '}
-        <Link to="/design-system">the system this site runs on</Link> and the{' '}
+        <Link to="/design-system/">the system this site runs on</Link> and the{' '}
         <Link to="/work/playdraft/">PlayDraft case study</Link>, and decide for yourself
         whether the output matches the standard. The selection-frame cards and the
         text-selection highlight both came out of this loop. An agent proposed directions, the
@@ -2078,8 +2080,8 @@ description: Conservative product-risk framework for DraftPacks
       <p>
         Maybe the next evolution of design systems isn&rsquo;t another component library. Maybe
         it&rsquo;s making everything we&rsquo;ve learned portable:{' '}
-        <Link to="/design-system">tokens on a live page</Link>,{' '}
-        <Link to="/notes/ryan-design-taste-skill">judgment as an installable skill</Link>.
+        <Link to="/design-system/">tokens on a live page</Link>,{' '}
+        <Link to="/notes/ryan-design-taste-skill/">judgment as an installable skill</Link>.
       </p>
     </>
   ),
@@ -2117,7 +2119,7 @@ description: Conservative product-risk framework for DraftPacks
         plausible. The correction is the same one it always was. Build it, look at it in the
         real context at the real size with real content, and be honest about what you see. On
         this site that discipline is written down as{' '}
-        <Link to="/notes/ryan-design-taste-skill">a skill my agents load</Link>, with an
+        <Link to="/notes/ryan-design-taste-skill/">a skill my agents load</Link>, with an
         anti-defaults list and a pre-flight check that exist specifically to stop plausible
         from passing for finished.
       </p>

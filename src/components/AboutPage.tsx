@@ -83,7 +83,7 @@ const AboutPage: React.FC = () => {
             </p>
             <p className="about-page__transition-note">
               This site is one working example. The decisions behind it live in{' '}
-              <Link to="/notes" className="about-page__transition-notes-link">the notes</Link>,
+              <Link to="/notes/" className="about-page__transition-notes-link">the notes</Link>,
               alongside the systems, mistakes, and open questions that shaped the work.
             </p>
             <LinkedInLink

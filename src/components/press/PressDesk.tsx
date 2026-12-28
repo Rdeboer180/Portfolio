@@ -204,7 +204,7 @@ const PressDesk: React.FC = () => {
     <section className="bench" id="play" aria-labelledby="play-title">
       <div className="wrap">
         <div>
-          <span className="meta">03 / Prototypes</span>
+          <span className="meta">Prototypes</span>
           <h2 id="play-title">Playground</h2>
           <p className="restless">Restless, on purpose. Ruthlessly curious.</p>
           <div className="catalog">

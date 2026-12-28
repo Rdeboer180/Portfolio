@@ -13,9 +13,8 @@
   padding: $section-pad-y 0;
 
   &__container {
-    max-width: $container-max-width;
+    width: min(#{$container-max-width}, 92vw);
     margin: 0 auto;
-    padding: 0 $container-padding-x;
   }
 
   // ==========================================
@@ -259,7 +258,7 @@
 
   &__team-score-tag {
     font-family: $font-family-mono;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.04em;
     color: $color-neutral-standard;
     background: $color-secondary-lightest;
@@ -332,7 +331,7 @@
     min-width: 5ch;
     text-align: center;
     font-family: $font-family-mono;
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.08em;
     color: $color-neutral-muted;
@@ -483,7 +482,7 @@
   &__preview {
     margin-top: 3px;
     font-family: $font-family-heading;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: $font-weight-semibold;
     line-height: 1.4;
     letter-spacing: 0.06em;
@@ -602,16 +601,10 @@
     justify-content: space-between;
     gap: $spacing-md;
     margin: 0 $spacing-xl 20px;
-    padding: 8px 8px 8px 16px;
-    border: 1px solid rgba(27, 27, 27, 0.2);
-    border-radius: $radius-lg;
-    color: $color-neutral-muted;
+    padding: 12px 0 0;
+    border-top: 1px solid rgba(27, 27, 27, 0.12);
+    color: $color-neutral-dark;
     font-size: 15px;
-    text-decoration: none;
-    transition: border-color $transition-fast;
-
-    &:hover { border-color: $color-neutral-dark; }
-    &:focus-visible { outline: 2px solid $color-primary-dark; outline-offset: 2px; }
   }
 
   &__send {
@@ -726,7 +719,7 @@
     &__stack { grid-template-columns: 1fr; }
     &__stack > .testimonials__avatar { display: none; }
     &__thread p { font-size: 15px; }
-    &__composer { flex-wrap: wrap; margin: 0 $spacing-lg $spacing-lg; padding: 12px; }
+    &__composer { flex-wrap: wrap; margin: 0 $spacing-lg $spacing-lg; padding: 12px 0 0; }
     &__send { height: 44px; }
   }
 }
@@ -1040,7 +1033,7 @@
     gap: 12px;
     margin-top: auto;
     padding: 0 28px 24px;
-    font: 400 11px/16px var(--font-mono);
+    font: 400 12px/16px var(--font-mono);
     color: $color-secondary-dark;
   }
   .testimonials__ticks {
@@ -1092,7 +1085,7 @@
     gap: 8px;
     margin: 6px 0 0;
     padding-left: 2px;
-    font: 400 11px/16px var(--font-mono);
+    font: 400 12px/16px var(--font-mono);
     color: $color-secondary-dark;
     animation: testimonials-fade 320ms ease-out 2200ms both;
     i { width: 7px; height: 7px; background: $color-primary; }
@@ -1115,7 +1108,7 @@
     .testimonials__bezel { padding: 12px; border-radius: 27px; }
     .testimonials__camera { top: 3px; width: 5px; height: 5px; left: calc(50% - 2px); }
     .testimonials__screen { border-radius: 14px; }
-    .testimonials__status { height: 20px; padding: 0 14px; font-size: 10px; }
+    .testimonials__status { height: 20px; padding: 0 14px; font-size: 12px; }
     .testimonials__people { flex: none; }   // stacked, the list's width would read as its height
     .testimonials__frame, .testimonials__meter, .testimonials__unread { display: none; }
     .testimonials__list { padding-top: 8px; }

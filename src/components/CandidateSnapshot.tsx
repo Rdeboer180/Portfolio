@@ -14,7 +14,7 @@ interface CandidateSnapshotProps {
 }
 
 export const FACTS = [
-  { label: 'Location', value: 'South Bend, Indiana' },
+  { label: 'Location', value: 'Granger, Indiana' },
   { label: 'Availability', value: 'Open to remote roles (US)' },
   { label: 'Experience', value: '16+ years' },
 ];
@@ -35,7 +35,7 @@ const Facts: React.FC = () => (
 const Links: React.FC = () => (
   <div className="candidate-snapshot__links">
     <a href={EMAIL_HREF} className="candidate-snapshot__link">Email</a>
-    <Link to="/resume" className="candidate-snapshot__link">Résumé</Link>
+    <Link to="/resume/" className="candidate-snapshot__link">Résumé</Link>
     <LinkedInLink label="LinkedIn" surface="candidate_snapshot" className="candidate-snapshot__link" />
   </div>
 );

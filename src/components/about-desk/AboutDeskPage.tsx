@@ -472,10 +472,10 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
 
           {hybrid && (
             <div className="about-desk__links">
-              <Link to="/about" aria-current="page">About</Link>
+              <Link to="/about/" aria-current="page">About</Link>
               <Link to="/#projects">Work</Link>
-              <Link to="/notes">Notes</Link>
-              <Link to="/resume">Résumé</Link>
+              <Link to="/notes/">Notes</Link>
+              <Link to="/resume/">Résumé</Link>
             </div>
           )}
           {hybrid ? (
@@ -600,11 +600,11 @@ const AboutDeskPage: React.FC<{ variant?: 'desk' | 'contained' | 'hybrid'; flavo
             </div>
             <h3>Elsewhere on the site</h3>
             <div className="about-desk__flyout-links">
-              <Link to="/notes">Notes</Link>
+              <Link to="/notes/">Notes</Link>
               <Link to="/talent-tree/">Skill tree</Link>
-              <Link to="/design-system">Design system</Link>
-              <Link to="/sitemap">Site index</Link>
-              <Link to="/resume">Résumé</Link>
+              <Link to="/design-system/">Design system</Link>
+              <Link to="/sitemap/">Site index</Link>
+              <Link to="/resume/">Résumé</Link>
             </div>
             <p className="about-desk__fine">© {new Date().getFullYear()} {SITE.name}</p>
           </aside>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { verifyPassword } from '../utils/unlock';
 import { rememberSealKeyFor } from '../utils/sealedMedia';
+import { reviewHref } from '../utils/reviewRoutes';
 import OverlayButton from './OverlayButton';
 
 type Variant = 'case-study' | 'site';
@@ -27,21 +27,20 @@ interface PasswordModalProps {
 
 // The binder's lock dialog is the model (Ryan, 21 October): it names the
 // study, says in one sentence why it is locked, and offers the two ways on.
-// overviewFirst: the primary button reads the overview and the secondary opens
-// the password field (a named study); otherwise Unlock leads, as before.
-type Copy = { title: string; body: string; primary: string; secondary: string; overviewFirst?: boolean };
+// Both ways are on one screen (28 December 2026): the overview button and the
+// password field, with where to find the password beside the field.
+// overviewFirst: reading the overview is the primary action (a named study).
+type Copy = { title: string; body: string; without: string; overviewFirst?: boolean };
 const COPY: Record<Variant, Copy> = {
   'case-study': {
     title: 'These screens are password protected',
-    body: 'They include employer or client work. Unlock them to see the screens, or keep reading without them.',
-    primary: 'Unlock',
-    secondary: 'Keep reading without them',
+    body: 'They include employer or client work. The rest of the study is open.',
+    without: 'Keep reading without them',
   },
   site: {
     title: 'See the full case studies',
-    body: "Their screens include employer and client work, so the studies are password protected. Unlock them once and this device stays unlocked, or continue to the public overviews and you won't be asked again here.",
-    primary: 'Unlock',
-    secondary: 'Continue without a password',
+    body: 'Their screens include employer work. Unlock them once and this device stays unlocked.',
+    without: 'Continue without a password',
   },
 };
 // A named study leads with the door that works for everyone (canvas N1, 10
@@ -50,8 +49,7 @@ const COPY: Record<Variant, Copy> = {
 const studyCopy = (study: string): Copy => ({
   title: study,
   body: 'The overview is open. Its screens include employer work, so they stay behind a password.',
-  primary: 'Read the overview',
-  secondary: 'I have the password',
+  without: 'Read the overview',
   overviewFirst: true,
 });
 
@@ -69,23 +67,20 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
   const decline = onContinue ?? onDismiss;
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const copy = study ? studyCopy(study) : COPY[variant];
 
   // Store the element that had focus before the modal opened so we can restore it
   const returnFocusRef = useRef<HTMLElement | null>(null);
-  // Ref for the primary button in the initial (two-button) state
-  const unlockBtnRef = useRef<HTMLButtonElement>(null);
+  // Where focus starts: the overview button for a named study, the field otherwise
+  const overviewRef = useRef<HTMLButtonElement>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
   // Container ref for Tab trapping
   const contentRef = useRef<HTMLDivElement>(null);
 
   // Capture return target, set initial focus, and install Tab trap
   useEffect(() => {
     returnFocusRef.current = document.activeElement as HTMLElement;
-    // Initial state: focus the primary button
-    if (!showPassword) {
-      unlockBtnRef.current?.focus();
-    }
+    (overviewRef.current ?? fieldRef.current)?.focus();
     return () => {
       returnFocusRef.current?.focus();
     };
@@ -142,7 +137,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
         await rememberSealKeyFor(password);
         onUnlock();
       } else {
-        setError('Incorrect password');
+        setError('That password didn’t open it. Try again.');
         setPassword('');
       }
     } catch (err) {
@@ -171,50 +166,41 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
         <h2 id="pwd-modal-title">{copy.title}</h2>
         <p>{copy.body}</p>
 
-        {!showPassword ? (
-          <div className="password-modal__buttons" data-button-row>
-            <button
-              ref={unlockBtnRef}
-              className="btn btn--primary btn--md"
-              onClick={copy.overviewFirst ? decline : () => setShowPassword(true)}
-            >
-              {copy.primary}
-            </button>
-            <button
-              className="btn btn--secondary btn--md"
-              onClick={copy.overviewFirst ? () => setShowPassword(true) : decline}
-            >
-              {copy.secondary}
-            </button>
+        {copy.overviewFirst && (
+          <button ref={overviewRef} type="button" className="btn btn--primary btn--md password-modal__overview" onClick={decline}>
+            {copy.without}
+          </button>
+        )}
+        <form onSubmit={handleSubmit} className="password-modal__form">
+          <div className="password-modal__field">
+            <label htmlFor="pwd-field">Password</label>
+            {/* A new tab, so the field is still open when they come back with it. */}
+            <a href={reviewHref('/resume/')} target="_blank" rel="noopener noreferrer" className="text-link">
+              It’s on my résumé <i aria-hidden="true">↗</i><span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="password-modal__form">
+          <div className="password-modal__row">
             <input
+              ref={fieldRef}
+              id="pwd-field"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter password"
-              aria-label="Password"
-              autoFocus
+              autoComplete="current-password"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'pwd-error' : undefined}
             />
-            <div className="password-modal__buttons" data-button-row>
-              <button type="submit" className="btn btn--primary btn--md">
-                Unlock
-              </button>
-              <button
-                type="button"
-                className="btn btn--secondary btn--md"
-                onClick={() => setShowPassword(false)}
-              >
-                Back
-              </button>
-            </div>
-            {error && <p className="password-modal__error" role="alert">{error}</p>}
-          </form>
+            <button type="submit" className={`btn ${copy.overviewFirst ? 'btn--secondary' : 'btn--primary'} btn--md`}>
+              Unlock
+            </button>
+          </div>
+          {error && <p id="pwd-error" className="password-modal__error" role="alert">{error}</p>}
+        </form>
+        {!copy.overviewFirst && (
+          <p className="password-modal__ask">
+            <button type="button" className="password-modal__without" onClick={decline}>{copy.without}</button>
+          </p>
         )}
-        <p className="password-modal__ask">
-          <Link to="/resume" className="text-link" onClick={onDismiss}>The password is on my résumé <i aria-hidden="true">→</i></Link>
-        </p>
       </div>
     </div>
   );

@@ -111,7 +111,7 @@
     },
     {
       "stage": "Pull request",
-      "check": "Build, prerender, hydration on every route, Dive Club isolation",
+      "check": "Build, prerender, hydration on every route, the private review copy stays separate",
       "kind": "blocking",
       "status": "live"
     },

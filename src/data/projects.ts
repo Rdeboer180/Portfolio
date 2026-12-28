@@ -1,6 +1,10 @@
 export interface ProjectMetric {
+  /** "before → after" where there is a before: the results strip sets the two apart. */
   value: string;
+  /** What was measured, over what time, and whether it is an estimate. */
   label: string;
+  /** Before, after (or after's low and high), in one unit, for bars drawn to scale. */
+  span?: [number, number] | [number, number, number];
 }
 
 /**
@@ -216,9 +220,13 @@ export interface Project {
   // Two-stream taxonomy: employer/client shipped work vs self-initiated builds.
   // Drives the Shipped / Self-Built chips on cards + case-study heroes.
   stream?: 'professional' | 'passion';
+  /**
+   * Results first, in the order a hiring manager asks for them: what changed for
+   * the business or the user, what it took, how it held up. The first three open
+   * the study. Every figure is one the study states, with its window or estimate
+   * (re-read 28 December 2026).
+   */
   metrics: ProjectMetric[];
-  /** The three results the header shows, by value, when they are not the first three. */
-  leadMetrics?: string[];
   /** See ProjectBeat — at most one per study, by design. */
   beat?: ProjectBeat;
   /**
@@ -309,7 +317,7 @@ export interface Project {
 }
 
 const TIRE_RACK_CONTEXT = 'Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.';
-const PUBLIC_RETAILER_CONTEXT = 'The client is a national US online tire and wheel retailer. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.';
+const PUBLIC_RETAILER_CONTEXT = 'My employer is a national US online tire and wheel retailer. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.';
 
 // Live component captures supplied in the October 7 field guide.
 const liveComponent = (name: string, alt: string, caption: string): ProjectImage => ({
@@ -478,8 +486,8 @@ const projects: Project[] = [
       caption: '16-second tour using original screenshots and footage. Layer Cleanup is shown in the published tools list.',
     },
     metrics: [
-      { value: '4', label: 'Internal Figma plugins built with agent assistance' },
-      { value: '15+', label: 'Web and UX designers the shared template and tools are built for' },
+      { value: '15+', label: 'Web and UX designers the shared file and tools are built for' },
+      { value: '4', label: 'Internal Figma plugins, built with agent assistance' },
     ],
     problemPunch: 'A reviewer should not have to reconstruct the project from the file.',
     problem: [
@@ -559,14 +567,14 @@ const projects: Project[] = [
     clientLabel: 'Tire Rack',
     client: 'Tire Rack · WheelRack',
     context: 'Tire Rack is a national online tire and wheel retailer serving drivers and retail partners. WheelRack is its dealer-facing platform for finding wheels, checking vehicle fitment, and placing orders.',
-    publicContext: 'The client is a national US online tire and wheel retailer serving drivers and retail partners. WheelRack is its dealer-facing platform for finding wheels, checking vehicle fitment, and placing orders.',
+    publicContext: 'My employer is a national US online tire and wheel retailer serving drivers and retail partners. WheelRack is its dealer-facing platform for finding wheels, checking vehicle fitment, and placing orders.',
     title: 'WheelRack: A complete design system and dealer product',
     cardTitle: 'WheelRack: Design system to full product',
-    seoTitle: 'WheelRack: Enterprise React Design System for a Wholesale Ecommerce Platform',
+    seoTitle: 'WheelRack: Design System and Dealer Product for Wheel Fitment',
     thesis: 'Shared rules for the details that make wheel fitment complicated.',
-    summary: 'I built WheelRack’s design system from scratch and designed the full dealer product, from vehicle search through checkout. I specified every state and edge case in the terms our React engineer built from. Retail partners grew from six to ten during the build, and the designs helped win them, alongside other business factors.',
+    summary: 'I built WheelRack’s design system from scratch and designed the full dealer product, from vehicle search through checkout. I specified every state and edge case in the terms our React engineer built from. Retail partners have grown from six to twelve, and the designs helped win them, alongside other business factors.',
     ownership: 'I owned the complete design system, product design, and behavior specifications. Cheryl Carpenter owned the React build; we worked together on implementation and review.',
-    cardHook: 'I built the design system from scratch and designed the full dealer product, specified for React down to its edge cases. Partners grew from six to ten during the build.',
+    cardHook: 'I built the design system from scratch and designed the full dealer product, specified for React down to its edge cases. Partners have grown from six to twelve.',
     compactStory: true,
     annotations: {
       problem: 'Dealers were already on tablets. The interface had to catch up.',
@@ -574,11 +582,12 @@ const projects: Project[] = [
       outcome: 'The framework outlived the project. Wholesale picked it up next.',
     },
     openerSchematic: true,
-    year: '2023 to 2024 design · 2026 launch',
+    // The design system dates to early 2022 (Ryan, 28 December 2026); the behavior spec followed in 2024.
+    year: 'Early 2022 design system · 2026 launch',
     tags: ['Product Design', 'Design Systems', 'Responsive', 'Storybook'],
     role: 'Design system, product design and behavior specs. Our React developer built it.',
     tools: ['Figma', 'Tokens Studio', 'Storybook', 'HTML/CSS'],
-    timeline: '~4 months dedicated across 12+ months, including API delays',
+    timeline: 'Design system: about 4 months, early 2022. Launched June 2026.',
     featured: '/images/work/wheelrack/CS_thumbnail_wheelrack_designSystem_safe.jpg',
     featuredVideo: '/images/work/wheelrack/wheelrack-system-to-product.mp4',
     studyHero: {
@@ -587,6 +596,14 @@ const projects: Project[] = [
       layout: 'full',
       crop: { x: 158, y: 190, width: 1367, height: 1575, sourceWidth: 6466, sourceHeight: 7179 },
       caption: 'Filters, the vehicle preview and front and rear purchasing on one dealer screen. Design artifact.',
+    },
+    // Both pictures were already public: the cover loop's first frame and the study's safe thumbnail.
+    publicPlan: {
+      lead: 'I built the shared rules first, then designed the dealer’s path on top of them, from picking a vehicle to checking out.',
+      images: [
+        { src: '/assets/portfolio-safe/wheelrack/fitment-guide.webp', alt: 'WheelRack’s Interactive Wheel Fitment Guide: Make, Year and Model steps above a search field reading Genesis, and an alphabetical list of makes with Genesis highlighted', layout: 'full', caption: 'The first step a dealer takes: make, year and model, by search or from the list.' },
+        { src: '/assets/portfolio-safe/wheelrack/design-system-boards.webp', alt: 'WheelRack design system boards laid out at an angle: color ramps, the type scale, a step counter, modals and the vehicle preview in several sizes', layout: 'full', caption: 'The system underneath: color roles, the type scale and components in every state.' },
+      ],
     },
     timeToLive: 'Launched June 4, 2026. The system and partner brand builds are complete; rollout continues across additional retailers.',
     problemPunch: 'A dealer interface built for six different partners.',
@@ -710,15 +727,15 @@ const projects: Project[] = [
         part: 'Part 3 · A product that helped win partners',
         label: 'Designs that helped bring in new partners',
         systemMarker: 'Outcome',
-        description: 'Retail partners went from six to ten during the build, and the designs and the dealer experience helped win them, alongside other business factors. Every partner sits on the same tokens and components, so adding one means a new theme and its purchasing rules on the same product. Six months after the build, Tire Rack extended the same framework into Wholesale, and I helped additional designers start working in it.',
+        description: 'Retail partners have gone from six to twelve, and the designs and the dealer experience helped win them, alongside other business factors. Every partner sits on the same tokens and components, so adding one means a new theme and its purchasing rules on the same product. Six months after the build, Tire Rack extended the same framework into Wholesale, and I helped additional designers start working in it.',
         bullets: [
-          'Partners grew from 6 to 10 during the build.',
+          'Partners have grown from 6 to 12.',
           'A new partner is a theme and purchasing rules on one shared system.',
           'The framework was extended into Wholesale six months later.',
         ],
       },
     ],
-    outcomeNote: 'WheelRack is live from vehicle selection through checkout. Retail partners grew from six to ten during the build; the designs and the dealer experience helped win them, alongside other business factors. Six months after the build, Tire Rack extended the framework into Wholesale, and I helped additional designers join that workflow.',
+    outcomeNote: 'WheelRack is live from vehicle selection through checkout. Retail partners have grown from six to twelve; the designs and the dealer experience helped win them, alongside other business factors. Six months after the build, Tire Rack extended the framework into Wholesale, and I helped additional designers join that workflow.',
     takeaways: [
       'I would plan the design/build comparison into the work from the start. Tokens gave us common names, but we still had to check how the components behaved on screen.',
       'Working with Cheryl on React web components and Storybook sharpened my understanding of props, states, and reuse. That vocabulary helped prepare me to explore React Native, while learning what needed to change for a native app.',
@@ -729,12 +746,11 @@ const projects: Project[] = [
     relatedNote: { href: '/notes/prototyping-wheelrack-fitment/', label: 'The state WheelRack’s frames could not show', lead: 'The closest-alternative state, rebuilt as a code prototype:' },
     outcomeLiveLinksLabel: 'Live product',
     metrics: [
-      { value: 'Wholesale', label: 'Framework reused 6 months after the build' },
-      { value: '200+', label: 'Design tokens' },
-      { value: '50+', label: 'Storybook-integrated components' },
-      { value: '6 → 10', label: 'Partners during the build; multiple contributing factors' },
+      { value: '6 → 12', label: 'Retail partners on the platform. The designs helped win them, alongside other business factors' },
+      { value: '200+', label: 'Design tokens behind 50+ components in Storybook' },
+      { value: 'June 2026', label: 'Launched, from vehicle selection through checkout' },
+      { value: '6 months', label: 'After the build, the framework was extended into Wholesale' },
     ],
-    leadMetrics: ['6 → 10', '200+', '50+'],
   },
 
   // =============================================
@@ -762,12 +778,6 @@ const projects: Project[] = [
     seoTitle: 'Automotive Ecommerce Category UX Redesign: +400% Category Entry',
     summary: 'I rebuilt 30+ tire category pages around one icon, comparison, and content system. In the first month, top-performing pages saw up to a 50% conversion lift.',
     cardHook: 'Choosing tires takes expertise most shoppers do not have. I rebuilt 30+ category pages on one icon and comparison system. Top pages lifted conversion up to +50% in the first month.',
-    beat: {
-      kind: 'metric',
-      value: 'Up to +400%',
-      label: 'Category entry growth',
-      context: "Natural-search entries to category pages, compared with the month before launch.",
-    },
     year: '2024',
     tags: ['UX/UI Design', 'Wireframing', 'Component Design', 'Modular Design', 'SEO Optimization', 'Icon System Implementation'],
     role: 'Page layout and template, icon suite, photo direction, chart motion and shared styles.',
@@ -891,9 +901,11 @@ const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: 'Up to +50%', label: 'Conversion lift, top pages (first month)' },
-      { value: 'Up to +400%', label: "Organic category-entry growth vs. month prior" },
-      { value: '32 \u2192 100+', label: 'Icons scaled into a governed sitewide sprite library' },
+      { value: 'Up to +50%', label: 'Purchase conversion on top pages, first month vs. the month before' },
+      { value: 'Up to +400%', label: 'Natural-search entries to category pages vs. the month before' },
+      { value: '32 → 100+', label: 'Icons in one governed set, now used across the site' },
+      { value: '30–40%', label: 'Conversion gain in niche categories, same window' },
+      { value: '~2 months', label: 'From brief to launch, across 30+ category pages' },
     ],
     outcomeLiveLinks: [
       { label: 'High Performance Summer (live CSS chart)', url: 'https://www.tirerack.com/tires/summer/high-performance' },
@@ -939,10 +951,11 @@ const projects: Project[] = [
     timeToLive:
       'T1D Hub mark and design system by June 2026, the clinic site live in July 2026, Bolus Binder in TestFlight since August.',
     metrics: [
-      { value: 'React Native + Expo', label: 'Agent-assisted iOS build · Running in TestFlight' },
-      { value: '1.5×', label: 'Portion-aware nutrition · Macros and the absorption estimate rescale with the serving' },
-      { value: '12', label: 'Color tokens carrying clinical semantics · In range, above range, urgent low' },
-      { value: 'July 2026', label: 'T1D Hub brand live · Logo, design system and site, with the practice’s marketing team' },
+      { value: 'Live', label: 'T1D Hub’s brand on the clinic’s own site since July 2026, run by its marketing team' },
+      { value: '5', label: 'Recordings from Dr. Huber in one review, the source for the new copy in draft' },
+      { value: '12', label: 'Color tokens shared by the site and the app; the alert colors carry clinical meaning' },
+      { value: '13', label: 'First drafts made from them: five pages and eight articles, waiting for his OK' },
+      { value: 'TestFlight', label: 'Bolus Binder on iOS since August, an agent-assisted build' },
     ],
 
     problemPunch: 'Cooking and nutrition context belong together.',
@@ -994,7 +1007,7 @@ const projects: Project[] = [
         label: 'A design system the practice can extend',
         systemMarker: 'DESIGN SYSTEM',
         description:
-          'T1D Hub Design System v1.0 went to Brian in June 2026 as a working website. It is built on the logo’s navy and sky blue. Twelve color tokens carry clinical meaning: green is in range, amber is above and red is an urgent low, the same colors a patient already trusts on a CGM, and none of them is used for decoration. Sora sets the headings, Inter the body, and JetBrains Mono only the numbers, so a glucose figure never reads as prose. Four gradients stand for stages of the Type 1 journey. It also covers buttons, badges, inputs, alerts, cards, navigation and a CGM chart language with a time-in-range summary. Motion stays calm: 350ms entrances, a 1000ms trace draw, 150ms micro-interactions. The last pages show the brand on the website, an office wall, conference slides and business cards.',
+          'T1D Hub Design System v1.0 went to Brian in June 2026 as a working website. It is built on the logo’s navy and sky blue. It has twelve color tokens, and the alert colors carry clinical meaning: green is in range, amber is above and red is an urgent low, the same colors a patient already trusts on a CGM. None of those three is used for decoration. Sora sets the headings, Inter the body, and JetBrains Mono only the numbers, so a glucose figure never reads as prose. Four gradients stand for stages of the Type 1 journey. It also covers buttons, badges, inputs, alerts, cards, navigation and a CGM chart language with a time-in-range summary. Motion stays calm: 350ms entrances, a 1000ms trace draw, 150ms micro-interactions. The last pages show the brand on the website, an office wall, conference slides and business cards.',
         gridColumns: 2,
         images: [
           {
@@ -1010,6 +1023,14 @@ const projects: Project[] = [
             caption: 'Mono is reserved for data, so a glucose number never reads as body copy.',
           },
         ],
+      },
+      {
+        key: 'words',
+        part: 'Part 1 · T1D Hub brand identity & design system',
+        label: 'Dr. Huber’s words, not placeholder copy',
+        systemMarker: 'CONTENT',
+        description:
+          'The first site opened with placeholder copy any clinic could have used. Now the words start with Brian. He went through the new pages in one Inflight review and left five recordings, about half an hour of him talking. They became a voice guide and a record of where he stands on each topic, and agents draft from those two files. So far that is five pages and eight articles. They are first drafts on our board, not on the site. Brian owns the words, so nothing goes up until he has read it and said yes.',
       },
       {
         key: 'vision',
@@ -1385,9 +1406,9 @@ const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: '~3\u20134/mo \u2192 4\u20135/day', label: 'Inquiry volume, pre vs. post launch' },
-      { value: '10+', label: 'SEO-targeted service landing pages' },
-      { value: 'Owner-managed', label: 'Deborah updates it herself, no agency' },
+      { value: '3–4 a month → 4–5 a day', label: 'Website inquiries in the weeks after launch, a rough unfiltered count' },
+      { value: '~4 months', label: 'From first meeting to a full brand and site' },
+      { value: 'Owner-run', label: 'Deborah updates the site herself, no agency' },
     ],
   },
   // =============================================
@@ -1493,7 +1514,7 @@ const projects: Project[] = [
     ],
 
     // \u2500\u2500 05 Outcome \u2500\u2500
-    outcomeNote: 'I designed and built more than 50 pages before turning the recurring decisions into templates. Two junior designers use them now. Complex pages take one or two weeks instead of about a month, standard pages about a week, and simple launches a day or two. SEO reporting tied one new 40-inch tire page to more than $10,000 in annual revenue. There was no earlier page to compare against, so I treat that as evidence of new reach, not a clean design-attribution claim.',
+    outcomeNote: 'I designed and built more than 50 pages before turning the recurring decisions into templates. Two junior designers use them now. Complex pages take one or two weeks instead of about a month, standard pages about a week, and simple launches a day or two.',
     takeaways: [
   "SEO supplies the heading, metadata and keyword intent. I organize the page around the questions that brought the customer there.",
   "A new content need can become a reusable component variant. HTML markup components remain available for work that does not fit the current patterns."
@@ -1533,9 +1554,9 @@ const projects: Project[] = [
       { label: 'G-Force Phenom', url: 'https://www.tirerack.com/landing-page/product/g-forcePhenom' },
     ],
     metrics: [
-      { value: '50+', label: 'Landing pages personally designed' },
-      { value: '~1 mo \u2192 1\u20132 wk', label: 'Complex pages, on the templates' },
-      { value: '<1', label: 'QA issues per page on average' },
+      { value: '~1 month → 1–2 weeks', label: 'To deliver a complex page on the templates', span: [4.3, 1, 2] },
+      { value: '50+', label: 'Landing pages I designed and built' },
+      { value: '2', label: 'Junior designers now build on the system, with my review' },
     ],
   },
 
@@ -1662,9 +1683,9 @@ const projects: Project[] = [
       'A break became a check: the 8,312px template is now caught by a reusable breakpoint test.',
     ],
     metrics: [
-      { value: '44', label: 'Component sets, published' },
-      { value: '129', label: 'Variables tied to CSS names' },
-      { value: '23', label: 'Sets linked to code through Code Connect' },
+      { value: '4 months → 3 weeks', label: 'The same job: by hand in 2021, with Claude Code in 2026', span: [17.3, 3] },
+      { value: '44', label: 'Component sets published, 23 linked to code' },
+      { value: '129', label: 'Variables that share the CSS names' },
     ],
   },
   {
@@ -1854,7 +1875,7 @@ $mobile-max-width: 768px;
     ],
 
     // ── 05 Outcome ──
-    outcomeNote: 'The v1 guide has seven component pages: containers, copy width, hero, buttons, teaser and flex layouts, cards, and the tire size table. The CSS changes are in a working branch, and the guide records the steps that remain before release. The homepage exploration holds the next options, each with a hypothesis and a test behind it. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. The distance between the Figma file and the branch is the part still closing: with the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.',
+    outcomeNote: 'The v1 guide has seven component pages: containers, copy width, hero, buttons, teaser and flex layouts, cards, and the tire size table. The CSS changes are in a working branch, and the guide records the steps that remain before release. The homepage exploration holds the next options, each with a hypothesis and a test behind it. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads on the pages using them: category landing pages, tires, wheels, parts, research and delivery. The distance between the Figma file and the branch is the part still closing: with the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.',
     takeaways: [
       'Measurements come from local AEM builds of the branch, not from the design file.',
       'Reuse came first: a full-bleed band is two existing containers nested together, not a new component.',
@@ -1869,9 +1890,9 @@ $mobile-max-width: 768px;
       { label: 'Packages', url: 'https://www.tirerack.com/packages' },
     ],
     metrics: [
-      { value: '60%', label: 'Faster loads across 120+ pages (WebPageTest)' },
-      { value: '7', label: 'Component pages in the Figma guide' },
-      { value: '10+', label: 'Reusable components shipped to production' },
+      { value: '60% faster', label: 'Page loads with the new components, measured in WebPageTest' },
+      { value: '3', label: 'Homepage concepts, each with a written hypothesis' },
+      { value: '10+', label: 'Reusable components in production, built with AEM engineers' },
     ],
   },
 
@@ -1894,7 +1915,7 @@ $mobile-max-width: 768px;
     clientLabel: 'Tire Rack',
     client: 'Tire Rack · Internal Tooling',
     context: 'Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.',
-    publicContext: 'The client is a national US online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.',
+    publicContext: 'My employer is a national US online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.',
     title: 'Internal tools that optimize and automate production work',
     cardTitle: 'Internal Tools Shipped', // renamed from 'Tools that optimize and automate tasks' (Ryan, 8 Dec 2026)
     seoTitle: 'Design Enablement: a Claude Code plugin for tire test pages and a responsive crop simulator',
@@ -1999,7 +2020,7 @@ $mobile-max-width: 768px;
     // ── 05 Outcome ──
     timeToLive: 'The crop simulator is in daily use. tr-tire-tests has run its first pilot, test 363, on stage.',
     outcomeNote:
-      "On the 3C pilot, tr-tire-tests filled test 363 on stage with 12 saves, 115 ratings and 13 charts, and the independent check found 0 High findings. By the plan's estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day. What is left for a person is a few questions, a preview to check, and a short to-do list: the real hero image, the video ID and related tests. Those numbers have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
+      "On the 3C pilot, tr-tire-tests filled test 363 on stage with 12 saves, 115 ratings and 13 charts, and the independent check found 0 High findings. By the plan's estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day. What is left for a person is a few questions, a preview to check, and a short to-do list: the real hero image, the video ID and related tests. Those numbers have not been measured across a full run yet. The crop simulator took the photography task from three steps to one. By my own estimate, these tools take 40+ hours of routine work off people each month.",
     takeaways: [
   "The useful work was deciding what the tool must never do: guess, publish, or touch production.",
   "The plugin's own checks were not enough. The QA step rebuilds the expected page from the documents without looking at what the plugin wrote.",
@@ -2010,9 +2031,10 @@ $mobile-max-width: 768px;
       'Hero Crop Simulator',
     ],
     metrics: [
-      { value: '~12 h → 1.5–3.5 h', label: 'Hands-on per tire test (estimate from the plan)' },
-      { value: '0 High', label: 'QA findings on the test 363 pilot' },
-      { value: '3 → 1', label: 'Steps in the photography crop check' },
+      { value: '40+ hours', label: 'Of routine work saved a month, by my estimate' },
+      { value: '3 → 1', label: 'Steps to check a photo crop, in daily use' },
+      { value: 'Zero', label: 'High-severity errors when a separate checker rebuilt the one pilot page' },
+      { value: '~12 h → 1.5–3.5 h', label: 'Hands-on time per test page, estimated from the plan', span: [12, 1.5, 3.5] },
     ],
   },
 
@@ -2044,7 +2066,7 @@ $mobile-max-width: 768px;
     role: 'Product Design · UX · Agent-Assisted Build',
     tools: ['Figma', 'Claude', 'ChatGPT', 'Cursor', 'HealthKit', 'Electron', 'Vitest', 'TestFlight'],
     timeline: 'Initial build ~3–4 weeks; HealthKit wiring and pattern intelligence ongoing; desktop app v1 in November 2026',
-    featured: '/assets/portfolio-safe/loopstack/cover-loop-poster.jpg',
+    featured: '/assets/portfolio-safe/loopstack/cover-loop-poster.webp',
     featuredVideo: '/assets/portfolio-safe/loopstack/cover-loop.mp4',
     featuredVideoPrimary: true,
     timeToLive: 'Concept to working build in ~3–4 weeks. Now on TestFlight: build 2 live, build 3 in flight.',
@@ -2088,7 +2110,7 @@ $mobile-max-width: 768px;
             alt: 'LoopStack desktop tour showing how to arrange dashboard tiles, save morning glucose readings and preview a simulated handoff to a clinician',
             layout: 'full',
             isVideo: true,
-            videoPoster: '/assets/portfolio-safe/loopstack/cover-loop-poster.jpg',
+            videoPoster: '/assets/portfolio-safe/loopstack/cover-loop-poster.webp',
             caption:
               'In this simulated handoff, my doctor sees my question and six mornings of glucose readings. My calendar reminder stays private.',
           },
@@ -2301,9 +2323,10 @@ Frame every output as:
       qr: 'loopstack-demo',
     },
     metrics: [
-      { value: '90 days', label: 'Real HealthKit CGM history: time in range, GMI, variability' },
-      { value: '460 tests', label: 'Vitest suite across 28 files, guarding what the app may claim' },
-      { value: '0 directives', label: 'Every output is evidence or a point to discuss' },
+      { value: '90 days', label: 'Of real HealthKit CGM history behind the patterns' },
+      { value: '3–4 weeks', label: 'From concept to a working build, now on TestFlight' },
+      { value: 'Zero', label: 'Dosing directives: every output is evidence to discuss with a care team' },
+      { value: '460', label: 'Tests across 28 files, guarding what the app may claim' },
     ],
   },
 
@@ -2558,10 +2581,9 @@ export const packs = {
       'App Store rules shaped the product: “Bet on Myself” became coin-only “Podium Boost” for guideline 5.3, and non-functional cash UI came out for 2.1.',
     ],
     metrics: [
-      { value: 'Launched', label: 'on the iOS App Store · Solo design & build' },
-      { value: '4', label: 'Destinations in the v2 navigation: Home, Drafts, Packs and Custom' },
-      { value: '2', label: 'Clock choices in the new setup: 2 minutes or 8 hours per pick' },
-      { value: 'Save first', label: 'Custom packs can exist before a draft is hosted' },
+      { value: 'Launched', label: 'On the iOS App Store: solo design, agent-assisted build' },
+      { value: '12 weeks', label: 'First logo sketch to TestFlight, on nights and weekends' },
+      { value: '133', label: 'Components across 59 screens and routes, on one set of tokens' },
     ],
   },
 
@@ -2612,7 +2634,7 @@ export const packs = {
         },
         {
           title: 'Teaching should feel like thinking',
-          body: "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit.",
+          body: "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit. The guess needs no model: the app ships with 185 clues, words and sites it already knows how to sort. Behind the brain sit 33 design checks, from voice to type.",
           image: { src: '/images/work/command-taste/halo-synapse.jpg', alt: 'Add to Taste sheet: a copied line of text reading Link copied, a guess that reads Looks like Voice · Microcopy with a one-line reason, and the Product brain drawn as overlapping pink, green and blue contours, with Add to Taste and Add to Avoid buttons.', layout: 'full', caption: 'The Synapse direction, an Inflight artboard. The guess comes with its reason.' },
           wide: {
             src: '/images/work/command-taste/inflight-canvas-tour.mp4',
@@ -2652,7 +2674,7 @@ export const packs = {
     featuredVideo: '/images/work/command-taste/command-taste-film.mp4?v=20261220',
     featuredReel: {
       src: '/images/work/command-taste/command-taste-film.mp4?v=20261220',
-      poster: '/images/work/command-taste/command-taste-film-poster.jpg?v=20261220',
+      poster: '/images/work/command-taste/command-taste-film-poster.webp?v=20261228',
       alt: 'Commander separates into Voice, Vision and Interaction cards with three highlighted rings. The film shows copying references, reviewing rules, organizing and deploying collections, then the exploration canvas and layout decisions behind the app.',
       caption: 'The working app first, then the prompts and layout decisions behind it. Only rules I approve reach my agents.',
     },
@@ -2661,10 +2683,12 @@ export const packs = {
     ],
     outcomeLiveLinksLabel: 'The Mac app is live',
     metrics: [
-      // mentor board, 15 Dec 2026: how far I explored, one call I made, and the rule that answers the problem
-      { value: '62', label: 'Frames on the canvas, from release audit to every Add to Taste idea' },
-      { value: '4', label: 'Clipboard layouts tried before I kept Workbench' },
-      { value: '0', label: 'Rules reach my agents before I approve them' },
+      { value: '1 week', label: 'From first commit to an iPhone app on TestFlight' },
+      { value: '185', label: 'Built-in clues that suggest where a save belongs, with no model call' },
+      { value: '33', label: 'Design checks it files your taste under, from voice to type' },
+      { value: '4 → 1', label: 'Clipboard layouts tried, then the one I kept' },
+      { value: '3', label: 'Surfaces on one shared core: Mac, iPhone and a widget' },
+      { value: 'Zero', label: 'Rules reach my agents before I approve them' },
     ],
   },
 
@@ -2704,10 +2728,9 @@ export const packs = {
     featuredVideo: '/images/work/overscroll-tactics/cover-loop.mp4',
     timeToLive: 'Mark to shipped ident in about three weeks, across a static site and a React Native app.',
     metrics: [
-      { value: '2 runtimes', label: 'One geometry: CSS keyframes on web, Reanimated + SVG in the app' },
-      { value: '~2.2s', label: "Full ident runtime: once per cold launch, never loops" },
-      { value: '4 pieces', label: 'Tetrominoes filling a 4×4 board, every path collision-legal' },
-      { value: '1 path', label: 'The resolved mark hands off to a single canonical path, no seams' },
+      { value: '~3 weeks', label: 'From the mark to a shipped intro, on the web and in the app' },
+      { value: '2', label: 'Places it ships from one drawing: the studio site and PlayDraft' },
+      { value: '~2.2s', label: 'The full intro, once per cold launch, never looping' },
     ],
 
     problemPunch: 'PlayDraft had a brand. The studio shipping it did not exist.',
@@ -2904,7 +2927,7 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
   wheelrack: p => ({
     title: 'WheelRack', category: 'Professional work', role: 'I built the design system from scratch and designed the complete dealer product, specified for our React engineer.',
     status: 'Live · Dealer platform',
-    deck: 'I built WheelRack’s design system from nothing and designed the dealer product from vehicle search through checkout, with every edge case specified for React. Retail partners grew from six to ten during the build.',
+    deck: 'I built WheelRack’s design system from nothing and designed the dealer product from vehicle search through checkout, with every edge case specified for React. Retail partners have grown from six to twelve.',
     ownership: p.ownership!, opening: p.studyHero,
     decisions: [
       { part: 'A design system built from scratch', title: 'Start from tokens, not screens', body: 'Six partners ran different versions of the experience with nothing shared, so I built 200+ tokens in Tokens Studio, then the components from them, each in every state the React build had to support. 50+ went into Storybook, named the way Figma names them.', image: evidence(p, 'foundation'), gallery: subsection(p, 'library')?.images },
@@ -2919,9 +2942,9 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
         sheet: evidence(p, 'reconciliation'),
         // Rebuilt after launch, not during the 2024 build, so the copy never says it shaped the build.
         prototype: { id: 'wheelrack-fitment', title: 'Try the state the frames could not show', lead: 'The hardest state was one line in a spec frame: a finish that does not come in the chosen size, so the system picks the closest one and says so. After launch, I rebuilt it in code to show what the frame could not. Pick Matte Bronze or Gloss Silver and watch the rows.', href: p.relatedNote!.href, label: 'Read the full prototype note' } },
-      { part: 'A product that helped win partners', title: 'Add partners as themes on one product', body: 'Partners grew from six to ten during the build. The designs and the dealer experience helped win them, alongside other business factors, and every new partner landed on the same tokens and components. Tire Rack later extended the framework into Wholesale.' },
+      { part: 'A product that helped win partners', title: 'Add partners as themes on one product', body: 'Partners have grown from six to twelve. The designs and the dealer experience helped win them, alongside other business factors, and every new partner landed on the same tokens and components. Tire Rack later extended the framework into Wholesale.' },
     ],
-    outcome: 'The journey is live from vehicle selection through checkout. Partners grew from six to ten during the build, and the framework later extended into Wholesale.',
+    outcome: 'The journey is live from vehicle selection through checkout. Partners have grown from six to twelve, and the framework later extended into Wholesale.',
   }),
   'design-enablement': p => ({
     title: 'Internal Tools Shipped', category: 'Internal tools', role: 'Product design · AI-assisted build',
@@ -2933,7 +2956,7 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
       { title: 'Read every save back, then check it independently', body: 'Each save is read back, and the run stops at the first mismatch. A separate checker then works out the page from the documents alone and compares it with stage. On test 363 that was 12 saves, 115 ratings, 13 charts and 0 High findings. The plugin only writes to stage; pushing to production stays manual.', image: { src: '/images/work/design-enablement/tire-test-3-qa-done.jpg', alt: 'All four steps complete: 12 of 12 saves, 13 of 13 charts, five rated tires, and an independent QA panel reporting 0 High findings', layout: 'full', caption: 'A separate checker rebuilt the page from the documents: 0 High findings.' } },
       { title: 'Use the production rules in the preview', body: 'The crop simulator uses the live responsive CSS, gradients and safe zones, so teams compare desktop, tablet and mobile crops before committing an image to a page.', image: evidence(p, 'crop-simulator') },
     ],
-    outcome: 'By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.',
+    outcome: 'By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one. By my own estimate, these tools take 40+ hours of routine work off people each month.',
   }),
   'tire-categories': p => ({
     title: 'Tire Categories', category: 'Professional work', status: 'Live · 30+ category pages',
@@ -3015,7 +3038,7 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
       { title: 'Define the edge case, then fix it in Sass', body: 'Each change in the branch is listed beside the behavior it replaced: hero buttons that overflowed 375px phones, featured images pinned to the top of a tall row, and a red text-link arrow that could wrap onto a line by itself.', images: [GUIDE.heroUpdates, GUIDE.teaserBeforeAfter], points: subsection(p, 'build')?.bullets, code: subsection(p, 'build')?.codeBlock },
       { title: 'Show authors what to select, and keep the target in view', body: 'High-fidelity references recreate the AEM editor around live heroes, with numbered steps from selecting the component to the classes that result. The exploration ends in one target homepage at desktop and phone widths, built from the same components.', images: [GUIDE.heroAuthor, GUIDE.heroPreview], artboards: [REFINED.desktop, REFINED.phone] },
     ],
-    outcome: 'The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.',
+    outcome: 'The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads on the pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.',
     relatedNote: { href: '/notes/the-line-between-figma-and-the-codebase/', label: 'Read why the line between Figma and the codebase is getting thinner' },
   }),
   loopstack: p => ({
@@ -3051,7 +3074,8 @@ const compactEditions: Record<string, (project: Project) => ProjectOverview> = {
     ownership: 'In partnership with Brian I oversee the T1D Hub brand, from the logo and design system to the site his marketing team runs. I own the product direction, UX/UI and agent-assisted React Native build of Bolus Binder.',
     decisions: [
       { part: 'T1D Hub · Brand identity & design system', title: 'Draw the mark around the line a Type 1 reads every day', body: 'A CGM trace runs through the wordmark, entering at the T and holding the name together. It has to stay connected in every configuration, so the four approved lockups ship with their rules written beside them: never remove the trace, never use it below 28px, and never change the navy and sky split.', image: findImage(p, 't1dhub-logo-system') },
-      { part: 'T1D Hub · Brand identity & design system', title: 'Give the practice a system it can extend without me', body: 'Design System v1.0 went to Brian in June 2026 as a working site: twelve color tokens with clinical meaning, Sora and Inter for type with JetBrains Mono for data, components, a CGM chart language, calm motion rules, and the brand on the website, an office wall, slides and business cards.', images: [findImage(p, 't1dhub-color-system')!, findImage(p, 't1dhub-type-system')!] },
+      { part: 'T1D Hub · Brand identity & design system', title: 'Give the practice a system it can extend without me', body: 'Design System v1.0 went to Brian in June 2026 as a working site: twelve color tokens, with alert colors that mean what they do on a CGM, Sora and Inter for type with JetBrains Mono for data, components, a CGM chart language, calm motion rules, and the brand on the website, an office wall, slides and business cards.', images: [findImage(p, 't1dhub-color-system')!, findImage(p, 't1dhub-type-system')!] },
+      { part: 'T1D Hub · Brand identity & design system', title: 'Start the site from Dr. Huber’s own words', body: 'The first site opened with placeholder copy any clinic could have used. Brian went through the new pages in one Inflight review and left five recordings, about half an hour of him talking. They became a voice guide and a record of where he stands on each topic, and agents draft from those two files: five pages and eight articles so far. They are first drafts on our board, not on the site. Brian owns the words, so nothing goes up until he has read it and said yes.' },
       { part: 'T1D Hub · Brand identity & design system', title: 'Hand off a vision, so the next team extends instead of redesigning', body: 'With the logo files and web assets went a future-vision handoff for Brian’s marketing team or an agency: a patient portal and education platform that starts with an onboarding questionnaire, then a personalized dashboard, an education library organized as courses, and a community space. Its first instruction is to build on the existing logo and design system rather than redesign the brand. One of its pillars, nutrition and metabolic response, is where Bolus Binder comes in.' },
       { part: 'Bolus Binder · The companion app', title: 'Make portions change the whole meal', body: 'Bolus Binder runs on the same system. Portion changes update the ingredient quantities and nutrition together, and the collapsed header keeps the portion and macro totals visible as I move through the recipe.', image: { src: '/images/work/bolus-binder/app/06-recipe-detail-collapsed.png', alt: 'Collapsed recipe header keeps the scaled portion and nutrition totals visible', layout: 'half', crop: { x: 0, y: 150, width: 1206, height: 1550, sourceWidth: 1206, sourceHeight: 2622 }, caption: 'Scaled portion and nutrition context · seeded demo data.' } },
       { part: 'Bolus Binder · The companion app', title: 'Separate estimates from observations', body: 'The nutrition view labels the absorption pattern as estimated. It is not measured CGM data or a dosing recommendation, and it uses the clinic’s chart colors with the same meanings. Reviewing observed glucose patterns belongs to the separate LoopStack exploration.', bodyLink: { text: 'LoopStack exploration', to: '/work/loopstack/' }, image: { src: '/images/work/bolus-binder/app/07-nutrition-expected-response.png', alt: 'Nutrition view marks its absorption pattern as Estimated', layout: 'half', crop: { x: 0, y: 1220, width: 1206, height: 1350, sourceWidth: 1206, sourceHeight: 2622 }, caption: 'Estimated pattern, not an observed glucose response.' } },

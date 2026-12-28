@@ -15,7 +15,7 @@ export interface BinderStudy {
 }
 
 export const BINDER: BinderStudy[] = [
-  { name: 'WheelRack', slug: 'wheelrack', meta: '6 → 10 retail partners', copy: 'I designed the dealer experience from vehicle search through checkout. Cheryl and I worked from the same library of 200+ tokens and 50+ Storybook components.' },
+  { name: 'WheelRack', slug: 'wheelrack', meta: '6 → 12 retail partners', copy: 'I designed the dealer experience from vehicle search through checkout. Cheryl and I worked from the same library of 200+ tokens and 50+ Storybook components.' },
   { name: 'PlayDraft', slug: 'playdraft', meta: 'iOS · Personal build', caseStudy: true, copy: 'I built a drafting game for friends with XP and competitive modes. I’m cutting XP and competitive modes to get everyone to the first pick sooner.' },
   { name: 'AEM Design System', slug: 'aem-component-system', meta: 'Authoring at Tire Rack', copy: 'I gave our AEM components the same rules in Figma and production Sass. SEO authors can build pages without waiting on me.' },
   { name: 'LoopStack', slug: 'loopstack', meta: 'Personal build · HealthKit', caseStudy: true, copy: 'I wanted to see how the same meal played out on different days. I built LoopStack with agents using my own meal and glucose history.' },
@@ -70,7 +70,7 @@ export interface Exhibit { id: string; title: string; kind: string; desc: string
 export const EXHIBITS: Exhibit[] = [
   // First, and the whole page in view: Ryan's favorite exploration (14 Dec 2026). The page tours the
   // four vehicles on its own until you touch it (public/lab/fitment-confidence, ?embed=pdp).
-  { id: 'fitment', title: 'Tire size picker', kind: 'Commerce prototype', width: 1440, height: 1120, src: '/lab/fitment-confidence/?embed=pdp', href: '/demo/tire-fitment', desc: 'Tire buyers can’t read the size on their own sidewall. I built a product page that narrows to the sizes that fit your vehicle and checks the match on the sidewall itself.', action: 'Open the Tire Fitment Prototype', note: 'Pick a vehicle and watch the sizes narrow' },
+  { id: 'fitment', title: 'Tire size picker', kind: 'Commerce prototype', width: 1440, height: 1120, src: '/lab/fitment-confidence/?embed=pdp', href: '/demo/tire-fitment/', desc: 'Tire buyers can’t read the size on their own sidewall. I built a product page that narrows to the sizes that fit your vehicle and checks the match on the sidewall itself.', action: 'Open the Tire Fitment Prototype', note: 'Pick a vehicle and watch the sizes narrow' },
   { id: 'motion', title: 'WheelRack picker', kind: 'Product motion', width: 820, desc: 'What happens when the finish you want doesn’t come in your size? I built a picker that finds the closest alternative and shows exactly what changed.', action: 'See the motion code', note: 'Try bronze and watch the code light up' },
   { id: 'curtain', title: 'Steel curtain', kind: 'Design systems', width: 900, desc: 'My own redesign tripped the color check on a pull request. I wanted to see which colors the system could match and which needed a closer look.', action: 'Follow the pull request', note: 'One check, 46 flagged colors' },
   { id: 'snow', title: '25 feet on snow', kind: 'Data visualization', width: 640, desc: 'How far is 25 feet when you’re behind the wheel? I drew two runs from Tire Rack’s snow test to scale so you can watch the gap open up.', action: 'Open the snow test', note: 'One test, two stopping points' },

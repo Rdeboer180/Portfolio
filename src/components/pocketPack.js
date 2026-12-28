@@ -24,7 +24,15 @@ export function mountPocketPack(root) {
     previous = 3,
     flipFrame = 0,
     rewinding = false;
+  // The desktop's story line changes with the pack and the notebook. On a tablet or
+  // phone it stays the closing line: a swap would hold the longest line's height or
+  // move the pack while it opens (Ryan, 28 December 2026).
+  const still = matchMedia('(max-width: 1050px)');
   function story(i, p = 1, from = i, swap = 0.5, span = 0.5) {
+    if (still.matches) {
+      i = from = 3;
+      p = 1;
+    }
     const amount = reduce ? 1 : cl(p),
       busyCopy = amount < 1;
     const index = amount < swap ? from : i;
@@ -499,10 +507,10 @@ export function mountPocketPack(root) {
   function syncHero(t, open, moving, width) {
     const progress = curve(t, 0.36, 1.95),
       w = width,
-      small = window.innerWidth < 800,
+      small = window.innerWidth < 720,
       medium = window.innerWidth <= 1050;
     main.classList.toggle('busy', moving);
-    const sealedScale = small ? Math.min(0.46, w / 720) : medium ? 0.54 : 0.745;
+    const sealedScale = small ? Math.min(0.46, w / 720) : medium ? Math.min(0.54, w / 600) : 0.745;
     const endScale = Math.min(small ? 0.57 : medium ? 0.68 : 0.91, w / (small ? 632 : 663));
     const offset = small ? -44 : medium ? -52 : -77;
     const r = 1 - progress,

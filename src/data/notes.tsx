@@ -148,7 +148,6 @@ export const NOTES: Note[] = [
     slug: 'prototyping-wheelrack-fitment',
     kind: 'practice',
     origin: 'portfolio',
-    status: 'draft',
     date: 'June 2026',
     dateISO: '2026-06',
     title: 'The state WheelRack’s frames could not show',
@@ -159,7 +158,6 @@ export const NOTES: Note[] = [
     slug: 'the-line-between-figma-and-the-codebase',
     kind: 'practice',
     origin: 'portfolio',
-    status: 'draft',
     date: 'October 19, 2026',
     dateISO: '2026-10-19',
     title: 'The line between Figma and the AEM codebase is getting thinner',
@@ -170,11 +168,10 @@ export const NOTES: Note[] = [
     slug: 'steering-into-aem',
     kind: 'practice',
     origin: 'portfolio',
-    status: 'draft',
     date: 'October 17, 2026',
     dateISO: '2026-10-17',
     title: 'Steering into AEM instead of away from it',
-    dek: 'My strongest case studies sit behind a password, so the page has to show how I think. I gave it an AEM Author view the curious can open.',
+    dek: 'My strongest case studies sit behind a password, so the page has to show how I think. I gave it an AEM Author view, then switched it off.',
     read: '5 min',
   },
   {
@@ -204,7 +201,6 @@ export const NOTES: Note[] = [
     slug: 'aem-meeting-authors-where-they-work',
     kind: 'practice',
     origin: 'portfolio',
-    status: 'draft',
     date: 'October 7, 2026',
     dateISO: '2026-10-07',
     title: 'AEM is starting to meet authors where they work',
@@ -215,7 +211,6 @@ export const NOTES: Note[] = [
     slug: 'the-fundamentals-make-room-for-more',
     kind: 'reflection',
     origin: 'portfolio',
-    status: 'draft',
     date: 'October 2026',
     dateISO: '2026-10-04',
     title: 'The fundamentals make room for more',
@@ -422,6 +417,10 @@ export const NOTES_BY_DATE: Note[] = [...NOTES].sort((a, b) =>
 export const getNote = (slug: string): Note | undefined =>
   NOTES.find((n) => n.slug === slug);
 
+/** How lists date a note: the month it ran, the issue it belongs to. The note itself gives the day. */
+export const issueDate = ({ dateISO }: Pick<Note, 'dateISO'>): string =>
+  new Date(`${dateISO.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 // ── The front page ──────────────────────────────────────────────────────────
 // The Sunday edition's editorial picks: the lead (its art, set in
 // components/notes/noteArt.tsx, travels into the note) and the column beside it. Everything else is
@@ -430,9 +429,9 @@ const pick = (slug: string) => getNote(slug) as Note;
 
 export const LEAD = pick('designing-by-dictation');
 export const FRONT_COLUMN = [
+  'my-skill-tree-was-accurate',
   'my-discernment-deployed-as-an-agent',
   'a-design-system-in-more-than-one-size',
-  'playdraft-pick-on-the-clock',
 ].map(pick);
 export const ARCHIVE = NOTES_BY_DATE.filter((n) => n !== LEAD && !FRONT_COLUMN.includes(n));
 
