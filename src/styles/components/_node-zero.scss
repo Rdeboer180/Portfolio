@@ -1,13 +1,22 @@
 @use '../variables' as *;
 
+// The display cut on this page needs both the weight and width axes.
+// Local Latin subset of Hubot Sans, licensed in public/fonts/OFL-hubotsans.txt.
+@font-face {
+  font-family: 'Hubot Tree';
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('../../components/talent/nodeZero/hubot-sans-variable-latin.woff2') format('woff2');
+}
+
 // The skill tree's scene: the tree, the cards, the chapters and Ryan. The words, the
 // light and the controls over it are _node-zero-story.scss.
 
 .node-zero {
   // Defaults before the viewport fit runs.
-  --nav: 0px;
-  --wordDrop: 0px;
-  --bodySize: 1;
+  text-rendering: auto;
   --span: 1;
   --fit: 1;
   --field: 320px;
@@ -15,34 +24,49 @@
   --offset: 0px;
   --panelSize: 1;
   --ring: 1;
-  --title: 34px;
-  --storyH: 110px;
   // Clip, not hidden: a hidden box can still be scrolled by focus, and Firefox
   // slid the whole scene sideways when a card opened.
   display: flow-root;
   overflow: clip;
   line-height: normal;
   letter-spacing: normal;
-  :is(h1,h2,h3,p) { color: inherit; font: inherit; }
+  :is(h1, h2, h3, p) {
+    color: inherit;
+    font: inherit;
+  }
   :where(h1, h2, h3, p, small, pre, strong, span, button, nav, article, section, footer, div, i, b, em) {
     letter-spacing: inherit;
   }
-  #stage :focus-visible {
-    outline: 3px solid var(--rd-signal-orange);
-    outline-offset: 3px;
+
+  --wordScale: 0.34;
+  #stage :where(b, strong) {
+    font-family: inherit;
+    font-weight: bolder;
+    line-height: inherit;
+  }
+  #stage svg {
+    max-width: none;
+  }
+  #stage :where(p, dd, dl) {
+    padding: 0;
+  }
+  #stage :where(button) {
+    text-transform: none;
   }
 
-  --ink: var(--rd-ink);
-  --out: rgb(14 14 14);
-  --or: var(--rd-signal-orange);
-  --od: #{$color-primary-dark};
-  --st: #{$color-secondary-dark};
-  --sl: var(--rd-steel-light);
-  --dim: rgb(153 162 178);
-  --gd: rgb(242 182 50);
-  --mono: Menlo, Consolas, monospace;
-  --hub: 'Hubot Display', system-ui, sans-serif;
-  --txt: Inter, system-ui, sans-serif;
+  & {
+    --ink: var(--rd-ink);
+    --out: rgb(14 14 14);
+    --or: var(--rd-signal-orange);
+    --od: var(--rd-orange-deep);
+    --st: rgb(107 118 137);
+    --sl: rgb(213 219 230);
+    --dim: rgb(153 162 178);
+    --gd: rgb(242 182 50);
+    --mono: Menlo, Consolas, monospace;
+    --hub: 'Hubot Tree', system-ui, sans-serif;
+    --txt: Inter, system-ui, sans-serif;
+  }
   * {
     box-sizing: border-box;
     margin: 0;
@@ -51,12 +75,12 @@
     position: relative;
     width: 1440px;
     height: 900px;
-    overflow: clip;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--rd-paper);
     font: 400 16px/1.3 var(--txt);
   }
-  [hidden] { display: none !important; }
-  // The system's own parts keep their own type and colour.
-  button:where(:not(.btn, .text-link)) {
+  button {
     font: inherit;
     color: inherit;
     background: none;
@@ -64,7 +88,7 @@
     padding: 0;
     cursor: pointer;
   }
-  button:where(:not(.btn)):focus-visible {
+  button:focus-visible {
     outline: 3px solid var(--rd-paper);
     outline-offset: 3px;
   }
@@ -72,10 +96,15 @@
     position: absolute;
   }
   /* the world: night sky is the board, the land is where Ryan stands */
+  #sky {
+    inset: 0;
+    background: linear-gradient(var(--ink) 90px, rgb(27 27 27 / 0) 340px);
+  }
   #dots {
     inset: 0;
-    -webkit-mask: linear-gradient(rgb(0 0 0) 500px, rgba(0, 0, 0, 0) 640px);
-    mask: linear-gradient(rgb(0 0 0) 500px, rgba(0, 0, 0, 0) 640px);
+    background: radial-gradient(rgb(255 255 255 / 0.18) 1px, rgb(255 255 255 / 0) 1.5px) 0 0/24px 24px;
+    -webkit-mask: linear-gradient(rgb(0 0 0) 500px, rgb(0 0 0 / 0) 640px);
+    mask: linear-gradient(rgb(0 0 0) 500px, rgb(0 0 0 / 0) 640px);
   }
   .reel {
     overflow: hidden;
@@ -92,15 +121,75 @@
   #ghost {
     left: 0;
     top: 196px;
+    width: 1440px;
     height: 384px;
     font-size: 470px;
     line-height: 384px;
     letter-spacing: -0.02em;
+    color: rgb(35 35 35);
   }
   #ghost span {
+    left: -14px;
+    width: 1454px;
     overflow: hidden;
   }
-  // Who this is, over the big word (the site's role line).
+  #word {
+    left: 24px;
+    top: 8px;
+    width: 1400px;
+    height: 158px;
+    font-size: 184px;
+    line-height: 146px;
+    letter-spacing: -0.012em;
+    --x: var(--st);
+  }
+  #word span,
+  #word b {
+    text-shadow:
+      0 1px var(--x),
+      0 2px var(--x),
+      0 3px var(--x),
+      0 4px var(--x),
+      0 5px var(--x),
+      0 6px var(--x),
+      0 7px var(--x),
+      0 8px var(--x);
+  }
+  #word b {
+    color: var(--or);
+    --x: var(--od);
+  }
+  #story {
+    left: 26px;
+    top: 158px;
+    font-size: 17px;
+    line-height: 23px;
+    color: var(--sl);
+    white-space: nowrap;
+  }
+  #story b {
+    font: 800 21px/22px var(--hub);
+    font-stretch: 110%;
+    letter-spacing: -0.02em;
+    color: var(--rd-paper);
+    margin-right: 10px;
+  }
+  #story i {
+    font: normal 13px var(--mono);
+    color: var(--dim);
+  }
+  #story span {
+    display: block;
+  }
+  #pts {
+    right: 24px;
+    top: 92px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font: 13px var(--mono);
+    color: var(--dim);
+  }
   .roll {
     display: block;
     overflow: hidden;
@@ -109,16 +198,27 @@
     font: inherit;
     text-align: right;
   }
+  #pts .roll {
+    height: 60px;
+    font: 700 58px/60px var(--txt);
+    letter-spacing: -0.03em;
+    color: var(--rd-paper);
+  }
   /* node zero */
   #moon {
+    left: 560px;
     top: 172px;
     overflow: visible;
   }
   #lv {
+    left: 846px;
+    top: 226px;
     width: 62px;
+    height: 58px;
     background: var(--rd-paper);
     color: var(--ink);
     border: 3px solid var(--out);
+    border-radius: 14px;
     box-shadow: 0 4px 0 var(--out);
     text-align: center;
     font: 12px/16px var(--mono);
@@ -144,17 +244,20 @@
     stroke-linejoin: round;
   }
   #links g {
+    stroke: var(--st);
     stroke-width: 1.5;
   }
   #links g path:first-child {
     stroke-width: 0;
   }
   #tr {
+    stroke: var(--rd-paper);
     stroke-width: 3;
     stroke-dasharray: 0.1 8;
     stroke-linecap: round;
   }
   #links g.on {
+    stroke: var(--or);
     stroke-width: 2.5;
   }
   #links g.on path:first-child {
@@ -163,6 +266,7 @@
   }
   .th {
     font: 800 20px/24px var(--hub);
+    font-stretch: 110%;
     letter-spacing: -0.02em;
     top: 222px;
     white-space: nowrap;
@@ -171,6 +275,7 @@
     position: absolute;
     top: 5px;
     font: normal 12px/16px var(--mono);
+    color: var(--dim);
   }
   .nd {
     position: absolute;
@@ -197,8 +302,11 @@
     background: var(--or);
     color: var(--ink);
     border-color: rgb(255 138 87);
-    box-shadow: inset -3px -4px 0 rgb(201 50 0), 0 0 0 3px var(--ink), 0 0 0 6px rgba(240, 61, 1, 0.251),
-      0 0 18px rgba(240, 61, 1, 0.6);
+    box-shadow:
+      inset -3px -4px 0 rgb(201 50 0),
+      0 0 0 3px var(--ink),
+      0 0 0 6px rgb(240 61 1 / 0.251),
+      0 0 18px rgb(240 61 1 / 0.6);
   }
   .nd .r {
     position: absolute;
@@ -225,7 +333,9 @@
     top: 46px;
     transform: translateX(-50%);
     font: 500 12px/16px var(--txt);
+    color: var(--rd-paper);
     white-space: nowrap;
+    background: rgb(27 27 27 / 0.851);
     padding: 0 4px;
     border-radius: 4px;
   }
@@ -236,6 +346,7 @@
   }
   /* mastered */
   #cards {
+    left: 1241px;
     top: 222px;
     width: 175px;
   }
@@ -282,46 +393,67 @@
   .cd b {
     color: var(--or);
   }
-  // Mastered: pressed paper (_pressed-paper.scss). Until then, a dashed outline.
   .cd.on {
-    border: 1.5px solid transparent;
-    color: var(--rd-ink);
-    background: var(--press-stock) padding-box, var(--press-edge) border-box;
-    box-shadow: 0 1px 1px rgb(60 70 82 / .25), 0 5px 9px -3px rgb(60 70 82 / .3);
-    svg { filter: drop-shadow(0 1px 0 var(--press-cut)); }
+    border: 2px solid rgb(0 0 0 / 0);
+    color: var(--ink);
+    background:
+      linear-gradient(var(--c), var(--c)) padding-box,
+      linear-gradient(
+          135deg,
+          var(--rd-paper),
+          rgb(159 176 208) 28%,
+          rgb(255 201 182) 50%,
+          var(--rd-paper) 68%,
+          rgb(143 155 181)
+        )
+        border-box;
+    box-shadow: 0 3px 0 var(--out);
   }
-  .cd:not(.on) .pressed__ridges { display: none; }
+  .cd.on.k1 {
+    color: var(--rd-paper);
+  }
+  .cd.on em,
+  .cd.on svg,
+  .cd.on span {
+    margin: -0.5px;
+  }
   /* Ryan */
   #hero {
+    left: 628px;
+    top: 206px;
+    width: 265px;
+    height: 618px;
+    pointer-events: none;
     transform-origin: 50% 100%;
-  }
-  #hero i {
-    position: absolute;
-    left: 0;
-    top: 0;
-  }
-  #hero i + i {
-    filter: brightness(0) invert(1);
   }
   /* the seven words, carved in what Ryan stands on */
   #plinth {
+    left: 392px;
+    top: 812px;
+    width: 736px;
+    height: 92px;
+    padding: 30px 14px 0;
+    background: rgb(58 65 79);
+    border: 3px solid var(--out);
+    border-radius: 16px 16px 0 0;
+    box-shadow:
+      inset 0 9px 0 rgb(123 134 152),
+      inset 0 12px 0 var(--out);
     display: flex;
+    gap: 6px;
   }
-  #xp {
-    position: absolute;
-    overflow: hidden;
-  }
-  #xp i {
-    display: block;
-    height: 100%;
-    transform-origin: 0 0;
-  }
-  #plinth button:where(:not(.btn)) {
+  #plinth button {
     flex: 1;
     height: 52px;
+    border-radius: 9px;
+    background: var(--ink);
+    border: 2px solid rgb(93 102 118);
+    color: var(--dim);
     font: 800 13px/16px var(--hub);
+    text-transform: uppercase;
     display: grid;
     align-content: center;
+    box-shadow: inset 0 3px 0 rgb(0 0 0 / 0.533);
   }
   #plinth small {
     font: 12px/15px var(--mono);
@@ -331,19 +463,24 @@
     color: var(--rd-paper);
   }
   #plinth [data-on] {
+    background: var(--or);
     border-color: var(--out);
+    color: var(--ink);
     box-shadow: inset 0 -5px 0 rgb(201 50 0);
   }
-  #plinth button:where(:not(.btn)):hover {
+  #plinth button:hover {
     border-color: var(--rd-paper);
   }
   /* equipped */
   .ab {
+    width: 240px;
     height: 40px;
     display: flex;
     align-items: center;
     gap: 10px;
     font: 600 14px/16px var(--txt);
+    color: var(--dim);
+    text-shadow: 0 1px 3px rgb(0 0 0);
   }
   .ab i {
     flex: none;
@@ -362,14 +499,25 @@
     display: block;
     font: 12px/14px var(--mono);
   }
+  .ab.on {
+    color: var(--rd-paper);
+  }
   .ab.on i {
     border: 3px solid var(--out);
     background: var(--or);
     color: var(--ink);
-    box-shadow: inset -3px -4px 0 rgb(201 50 0), 0 0 0 2px var(--gd);
+    box-shadow:
+      inset -3px -4px 0 rgb(201 50 0),
+      0 0 0 2px var(--gd);
   }
   .ab.on small {
     display: none;
+  }
+  #eq {
+    left: 26px;
+    top: 786px;
+    font: 12px/16px var(--mono);
+    color: var(--dim);
   }
   #eq:before {
     content: '';
@@ -379,22 +527,16 @@
     background: var(--or);
     margin-right: 8px;
   }
-  .pu {
-    left: -7px;
-    top: -7px;
-    width: 14px;
-    height: 14px;
-    background: var(--or);
-    box-shadow: 0 0 0 2px var(--ink), 0 0 14px 3px var(--or);
-    opacity: 0;
-    pointer-events: none;
-  }
   #tip {
+    top: 594px;
     width: 324px;
     padding: 11px 16px 12px;
     background: var(--rd-paper);
     color: var(--ink);
     border-radius: 10px;
+    box-shadow:
+      0 0 0 3px var(--out),
+      0 5px 0 3px var(--out);
     visibility: hidden;
     pointer-events: none;
   }
@@ -423,13 +565,37 @@
   }
   #stage {
     --paper: white;
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --muted: rgb(82 92 108);
+    --hair: rgb(213 219 230);
+    --accent: var(--od);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  #stage.night {
+    --bg: var(--ink);
+    --fg: var(--paper);
+    --muted: var(--sl);
+    --hair: rgb(80 85 95);
+    --accent: rgb(255 137 93);
+  }
+  #sky {
+    background:
+      radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--tier) 17%, transparent), transparent 40%),
+      linear-gradient(var(--bg) 56%, transparent 98%);
+    opacity: 0.92;
+  }
+  #stage:not(.night) #sky {
+    filter: invert(1) grayscale(1);
+    opacity: 0.34;
   }
   #dots {
-    background: radial-gradient(var(--nz-hair) 0.9px, transparent 1px) center/21px 21px;
+    background: radial-gradient(var(--hair) 0.9px, transparent 1px) center/21px 21px;
   }
   #ghost {
     color: transparent;
-    -webkit-text-stroke: 1px var(--nz-hair);
+    -webkit-text-stroke: 1px var(--hair);
     opacity: 0.5;
     width: 100%;
   }
@@ -437,8 +603,52 @@
     width: 100%;
     left: 0;
   }
-  .th i {
-    color: var(--nz-muted);
+  #word {
+    top: 62px;
+    left: 38px;
+    font-size: 131px;
+    letter-spacing: -0.065em;
+    line-height: 126px;
+    height: 138px;
+    width: 60%;
+  }
+  #word span,
+  #word b {
+    text-shadow: none;
+  }
+  #word b {
+    color: var(--or);
+  }
+  #story {
+    left: 39px;
+    top: 646px;
+    width: 480px;
+    white-space: normal;
+    color: var(--fg);
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  #story b {
+    color: inherit;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.05em;
+  }
+  #story i,
+  .th i,
+  #pts {
+    color: var(--muted);
+  }
+  #story span {
+    margin-top: 6px;
+    text-wrap: pretty;
+  }
+  #pts {
+    right: 40px;
+    top: 91px;
+  }
+  #pts .roll {
+    color: var(--fg);
   }
   #moon {
     left: 520px;
@@ -446,10 +656,10 @@
   }
   #moon rect,
   #moon g:first-of-type circle:first-of-type {
-    fill: var(--nz-bg);
+    fill: var(--bg);
   }
   #moon g:nth-of-type(2) circle:not(#arc):not(#wave) {
-    stroke: var(--nz-hair);
+    stroke: var(--hair);
   }
   #hero {
     left: 50%;
@@ -467,23 +677,23 @@
     padding-top: 3px;
   }
   #links g {
-    stroke: var(--nz-hair);
+    stroke: var(--hair);
   }
   #links g.on,
   #tr {
     stroke: var(--or);
   }
   .nd:not(.max) {
-    background: var(--nz-bg);
-    color: var(--nz-muted);
-    box-shadow: 0 0 0 3px var(--nz-bg);
+    background: var(--bg);
+    color: var(--muted);
+    box-shadow: 0 0 0 3px var(--bg);
   }
   .nd.has:not(.max) {
-    color: var(--nz-fg);
+    color: var(--fg);
   }
   .nd .n {
-    background: var(--nz-bg);
-    color: var(--nz-fg);
+    background: var(--bg);
+    color: var(--fg);
   }
   .th {
     font-stretch: 100%;
@@ -499,14 +709,15 @@
     right: 26px;
   }
   .cd:not(.on) {
-    color: var(--nz-muted);
-    background: var(--nz-bg);
-    border-color: var(--nz-muted);
+    color: var(--muted);
+    background: var(--bg);
+    border-color: var(--muted);
   }
   .cd {
     overflow: hidden;
   }
-  .cd.on:after {
+  .cd.on:after,
+  #foil:after {
     content: '';
     position: absolute;
     inset: 0;
@@ -514,13 +725,15 @@
     background: linear-gradient(
         110deg,
         transparent 34%,
-        color-mix(in srgb, var(--rd-steel-dark) 16%, transparent) 41%,
-        rgb(255 255 255 / .92) 49%,
-        transparent 60%
+        color-mix(in srgb, var(--rd-paper) 5%, transparent) 43%,
+        color-mix(in srgb, var(--rd-paper) 19%, transparent) 49%,
+        color-mix(in srgb, var(--rd-orange-tint) 7%, transparent) 54%,
+        transparent 63%
       )
       var(--shine, 120%) center/300% 100%;
   }
-  .cd.on:hover:after {
+  .cd.on:hover:after,
+  #foil:after {
     animation: nz-glint 0.85s ease;
   }
   @keyframes nz-glint {
@@ -535,7 +748,7 @@
     left: auto;
     right: 37px;
     top: 633px;
-    color: var(--nz-muted);
+    color: var(--muted);
     font: 700 17px var(--hub);
   }
   #abil {
@@ -551,13 +764,13 @@
     text-shadow: none;
     width: 222px;
     font-size: 14px;
-    color: var(--nz-muted);
+    color: var(--muted);
   }
   .ab.on {
-    color: var(--nz-fg);
+    color: var(--fg);
   }
   .ab i {
-    background: var(--nz-bg);
+    background: var(--bg);
   }
   .ab:hover span {
     text-decoration: underline;
@@ -569,55 +782,44 @@
     bottom: 0;
     height: 88px;
     border: 0;
-    border-top: 1px solid var(--nz-hair);
+    border-top: 1px solid var(--hair);
     box-shadow: none;
     border-radius: 0;
-    background: var(--nz-bg);
+    background: var(--bg);
     padding: 16px 34px;
     gap: 10px;
   }
-  #plinth button:where(:not(.btn)) {
+  #plinth button {
     border: none;
     border-radius: 5px;
     background: transparent;
-    color: var(--nz-muted);
+    color: var(--muted);
     box-shadow: none;
     font-size: 15px;
     text-transform: none;
   }
   #plinth [data-on],
-  #plinth button:where(:not(.btn)):hover {
-    color: var(--nz-fg);
-    background: color-mix(in srgb, var(--or) 12%, var(--nz-bg));
+  #plinth button:hover {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--or) 12%, var(--bg));
   }
   #plinth small {
-    color: var(--nz-accent);
+    color: var(--accent);
     margin-right: 8px;
-  }
-  #xp {
-    top: 0;
-    left: 0;
-    right: 0;
-    border: 0;
-    height: 4px;
-    border-radius: 0;
-    background: var(--nz-hair);
-  }
-  #xp i {
-    background: var(--or);
   }
   #tip {
     top: 605px;
     z-index: 6;
-    box-shadow: 0 9px 36px rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--nz-hair);
+    box-shadow: 0 9px 36px rgb(0 0 0 / 0.2);
+    border: 1px solid var(--hair);
   }
   #veil {
-    inset: 60px 0 0;
+    inset: 0;
     z-index: 105;
     display: grid;
     place-content: center;
-    background: $color-overlay-dim;
+    background: rgba(9, 12, 18, 0.74);
+    backdrop-filter: blur(8px);
     perspective: 1300px;
   }
   #veil[hidden] {
@@ -629,9 +831,14 @@
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 28px 85px rgba(0, 0, 0, 0.467);
+    background:
+      linear-gradient(var(--face), var(--face)) padding-box,
+      linear-gradient(125deg, white, rgb(146 172 218), rgb(255 209 172), white, rgb(154 205 210)) border-box;
+    border: 5px solid transparent;
+    color: var(--print);
+    box-shadow: 0 28px 85px rgb(0 0 0 / 0.467);
     padding: 28px;
-    animation: nz-deal $overlay-in $ease-out;
+    animation: nz-deal 0.4s cubic-bezier(0.2, 0.8, 0, 1);
   }
   @keyframes nz-deal {
     from {
@@ -639,27 +846,24 @@
       opacity: 0;
     }
   }
-  #foil .overlay-button {
+  #foil button {
     position: absolute;
     right: 12px;
     top: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
   }
   #foil svg {
     display: block;
     width: 118px;
-    filter: drop-shadow(0 1px 0 var(--press-cut));
+    height: 118px;
+    margin: 40px auto 32px;
+    color: var(--stamp);
   }
-  #foil .pressed__lit {
-    opacity: 0;
-    transition: opacity 175ms ease-out;
-  }
-  #foil[data-lit] .pressed__lit { opacity: 1; }
-  #foil .pressed__ridges,
-  #foil .pressed__lit { background-size: 100% auto; }
   #foil h2 {
     font: 850 40px/0.99 var(--hub);
     letter-spacing: -2px;
-    text-shadow: 0 1px 0 var(--press-cut);
     margin: 18px 0 12px;
   }
   #foil h2 b {
@@ -668,22 +872,11 @@
   #foil p {
     font: 17px/1.45 var(--txt);
   }
-  #foil .shipped {
-    margin-top: 12px;
-    font-size: 15px;
-  }
-  #foil .shipped a {
-    color: inherit;
-    font-weight: 600;
-  }
-  #foil footer[hidden] {
-    display: none;
-  }
   #foil small {
     font: 13px var(--mono);
   }
   #foil footer {
-    border-top: 1px solid var(--press-rule);
+    border-top: 1px solid currentColor;
     padding-top: 16px;
     margin-top: 24px;
     font: 14px/1.55 var(--txt);
@@ -695,40 +888,67 @@
       transition: none !important;
     }
   }
+  #stage:not(.night) #sky {
+    background: linear-gradient(black 58%, transparent);
+    opacity: 0.22;
+  }
   #stage:not(.night) #dots {
     opacity: 0.8;
   }
+  #stage:not(.night) .nd .n {
+    background: transparent;
+  }
   #stage .nd .n {
-    font-size: 12px;
+    font-size: 11.5px;
     letter-spacing: -0.23px;
   }
-  #plinth button:where(:not(.btn))[data-past] {
-    color: var(--nz-fg);
+  #plinth button[data-past] {
+    color: var(--fg);
   }
-  #plinth button:where(:not(.btn))[data-on] {
+  #plinth button[data-on] {
     box-shadow: inset 0 -4px 0 var(--or);
   }
-  #stage #plinth button:where(:not(.btn)) {
+  #stage #plinth button {
     font-stretch: 100%;
     letter-spacing: 0;
   }
   #stage #cards button span {
-    letter-spacing: -0.6px;
+    letter-spacing: -0.35px;
   }
   #stage #links g:not(.on) {
     stroke: var(--dim);
   }
+  #stage #story {
+    top: 628px;
+  }
+  .cd.on,
+  #foil {
+    isolation: isolate;
+  }
+  .cd.on:after,
+  #foil:after {
+    z-index: -1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cd.on:after,
+    #foil:after {
+      display: none;
+    }
+  }
   #foil button:focus:not(:focus-visible) {
     outline: none;
+  }
+  #stage:not(.night) .cd.on.k1 {
+    background-color: var(--ink);
   }
   #hero {
     pointer-events: none;
   }
-  #hero i {
-    pointer-events: none;
-  }
+
   #stage:not(.night) .nd.max {
-    box-shadow: 0 0 0 3px white, 0 0 0 5px rgba(240, 61, 1, 0.251);
+    box-shadow:
+      0 0 0 3px white,
+      0 0 0 5px rgb(240 61 1 / 0.251);
   }
 
   #stage:not(.night) .nd .n {
@@ -743,29 +963,24 @@
   #stage .nd[data-skill='qa-and-analytics'] .n {
     margin-left: 8px;
   }
+  #veil {
+    backdrop-filter: none;
+    background: rgba(9, 12, 18, 0.84);
+  }
   #stage:has(#veil:not([hidden])) #ghost {
     visibility: hidden;
   }
   #stage:has(#veil:not([hidden])) #ghost span {
     visibility: hidden !important;
   }
+  #stage:not(.night) {
+    --muted: var(--st);
+  }
   #stage:not(.night) .ab,
   #stage:not(.night) .cd:not(.on),
-  #stage:not(.night) .th i {
+  #stage:not(.night) .th i,
+  #stage:not(.night) #story i {
     color: var(--ink);
-  }
-
-  .held {
-    position: absolute;
-    left: 50%;
-    width: 138px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, 0.267));
-  }
-  .held svg {
-    display: block;
-    width: 100%;
   }
   #foil footer button {
     position: static;
@@ -799,52 +1014,17 @@
     margin: 19px auto;
     height: 88px;
   }
-  #pathway {
-    left: 37px;
-    right: 37px;
-    display: flex;
-    top: 190px;
-    gap: 2px;
-    height: 15px;
-  }
-  #pathway i {
-    flex: 1;
-    min-width: 0;
-    background: var(--nz-hair);
-    color: var(--nz-muted);
-    border-radius: 3px;
-    display: grid;
-    place-items: center;
-  }
-  #pathway i svg {
-    width: 80%;
-    height: 80%;
-  }
-  // Earned is ink, the open chapter's points are orange.
-  #pathway i.visited {
-    background: var(--nz-fg);
-    color: var(--nz-bg);
-  }
-  #stage:not(.ended) #pathway i.fresh,
-  #stage.inspecting #pathway i.changed {
-    background: var(--or);
-    color: white;
-  }
-  #pathway b {
-    position: absolute;
-    width: 17px;
-    height: 17px;
-    border: 3px solid var(--ink);
-    background: var(--gd);
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px white;
-  }
   #cards .cd.charging {
-    box-shadow: inset 0 0 18px var(--light), 0 0 10px var(--light);
+    box-shadow:
+      inset 0 0 18px var(--light),
+      0 0 10px var(--light);
     border-color: var(--or);
   }
   #cards .cd.bloom {
-    box-shadow: inset 0 0 24px var(--light), 0 0 0 2px var(--light), 0 0 15px var(--light);
+    box-shadow:
+      inset 0 0 24px var(--light),
+      0 0 0 2px var(--light),
+      0 0 15px var(--light);
     z-index: 1;
   }
   #cards .cd.bloom:after {
@@ -852,72 +1032,58 @@
     background-image: linear-gradient(
       112deg,
       transparent 38%,
-      rgba(255, 210, 133, 0.333) 45%,
+      rgb(255 210 133 / 0.333) 45%,
       white 50%,
-      rgba(255, 179, 87, 0.502) 54%,
+      rgb(255 179 87 / 0.502) 54%,
       transparent 63%
     );
   }
-  #ripple {
-    left: 0;
-    top: 196px;
-    width: 100%;
-    height: 384px;
-    font-size: 470px;
-    line-height: 384px;
-    letter-spacing: -0.02em;
-    color: transparent;
-    -webkit-text-stroke: 3px var(--or);
-    filter: drop-shadow(0 0 4px var(--or));
-    pointer-events: none;
-  }
-  #ripple span {
-    width: 100%;
-    overflow: hidden;
-  }
-  #ghost,
-  #ripple {
+  #ghost {
     mask-repeat: no-repeat;
   }
-
-  #horizon {
-    display: flex;
-    left: 37px;
-    right: 37px;
-    top: 213px;
-    height: 15px;
-    gap: 2px;
+  #question {
+    left: 38px;
+    top: 68px;
+    font: 900 116px/1 var(--hub);
+    letter-spacing: -0.065em;
+    pointer-events: none;
+    white-space: nowrap;
   }
-  #horizon i {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid var(--dim);
-    border-radius: 3px;
-    background: var(--nz-bg);
+  #question b {
+    color: var(--or);
   }
-  #trees,
-  #links,
-  #moon,
-  #lv,
-  #cards,
-  #tip,
-  #fx,
-  #ghost,
-  #ripple {
-    translate: 0 var(--drop);
+  #stage #word {
+    clip-path: inset(0);
   }
-  #hero {
-    scale: var(--shrink);
+  #word,
+  #question {
+    mask-image: linear-gradient(black 85%, transparent 100%);
   }
-  #eq,
-  #abil {
-    translate: 0 calc(var(--drop) * 0.4);
+  #pts {
+    gap: 10px;
+  }
+  #pts span:last-child {
+    width: 60px;
+    line-height: 1.3;
   }
   #plinth #ahead small {
     font-size: 16px;
   }
-  #pathway {
-    z-index: 2;
+
+  #wave {
+    stroke-opacity: 0.22;
+  }
+  #stage #sky {
+    background:
+      radial-gradient(ellipse at 50% 54%, color-mix(in srgb, var(--tier) 19%, transparent), transparent 45%),
+      linear-gradient(var(--bg) 15%, color-mix(in srgb, var(--bg) 60%, transparent) 60%, transparent), var(--bg);
+  }
+  #stage:not(.night) #sky {
+    background: linear-gradient(black 30%, transparent 92%), black;
+  }
+  #stage:not(.phone) #story {
+    top: auto;
+    bottom: 173px;
   }
   #stage:not(.phone) #eq {
     top: auto;
@@ -927,24 +1093,28 @@
     top: auto;
     bottom: 133px;
   }
-  #stage:not(.phone) :is(#trees, #links, #moon, #lv, #cards, #fx, #tip, #ghost, #ripple) {
-    translate: 0 calc(var(--drop) + var(--offset));
+  #stage:not(.phone) #hero {
+    top: auto;
+    bottom: 128px;
   }
   #stage:not(.phone) #moon {
     left: calc(50% - 200px);
+    scale: var(--span);
   }
   #stage:not(.phone) #lv {
     left: calc(50% + 112px * var(--span));
   }
-  #stage:not(.phone) #links,
-  #stage:not(.phone) #fx {
+  #stage:not(.phone) #links {
     transform-origin: 0 0;
     transform: scaleX(var(--span));
   }
   #stage:not(.phone) #cards {
     right: calc(25px * var(--span));
-    scale: min(1.05, var(--panelSize));
+    scale: var(--panelSize);
     transform-origin: 100% 0;
+  }
+  #stage:not(.phone) #story {
+    left: 3%;
   }
   #stage:not(.phone) .nd {
     scale: var(--panelSize);
@@ -952,39 +1122,69 @@
   #stage:not(.phone) #tip {
     left: 36px !important;
   }
-  // The word gives a tenth of its height to the role line above it.
+  #stage:not(.phone) #word {
+    width: 65%;
+  }
   #stage.phone {
     width: 100%;
-    overflow: clip;
+    height: calc(1310px + var(--field));
+    overflow: hidden;
   }
   .phone #tip,
   .phone #links,
-  .phone #fx,
-  .phone #ghost,
-  .phone #ripple {
+  .phone #ghost {
     display: none;
   }
-  .phone #pathway,
-  .phone #horizon {
-    left: 13px;
-    right: 13px;
-    gap: 1px;
-    height: 7px;
+  .phone #word,
+  .phone #question {
+    left: 15px;
+    top: 61px;
+    transform-origin: 0 0;
+    scale: var(--wordScale);
+    width: 850px;
   }
-  .phone #pathway i svg {
-    display: none;
+  .phone #pts {
+    right: 14px;
+    top: 59px;
+    gap: 5px;
+    scale: 0.62;
+    transform-origin: right center;
+  }
+  .phone #sky {
+    height: calc(154px + var(--field));
+    background-size:
+      auto,
+      auto,
+      auto 100% !important;
   }
   .phone #moon {
+    top: calc(145px + var(--field) * 0.32 - 200px);
     left: calc(50% - 200px);
     scale: calc(var(--fieldN) * 0.55);
   }
   .phone #hero {
+    top: calc(143px + var(--field) - 571px);
     scale: calc(var(--fieldN) * 0.55);
   }
   .phone #lv {
+    top: 157px;
+    left: calc(50% + 62px);
     scale: 0.73;
   }
+  .phone #story {
+    top: calc(247px + var(--field));
+    left: 15px;
+    width: calc(100% - 30px);
+    font-size: 14px;
+    line-height: 1.35;
+    translate: none;
+  }
+  .phone #story b {
+    font-size: 26px;
+    line-height: 28px;
+  }
   .phone #cards {
+    top: calc(400px + var(--field));
     left: 14px;
     right: 14px;
     width: auto;
@@ -997,12 +1197,16 @@
     left: calc(50% - 14px);
   }
   .phone #eq {
+    top: calc(663px + var(--field));
     left: 15px;
+    translate: none;
   }
   .phone #abil {
+    top: calc(707px + var(--field));
     left: 14px;
     right: 8px;
     grid-template-columns: 1fr 1fr;
+    translate: none;
   }
   .phone .ab {
     width: auto;
@@ -1010,11 +1214,12 @@
     gap: 6px;
   }
   .phone #trees {
+    top: calc(825px + var(--field));
     left: 12px;
     right: 12px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 32px 0;
+    gap: 22px 4px;
     translate: none;
   }
   .phone #trees .th {
@@ -1028,22 +1233,20 @@
     margin: 0 auto 12px;
   }
   .phone .nd .n {
-    width: 72px;
-    padding: 0;
-    font: 500 12px/14px var(--txt) !important;
-    letter-spacing: -0.025em;
-    text-align: center;
-    white-space: normal;
-  }
-  .phone #lv small {
-    font-size: 16.5px;
+    font-size: 10px !important;
   }
   #stage.phone #plinth {
     position: fixed;
     z-index: 10;
+    height: 75px;
+    gap: 0;
+    padding: 8px 3px;
+    overflow: auto;
     justify-content: flex-start;
   }
-  #stage.phone #plinth button:where(:not(.btn)) {
+  #stage.phone #plinth button {
+    min-width: 64px;
+    font-size: 11px;
     flex: 1;
   }
   .phone #plinth small {
@@ -1052,7 +1255,7 @@
   }
   .phone #veil {
     position: fixed;
-    inset: var(--nav, 0px) 0 0;
+    overflow: auto;
     z-index: 30;
   }
   .phone #foil {
@@ -1062,6 +1265,9 @@
   }
   .phone #trees {
     padding-bottom: 100px;
+  }
+  #stage.phone {
+    height: calc(1610px + var(--field));
   }
   .phone #foil h2 {
     font-size: 30px;
@@ -1074,21 +1280,30 @@
     width: 65px;
     height: 65px;
   }
-  /* the shared close (_overlay.scss), kept from this page's own button and icon rules */
-  #foil .overlay-button {
-    width: calc(44px / var(--fit));
-    height: calc(44px / var(--fit));
-    border: 1px solid $color-border-default;
-    background: $color-white;
-    color: $color-text-primary;
-  }
-  #foil .overlay-button svg {
-    width: 20px;
-    height: 20px;
-    margin: 0;
-  }
   .phone #dots {
     height: 520px;
+  }
+
+  .phone #pts {
+    top: 52px;
+  }
+  .phone #pts span:last-child {
+    font-size: 14px;
+  }
+  .phone #cards {
+    top: calc(423px + var(--field));
+  }
+  .phone #eq {
+    top: calc(684px + var(--field));
+  }
+  .phone #abil {
+    top: calc(724px + var(--field));
+  }
+  .phone #trees {
+    top: calc(851px + var(--field));
+  }
+  #stage.phone {
+    height: calc(1640px + var(--field));
   }
   .phone > div[aria-hidden='true']:last-child {
     display: none;
@@ -1099,6 +1314,12 @@
   .phone #wave {
     display: none;
   }
+  .phone #story {
+    width: calc(100% - 30px);
+  }
+  .phone #story span {
+    max-width: none;
+  }
   #stage:not(.phone) #moon {
     scale: var(--ring);
   }
@@ -1106,9 +1327,33 @@
     clip-path: inset(0 11%);
   }
   @media (min-aspect-ratio: 2/1) {
+    #stage #story {
+      width: 565px;
+      font-size: 19px;
+    }
+    #stage #story b {
+      font-size: 39px;
+    }
     #stage #cards {
       right: 4%;
     }
+  }
+  #inspectStep {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 104px;
+    z-index: 5;
+    padding: 11px 19px;
+    border-radius: 6px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  #inspectStep:hover {
+    outline: 2px solid var(--or);
+  }
+  #inspectStep {
+    margin-left: -64px;
   }
   #stage #readStep {
     z-index: 8;
@@ -1116,8 +1361,8 @@
     right: 0;
     bottom: 87px;
     padding: 26px 38px 28px;
-    background: var(--nz-bg);
-    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.2);
+    background: var(--bg);
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2);
     border-top: 2px solid var(--or);
     grid-template-columns: 1.05fr 2fr;
     gap: 46px;
@@ -1139,7 +1384,7 @@
   }
   #readStep small {
     font: 13px var(--mono);
-    color: var(--nz-accent);
+    color: var(--accent);
   }
   #readStep p {
     font-size: 16px;
@@ -1157,7 +1402,7 @@
     gap: 9px;
     align-items: center;
     text-align: left;
-    border: 1px solid var(--nz-hair);
+    border: 1px solid var(--hair);
     padding: 10px;
     border-radius: 6px;
     font-size: 14px;
@@ -1171,7 +1416,7 @@
   }
   #readStep b {
     margin-left: auto;
-    color: var(--nz-accent);
+    color: var(--accent);
   }
   #closeStep {
     position: absolute;
@@ -1181,17 +1426,6 @@
     height: 44px;
     width: 44px;
   }
-  #stage #pathway i {
-    cursor: pointer;
-  }
-  #stage #pathway b {
-    pointer-events: none;
-  }
-  #pathway i:hover {
-    outline: 2px solid var(--or);
-    z-index: 5;
-  }
-  #stage.inspecting #pathway i:not(.changed),
   #stage.inspecting .nd:not(.changed),
   #stage.inspecting .cd:not(.changed),
   #stage.inspecting .ab:not(.changed) i {
@@ -1200,16 +1434,15 @@
     border: 1px solid rgb(196 204 214);
     box-shadow: none;
   }
-  #stage.inspecting .cd:not(.changed) .pressed__ridges { display: none; }
   #stage.inspecting .nd:not(.changed) .r {
     background: rgb(230 234 240);
     color: rgb(71 83 100);
   }
   #stage.inspecting .nd:not(.changed) .n {
-    color: var(--nz-muted);
+    color: var(--muted);
   }
   #stage.inspecting #links g:not(.affected) {
-    stroke: var(--nz-hair);
+    stroke: var(--hair);
     stroke-width: 1.5;
   }
   #stage.inspecting #links g:not(.affected) path:first-child {
@@ -1218,14 +1451,11 @@
   #stage.inspecting .nd.changed {
     background: var(--or);
     color: white;
-    box-shadow: 0 0 0 4px rgba(240, 61, 1, 0.169);
-  }
-  #stage.inspecting #pathway .changed {
-    scale: 1 1.36;
+    box-shadow: 0 0 0 4px rgb(240 61 1 / 0.169);
   }
   #stage.inspecting .cd.changed:not(.on) {
     border: 2px solid var(--or);
-    color: var(--nz-accent);
+    color: var(--accent);
   }
   #stage.inspecting .cd.changed {
     box-shadow: 0 0 0 2px var(--or);
@@ -1233,11 +1463,18 @@
   #stage.inspecting .nd.changed .n {
     font-weight: 700;
   }
-  #pathway i:focus-visible {
-    outline: 3px solid var(--or);
+  #stage.phone #inspectStep {
+    top: calc(142px + var(--field));
+    bottom: auto;
+    font-size: 13px;
+    white-space: nowrap;
+    height: 44px;
+    margin-left: -80px;
   }
   #stage.phone #readStep {
     position: fixed;
+    bottom: 74px;
+    max-height: 70vh;
     padding: 18px;
     grid-template-columns: 1fr;
     gap: 15px;
@@ -1247,49 +1484,62 @@
   #stage.phone #readStep .chips {
     grid-template-columns: repeat(2, 1fr);
   }
-  #hero i {
-    translate: var(--shift, 0px) 0;
+
+  #question {
+    mask-image: none;
+    width: max-content;
+    line-height: 1.07;
+    white-space: nowrap;
+    letter-spacing: -0.057em;
+    padding: 0 14px 4px 0;
+    overflow: visible;
+    font-size: 109px;
   }
-  #hero .held {
-    translate: var(--shift, 0px) 0;
+  #question b {
+    display: inline-block;
+    padding-right: 0.1em;
+  }
+
+  .phone #question {
+    width: max-content;
+    scale: var(--wordScale);
+  }
+  #stage:not(.phone) #inspectStep {
+    margin-left: -80px;
   }
   #stage.phone #plinth {
     display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    height: 99px;
+    padding: 5px;
   }
-  #stage #pathway {
-    pointer-events: auto;
+  #stage.phone #plinth button {
+    min-width: 0;
+    height: 44px;
+    font-size: 11px;
   }
-  #stage #pathway i svg {
-    pointer-events: none;
-  }
-  #stage #pathway i {
-    position: relative;
-  }
-  #stage #pathway i:before {
-    content: '';
-    position: absolute;
-    inset: -4px 0;
+  #stage.phone #readStep {
+    bottom: 99px;
   }
   .phone #trees .nd {
     max-width: 100%;
   }
+  #stage.phone #inspectStep {
+    font-size: 12px;
+    padding: 0 12px;
+  }
+  #stage.phone #pts {
+    top: 48px;
+  }
+  #stage.phone #question {
+    font-size: 109px;
+  }
   #stage.phone #readStep .chips button {
     font-size: 12px;
   }
-  #rays,
-  #earnedNow {
+  #toSkills {
     display: none;
-  }
-  .phone #rays:not([hidden]) {
-    display: block;
-    top: 144px;
-    left: 0;
-    width: 100%;
-    height: var(--field);
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 2;
-    mask-image: linear-gradient(transparent, black 16%, black 80%, transparent);
   }
   .rise {
     position: absolute;
@@ -1299,7 +1549,7 @@
     font: 700 12px/1.2 var(--txt);
     text-align: center;
     letter-spacing: -0.35px;
-    text-shadow: 0 1px 4px var(--nz-bg);
+    text-shadow: 0 1px 4px var(--bg);
     overflow-wrap: anywhere;
     --glow: var(--or);
   }
@@ -1327,42 +1577,52 @@
     opacity: 0.7;
     filter: drop-shadow(0 0 6px var(--glow));
   }
-  .phone #earnedNow:not([hidden]) {
-    display: grid;
-    text-align: center;
-    position: absolute;
-    top: calc(103px + var(--field));
-    left: 50%;
-    white-space: nowrap;
-    z-index: 6;
-    pointer-events: none;
-    color: white;
-    background: linear-gradient(90deg, transparent, rgb(23 20 21) 20%, rgb(23 20 21) 80%, transparent);
-    width: 100%;
-    padding: 7px;
-    filter: drop-shadow(0 0 12px rgba(240, 61, 1, 0.533));
-  }
-  #earnedNow small {
-    font: 700 12px var(--mono);
-    color: rgb(255 202 116);
-    letter-spacing: 2px;
-  }
-  #earnedNow strong {
-    font: 900 25px var(--hub);
-    letter-spacing: -1px;
-  }
-  .phone.power #moon {
-    filter: drop-shadow(0 0 16px rgb(255 215 132)) drop-shadow(0 0 30px var(--or));
+  .phone #toSkills {
+    display: block;
+    top: calc(188px + var(--field));
+    right: 10px;
+    font: 650 13px var(--txt);
+    color: var(--accent);
+    min-height: 53px;
+    z-index: 3;
   }
   .phone #cards {
     scroll-margin-top: 28px;
   }
+  .phone #story {
+    top: calc(249px + var(--field));
+  }
+  .phone #story p,
+  .phone #story span {
+    font-size: 14px;
+  }
+  .phone #story b {
+    line-height: 1.1;
+  }
+  #stage.phone #question {
+    font-size: 106px;
+    letter-spacing: -0.045em;
+  }
+  #stage:not(.phone) #question {
+    letter-spacing: -0.052em;
+    word-spacing: 6px;
+  }
+  #question b {
+    padding-left: 0.035em;
+  }
+  #stage.phone #plinth button {
+    white-space: normal;
+  }
   #stage.phone #veil {
     overflow: auto;
   }
+  #stage.phone #story,
   #stage.phone #eq,
   #stage.phone #abil {
     translate: none;
+  }
+  #stage.phone #readStep {
+    max-height: calc(100dvh - 150px);
   }
   #stage.phone #readStep button {
     min-height: 44px;
@@ -1374,204 +1634,61 @@
     stroke-opacity: 0.19;
   }
 
-  #hero i:first-child {
-    overflow: hidden;
+  #foil .shipped {
+    margin-top: 12px;
+    font-size: 15px;
   }
-  #hero i img {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-  }
-  .phone.power #earnedNow {
-    top: calc(98px + var(--field));
-  }
-  #hero:not(:has(img.loaded)) .held {
-    visibility: hidden;
-  }
-  #cloth,
-  #glints {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    display: none;
-    pointer-events: none;
-  }
-  #cloth {
-    z-index: -1;
-  }
-  #glints {
-    z-index: 4;
-    filter: drop-shadow(0 0 2px rgb(255 197 95));
-  }
-  #hero:not(:has(img.loaded)) #cloth {
-    visibility: hidden;
-  }
-  #hero i {
-    clip-path: inset(0 14%);
-  }
-  #hero .held {
-    z-index: 2;
-  }
-  #hero {
-    isolation: isolate;
-  }
-  [data-suit='6'] {
-    background-image: linear-gradient(transparent, transparent) !important;
-  }
-  [data-suit='6']:before,
-  [data-suit='6']:after,
-  [data-suit='2']:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  [data-suit='6']:before {
-    background: url('../../images/press/level-16/goggles.svg') center/100% 100%,
-      url('../../images/press/level-16/outfits.webp') 66.66667% 0/400% 200%;
-    clip-path: inset(0 25% 75% 25%);
-  }
-  [data-suit='6']:after {
-    background: url('../../images/press/level-16/outfits.webp') 66.66667% 100%/400% 200%;
-    clip-path: inset(24.9% 0 0);
-    z-index: -1;
-  }
-  [data-suit='6'] {
-    isolation: isolate;
+  #foil .shipped a {
+    color: inherit;
+    font-weight: 600;
   }
 
-  .held {
-    z-index: 2;
+  #stage:not(.phone) :is(#trees, #links, #moon, #lv, #cards, #tip, #ghost, #skyLight) {
+    translate: 0 var(--offset);
   }
-  .held g[transform*='translate'][transform*='scale'] > path[d^='M0 -20'] {
-    opacity: 0.48;
-    animation: nz-twinkle 2.15s ease-in-out infinite alternate;
+  #stage:not(.phone) #hero {
+    top: calc(190.12px + var(--offset));
+    bottom: auto;
   }
-  .held g:nth-child(odd) > path[d^='M0 -20'] {
-    animation-delay: -1.33s;
+  #foil {
+    max-height: calc(100% - 32px);
+    overflow: auto;
   }
-  @keyframes nz-twinkle {
-    from {
-      opacity: 0.16;
-    }
-    to {
-      opacity: 0.73;
-    }
+  #stage:not(.phone) #veil:has(#foil) {
+    padding-top: 76px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .held g > path {
-      animation: none !important;
-    }
+  #stage #foil.studyFace {
+    max-height: calc(100% - 32px);
   }
-  #hero i[data-suit='2']::after {
-    content: '';
-    background: url('../../images/press/level-16/carton.svg') center/100% 100% no-repeat;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
+  #stage.phone #veil {
+    padding: 8px;
+  }
+  #stage #foil .shipped {
+    font-size: 14px;
+    line-height: 1.36;
+  }
+  #veil {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
   }
 
-  // ── The two buttons under Ryan ─────────────────────────────────────────────
-
-  // ── The Motion card: two named skills, each shown on the Motion mark ───────
-  // Above the card's shine, which would wash the scene's own light out.
-  #foil .study,
-  #foil .studies {
-    position: relative;
-    z-index: 2;
-  }
-  #foil .study {
-    margin: 18px 0 20px;
-    border-radius: 10px;
-    overflow: hidden;
-    background: radial-gradient(ellipse at 50% 80%, rgb(58 65 79), var(--ink) 72%);
-  }
-  #foil .study svg {
-    width: 100%;
-    height: auto;
-    margin: 0;
-  }
-  .study .floor {
-    stroke: rgb(138 147 163);
-    stroke-width: 1;
-  }
-  .study .frames rect {
-    fill: none;
-    stroke: rgb(255 174 120);
-    stroke-width: 1;
-  }
-  .study .over rect,
-  .study .under rect {
-    fill: var(--or);
-  }
-  .study .shade {
-    fill: rgb(0 0 0);
-  }
-  .study[data-show='light'] .frames,
-  .study[data-show='expressive'] .lit {
-    display: none;
-  }
-  .study[data-show='light'] .over rect,
-  .study[data-show='light'] .under rect {
-    fill: url(#ms-face);
-  }
-  .studies {
-    display: grid;
-    gap: 6px;
-    margin-top: 16px;
-  }
-  #foil .studies button {
-    position: static;
-    width: 100%;
-    height: auto;
+  #stage #veil button[aria-label='Close card'] {
     min-height: 44px;
-    display: flex;
-    gap: 12px;
-    padding: 10px 12px;
-    text-align: left;
-    font: 14px/1.4 var(--txt);
-    border: 1px solid rgb(196 204 214);
-    border-radius: 8px;
+    min-width: 44px;
   }
-  #foil .studies button[aria-pressed='true'] {
-    border-color: var(--or);
-    box-shadow: inset 3px 0 0 var(--or);
-  }
-  #foil .studies button:not([aria-pressed='true']):hover {
-    border-color: var(--ink);
-  }
-  .studies em {
-    font: 700 14px/20px var(--mono);
-    color: var(--od);
-  }
-  .studies strong {
-    display: block;
-    font-weight: 700;
-  }
-
-  // The site caps images at their container, which squeezed the ring off centre
-  // on screens narrower than the ring is drawn.
   #moon {
     max-width: none;
   }
 }
-
-// ── The site header on this page ─────────────────────────────────────────────
-// The same header as everywhere else, day or night.
-// A card is open: the header dims with the rest of the page and waits.
+.talent-page:has(.node-zero) > .hero__nav {
+  padding-block: 18px 17px;
+}
+.talent-page:has(.node-zero .phone) > .hero__nav {
+  padding-block: 12px 11px;
+}
 .talent-page:has(#veil:not([hidden])) .hero__nav::after {
   content: '';
   position: absolute;
   inset: 0 0 -1px;
   background: $color-overlay-dim;
-}
-
-// Under 360px the switch and "Email me" do not both fit; email is in the menu.
-
-// A phone on its side: the header gives its height to the scene.
-@media (max-height: 500px) {
-  .talent-page:has(.phone) .hero__nav { padding-block: 8px; }
 }

@@ -1,564 +1,2318 @@
-@use '../variables' as *;
-
-// ============================================
-// SKILL TREE: the story layer (27 December 2026)
-// ============================================
-// What _node-zero.scss draws is the tree, the cards and Ryan. This is what tells
-// the story over it: the light, the words, the one button, the chapter's own links,
-// the two cuts at Dive, and Ryan getting bored before anyone presses play.
-// The scene is scaled as one drawing on wide windows and runs in one column on
-// phones (`.phone`, set by fit() in mount.js).
-
-// Registered so a change of light crosses the whole scene in step.
-@property --nz-bg { syntax: '<color>'; inherits: true; initial-value: white; }
-@property --nz-fg { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --nz-muted { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --nz-hair { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --nz-accent { syntax: '<color>'; inherits: true; initial-value: black; }
-
 .node-zero {
-  // ── The light ──────────────────────────────────────────────────────────────
-  // Day and night are two skies, and one fades over the other. The site header
-  // above the scene never changes.
-  #stage {
-    --nz-bg: var(--rd-paper);
-    --nz-fg: var(--rd-ink);
-    --nz-muted: var(--st);
-    --nz-hair: var(--rd-steel-light);
-    --nz-accent: var(--od);
-    background: var(--nz-bg);
-    color: var(--nz-fg);
-    transition: --nz-bg 550ms $ease-out, --nz-fg 550ms $ease-out, --nz-muted 550ms $ease-out,
-      --nz-hair 550ms $ease-out, --nz-accent 550ms $ease-out;
-  }
-  #stage.night {
-    --nz-bg: var(--rd-ink);
-    --nz-fg: var(--rd-paper);
-    --nz-muted: var(--rd-steel-light);
-    --nz-hair: rgb(80 85 95);
-    --nz-accent: rgb(255 137 93);
+  & {
+    --studio-pencil: rgb(153 162 178);
+    --studio-graphite: rgb(174 184 196);
+    --studio-jade: rgb(56 173 102);
+    --studio-blue: rgb(80 185 255);
+    --studio-violet: rgb(172 125 255);
+    --studio-orange: rgb(255 103 21);
+    --studio-grid: rgb(80 85 95);
+    --tool-tier-1: var(--studio-pencil);
+    --tool-tier-2: var(--studio-graphite);
+    --tool-tier-3: var(--rd-paper);
+    --tool-tier-4: var(--studio-jade);
+    --tool-tier-5: var(--studio-blue);
+    --tool-tier-6: var(--studio-violet);
+    --tool-tier-7: var(--studio-orange);
   }
 
-  #sunset { --horizonX: 12%; }
-  #sky, #sunset {
-    inset: 0;
-    pointer-events: none;
-    &::before, &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      transition: opacity 550ms $ease-out;
-    }
-    &::after { opacity: 0; }
+  & {
+    --orange-deep: var(--rd-orange-deep);
+    --slate: var(--rd-slate);
+    --hairline: var(--rd-hairline);
+    --mist: var(--sticker-release-paper);
+    --closing: cubic-bezier(0.2, 0.8, 0, 1);
   }
-  .night :is(#sky, #sunset) {
-    &::before { opacity: 0; }
-    &::after { opacity: 1; }
+  #stage [hidden] {
+    display: none !important;
   }
-  #sky::before {
-    background: linear-gradient(black 30%, transparent 92%),
-      url('../../images/press/level-16/world.jpg') center bottom / 100% auto no-repeat, black;
-    filter: invert(1) grayscale(1);
-    opacity: .3;
+  #stage :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
-  #sky::after {
-    background: radial-gradient(ellipse at 50% 54%, color-mix(in srgb, var(--tier) 19%, transparent), transparent 45%),
-      linear-gradient(var(--rd-ink) 15%, color-mix(in srgb, var(--rd-ink) 60%, transparent) 60%, transparent),
-      url('../../images/press/level-16/world.jpg') center bottom / 100% auto no-repeat, var(--rd-ink);
-  }
-  // Low sun by day, the chapter's own colour by night. It crosses the land with the story.
-  #sunset {
-    mask-image: linear-gradient(transparent 30%, black 58%, black 72%, transparent 89%);
-    &::before {
-      background: radial-gradient(ellipse 38% 26% at var(--horizonX) 72%, color-mix(in srgb, var(--gd) 22%, transparent), transparent),
-        radial-gradient(ellipse 48% 39% at 50% 71%, color-mix(in srgb, var(--tier) 17%, transparent), transparent);
-    }
-    &::after {
-      background: radial-gradient(ellipse 22% 32% at var(--horizonX) 72%, color-mix(in srgb, var(--tier) 21%, transparent), transparent),
-        radial-gradient(ellipse 38% 26% at 50% 78%, color-mix(in srgb, var(--or) 13%, transparent), transparent);
-      mix-blend-mode: screen;
-    }
-  }
-
-  #skyLight {
-    z-index: 3;
-    left: calc(50% - 125px * var(--span) - 31px);
-    top: 236px;
-    translate: 0 calc(var(--drop) + var(--offset));
-    display: grid;
-    place-items: center;
-    width: 62px;
-    height: 62px;
-    border: 2px solid var(--nz-hair);
-    border-radius: 50%;
-    background: var(--nz-bg);
-    box-shadow: 0 0 32px color-mix(in srgb, var(--gd) 22%, transparent);
-    svg {
-      grid-area: 1 / 1;
-      width: 48px;
-      height: 48px;
-      transition: opacity $overlay-in $ease-out, transform $overlay-in $ease-out;
-    }
-    &:is(:hover, :focus-visible) { border-color: var(--or); }
-    span {
-      position: absolute;
-      z-index: 8;
-      top: calc(100% + 5px);
-      padding: 7px 9px;
-      border-radius: 6px;
-      background: var(--nz-fg);
-      color: var(--nz-bg);
-      font: 600 13px/16px var(--txt);
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-    }
-    &:focus-visible span { opacity: 1; }
-    @media (hover: hover) { &:hover span { opacity: 1; } }
-  }
-  // The sun sets as the moon comes up.
-  #skyLight .luna, .night #skyLight .sunny {
-    opacity: 0;
-    transform: translateY(7px) scale(.65) rotate(-26deg);
-  }
-  .night #skyLight .luna { opacity: 1; transform: none; }
-
-  // ── The words ──────────────────────────────────────────────────────────────
-  // One line in one place: the intro, then each chapter's plain name, then the
-  // question it ends on. fonts() fits every one of them to the same width.
-  #me {
-    left: 3%;
-    top: 68px;
-    z-index: 2;
-    font: 13px/18px var(--mono);
-    color: var(--nz-muted);
-  }
-  #word, #intro, #question {
-    left: 3%;
-    top: 85px;
-    height: 84px;
-    font: 830 70px/78px var(--hub);
-    letter-spacing: -.045em;
+  #stage .sticker {
+    --surface: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 20px;
+    position: relative;
+    isolation: isolate;
+    font: 800 14px/1.1 var(--hub);
+    letter-spacing: -0.02em;
+    font-stretch: 110%;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      var(--sticker-foil) border-box;
+    box-shadow:
+      0 0 0 4px var(--sticker-die-cut),
+      0 0 0 4.5px var(--sticker-hairline),
+      var(--sticker-rest-shadow);
+    border-radius: 10px;
     white-space: nowrap;
-    b { color: var(--or); font-weight: inherit; }
   }
-  #word { width: 65%; clip-path: inset(0); }
-  #intro, #question {
-    width: max-content;
-    transform-origin: 0 50%;
-    pointer-events: none;
+  .sticker:after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 0;
+    height: 0;
+    background: linear-gradient(135deg, transparent 47%, var(--sl) 49%, white 71%);
+    border-radius: 6px 0 10px 0;
+    transition:
+      width 0.4s var(--closing),
+      height 0.4s var(--closing);
   }
-  // Pressing play rolls the intro up and Chapter 1 in, the way the chapters roll.
-  // The row clips; only the words inside it move.
-  #intro {
-    overflow: clip;
-    span { display: block; }
+  .sticker:hover:after {
+    width: 17px;
+    height: 17px;
   }
-  :is(#word, #intro) span { transition: translate $overlay-in $ease-out; }
-  .opening #word {
-    visibility: hidden;
-    span { translate: 0 84px; }
+  .sticker:active {
+    translate: 0 1px;
   }
-  #stage:not(.opening) #intro {
-    visibility: hidden;
-    transition: visibility 0s $overlay-in;
-    span { translate: 0 -84px; }
+  #stage #watch {
+    --surface: var(--orange-deep);
+    color: var(--paper);
+    min-height: 44px;
+    font-size: 15px;
+    padding: 0 17px;
   }
-  #subtitle {
+  #watch b {
+    font-weight: inherit;
+  }
+  #watch time {
+    font: 500 13px/16px var(--mono);
+    padding-left: 10px;
+    border-left: 1px solid color-mix(in srgb, var(--rd-paper) 40%, transparent);
+  }
+  #player {
+    z-index: 5;
+    left: 50%;
+    bottom: 110px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 27px;
+    align-items: center;
+    justify-content: center;
+  }
+  #stage .storyLink,
+  #stage #inspectStep,
+  #readStep a {
+    font: 700 15px/22px var(--txt);
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--fg);
+    background: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    letter-spacing: -0.025em;
+    border: 0;
+  }
+  #stage :is(.storyLink, #inspectStep):hover,
+  #readStep a:hover {
+    outline: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--or);
+    text-underline-offset: 5px;
+  }
+  #stage #inspectStep {
+    transform: none;
+    margin: 0;
     left: 3%;
-    top: 161px;
-    font: 500 16px/20px var(--txt);
-    letter-spacing: -.02em;
-    color: var(--nz-muted);
-    strong {
-      margin-right: 12px;
-      font: 800 17px var(--hub);
-      letter-spacing: -.02em;
-      color: var(--nz-accent);
-      &::after {
-        content: '';
-        display: inline-block;
-        height: .86em;
-        margin-left: 12px;
-        border-right: 1px solid var(--nz-hair);
-        vertical-align: -2px;
-      }
-    }
+    bottom: 104px;
+    color: var(--accent);
+    border-radius: 0;
   }
-  #story {
+  #stage:not(.phone) #story {
     left: 3%;
     bottom: 162px;
+    top: auto;
     width: min(33%, 455px);
     font-size: 17px;
     line-height: 1.4;
-    translate: 0 calc(var(--drop) * .4);
-    b {
-      margin-right: 10px;
-      font: 800 31px/40px var(--hub);
-      font-stretch: 110%;
-      letter-spacing: -.045em;
-    }
-    i { font: normal 13px var(--mono); color: var(--nz-muted); }
-    span { display: block; margin-top: 4px; text-wrap: balance; }
   }
-  .night #story { text-shadow: 0 1px 4px var(--rd-ink); }
+  #stage:not(.phone) #story b {
+    font-size: 31px;
+  }
 
-  // ── Points and the skill in hand ───────────────────────────────────────────
-  #pts {
-    right: 40px;
+  #stage:not(.phone) #pts {
     top: 105px;
-    display: flex;
     align-items: center;
-    gap: 10px;
-    font: 13px var(--mono);
-    color: var(--nz-muted);
-    .roll {
-      height: 60px;
-      font: 700 58px/60px var(--txt);
-      letter-spacing: -.03em;
-      color: var(--nz-fg);
-    }
-    span:last-child { width: 53px; line-height: 1.2; }
   }
-  #recap {
-    right: 16.6%;
-    top: 106px;
+  #stage:not(.phone) #word,
+  #stage:not(.phone) #question {
+    top: 83px;
+    left: 3%;
+    height: 86px;
+    line-height: 79px;
+    font-size: 76px;
+    letter-spacing: -0.063em;
+    font-stretch: 114%;
+    mask-image: none;
+  }
+  #stage #word span {
+    font-stretch: 112% !important;
+  }
+  #stage:not(.phone) #word span:nth-child(6) {
+    font-size: 66px;
+  }
+  #subtitle {
+    left: 3%;
+    top: 163px;
+    color: var(--muted);
+    font: 500 16px/20px var(--txt);
+    letter-spacing: -0.025em;
+  }
+  #stage #pts span:last-child {
+    width: 53px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  #stage #plinth {
+    gap: 6px;
+  }
+  #stage #plinth button {
+    font-size: 15px;
+    line-height: 19px;
+    justify-items: center;
+    gap: 2px;
+  }
+  #stage #plinth small {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  #stage #plinth [data-on] small {
+    color: var(--accent);
+  }
+  #tally {
+    font: 500 13px/20px var(--mono);
+    float: right;
+    color: var(--muted);
+  }
+  #cards h2 {
+    white-space: nowrap;
+  }
+  #stage #readStep a {
+    color: var(--accent);
+    margin-top: 7px;
+  }
+  #stage #readStep h2 {
+    line-height: 1.04;
+  }
+  #readStep p {
+    font-size: 15px;
+  }
+  #stage #readStep .chips button {
+    min-height: 42px;
+  }
+  #stage:not(.phone) #tip {
+    top: auto;
+    bottom: 109px;
+    z-index: 7;
+  }
+  #skyLight {
+    width: 62px;
+    height: 62px;
+    left: calc(50% - 144px * var(--span) - 31px);
+    top: 236px;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+    color: var(--fg);
+    background: var(--bg);
+    border: 2px solid var(--hair);
+    border-radius: 50%;
+    box-shadow: 0 0 32px color-mix(in srgb, var(--gd) 22%, transparent);
+    transition:
+      box-shadow 0.4s var(--closing),
+      border-color 0.4s var(--closing);
+  }
+  .night #skyLight {
+    box-shadow: 0 0 29px color-mix(in srgb, var(--sl) 23%, transparent);
+  }
+  #skyLight svg {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.4s var(--closing),
+      transform 0.4s var(--closing);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--rd-paper) 33%, transparent));
+  }
+  #skyLight .luna,
+  .night #skyLight .sunny {
+    opacity: 0;
+    transform: translateY(7px) scale(0.65) rotate(-26deg);
+  }
+  .night #skyLight .luna {
+    opacity: 1;
+    transform: none;
+  }
+  #skyLight:is(:hover, :focus-visible) {
+    border-color: var(--or);
+  }
+  #skyLight span {
+    position: absolute;
+    z-index: 8;
+    top: calc(100% + 5px);
+    font: 600 13px/16px var(--txt);
+    background: var(--fg);
+    color: var(--bg);
+    padding: 7px 9px;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+  #skyLight:is(:focus-visible, :hover) span {
+    opacity: 1;
+  }
+  #stage #sunset {
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 38% 26% at var(--horizonX, 15%) 72%,
+        color-mix(in srgb, var(--gd) 13%, transparent),
+        transparent
+      ),
+      radial-gradient(ellipse 48% 39% at 50% 71%, color-mix(in srgb, var(--tier) 17%, transparent), transparent);
+    mask-image: linear-gradient(transparent 30%, black 58%, black 72%, transparent 89%);
+  }
+  #stage.night #sunset {
+    background:
+      radial-gradient(
+        ellipse 22% 32% at var(--horizonX, 15%) 72%,
+        color-mix(in srgb, var(--tier) 21%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 38% 26% at 50% 78%,
+        color-mix(in srgb, var(--horizon-wash, var(--rd-signal-orange)) 13%, transparent),
+        transparent
+      );
+    mix-blend-mode: screen;
+  }
+  #stage.night #sky {
+    opacity: 1;
+  }
+  #stage:not(.night) #sky {
+    opacity: 0.29;
+  }
+  #stage.lit,
+  #stage.lit #sky,
+  #stage.lit #sunset,
+  #stage.lit #plinth {
+    transition:
+      background-color 0.55s var(--closing),
+      color 0.4s var(--closing),
+      opacity 0.55s var(--closing),
+      filter 0.5s var(--closing);
+  }
+  #stage.phone #word,
+  #stage.phone #question {
+    top: 73px;
+    font-size: clamp(26px, 8.75vw, 40px);
+    line-height: 1.12;
+    scale: 1;
+    letter-spacing: -0.055em;
+    width: calc(100% - 90px);
+    height: 48px;
+    mask-image: none;
+  }
+  #stage.phone #word span:nth-child(6) {
+    font-size: min(7.75vw, 36px);
+  }
+  #stage.phone #subtitle {
+    font-size: 13px;
+    line-height: 18px;
+    top: 114px;
+    left: 15px;
+  }
+  #stage.phone #pts {
+    top: 62px;
+    right: 12px;
+    scale: 0.5;
+    align-items: center;
+  }
+  #stage.phone #pts span:last-child {
+    font-size: 18px;
+    width: 68px;
+  }
+  #stage.phone #lv {
+    top: 169px;
+    left: calc(50% + 63px);
+  }
+  #stage.phone #skyLight {
+    top: 170px;
+    width: 46px;
+    height: 46px;
+    left: calc(50% - 117px);
+    translate: none;
+  }
+  .phone #skyLight svg {
+    width: 34px;
+    height: 34px;
+  }
+  #stage.phone #hero {
+    top: calc(166px + var(--field) - 571px);
+  }
+  #stage.phone #moon {
+    top: calc(167px + var(--field) * 0.32 - 200px);
+  }
+  #stage.phone :is(#sunset, #sky) {
+    height: calc(228px + var(--field));
+  }
+  #stage.phone #player {
+    top: calc(172px + var(--field));
+    width: 100%;
+    bottom: auto;
+    gap: 19px;
+    height: 52px;
+  }
+  #stage.phone #watch {
+    font-size: 14px;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  #stage.phone #watch time {
+    font-size: 12px;
+    padding-left: 7px;
+  }
+  #stage.phone .storyLink {
+    font-size: 14px;
+  }
+  #stage.phone #story {
+    top: calc(244px + var(--field));
+    left: 16px;
+  }
+  #stage.phone #story b {
+    font-size: 24px;
+  }
+  #stage.phone #story span {
+    font-size: 14px;
+    line-height: 1.38;
+  }
+  #stage.phone #inspectStep {
+    left: 16px;
+    top: calc(318px + var(--field));
+    bottom: auto;
+    font-size: 14px;
+  }
+  #stage.phone #toSkills {
+    top: calc(318px + var(--field));
+    min-height: 44px;
+    right: 16px;
+    color: var(--fg);
+    font-size: 14px;
+  }
+  #stage.phone #cards {
+    top: calc(440px + var(--field));
+  }
+  #stage.phone #eq {
+    top: calc(698px + var(--field));
+  }
+  #stage.phone #abil {
+    top: calc(735px + var(--field));
+  }
+  #stage.phone #trees {
+    top: calc(845px + var(--field));
+  }
+  #stage.phone #plinth {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    height: 108px;
+    padding: 7px 4px;
+    overflow: hidden;
+  }
+  #stage.phone #plinth button {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: -0.25px;
+    height: 46px;
+    gap: 1px;
+  }
+  #stage.phone #plinth button small {
+    font-size: 10px;
+    line-height: 12px;
+  }
+  #stage.phone #readStep {
+    bottom: 108px;
+    max-height: calc(100dvh - 180px);
+  }
+  .phone #readStep h2 {
+    font-size: 23px;
+  }
+  #stage.phone #readStep .chips {
+    margin-top: 7px;
+  }
+  #stage.phone #veil {
+    z-index: 31;
+  }
+  @media (max-width: 365px) {
+    #stage.phone #player {
+      gap: 13px;
+    }
+    #stage.phone #watch {
+      font-size: 13px;
+      padding: 0 8px;
+    }
+    #stage.phone .storyLink {
+      font-size: 12px;
+    }
+    #stage.phone #inspectStep,
+    #stage.phone #toSkills {
+      top: calc(336px + var(--field));
+    }
+    #stage.phone #plinth button {
+      font-size: 10.5px;
+    }
+  }
+  #stage.phone #inspectStep,
+  #stage:not(.phone) #inspectStep {
+    margin-left: 0;
+  }
+  #stage #word span {
+    font-weight: 820;
+    letter-spacing: -0.044em;
+  }
+  #stage:not(.phone) #word {
+    top: 82px;
+    font-size: 69px;
+  }
+  #stage:not(.phone) #subtitle {
+    top: 158px;
+  }
+  #stage.night.inspecting :is(.cd, .nd):not(.changed),
+  #stage.night.inspecting .ab:not(.changed) i {
+    background: var(--bg);
+    border-color: var(--hair);
+    color: var(--muted);
+  }
+  #stage.night.inspecting .nd:not(.changed) .r {
+    background: var(--hair);
+    color: var(--paper);
+  }
+  #stage #inspectStep {
+    font-size: 14px;
+  }
+  #stage .storyLink {
+    font-size: 14px;
+  }
+  #stage:not(.phone) #watch {
+    min-width: 235px;
+  }
+  #stage #tally {
+    margin-top: 2px;
+  }
+  #stage:not(.phone) #skyLight {
+    left: calc(50% - 125px * var(--span) - 31px);
+  }
+  #stage.phone #watch {
+    min-width: min(206px, 53vw);
+  }
+  #stage.phone #story span {
+    max-width: 100%;
+  }
+  #stage:not(.future) #story span {
+    text-wrap: balance;
+  }
+  @media (max-width: 359px) {
+    #stage.phone:not(.future) #story span {
+      letter-spacing: -0.02em;
+    }
+  }
+  #stage.phone #watch time {
+    flex: none;
+  }
+  #stage.phone #plinth button {
+    font-weight: 730;
+    letter-spacing: -0.35px;
+  }
+  #stage.phone #plinth button span {
+    display: block;
+  }
+  #stage.phone #plinth button small {
+    font-size: 11px;
+  }
+  #stage.phone #inspectStep {
+    padding: 0;
+  }
+  #stage .storyLink {
+    justify-content: center;
+    min-width: 110px;
+  }
+  #stage.night .storyLink {
+    text-shadow: 0 1px 3px var(--ink);
+  }
+  #stage #question {
+    letter-spacing: -0.042em;
+  }
+  #stage.phone #player {
+    gap: 17px;
+  }
+  #stage.phone #watch {
+    min-width: min(206px, 54vw);
+  }
+  #stage.phone .storyLink {
+    min-width: 103px;
+  }
+  #stage.phone #story i {
+    font-size: 12px;
+  }
+  #stage.phone #story b {
+    letter-spacing: -0.025em;
+    font-weight: 780;
+  }
+  #stage.phone #hero {
+    transform-origin: 50% 100%;
+  }
+  @media (max-width: 365px) {
+    #stage.phone #player {
+      gap: 12px;
+    }
+    #stage.phone .storyLink {
+      min-width: 90px;
+    }
+    #stage.phone #word span:nth-child(6) {
+      font-size: 7.2vw;
+    }
+  }
+  #foil .study,
+  #foil .studies {
+    position: relative;
+    z-index: 2;
+  }
+  #foil .study {
+    margin: 18px 0 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 80%, rgb(58 65 79), var(--ink) 72%);
+  }
+  #foil .study svg {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .study .floor {
+    stroke: rgb(138 147 163);
+    stroke-width: 1;
+  }
+  .study .frames rect {
+    fill: none;
+    stroke: rgb(255 174 120);
+    stroke-width: 1;
+  }
+  .study .over rect,
+  .study .under rect {
+    fill: var(--or);
+  }
+  .study .shade {
+    fill: rgb(0 0 0);
+  }
+  .study[data-show='light'] .frames,
+  .study[data-show='expressive'] .lit {
+    display: none;
+  }
+  .study[data-show='light'] .over rect,
+  .study[data-show='light'] .under rect {
+    fill: url(#ms-face);
+  }
+  .studies {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  #foil .studies button {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    display: flex;
+    gap: 12px;
+    padding: 10px 12px;
+    text-align: left;
+    font: 14px/1.4 var(--txt);
+    border: 1px solid rgb(196 204 214);
+    border-radius: 8px;
+  }
+  #foil .studies button[aria-pressed='true'] {
+    border-color: var(--or);
+    box-shadow: inset 3px 0 0 var(--or);
+  }
+  #foil .studies button:not([aria-pressed='true']):hover {
+    border-color: var(--ink);
+  }
+  .studies em {
+    font: 700 14px/20px var(--mono);
+    color: var(--od);
+  }
+  .studies strong {
+    display: block;
+    font-weight: 700;
+  }
+
+  #stage #subtitle strong {
+    color: var(--accent);
+    font: 800 17px var(--hub);
+    letter-spacing: -0.02em;
+    margin-right: 12px;
+  }
+  #stage #subtitle strong::after {
+    content: '';
+    border-right: 1px solid var(--hair);
+    display: inline-block;
+    vertical-align: -2px;
+    height: 0.86em;
+    margin-left: 12px;
+  }
+  #stage.phone #subtitle strong {
+    font-size: 14px;
+    margin-right: 8px;
+  }
+  #stage.phone #subtitle strong::after {
+    margin-left: 8px;
+  }
+  #foil.studyFace {
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+  }
+  #foil.studyFace > svg {
+    display: none;
+  }
+  #foil.studyFace h2 {
+    font-size: 33px;
+  }
+  #foil.studyFace .studies em {
+    font-size: 14px;
+  }
+  #gains {
+    top: 159px;
+    right: 16.7%;
     display: flex;
     align-items: center;
     gap: 16px;
-    width: 268px;
-    border-right: 1px solid var(--nz-hair);
-    text-align: left;
-    small { font: 12px var(--mono); color: var(--nz-muted); }
-    strong { display: block; font: 750 21px var(--hub); }
-    svg { width: 30px; height: 30px; color: var(--nz-accent); }
-    &:hover strong { text-decoration: underline; }
-    .award {
-      display: grid;
-      gap: 3px;
-      small { color: var(--nz-accent); font: 600 12px var(--mono); letter-spacing: .045em; }
-      strong { font-size: 20px; letter-spacing: -.55px; }
-      b { color: var(--nz-accent); }
-      span { display: block; }
-      svg { display: inline-block; width: 21px; height: 21px; margin-right: 7px; vertical-align: -4px; }
+    z-index: 4;
+  }
+  #gains button {
+    font: 600 13px var(--txt);
+    min-height: 34px;
+  }
+  #gains b {
+    color: var(--accent);
+  }
+  #gains button:hover {
+    text-decoration: underline;
+  }
+  #stage.phone #gains {
+    top: calc(369px + var(--field));
+    left: 16px;
+    right: auto;
+  }
+  #stage #player .storyLink {
+    min-width: 122px;
+  }
+  #stage.phone #player .storyLink {
+    min-width: 102px;
+  }
+  #stage.phone #story span {
+    font-size: 13.5px;
+  }
+  @media (max-width: 365px) {
+    #stage.phone #subtitle {
+      font-size: 11px;
+    }
+    #stage.phone #player .storyLink {
+      min-width: 0;
+    }
+    #stage.phone #gains {
+      top: calc(380px + var(--field));
     }
   }
-  // Dive opened a second skill to read, so the two share the row.
-  #stage:not(.phone):has(#gain:not([hidden])) #recap { top: 95px; }
-  .opening #recap { visibility: hidden; }
-  #stage #gain {
-    right: calc(16.6% + 222px);
-    top: 152px;
-    translate: 100% 0;
-    z-index: 4;
+  #stage:not(.phone) #gains {
+    top: 149px;
+    right: 16.6%;
+    width: 268px;
+    gap: 18px;
+  }
+  #stage:not(.phone) #gains button {
     font-size: 14px;
-    b { color: var(--nz-accent); }
   }
-  #up {
-    left: 53%;
-    top: 108px;
-    z-index: 5;
-    padding: 9px 17px;
-    border: 2px solid var(--or);
-    border-radius: 12px;
-    background: var(--rd-ink);
-    box-shadow: 0 3px 15px rgb(0 0 0 / .13);
-    color: rgb(255 174 50);
-    font: 900 32px/.98 var(--hub);
-    white-space: nowrap;
-    pointer-events: none;
-    em { font: 800 19px var(--hub); vertical-align: middle; color: white; }
+  #stage.night #story {
+    text-shadow: 0 1px 4px var(--ink);
   }
-  #tally {
-    float: right;
-    margin-top: 2px;
-    font: 500 13px/20px var(--mono);
-    color: var(--nz-muted);
+  #stage #inspectStep {
+    font-size: 14px;
   }
-
-  // ── One button runs it, and one link sits beside it ────────────────────────
-  #stage .text-link {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--nz-fg);
-    font-size: inherit;
-    line-height: 1.4;
-    cursor: pointer;
-    white-space: nowrap;
-    &:hover { color: var(--nz-accent); }
-    // The line is thin; the target is not.
-    &::before { content: ''; position: absolute; inset: -13px -4px; }
+  #stage [data-study] {
+    letter-spacing: 0;
   }
-  #stage :is(#player, #acts, #cut, #readStep, #foil) .text-link { position: relative; }
-  #player {
-    left: 50%;
-    bottom: 110px;
-    translate: -50% 0;
-    z-index: 5;
+  #stage.phone #gains button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  #stage #compare,
+  #stage #seeChoice {
+    font: 700 14px/1.3 var(--txt);
+    min-height: 44px;
+    color: var(--accent);
     display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  #stage #compare {
+    position: absolute;
+    bottom: 104px;
+    left: calc(3% + 135px);
+    color: var(--fg);
+    z-index: 4;
+  }
+  #compare svg {
+    width: 17px;
+    height: 17px;
+  }
+  #seeChoice:hover,
+  #compare:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  #stage #cut {
+    position: absolute;
+    z-index: 7;
+    bottom: 160px;
+    left: 3%;
+    width: min(34%, 488px);
+  }
+  #cut .introCut {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #cut small {
+    color: var(--accent);
+    font: 600 13px var(--mono);
+  }
+  #cut h2 {
+    font: 800 30px/1.16 var(--hub);
+    letter-spacing: -0.04em;
+    margin: 8px 0 4px;
+  }
+  #cut p {
+    font: 500 16px/1.46 var(--txt);
+    margin: 0;
+    max-width: 444px;
+    text-wrap: pretty;
+  }
+  #stage #edits {
+    display: flex;
+    position: absolute;
+    gap: 5px;
+    bottom: 104px;
+    left: 3%;
+    z-index: 7;
+    align-items: center;
+  }
+  #edits button {
+    min-height: 44px;
+    display: inline-flex;
+    gap: 6px;
     align-items: center;
     justify-content: center;
-    gap: $spacing-xl;
-    white-space: nowrap;
-    font-size: 15px;
-    .text-link { justify-content: center; min-width: 122px; }
+    font: 680 14px var(--txt);
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    padding: 0 14px;
+    background: var(--bg);
+    color: var(--fg);
   }
-  #watch {
-    gap: 10px;
-    min-width: 235px;
-    svg { flex: none; width: 13px; height: 13px; }
-    time {
-      flex: none;
-      padding-left: 10px;
-      border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent);
-      font: 500 13px/16px var(--mono);
-      letter-spacing: 0;
-    }
+  #edits [aria-pressed='true'] {
+    border-color: var(--or);
+    color: var(--accent);
   }
-  #acts {
-    left: 3%;
-    bottom: 104px;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    gap: $spacing-xl;
-    height: 44px;
-    font-size: 14px;
+  #edits button:hover {
+    border-color: var(--accent);
   }
-  #stage #inspectStep { color: var(--nz-accent); }
-  #tools {
-    display: flex;
-    gap: 11px;
-    font: 500 12px var(--txt);
-    white-space: nowrap;
-    b {
-      display: inline-block;
-      margin-right: 6px;
-      padding: 6px;
-      border-radius: 5px;
-      background: var(--rd-ink);
-      color: rgb(255 135 91);
-    }
+  #edits #closeEdit {
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  .night #tools b { background: rgb(58 65 79); }
-  #toSkills { display: none; }
-
-  // ── Compare motion: the same mastery, cut twice ────────────────────────────
-  #cut {
-    left: 3%;
-    bottom: 104px;
-    z-index: 7;
-    width: min(33%, 488px);
-    h2 { margin-bottom: 4px; font: 800 31px/1.16 var(--hub); letter-spacing: -.04em; }
-    p { max-width: 444px; font: 17px/1.4 var(--txt); text-wrap: pretty; }
-    [role='group'] { display: flex; align-items: center; gap: $spacing-md; height: 44px; margin-top: $spacing-md; }
-    [aria-pressed='true'] { color: var(--rd-orange-deep, #{$color-primary-dark}); }
-    font-size: 14px;
-    .text-link { margin-left: $spacing-sm; }
+  #stage.editing :is(#story, #inspectStep, #compare) {
+    visibility: hidden;
   }
-  #readStep nav { display: flex; flex-wrap: wrap; gap: $spacing-sm $spacing-xl; margin-top: $spacing-md; font-size: 14px; }
-  .editing {
-    :is(#story, #acts) { visibility: hidden; }
-    :is(#trees .nd:not([data-skill='prototyping']), #links, #abil, .cd:not([data-skill='prototyping']), #eq) { opacity: .43; }
-    .nd[data-skill='prototyping'] { box-shadow: 0 0 0 3px var(--nz-bg), 0 0 0 5px var(--nz-accent); }
-    .cd[data-skill='prototyping'] { border: 2px solid var(--nz-accent); }
+  #stage.editing
+    :is(#trees .nd:not([data-skill='prototyping']), #links, #abil, .cd:not([data-skill='prototyping']), #eq) {
+    opacity: 0.43;
   }
-  #trail { inset: 0; z-index: 6; pointer-events: none; }
-  .flying, .local, .sheen { position: absolute; }
-  .flying {
+  #stage.editing .nd[data-skill='prototyping'] {
+    box-shadow:
+      0 0 0 3px var(--bg),
+      0 0 0 5px var(--accent);
+  }
+  #stage.editing .cd[data-skill='prototyping'] {
+    border: 2px solid var(--accent);
+  }
+  #stage #trail {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+  #trail .flying {
+    position: absolute;
+    margin: 0;
+    pointer-events: none;
+    display: block;
+    border: 2px solid var(--or);
     width: 84px;
     height: 100px;
-    border: 2px solid var(--or);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 34%, transparent);
+    background: var(--paper);
+    color: var(--ink);
     border-radius: 9px;
-    background: var(--rd-paper);
-    box-shadow: 0 6px 20px rgb(0 0 0 / .3);
-    color: var(--rd-ink);
-    font: 720 12px/1 var(--hub);
-    letter-spacing: -.035em;
     text-align: center;
-    svg { display: block; width: 32px; height: 32px; margin: 22px auto 12px; }
+    font: 720 12px var(--hub);
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
-  .local {
+  #trail .flying svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+    margin: 22px auto 12px;
+  }
+  #trail .local {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
     width: 46px;
     height: 46px;
-    border: 2px solid var(--nz-accent);
-    border-radius: 50%;
     box-shadow: 0 0 18px var(--or);
   }
-  .sheen {
+  #trail .sheen {
+    position: absolute;
+    background: linear-gradient(
+        110deg,
+        transparent 28%,
+        var(--accent) 43%,
+        white 48%,
+        var(--accent) 50%,
+        transparent 65%
+      )
+      0 0 /285% 100%;
     border-radius: 8px;
-    background: linear-gradient(110deg, transparent 28%, var(--nz-accent) 43%, white 48%, var(--nz-accent) 50%, transparent 65%) 0 0 / 285% 100%;
-    box-shadow: 0 0 17px var(--or);
     mix-blend-mode: screen;
+    box-shadow: 0 0 17px var(--or);
   }
-  #cutPreview { display: none; }
+  #stage.future #story {
+    width: min(32%, 452px);
+  }
+  #stage.future #story span {
+    font-size: 18px;
+  }
+  #stage.phone.dive #compare {
+    left: 158px;
+    top: calc(340px + var(--field));
+    bottom: auto;
+    font-size: 13px;
+  }
+  #stage.phone.dive #inspectStep {
+    top: calc(340px + var(--field));
+  }
+  #stage.phone.dive #gains {
+    top: calc(386px + var(--field));
+  }
+  #stage.phone #edits {
+    top: calc(345px + var(--field));
+    bottom: auto;
+  }
+  #stage.phone #cut {
+    top: calc(241px + var(--field));
+    width: 90%;
+    bottom: auto;
+  }
+  #stage.phone #cut h2 {
+    font-size: 21px;
+    margin-top: 4px;
+  }
+  #stage.phone #cut p,
+  #stage.phone.future #story span {
+    font-size: 13.5px;
+  }
+  #stage.phone.future #story {
+    width: calc(100% - 30px);
+  }
+  @media (max-height: 760px) and (min-width: 900px) {
+    #stage.dive #story span {
+      font-size: 15px;
+    }
+    #stage #cut h2 {
+      font-size: 23px;
+    }
+    #stage #cut p {
+      font-size: 14px;
+    }
+  }
+  #stage #cutPreview {
+    display: none;
+  }
+  #stage.phone.editing #cutPreview {
+    position: absolute;
+    top: calc(145px + var(--field) * 0.51);
+    inset-inline: 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+    pointer-events: none;
+  }
+  #cutPreview i {
+    display: grid;
+    place-items: center;
+    background: var(--or);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--ink);
+  }
+  #cutPreview i:last-child {
+    border-radius: 6px;
+    height: 64px;
+    width: 54px;
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--or);
+  }
+  #cutPreview svg {
+    width: 26px;
+    height: 26px;
+  }
+  #stage.phone.editing :is(#toSkills, #gains) {
+    display: none !important;
+  }
+  #stage.phone #edits {
+    top: calc(365px + var(--field));
+    left: 4%;
+    gap: 3px;
+  }
+  #stage.phone #edits button {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  #stage.phone #cut {
+    left: 4%;
+    top: calc(239px + var(--field));
+  }
+  #stage.phone.dive #story span {
+    font-size: 13.5px;
+  }
+  #stage.phone.dive #toSkills {
+    top: calc(340px + var(--field));
+    font-size: 12px;
+  }
+  #stage.phone.dive #compare {
+    left: 134px;
+  }
+  #stage.phone.dive #inspectStep {
+    font-size: 13px;
+  }
+  @media (max-width: 400px) {
+    #stage.phone.dive #toSkills {
+      display: none;
+    }
+    #stage.phone.dive #compare {
+      left: 148px;
+    }
+  }
+  @media (max-width: 375px) {
+    #stage.phone.dive #compare {
+      left: 136px;
+      top: calc(355px + var(--field));
+    }
+    #stage.phone.dive #inspectStep {
+      top: calc(355px + var(--field));
+    }
+    #stage.phone.dive #toSkills {
+      display: none;
+    }
+    #stage.phone.dive #gains {
+      top: calc(395px + var(--field));
+    }
+    #stage.phone #edits button {
+      font-size: 12px;
+      padding: 0 8px;
+    }
+    #stage.phone #cut h2 {
+      font-size: 19px;
+    }
+  }
 
-  // ── Waiting on you (fidget.js) ─────────────────────────────────────────────
-  // While he fidgets the redrawn cut-out stands in for the flat drawing.
-  #bored, #grip {
+  /* Keep chapter, level and era separate. The short step name stays in the navigation. */
+  #stage #subtitle span + strong {
+    margin: 0;
+  }
+  #stage #subtitle span + strong::after {
+    content: none;
+  }
+  #stage #subtitle span {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  #stage #subtitle span::after {
+    content: '';
+    height: 0.86em;
+    border-right: 1px solid var(--hair);
+    margin-inline: 12px;
+  }
+  #stage.phone #subtitle span::after {
+    margin-inline: 7px;
+  }
+  #stage.phone #subtitle span + strong {
+    font-size: clamp(11.5px, 3.45vw, 14px);
+    white-space: nowrap;
+  }
+  #stage:not(.phone) #word span:nth-child(3) {
+    font-size: 55px;
+  }
+  #stage.phone #word span:nth-child(3) {
+    font-size: min(6.2vw, 33px);
+    line-height: 1.4;
+  }
+  #stage:not(.phone) #plinth button[data-go='2'] {
+    font-size: 14px;
+  }
+  #stage.phone #plinth button[data-go='2'] {
+    font-size: clamp(10.5px, 2.92vw, 12px);
+    line-height: 12px;
+    gap: 0;
+  }
+  #stage.phone:not(.future) :is(#inspectStep, #toSkills),
+  #stage.phone.dive :is(#inspectStep, #compare, #toSkills) {
+    top: calc(338px + var(--field));
+    height: 44px;
+    min-height: 44px;
+  }
+  #stage.phone:not(.future) #gains,
+  #stage.phone.dive #gains {
+    top: calc(384px + var(--field));
+  }
+  @media (max-width: 379px) {
+    #stage.phone:not(.future) :is(#inspectStep, #toSkills),
+    #stage.phone.dive :is(#inspectStep, #compare, #toSkills) {
+      top: calc(350px + var(--field));
+    }
+    #stage.phone:not(.future) #gains,
+    #stage.phone.dive #gains {
+      top: calc(394px + var(--field));
+    }
+  }
+
+  #sky {
+    overflow: hidden;
+  }
+  #landscape {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    mask-image: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.74) 76%, black);
+  }
+  #stage.phone #landscape {
+    height: 63%;
+  }
+  #stage #hero {
+    isolation: isolate;
+    cursor: zoom-in;
+    pointer-events: auto;
+    overflow: visible;
+    width: 428.16px;
+    height: 570.88px;
+  }
+  #stage:not(.phone) #hero,
+  #stage.phone #hero {
+    clip-path: polygon(32% 0, 68% 0, 73% 23%, 81% 27%, 89% 86%, 76% 100%, 24% 100%, 11% 86%, 19% 27%, 27% 23%);
+  }
+  #stage #hero:focus-visible {
+    outline: none;
+  }
+  #stage #hero:focus-visible:after {
+    content: '';
+    position: absolute;
+    inset: 1% 16%;
+    clip-path: none;
+    box-shadow: inset 0 0 0 4px var(--rd-signal-orange);
+    border-radius: 46%;
+  }
+  #hero > svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  #stage #veil:has(#portraitStudy) {
+    z-index: 110;
+    place-content: center;
+    background-color: color-mix(in srgb, var(--rd-ink) 84%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  #portraitStudy {
+    position: relative;
+    display: grid;
+    grid-template-columns: 426px 452px;
+    background: var(--rd-paper);
+    color: var(--rd-ink);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 66px rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--rd-slate);
+    text-align: left;
+  }
+  #portraitStudy button {
+    position: relative;
+    font: 650 14px/1.2 var(--txt);
+    letter-spacing: -0.02em;
+    min-height: 44px;
+    border-radius: 6px;
+  }
+  #portraitStudy button:focus-visible {
+    outline: 3px solid var(--rd-signal-orange);
+    outline-offset: 2px;
+  }
+  #portraitStudy .drawing {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 570px;
+    isolation: isolate;
+    background: var(--rd-ink);
+    overflow: hidden;
+  }
+  #portraitStudy .drawing:before {
+    position: absolute;
+    content: '';
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        ellipse at 50% 70%,
+        color-mix(in srgb, var(--tool, var(--rd-signal-orange)) 22%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(circle, var(--rd-slate) 0.8px, transparent 1px) 0 0/20px 20px;
+  }
+  #portraitStudy .drawing:after {
+    content: '';
+    width: 79%;
+    aspect-ratio: 1;
+    position: absolute;
+    z-index: -1;
+    left: 10.5%;
+    top: 43%;
+    transform: translateY(-50%);
+    border: 2px solid color-mix(in srgb, var(--tool, var(--rd-signal-orange)) 42%, transparent);
+    outline: 7px solid color-mix(in srgb, var(--rd-steel) 20%, transparent);
+    border-radius: 50%;
+    background: var(--rd-ink);
+  }
+  #portraitArt {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    cursor: default;
+    mask-image: linear-gradient(black 0%, black 91%, transparent);
+  }
+  #portraitArt > svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    overflow: visible;
-    transform-origin: 50% 97%;
-    .head { transform-origin: 192px 128px; }
+    display: block;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.16));
   }
-  // His hands go over the pencil, and the pencil over the button it taps. The strip
-  // of points keeps its place in front of his hair.
-  #grip { z-index: 3; }
-  #hero.bored { z-index: 6; pointer-events: none; }
-  #stage:has(#hero.bored) #pathway { z-index: 7; }
-  #hero.bored > i { visibility: hidden; }
-  #hero .held { transform-origin: 50% 5%; }
-
-  // ── The scaled drawing ─────────────────────────────────────────────────────
-  #stage:not(.phone) #hero {
-    top: auto;
-    bottom: 139px;
-    scale: calc(var(--bodySize) * var(--shrink) * .977);
+  #portraitStudy .lens {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--rd-paper);
+    padding: 14px 0 22px;
+    gap: 4px;
   }
-  #stage:not(.phone) #tip { top: auto; bottom: 109px; z-index: 7; }
+  #portraitStudy .lens button {
+    border: 1px solid var(--rd-slate);
+    min-width: 106px;
+  }
+  #portraitStudy .lens button[aria-pressed='true'] {
+    background: var(--rd-paper);
+    color: var(--rd-ink);
+    border-color: var(--rd-paper);
+  }
+  #portraitStudy .lens button:hover {
+    border-color: var(--rd-paper);
+  }
+  #portraitStudy .tuning {
+    padding: 38px 32px 32px;
+    align-self: center;
+  }
+  #portraitStudy #ct {
+    font: 900 38px/1.1 var(--hub);
+    font-stretch: 117%;
+    letter-spacing: -0.055em;
+    margin: 10px 0 24px;
+    color: var(--rd-ink);
+  }
+  #portraitStudy #ct b {
+    color: var(--rd-signal-orange);
+  }
+  #portraitStudy .lvline {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font: 600 13px/1.4 var(--mono);
+    color: var(--rd-steel-dark);
+  }
+  #portraitStudy .lvline:before {
+    content: '';
+    background: var(--rd-signal-orange);
+    width: 8px;
+    height: 8px;
+  }
+  #portraitStudy h3 {
+    font: 850 18px/1.3 var(--hub);
+    font-stretch: 113%;
+    letter-spacing: -0.035em;
+  }
+  #portraitStudy .selectors {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin: 10px 0 24px;
+  }
+  #portraitStudy .selectors button,
+  #portraitStudy .actions button {
+    border: 1px solid var(--rd-steel-light);
+    font-weight: 700;
+  }
+  #portraitStudy .selectors button[aria-pressed='true'],
+  #portraitStudy .actions button[aria-pressed='true'] {
+    border-color: var(--rd-orange-deep);
+    box-shadow: inset 0 -3px 0 var(--rd-signal-orange);
+    background-color: var(--rd-orange-tint);
+  }
+  #portraitStudy .tuning button:enabled:hover {
+    border-color: var(--rd-orange-deep);
+    background: var(--rd-orange-tint);
+  }
+  #portraitStudy .actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #portraitStudy .actions button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 76px;
+    font-size: 13px;
+  }
+  #portraitStudy .actions svg {
+    width: 24px;
+    height: 24px;
+  }
+  #portraitStudy .actions button[aria-pressed='true'] svg {
+    color: var(--rd-orange-deep);
+  }
+  #portraitStudy .actions button:disabled {
+    background: var(--rd-cool-paper);
+    color: var(--rd-steel-dark);
+    border-color: transparent;
+    cursor: default;
+  }
+  #portraitStudy #closePortrait {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 44px;
+    display: grid;
+    place-content: center;
+  }
+  #portraitStudy #closePortrait:hover {
+    background-color: var(--rd-cool-paper);
+  }
+  #portraitStudy .reduced {
+    display: none;
+    font: 500 14px/1.4 var(--txt);
+    color: var(--rd-slate);
+    margin-top: 12px;
+  }
 
-  // ── Phones: one column ─────────────────────────────────────────────────────
-  // Everything under the title moves down as the title grows (--wordDrop), and
-  // everything under the chapter leaves room for the longest one (--storyH).
-  #stage.phone {
-    --acts: calc(240px + var(--field) + var(--storyH));
-    height: calc(var(--acts) + 1240px + var(--wordDrop));
-    > :not(#me, #word, #intro, #question, #pts, #veil, #plinth, #readStep, #sky, #sunset, #dots, #trail) { margin-top: var(--wordDrop); }
+  #stage.phone #veil:has(#portraitStudy) {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: auto;
+  }
+  #stage.phone #portraitStudy {
+    flex-shrink: 0;
+    grid-template-columns: 1fr;
+    width: min(100vw - 16px, 448px);
+    border-radius: 15px;
+    margin-block: auto;
+  }
+  .phone #portraitStudy .drawing {
+    min-height: auto;
+    height: clamp(212px, 43dvh, 388px);
+  }
+  .phone #portraitStudy .drawing:after {
+    width: min(65%, 27dvh);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .phone #portraitStudy .lens {
+    padding: 3px 0 9px;
+  }
+  .phone #portraitStudy .lens button {
+    font-size: 13px;
+    min-width: 90px;
+  }
+  .phone #portraitStudy #closePortrait {
+    right: 4px;
+    top: 4px;
+    color: var(--rd-paper);
+    background: var(--rd-ink);
+  }
+  .phone #portraitStudy .tuning {
+    padding: 16px;
+  }
+  .phone #portraitStudy .lvline {
+    font-size: 12px;
+  }
+  .phone #portraitStudy #ct {
+    font-size: 26px;
+    margin: 4px 0 12px;
+  }
+  .phone #portraitStudy h3 {
+    font-size: 15px;
+  }
+  .phone #portraitStudy .selectors {
+    gap: 3px;
+    margin: 5px 0 13px;
+  }
+  .phone #portraitStudy .actions {
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .phone #portraitStudy .actions button {
+    min-height: 53px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .phone #portraitStudy .actions svg {
+    width: 20px;
+    height: 20px;
+  }
 
-    #me { left: 15px; top: 62px; font-size: 12px; }
-    :is(#word, #intro, #question) {
-      left: 15px;
-      top: 80px;
-      height: calc(var(--title) * 1.2);
-      font-size: var(--title);
-      line-height: 1.12;
+  @media (prefers-reduced-motion: reduce) {
+    #portraitStudy .actions,
+    #portraitStudy #tryMotion {
+      display: none !important;
     }
-    #word { width: calc(100% - 90px); }
-    #subtitle { left: 15px; top: 112px; font-size: 13px; line-height: 18px; }
-    #subtitle strong { margin-right: 8px; font-size: 14px; }
-    #subtitle strong::after { margin-left: 8px; }
-    #pts { right: 12px; top: 62px; scale: .5; transform-origin: 100% 50%; }
-    #pts span:last-child { width: 90px; font-size: 24px; line-height: 26px; }
-    #pathway { top: 142px; }
-    #horizon { top: 152px; }
-    :is(#sky, #sunset) {
-      height: calc(228px + var(--field) + var(--wordDrop));
-      mask-image: linear-gradient(black calc(100% - 64px), transparent);
-      &::before, &::after { background-size: auto, cover; }
+    #portraitStudy .reduced {
+      display: block;
     }
-    #sky::after { background-size: auto, auto, cover; }
-    #sunset::before, #sunset::after { background-size: auto; }
-    #lv { top: 169px; left: calc(50% + 63px); }
-    #skyLight { top: 170px; left: calc(50% - 117px); translate: 0 var(--drop); width: 46px; height: 46px; }
-    #skyLight svg { width: 34px; height: 34px; }
-    #hero { top: calc(166px + var(--field) - 571px); transform-origin: 50% 100%; }
-    #moon { top: calc(167px + var(--field) * .32 - 200px); }
-    #up { left: 50%; top: 162px; padding: 4px 6px; font-size: 14px; }
-    #up em { font-size: 13px; }
-    #rays { top: 165px; }
-    #earnedNow { top: calc(111px + var(--field)); }
+  }
 
-    #player { top: calc(158px + var(--field)); bottom: auto; gap: 18px; height: 48px; }
-    #player { font-size: 14px; }
-    #player .text-link { min-width: 0; }
-    // Two buttons share the row at the end.
-    // Safari leaves the icon out of the button's own width.
-    &.ended #watch { flex: none; min-width: 108px; }
-    &.ended #watch time { display: none; }
-    #watch { min-width: min(200px, 52vw); padding-inline: $spacing-lg; }
-    #story {
-      left: 15px;
-      top: calc(234px + var(--field));
-      bottom: auto;
-      width: calc(100% - 30px);
+  #portraitStudy:has([data-crop='body'][aria-pressed='true']) #portraitArt {
+    mask-image: none;
+  }
+  @media (max-height: 730px) {
+    .phone #portraitStudy .tuning {
+      padding: 12px 13px;
+    }
+    .phone #portraitStudy #ct {
+      font-size: 24px;
+      margin: 3px 0 8px;
+    }
+    .phone #portraitStudy .selectors {
+      margin-bottom: 8px;
+    }
+    .phone #portraitStudy .actions button {
+      min-height: 48px;
+    }
+  }
+  @media (max-height: 605px) {
+    .phone #portraitStudy .drawing {
+      height: clamp(209px, 40dvh, 242px);
+    }
+    .phone #portraitStudy .tuning {
+      padding: 9px 12px;
+    }
+    .phone #portraitStudy .actions button {
+      min-height: 44px;
+      font-size: 11px;
+    }
+    .phone #portraitStudy .actions svg {
+      width: 16px;
+      height: 16px;
+    }
+    .phone #portraitStudy h3 {
       font-size: 14px;
-      line-height: 1.38;
-      translate: none;
     }
-    #story b { font-size: 24px; line-height: 1.15; letter-spacing: -.025em; }
-    #story i { font-size: 12px; }
-    #acts { left: 15px; right: 15px; top: calc(var(--acts) - 12px); bottom: auto; gap: $spacing-lg; }
-    #tools { display: none; }
-    #toSkills { display: inline-flex; margin-left: auto; }
-    #recap { left: 14px; right: auto; top: calc(var(--acts) + 50px); width: calc(100% - 28px); height: 54px; border: 0; gap: 9px; }
-    &:has(#gain:not([hidden])) #recap { width: calc(100% - 140px); }
-    #recap strong { font-size: 16px; }
-    #recap .award strong { font-size: 14px; }
-    #recap .award span { display: inline-block; margin-right: 4px; }
-    #recap .award svg { display: none; }
-    #gain { right: 15px; top: calc(var(--acts) + 67px); translate: none; }
-    #cards { top: calc(var(--acts) + 122px); }
-    #eq { top: calc(var(--acts) + 383px); }
-    #abil { top: calc(var(--acts) + 423px); }
-    #trees { top: calc(var(--acts) + 550px); }
-
-    // The board is below the fold, so the two cuts play between two marks beside Ryan.
-    #cutPreview {
-      top: calc(145px + var(--field) * .51);
-      inset-inline: 6%;
-      z-index: 5;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      i {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border: 2px solid var(--rd-paper);
-        border-radius: 50%;
-        background: var(--or);
-        box-shadow: 0 0 0 3px var(--rd-ink);
-        color: white;
-      }
-      i:last-child { width: 54px; height: 64px; border-color: var(--or); border-radius: 6px; background: var(--rd-paper); color: var(--rd-ink); }
-      svg { width: 26px; height: 26px; }
+    .phone #portraitStudy .selectors,
+    .phone #portraitStudy .actions {
+      margin-top: 3px;
     }
-    &.editing #cutPreview { display: flex; }
-    &.editing :is(#recap, #gain) { visibility: hidden; }
-    #cut { left: 15px; top: calc(234px + var(--field)); bottom: auto; width: calc(100% - 30px); }
-    #cut h2 { font-size: 22px; }
-    #cut p { font-size: 14px; }
-    #cut .text-link { margin-left: auto; }
-
-    #plinth {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2px;
-      height: 108px;
-      padding: 7px 4px;
-      overflow: hidden;
+    .phone #portraitStudy .lens {
+      padding: 0 0 2px;
     }
-    #plinth button:where(:not(.btn)) {
-      min-width: 0;
-      height: 46px;
-      gap: 1px;
-      font-size: 12px;
-      line-height: 14px;
-      letter-spacing: -.3px;
-      white-space: normal;
-    }
-    #plinth small { font-size: 11px; line-height: 12px; }
-    #readStep { bottom: 108px; max-height: calc(100dvh - 180px); }
-    #readStep h2 { font-size: 23px; }
   }
-  // With the width for it, the chapters take one row and the scene gets the rest.
-  @media (min-width: 560px) {
-    #stage.phone {
-      #plinth { grid-template-columns: repeat(8, 1fr); height: 62px; }
-      #readStep { bottom: 62px; }
+
+  /* Paints scoped to the figure and the valley, independent of the site theme. */
+  #ryan,
+  #detail-ryan,
+  #landscape {
+    --paint-lilac: rgb(211 179 255);
+    --paint-iris-light: rgb(172 125 255);
+    --paint-heather: rgb(144 86 239);
+    --paint-violet: rgb(109 54 196);
+    --paint-plum: rgb(73 36 131);
+    --paint-violet-deep: rgb(40 21 80);
+    --paint-outline: rgb(32 23 32);
+    --paint-edge: rgb(41 24 33);
+    --paint-night: rgb(14 17 27);
+    --paint-fabric: rgb(24 30 43);
+    --paint-leather: rgb(35 44 60);
+    --paint-metal: rgb(54 61 75);
+    --paint-slate: rgb(70 75 86);
+    --paint-tire: rgb(86 99 115);
+    --paint-rim: rgb(109 119 134);
+    --paint-silver: rgb(123 140 161);
+    --paint-steel: rgb(145 163 182);
+    --paint-plate: rgb(161 168 173);
+    --paint-ice: rgb(204 218 225);
+    --paint-hair: rgb(121 83 51);
+    --paint-lock: rgb(153 104 64);
+    --paint-root: rgb(71 37 29);
+    --paint-bronze: rgb(103 64 40);
+    --paint-oak: rgb(53 34 29);
+    --paint-brow: rgb(82 32 22);
+    --paint-strand: rgb(206 150 103);
+    --paint-temple: rgb(183 167 151);
+    --paint-temple-low: rgb(133 124 118);
+    --paint-grain: rgb(85 70 70);
+    --paint-skin: rgb(255 192 135);
+    --paint-sun: rgb(255 219 171);
+    --paint-cheek: rgb(248 165 115);
+    --paint-chin: rgb(227 147 98);
+    --paint-ear: rgb(205 112 74);
+    --paint-shadow: rgb(190 112 77);
+    --paint-flush: rgb(162 82 53);
+    --paint-lip: rgb(200 101 76);
+    --paint-dimple: rgb(118 57 39);
+    --paint-smile: rgb(97 39 37);
+    --paint-tooth: rgb(255 248 233);
+    --paint-pearl: rgb(240 215 190);
+    --paint-light: rgb(255 241 211);
+    --paint-paper: rgb(255 249 191);
+    --paint-iris: rgb(95 131 132);
+    --paint-iris-shade: rgb(42 62 73);
+    --paint-eye: rgb(171 201 201);
+    --paint-pupil: rgb(16 32 44);
+    --paint-glint: rgb(172 251 255);
+    --paint-sky: rgb(113 217 250);
+    --paint-water: rgb(20 140 206);
+    --paint-ocean: rgb(21 53 105);
+    --paint-cobalt: rgb(24 125 215);
+    --paint-sapphire: rgb(34 60 136);
+    --paint-deep: rgb(20 31 73);
+    --paint-jeans: rgb(68 113 154);
+    --paint-jeans-low: rgb(48 84 119);
+    --paint-jeans-deep: rgb(20 34 53);
+    --paint-seam: rgb(34 57 84);
+    --paint-twill: rgb(36 78 129);
+    --paint-azure: rgb(65 110 180);
+    --paint-navy: rgb(17 36 67);
+    --paint-cinder: rgb(75 17 14);
+    --paint-brick: rgb(128 25 5);
+    --paint-silk: rgb(156 32 8);
+    --paint-cloth: rgb(183 36 8);
+    --paint-red: rgb(199 48 5);
+    --paint-fire: rgb(255 87 11);
+    --paint-flare: rgb(255 117 17);
+    --paint-ember: rgb(242 119 57);
+    --paint-sunset: rgb(255 159 40);
+    --paint-gold: rgb(255 181 39);
+    --paint-gold-edge: rgb(255 202 87);
+    --paint-gold-light: rgb(255 225 135);
+    --paint-gold-flash: rgb(255 245 156);
+    --paint-carton: rgb(236 193 138);
+    --paint-fold: rgb(183 107 52);
+    --paint-strip: rgb(235 178 108);
+    --paint-ochre: rgb(154 75 31);
+    --paint-amber: rgb(211 106 9);
+    --paint-rust: rgb(177 90 5);
+    --paint-copper: rgb(135 67 32);
+    --paint-stamp: rgb(113 54 21);
+    --paint-castle: rgb(98 105 120);
+    --paint-stone: rgb(67 73 86);
+    --paint-road: rgb(55 61 73);
+    --paint-pine: rgb(41 46 56);
+    --paint-rock: rgb(48 53 64);
+    --paint-window: rgb(255 142 57);
+    --paint-flag: rgb(243 192 109);
+  }
+
+  #ryan,
+  #detail-ryan {
+    --portrait-lit: rgb(255 227 193);
+    --portrait-sun: rgb(255 219 173);
+    --portrait-apricot: rgb(253 199 155);
+    --portrait-honey: rgb(242 169 122);
+    --portrait-shade: rgb(198 120 87);
+    --portrait-rose: rgb(234 146 108);
+    --portrait-bronze: rgb(167 87 59);
+    --portrait-mouth-line: rgb(115 55 38);
+    --portrait-maho: rgb(76 37 33);
+    --portrait-mahogany: rgb(89 40 36);
+    --portrait-ivory: rgb(251 236 222);
+    --portrait-bevel: rgb(97 77 65);
+    --portrait-russet: rgb(191 91 71);
+    --portrait-iris-dark: rgb(34 56 75);
+    --portrait-iris-blue: rgb(81 123 143);
+    --portrait-iris-glass: rgb(152 191 197);
+    --portrait-coal: rgb(51 32 27);
+    --portrait-roots: rgb(72 45 33);
+    --portrait-umber: rgb(99 65 46);
+    --portrait-maple: rgb(129 87 61);
+    --portrait-tan: rgb(162 117 78);
+    --portrait-hay: rgb(190 141 93);
+    --portrait-gloss: rgb(234 185 126);
+    --portrait-ash: rgb(201 193 184);
+    --portrait-tin: rgb(154 149 142);
+  }
+
+  /* A fixed well for the current chapter. The total has a separate place. */
+  #stage #lesson {
+    position: absolute;
+    top: 101px;
+    right: 17%;
+    width: 34%;
+    max-width: 542px;
+    z-index: 4;
+    color: var(--fg);
+    font: 700 20px/26px var(--hub);
+  }
+  #lesson .legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: space-between;
+    height: 28px;
+  }
+  #lesson #meterPeriod {
+    margin-right: auto;
+    white-space: nowrap;
+    font: 500 14px/18px var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  #stage.phone #lesson #meterPeriod {
+    display: block;
+    font-size: 11px;
+    line-height: 14px;
+  }
+  #lesson .legend strong {
+    font-weight: 830;
+    letter-spacing: -0.025em;
+    font-stretch: 110%;
+  }
+  #lesson .legend button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 550 14px/20px var(--txt);
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    min-height: 40px;
+  }
+  #lesson .legend button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #lesson .legend b {
+    font: 600 14px var(--mono);
+    color: var(--accent);
+  }
+  #lesson .track {
+    height: 40px;
+    position: relative;
+    margin-top: 6px;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+  }
+  #lesson .rail {
+    height: 6px;
+    background: var(--hair);
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  #lesson .rail i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--or);
+    transform-origin: left center;
+    border-radius: 4px;
+  }
+  #lesson .seats {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #lesson .seat {
+    position: relative;
+    height: 42px;
+    min-width: 36px;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    outline-offset: 0;
+    border-radius: 6px;
+  }
+  #lesson .seat:is(:hover, :focus-visible) .stamp {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  #lesson .seat::after {
+    position: absolute;
+    content: attr(aria-label);
+    top: calc(100% + 2px);
+    font: 600 13px/1.35 var(--txt);
+    color: var(--bg);
+    background: var(--fg);
+    white-space: nowrap;
+    border-radius: 6px;
+    padding: 5px 10px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #lesson .seat:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+  #lesson .stamp,
+  .loose {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1.6px solid var(--hair);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  #lesson .stamp svg,
+  .loose svg {
+    width: 17px;
+    height: 17px;
+  }
+  #lesson [data-lit] .stamp {
+    border-color: var(--or);
+    color: var(--fg);
+    background: color-mix(in srgb, var(--or) 11%, var(--bg));
+  }
+  #dropLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  #dropLayer .loose {
+    position: absolute;
+    left: -15px;
+    top: -15px;
+    box-shadow: 0 0 0 2px var(--bg);
+    color: var(--rd-paper);
+    background: var(--od);
+    border: 1.5px solid var(--accent);
+  }
+  #stage #hero {
+    z-index: 2;
+  }
+  #stage :is(#skyLight, #lv) {
+    z-index: 3;
+  }
+  #stage :is(#tip, #readStep) {
+    z-index: 8;
+  }
+  #stage #pts {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  #stage:not(.phone) #pts {
+    height: 70px;
+    top: 102px;
+    right: 3%;
+    width: 11.55%;
+    border-left: 1px solid var(--hair);
+    justify-content: flex-end;
+  }
+  #stage #pts .roll {
+    width: auto;
+  }
+  #pts pre {
+    font-variant-numeric: tabular-nums;
+  }
+  #stage #subtitle {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  #stage.phone #lesson {
+    top: 134px;
+    right: 14px;
+    left: 14px;
+    width: auto;
+    max-width: unset;
+    display: flex;
+    gap: 10px;
+    height: 31px;
+    align-items: center;
+  }
+  #stage.phone #lesson .track {
+    flex: 1;
+    height: 32px;
+    margin: 0;
+  }
+  #stage.phone #lesson .legend {
+    display: block;
+    height: auto;
+    font: 700 12px/16px var(--mono);
+    white-space: nowrap;
+  }
+  #stage.phone #lesson .legend button {
+    display: none;
+  }
+  #stage.phone #lesson .seat {
+    min-width: 0;
+    height: 32px;
+  }
+  #stage.phone #lesson .seat::after {
+    display: none;
+  }
+  #stage.phone #lesson .rail {
+    height: 4px;
+  }
+  #stage.phone #lesson .stamp {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 0 0 1.5px var(--bg);
+    border-width: 1px;
+  }
+  #stage.phone #lesson .stamp svg {
+    width: 14px;
+    height: 14px;
+  }
+  #stage.phone #dropLayer {
+    height: calc(237px + var(--field));
+    mask-image: linear-gradient(black 53%, transparent 90%);
+  }
+  #stage.phone #gains {
+    left: 16px;
+    right: 16px;
+    justify-content: space-between;
+    top: calc(365px + var(--field));
+    gap: 0;
+  }
+
+  #stage.phone #gains button {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  #stage:not(.phone) #gains {
+    display: none;
+  }
+  @media (max-width: 365px) {
+    #stage.phone #lesson {
+      left: 10px;
+      right: 10px;
+      gap: 5px;
     }
+    #stage.phone #lesson .stamp {
+      width: 20px;
+      height: 20px;
+    }
+    #stage.phone #gains {
+      top: calc(383px + var(--field));
+    }
+  }
+
+  #stage.phone #gains button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #stage.phone #gains button svg {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+  }
+  #stage.phone #gains span {
+    font: 500 12px/20px var(--mono);
+    color: var(--muted);
+  }
+  #lesson .seat[data-lit]:not([data-spent]) .stamp {
+    background: var(--od);
+    color: var(--rd-paper);
+    border-color: var(--accent);
+  }
+  #lesson .seat[data-spent] .stamp {
+    background: var(--bg);
+    border-color: color-mix(in srgb, var(--or) 40%, var(--hair));
+    color: var(--muted);
+  }
+  #lesson .seat[data-spent]:is(:hover, :focus-visible) .stamp {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  #stage.phone #lesson .seat {
+    border-radius: 4px;
+  }
+  @media (max-width: 365px) {
+    #stage.phone #gains button {
+      font-size: 12px;
+      gap: 4px;
+    }
+    #stage.phone #gains span {
+      font-size: 11px;
+    }
+  }
+
+  /* An unfinished chapter holds its five markers in place. */
+  #lesson .inProgress .seat {
+    height: 54px;
+    align-self: flex-start;
+    place-content: start center;
+    padding-top: 5px;
+    gap: 5px;
+    color: var(--muted);
+  }
+  #lesson .inProgress .seat::after {
+    display: none;
+  }
+  #lesson .inProgress .stamp {
+    color: inherit;
+    border-color: color-mix(in srgb, var(--fg) 40%, var(--bg));
+    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  }
+  #lesson .topicName {
+    font: 600 13px/16px var(--txt);
+    white-space: nowrap;
+    letter-spacing: -0.025em;
+  }
+  #lesson .inProgress .seat:is(:hover, :focus-visible, [aria-expanded='true']) {
+    color: var(--fg);
+  }
+  #lesson .inProgress .seat:is(:hover, :focus-visible, [aria-expanded='true']) .stamp {
+    border-color: var(--fg);
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+  #lesson .inProgress .seat:is(:hover, :focus-visible, [aria-expanded='true']) .topicName {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #stage:not(.night) :is(.inProgress .seat, #gainText, #readStep .chips button) {
+    color: var(--rd-slate);
+  }
+  #stage #readStep.practice {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+    padding: 28px 5.6% 20px 3%;
+    gap: 5%;
+  }
+  #stage #readStep.practice .chips {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  #stage #readStep.practice .chips button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    gap: 9px;
+    color: var(--muted);
+    padding: 15px 4px;
+    min-height: 74px;
+  }
+  #stage #readStep.practice .chips button[aria-pressed='true'] {
+    color: var(--fg);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--or) 10%, var(--bg));
+  }
+  #stage #readStep.practice .chips button:hover {
+    color: var(--fg);
+  }
+  #stage #fieldNote p {
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+  #fieldNote footer {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    margin-top: 6px;
+  }
+  #stage #fieldNote footer a {
+    margin-top: 0;
+  }
+  #stage #fieldNote #seeChoice {
+    font-size: 15px;
+    color: var(--fg);
+  }
+  #fieldNote small {
+    color: var(--muted);
+  }
+  #stage.phone #lesson:has(.inProgress) {
+    top: 131px;
+    height: 39px;
+    left: 8px;
+    right: 8px;
+  }
+  #stage.phone #lesson:has(.inProgress) .legend {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #stage.phone #lesson .inProgress {
+    height: 26px;
+    align-self: start;
+  }
+  #stage.phone #lesson .inProgress .rail {
+    left: 8px;
+    right: 8px;
+  }
+  #stage.phone #lesson .inProgress .seat {
+    height: 40px;
+    padding-top: 2px;
+    gap: 3px;
+  }
+  #stage.phone #lesson .topicName {
+    font-size: 11px;
+    line-height: 12px;
+  }
+  #stage.phone #readStep.practice {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  #stage.phone #readStep.practice .choices small {
+    font-size: 12px;
+    display: block;
+    line-height: 25px;
+  }
+  #stage.phone #readStep.practice .chips {
+    margin-top: 10px;
+    gap: 4px;
+  }
+  #stage.phone #readStep.practice .chips button {
+    padding: 8px 0;
+    gap: 5px;
+    font-size: 11px;
+    min-height: 58px;
+    letter-spacing: -0.035em;
+  }
+  #stage.phone #fieldNote p {
+    font-size: 14px;
+  }
+  #stage.phone #fieldNote footer {
+    column-gap: 14px;
+  }
+  #stage.phone #fieldNote :is(a, #seeChoice) {
+    font-size: 13px;
+  }
+  @media (max-width: 365px) {
+    #stage.phone #readStep.practice {
+      padding-inline: 10px;
+    }
+    #stage.phone #readStep.practice .choices small {
+      font-size: 11px;
+    }
+    #stage.phone #readStep.practice .chips {
+      gap: 3px;
+    }
+    #stage.phone #readStep.practice .chips button {
+      font-size: 10px;
+    }
+    #stage.phone #lesson .topicName {
+      font-size: 10.5px;
+    }
+    #stage.phone #lesson .inProgress .seat {
+      padding-top: 3px;
+    }
+  }
+
+  #stage.phone.future #gains {
+    display: none;
+  }
+  #stage #readStep.practice .chips button:focus-visible {
+    outline-offset: 0;
+  }
+  #stage #readStep.practice .chips button[aria-pressed='true']:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  #stage #readStep.practice .chips button[aria-pressed='true']:focus-visible svg {
+    color: var(--accent);
+  }
+  #stage:not(.phone) #readStep.practice {
+    padding-block: 22px 14px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #stage #readStep:not([hidden]) {
+      animation: none;
+    }
+  }
+
+  /* The in-progress branch uses a single example, with no unearned points. */
+  #readStep .practicePair {
+    position: relative;
+    max-width: 58ch;
+    padding: 4px 0 0 24px;
+  }
+  .practicePair div {
+    position: relative;
+  }
+  .practicePair div + div {
+    margin-top: 12px;
+  }
+  .practicePair dt {
+    font: 750 16px/1.35 var(--hub);
+    letter-spacing: -0.02em;
+  }
+  .practicePair dd {
+    margin-top: 2px;
+    color: var(--muted);
+    font: 450 15px/1.4 var(--txt);
+    text-wrap: pretty;
+  }
+  .practicePair dt::before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    left: -23px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    background: var(--bg);
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+  }
+  .practicePair div:first-child::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: -17px;
+    left: -18px;
+    border-left: 1px solid var(--muted);
+  }
+  #stage #readStep p + p {
+    margin-top: 9px;
+    text-wrap: pretty;
+  }
+  #stage #readStep footer {
+    display: flex;
+    align-items: center;
+    gap: 0 19px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+  }
+  #stage #readStep footer a {
+    margin-top: 0;
+  }
+  #stage #readStep #seeArm {
+    font: 700 15px/22px var(--txt);
+    min-height: 44px;
+    letter-spacing: -0.025em;
+    color: var(--accent);
+  }
+  #stage #readStep #seeArm:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #stage #fieldNote #seeArm + a {
+    color: var(--fg);
+  }
+  #stage:not(.phone) #readStep:not(.practice):has(footer) {
+    grid-template-columns: minmax(440px, 1fr) 1.85fr;
+    gap: 4%;
+    padding-block: 22px 15px;
+  }
+  #stage:not(.phone) #readStep:not(.practice):has(footer) p {
+    max-width: 50ch;
+    font-size: 15px;
+  }
+  #stage.phone #readStep footer {
+    gap: 0 14px;
+  }
+  #stage.phone #readStep footer :is(a, #seeArm) {
+    font-size: 13px;
+  }
+  #stage.phone #readStep p,
+  #stage.phone #readStep dd {
+    font-size: 14px;
   }
   @media (max-width: 359px) {
-    #stage.phone {
-      #player { gap: $spacing-md; }
-      #watch { min-width: 0; font-size: 14px; }
-      #watch time { display: none; }
-      #subtitle { font-size: 12px; }
-      #plinth button:where(:not(.btn)) { font-size: 11px; }
+    #stage.phone #readStep footer {
+      column-gap: 10px;
+    }
+    #stage.phone #readStep footer :is(a, #seeArm) {
+      font-size: 12px;
+    }
+  }
+  #stage.phone #readStep:not(.practice) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #stage.phone #readStep:not(.practice) .chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #stage.phone #readStep:not(.practice) .chips button {
+    min-width: 0;
+    gap: 5px;
+    padding-inline: 7px;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  #stage.phone #readStep:not(.practice) .chips svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  #stage.phone #readStep:not(.practice) .chips b {
+    flex-shrink: 0;
+  }
+  @media (max-width: 355px) {
+    #stage.phone #readStep:not(.practice) {
+      padding-inline: 12px;
+    }
+    #stage.phone #readStep:not(.practice) .chips button {
+      font-size: 11.5px;
+      gap: 4px;
+      padding-inline: 5px;
+    }
+    #stage.phone #readStep:not(.practice) .chips svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  #sky #landscape {
+    display: block;
+    mask-image: linear-gradient(transparent 37%, rgb(0 0 0 / 0.46) 61%, rgb(0 0 0 / 0.8) 73%, black 94%);
+  }
+  #landscape [data-masonry] {
+    filter: brightness(0.76);
+  }
+  #landscape [data-light] {
+    pointer-events: none;
+  }
+  #landscape [data-terraces] {
+    display: none;
+  }
+  #stage.night #sunset {
+    opacity: 0.34;
+  }
+  #stage:not(.night) #sky {
+    filter: none;
+    opacity: 0.58;
+    background:
+      radial-gradient(ellipse at 50% 54%, color-mix(in srgb, var(--tier) 13%, transparent), transparent 45%),
+      var(--bg);
+  }
+  #stage:not(.night) #landscape {
+    --tool-tier-2: var(--rd-steel);
+    --paint-night: var(--rd-steel);
+    --paint-fabric: var(--rd-steel-light);
+    --paint-pine: var(--rd-cool-paper);
+    --paint-rim: var(--rd-steel);
+    --paint-road: var(--rd-cool-paper);
+    --paint-castle: var(--rd-hairline);
+    --paint-stone: var(--rd-hairline);
+    --paint-tire: var(--rd-steel-light);
+    --paint-rock: var(--rd-steel-light);
+  }
+  #stage:not(.night) #landscape [data-masonry] {
+    filter: none;
+    opacity: 0.55;
+  }
+  #stage:not(.night) #landscape [data-active] [data-masonry] {
+    opacity: 0.76;
+  }
+  #stage:not(.night) #landscape [data-forest],
+  #stage:not(.night) #landscape [data-edge] {
+    opacity: 0.37;
+  }
+  #stage:not(.night) #landscape [data-light] {
+    filter: brightness(0.84) saturate(1.35);
+  }
+  #stage:not(.night) #sunset {
+    opacity: 0.2;
+  }
+  .phone #landscape [data-terraces] {
+    display: block;
+  }
+  .phone #sky #landscape {
+    mask-image: linear-gradient(transparent 15%, rgb(0 0 0 / 0.7) 44%, rgb(0 0 0 / 0.78) 72%, black 94%);
+  }
+  .phone #landscape [data-forest] {
+    opacity: 0.42;
+  }
+  .phone #landscape [data-highway] {
+    opacity: 0.45;
+  }
+}
+
+// On portrait tablets keep the taller ring's two controls on the rim.
+@media (min-width: 700px) {
+  .node-zero #stage.phone {
+    #lv {
+      left: calc(50% + var(--field) * 0.29 - 31px);
+      top: calc(138px + var(--field) * 0.09);
+    }
+    #skyLight {
+      left: calc(50% - var(--field) * 0.29 - 23px);
+      top: calc(147px + var(--field) * 0.09);
+    }
+    #story span {
+      max-width: 56ch;
     }
   }
 }
