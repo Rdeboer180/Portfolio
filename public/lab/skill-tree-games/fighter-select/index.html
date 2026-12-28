@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width"><meta name="scene" content="18.6"><title>Fighter select</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{--ink:#140b2e;--deep:#2a1458;--plum:#5b2383;--rose:#c43a67;--sun:#ff7a1f;--or:#f03d01;--gold:#ffd23f;--pale:#fff3d6;--teal:#2fd3c0;--px:6px}
+*{box-sizing:border-box;margin:0}html,body{background:var(--ink)}body{overflow-x:hidden}
+#stage{position:relative;width:1440px;height:900px;overflow:hidden;font:14px/1.6 "Press Start 2P",monospace;color:var(--pale);-webkit-font-smoothing:none;text-transform:uppercase;
+background:linear-gradient(var(--ink) 0 90px,#1d0f42 90px 170px,var(--deep) 170px 250px,#431b6f 250px 320px,var(--plum) 320px 385px,#8c2d78 385px 440px,var(--rose) 440px 490px,#e25a45 490px 530px,var(--sun) 530px 560px,var(--gold) 560px 572px,var(--ink) 572px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-transform:inherit}
+button:focus-visible{outline:6px solid var(--teal);outline-offset:0}
+/* floor: hard-edged checker in rows that widen toward you */
+#floor{position:absolute;left:0;right:0;top:572px;height:328px;overflow:hidden}
+#floor i{position:absolute;left:0;right:0;background-size:calc(var(--c)*2) 100%;background-image:linear-gradient(90deg,#3a1a63 50%,#26103f 50%);background-position:calc(50% + var(--o)) 0}
+/* top HUD */
+.bar{position:absolute;top:34px;width:560px;height:34px;border:4px solid var(--pale);background:var(--ink);display:flex;gap:4px;padding:4px;box-shadow:0 6px 0 #0008}
+.bar i{flex:1;background:#40225f}.bar i.on{background:linear-gradient(var(--gold) 0 40%,var(--sun) 40% 70%,var(--or) 70%)}
+#lv{left:46px;flex-direction:row-reverse}#ma{right:46px}#ma i.on{background:linear-gradient(#b8fff2 0 40%,var(--teal) 40% 70%,#159686 70%)}
+.cap{position:absolute;top:82px;font-size:16px;text-shadow:3px 3px 0 var(--ink)}
+#clock{position:absolute;left:620px;width:200px;top:22px;text-align:center;font-size:64px;line-height:1;color:var(--gold);text-shadow:0 5px 0 var(--or),6px 11px 0 var(--ink)}
+#clock small{display:block;font-size:14px;color:var(--pale);margin-top:14px;text-shadow:3px 3px 0 var(--ink)}
+/* the word, one sprite-pixel shadow steps */
+#word{position:absolute;left:640px;top:150px;font-size:92px;line-height:1;white-space:nowrap;color:var(--or);text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),0 10px 0 #7a1b00,4px 14px 0 var(--ink)}
+#word b{color:var(--gold);font-weight:400}
+#hero{position:absolute;left:170px;top:154px;width:305px;height:550px}
+#hero div{position:absolute;left:0;top:0}
+#shade{position:absolute;left:150px;top:680px;width:350px;height:35px;background:#0b0520;clip-path:polygon(8% 0,92% 0,92% 20%,100% 20%,100% 80%,92% 80%,92% 100%,8% 100%,8% 80%,0 80%,0 20%,8% 20%)}
+/* right side */
+#info{position:absolute;left:640px;top:276px;width:754px}
+#info .who{font-size:22px;color:var(--gold);text-shadow:4px 4px 0 var(--ink)}
+#info .line{margin-top:18px;font-size:16px;line-height:1.75;min-height:84px;text-shadow:3px 3px 0 var(--ink);max-width:754px}
+#moves{position:absolute;left:640px;top:440px;width:754px;height:258px;border:4px solid var(--pale);background:var(--ink);box-shadow:inset 0 0 0 4px var(--plum),0 8px 0 #0008;padding:20px 22px}
+#moves h2{font:inherit;font-size:16px;color:var(--teal);display:flex;justify-content:space-between}
+#list{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:44px;gap:0 22px;margin-top:10px}
+#list button{display:flex;align-items:center;gap:12px;text-align:left;font-size:12px;white-space:nowrap;padding:0 6px;height:44px}
+#list button[data-picked]{background:var(--or);color:#fff}
+#list p{height:44px;line-height:44px;padding-left:80px;font-size:12px;color:#5b3f86}
+#list .d{color:var(--gold);letter-spacing:-2px;font-size:14px;width:62px;flex:none}#list button[data-picked] .d{color:#fff}
+#list .n{margin-left:auto;color:var(--gold)}#list button[data-picked] .n{color:#fff}
+/* roster */
+#roster{position:absolute;left:46px;right:46px;bottom:26px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+#roster button{position:relative;height:138px;border:4px solid var(--pale);background:linear-gradient(#3d5bd0 0 34%,#2f43a8 34% 67%,#232c7c 67%);overflow:hidden;box-shadow:0 6px 0 #0008}
+#roster button:not([data-past]){background:linear-gradient(#4a3a5f 0 50%,#35284a 50%)}
+#roster .f{position:absolute;left:4px;top:4px}
+#roster button:not([data-past]) .f{filter:brightness(0) opacity(.75)}
+#roster .t{position:absolute;right:10px;top:12px;font-size:12px;text-align:right;text-shadow:3px 3px 0 var(--ink);line-height:1.7}#roster .t b{font-weight:400;color:var(--gold);font-size:26px;line-height:1;display:block;margin-top:8px}
+#p1{position:absolute;pointer-events:none;border:6px solid var(--or);height:150px;bottom:20px;box-shadow:inset 0 0 0 4px var(--gold),0 0 0 4px var(--ink)}
+#p1 span{position:absolute;left:-6px;top:-34px;background:var(--or);color:#fff;font-size:16px;line-height:1;padding:8px 10px;box-shadow:0 0 0 4px var(--ink)}
+#up{position:absolute;left:46px;top:200px;font-size:36px;color:#fff;text-shadow:0 5px 0 var(--or),5px 9px 0 var(--ink);white-space:nowrap}
+</style></head><body><main id="stage">
+<div id="floor" aria-hidden="true"></div>
+<div class="bar" id="lv" role="img" aria-label="Level"></div><div class="bar" id="ma" role="img" aria-label="Mastered"></div>
+<div class="cap" style="left:46px" id="capL"></div><div class="cap" style="right:46px" id="capR"></div>
+<div id="clock"></div>
+<h1 id="word" style="font-weight:400"></h1>
+<div id="shade" aria-hidden="true"></div><div id="hero" role="img" aria-label="Pixel-art fighter of Ryan"><div></div><div></div></div>
+<div id="info"><div class="who"></div><p class="line"></p></div>
+<div id="moves"><h2><span>New moves</span><span id="pickd"></span></h2><div id="list"></div></div>
+<div id="up" aria-hidden="true">Level up!</div>
+<nav id="roster" aria-label="Pick a level"></nav><div id="p1" aria-hidden="true"><span>1P</span></div>
+</main><script src="../kit.js"></script><script>
+const {$,lerp,clamp}=K,cell={cols:7,w:61,h:110,pixel:true};
+let y=0,html='';for(let i=0;i<8;i++){const h=14+i*9;html+=`<i style="top:${y}px;height:${h}px;--c:${72+i*46}px;--o:${i%2?(72+i*46):0}px"></i>`;y+=h}$('#floor').innerHTML=html;
+const [A,B]=K.$$('#hero div'),fa=K.sprite(A,'fighters.webp',{...cell,scale:5}),fb=K.sprite(B,'fighters.webp',{...cell,scale:5});
+$('#roster').innerHTML=RYAN.stops.map((s,i)=>`<button data-go="${i}" aria-label="Level ${s.lv}, ${s.word}, ${s.name}"><span class="f"></span><span class="t">Lv<b>${s.lv}</b></span></button>`).join('');
+K.$$('#roster .f').forEach((f,i)=>{K.sprite(f,'fighters.webp',{...cell,scale:3})(i);f.style.left='-34px';f.style.top='-2px'});
+const cmd=['↓↘→','←↓→','→→↑','↓↓←','↑↗→','←←→','→↓↘','↓←↑','↑↑→','←↙↓'];
+const seg=(el,n,on)=>el.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<on?'on':''}"></i>`).join('');
+const pad=n=>String(n).padStart(2,'0');
+function list(i){const s=RYAN.stops[i],ids=Object.keys(s.points).sort((a,b)=>RYAN.rank(i,b)-RYAN.rank(i,a)).slice(0,8);$('#pickd').textContent=`${Object.keys(s.points).length} skills`;
+ $('#list').innerHTML=ids.map((id,k)=>`<button data-skill="${id}"><span class="d" aria-hidden="true">${cmd[(k+i)%10]}</span>${RYAN.skill(id).name.replace('QA and analytics','QA')}<span class="n">${RYAN.rank(i,id)===5?'MAX':'+'+s.points[id]}</span></button>`).join('')+'<p aria-hidden="true">? ? ?</p>'.repeat(8-ids.length)}
+kit({tail:['prototyping','skills-and-plugins'],idle:true,
+ stop(i){const s=RYAN.stops[i];$('#word').innerHTML=s.word.slice(0,-1)+`<b>${s.word.slice(-1)}</b>`;$('#info .who').textContent=s.name+(/^\d|BFA/.test(s.date)?' · '+s.date:'');$('#info .line').textContent=s.line;
+  $('#capL').textContent=`Ryan  Lv ${s.lv}`;const m=RYAN.mastered(i).length;$('#capR').textContent=`Mastered ${m}/6`;seg($('#lv'),16,s.lv);seg($('#ma'),6,m);list(i)},
+ pick(id,s){const h=$('#moves h2 span');h.textContent=id?RYAN.skill(id).name+' '+RYAN.rank(s.i,id)+'/5':'New moves'},
+ render(p,s){const mid=s.u<1,n=Math.round(lerp(RYAN.total(s.from),RYAN.total(s.to),mid?s.u:1));$('#clock').innerHTML=pad(n)+'<small>of 89 points</small>';
+  /* the 16-bit evolve: both silhouettes trade places, faster and faster, then the new one stands there */
+  const tick=Math.floor(Math.pow(s.u,1.6)*14),showB=!mid||tick%2===1;fa(s.from);fb(s.to);A.style.opacity=showB?0:1;B.style.opacity=showB?1:0;const w=mid&&s.u<.86;A.style.filter=B.style.filter=w?'brightness(0) invert(1)':'none';
+  const bob=!mid&&(s.t%1)>.5&&!s.still?5:0;$('#hero').style.transform=`translateY(${bob}px)`;
+  const up=mid?s.u:1;$('#up').style.opacity=mid&&up>.12&&up<.95?1:0;$('#up').style.transform=`translate(120px,${Math.round(-up*12)*5}px)`;
+  const W=(1348-72)/7+12,x=46+W*Math.round(p)-6;$('#p1').style.left=x+'px';$('#p1').style.width=(W-12+12)+'px';$('#p1').style.visibility=mid&&tick%2?'hidden':'visible'}
+});
+</script><script>/* the note's own level buttons drive this screen */addEventListener('message',e=>{const k=window.__kit;if(k&&e.data&&e.data.go!=null)k.go(+e.data.go)});let was=-1;setInterval(()=>{const k=window.__kit;if(!k)return;const n=Math.round(k.p);if(n!==was){was=n;parent.postMessage({lv:n},'*')}},120)</script></body></html>

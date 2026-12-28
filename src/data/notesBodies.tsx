@@ -4,6 +4,8 @@ import LinkedInLink from '../components/LinkedInLink';
 import OutboundLink from '../components/OutboundLink';
 import PaperArtboardGallery from '../components/PaperArtboardGallery';
 import { NoteFigure } from '../components/notes/FullSize';
+import Prompt from '../components/notes/Prompt';
+import SkillTreeGames from '../components/notes/SkillTreeGames';
 import playdraft from './playdraft.json';
 import { SystemsBoard } from '../components/SystemsInPractice';
 import WheelRackFitmentPrototype from '../components/WheelRackFitmentPrototype';
@@ -128,6 +130,251 @@ const StackItem: React.FC<{
 );
 
 export const NOTE_BODIES: Record<string, React.ReactNode> = {
+  'my-skill-tree-was-accurate': (
+    <>
+      <p>
+        World of Warcraft is third on my all-time top ten games, and I still built a talent tree you had to read.
+      </p>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-01-old.webp"
+        width={1440}
+        height={900}
+        alt="The old skill tree page: a layers panel, a card that opens with a headline and a full paragraph, and a sticky note."
+      >
+        The old one. The first card says “read me first.”
+      </NoteFigure>
+      <p>
+        <strong>This is my personal project, and I wanted the fun back in it.</strong> The bubbles are my prompts, typed or dictated, typos included.
+      </p>
+      <h2>I asked for a journey in as few words as possible</h2>
+      <Prompt said={["It needs to read more as a journey and less as a static picture.", "Study some old 60s, 70s bold type artwork."]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-02-seven-words.webp"
+        width={1440}
+        height={900}
+        alt="An early version. The word Open fills the screen under a small headline that reads “Sixteen years. Seven words.”"
+      >
+        Open, Designed, Box, Why, How, System, Dive. That’s sixteen years.
+      </NoteFigure>
+      <p>
+        This one spent my skill points as you scrolled. I kept the seven words and lost the scrolling.
+      </p>
+      <Prompt said={["ditch the paralax on two more ideas"]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-03-two-more.webp"
+        width={1800}
+        height={558}
+        alt="Two more versions. One asks “What does this do?” in huge type. The other stacks my skills in three floating layers beside a dated list."
+      >
+        I shipped the one on the right that same day. It’s still on the page if you want the dates.
+      </NoteFigure>
+      <h2>Then I went looking for the game</h2>
+      <p>
+        I put photos of myself on an Inflight canvas and asked for World of Warcraft, Pokémon and Dragon Ball Z, any era.
+      </p>
+      <Prompt said={["Give me 20 ideas, 10 with Opus, 10 with Fable.", "I want it to be more cartoony than photorealistic."]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-04-twenty.webp"
+        width={1800}
+        height={920}
+        alt="Twenty game screens in a grid, from an 8-bit diver to a board game. Ryan is the character in all of them."
+      >
+        Same career, twenty games. In one of them I’m a virtual pet.
+      </NoteFigure>
+      <h2>I kept five. Go on, play them.</h2>
+      <Prompt said={["i love whats going on here it feels like WOW", "this character design feels truest to me"]} />
+      <SkillTreeGames />
+      <p>
+        I wanted the world from Fantasy talents and the guy from After-school TV. The board game isn’t on my site. The counting is.
+      </p>
+      <Prompt said={["take more influence from my current tallent tree page and make the character feel more like me"]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-06-plugged-in.webp"
+        width={1440}
+        height={900}
+        alt="The skill tree with cartoon Ryan standing in the middle and every branch wired into the ring behind him."
+      >
+        So the tree plugs into me now.
+      </NoteFigure>
+      <h2>Every job got an outfit</h2>
+      <p>
+        I spent a while getting him to look like me. He had to feel like me too.
+      </p>
+      <p>
+        So I talked through my career, from pencil and paper to AI tooling, and asked for a loadout at each stop.
+      </p>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-07-twelve-outfits.webp"
+        width={2580}
+        height={984}
+        alt="Twelve outfits built from design tools, including a cardboard box helmet, a tire shield and armor made of keycaps."
+      >
+        A box for a helmet. A wheel for a shield. That’s roughly how it went.
+      </NoteFigure>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-08-what-shipped.webp"
+        width={1600}
+        height={612}
+        alt="Cartoon Ryan at levels 1, 3, 8 and 16, going from an orange shirt and a pencil to gold armor and a glowing pen."
+      >
+        Levels 1, 3, 8 and 16 on the site today. The knife is for the box I designed at Round 2.
+      </NoteFigure>
+      <p>
+        The page had a picker too, so you could swap what I’m holding. It’s gone.{' '}
+        <a href="/lab/loadout/" target="_blank" rel="noopener noreferrer">
+          All 28 tools<span className="sr-only"> (opens in a new tab)</span>
+        </a>{' '}
+        still work.
+      </p>
+      <Prompt said={["Let's remove the ability to adjust your weapon or whatever."]} />
+      <h2>I left the last row empty</h2>
+      <Prompt said={["And I don't want it to seem like I've reached my max level."]} />
+      <p>
+        I’m not done growing. Every day I’m learning something new. As the models change, so does my process, so do my models, and so does where I spend my time.
+      </p>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/tree-09-whats-next.webp"
+        width={1800}
+        height={1125}
+        alt="The end of the skill tree. “What’s next?” sits above one full row of black squares and one blank row."
+      >
+        91 points earned. 91 squares still blank.
+      </NoteFigure>
+      <p>
+        The story starts at Level 1 and ends on that question.
+      </p>
+      <p>
+        AI models drew the options and wrote the code. I did the picking, and I kept pushing until the guy felt like me.
+      </p>
+      <p>
+        I don’t know if anyone hiring needs to see me in a cape. I’d still rather show you this one.
+      </p>
+      <p>
+        <Link className="btn btn--primary btn--md" to="/talent-tree/">Play my skill tree →</Link>
+      </p>
+    </>
+  ),
+  'my-about-page-needed-a-dragon-ball': (
+    <>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-01-old.webp"
+        width={1440}
+        height={900}
+        alt="The old About page. “Craft is the through-line” sits over three paragraphs, with a purple Game Boy and a red cartridge cut off at the left edge."
+      >
+        See the Game Boy? I had it hanging off the side.
+      </NoteFigure>
+      <p>
+        <strong>The fun part was already on the page. I’d pushed it to the edge.</strong>
+      </p>
+      <p>
+        I started by asking what hiring managers want to see here. The bubbles are my prompts. I dictated some of them, and it shows.
+      </p>
+      <Prompt said={["is it more personal info or a history of craft and discernment?"]} />
+      <p>
+        Two prompts later I was back at the Game Boy.
+      </p>
+      <Prompt said={["take more influence in the experience that currently exists on my about page especially the top ten games gameboy animation"]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-02-now.webp"
+        width={1584}
+        height={666}
+        alt="The new opening. “Hey, I’m Ryan” on a taped scrap of notebook paper, then “Dad of two. Designer of systems.”"
+      >
+        Dad comes first now.
+      </NoteFigure>
+      <h2>I draft everything, so the page does too</h2>
+      <p>
+        My friends and I will draft just about anything. You get eight of my top tens, each on its own object.
+      </p>
+      <Prompt said={["everything comes down to a draft or rankings"]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-03-eight-top-tens.webp"
+        width={2116}
+        height={912}
+        alt="Eight top ten lists on a Game Boy, a green computer, a movie book, a notebook with earbuds, a set list with an iPod, a TV, a Pokédex and a clipboard with a football."
+      >
+        Charizard gets the Pokédex, obviously.
+      </NoteFigure>
+      <h2>I got picky about the TV</h2>
+      <Prompt said={["This TB that I'm about to link to here is a better representation of the kind of TBs I had in the 90s."]} />
+      <p>
+        TB is TV. I was dictating.
+      </p>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-04-tvs-and-macs.webp"
+        width={2000}
+        height={432}
+        alt="A wood-panel TV beside a gray 90s TV with a tape slot, then a silver laptop beside a green and white 90s computer."
+      >
+        First tries, then the ones I remember. The green one comes with “the little mouse that everybody hated that was just a circle.”
+      </NoteFigure>
+      <Prompt said={["I like the idea of it being static until that VHS is pushed in, though.", "make the dragonball knock the tape in"]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-05-knock-it-in.webp"
+        width={1780}
+        height={378}
+        alt="Four frames. The TV shows static, an orange Dragon Ball hits the tape, the tape slides in, and the list of shows appears."
+      >
+        Static, knock, Breaking Bad.
+      </NoteFigure>
+      <p>
+        Then I gave a ball notes on its acting.
+      </p>
+      <Prompt said={["Right now, I just don't buy that hitting that cassette pushes the Dragon Ball to the right of the television."]} />
+      <h2>It took a lot of tries to say hey</h2>
+      <p>
+        I asked for “Hey, I’m Ryan” in handwriting, curving over the headline. I got exactly that.
+      </p>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-06-obnoxious.webp"
+        width={500}
+        height={196}
+        alt="“Hey, I’m Ryan” in big orange handwriting, arching over the headline with an arrow swooping down the side."
+        phone
+      />
+      <Prompt said={["This is just obnoxious.", "give me 10 ideas just around the idea of, hey, I'm Ryan. As an eyebrow that doesn't feel like a slop eyebrow."]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-07-ten-hellos.webp"
+        width={2048}
+        height={364}
+        alt="Ten ways to say “Hey, I’m Ryan,” including a comic panel, a name badge, letter tiles and a tiny computer."
+      >
+        Ten of the ones that came back. I took the first, a line of notebook paper taped to the page.
+      </NoteFigure>
+      <h2>The work went in as itself</h2>
+      <Prompt said={["Let's not try to downplay the fidelity of what is already existing."]} />
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-08-picks.webp"
+        width={1600}
+        height={1560}
+        alt="Four picks from the career grid: a Fantastic Four playset box, a page that’s half code and half design, a wheel picker with prices and a Figma checklist."
+      >
+        Four of the ten picks from my career. That’s the real box.
+      </NoteFigure>
+      <h2>The rainbow lasted about four hours</h2>
+      <p>
+        I asked for “a holo card shimmer effect” on the last two cards. It went live around lunch, and that afternoon I asked for five ideas that didn’t need it.
+      </p>
+      <NoteFigure
+        src="/images/notes/bringing-the-fun-back/about-09-rainbow.webp"
+        width={1800}
+        height={444}
+        alt="Before and after. Two separate cards with a rainbow foil shine, then one orange selection box around both under “Learn more about me.”"
+      >
+        Foil on the left. One selection box on the right, which is what I do all day.
+      </NoteFigure>
+      <p>
+        I did the picking. Opus, Fable and Astra did the drawing and wrote the code, and the obnoxious one was still my idea.
+      </p>
+      <p>
+        If you came for the résumé, it’s in the menu. I’m keeping the Dragon Ball.
+      </p>
+      <p>
+        <Link className="btn btn--primary btn--md" to="/about/">Go knock the tape in →</Link>
+      </p>
+    </>
+  ),
   'designing-by-dictation': (
     <>
       <p>On a canvas I&rsquo;d fall for artboard 3, and it would show up again on 4 through 7. Or I&rsquo;d stop there. I never found the different idea, because I found one I liked too soon.</p>

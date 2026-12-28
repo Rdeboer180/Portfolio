@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width"><meta name="scene" content="26.3"><title>89 spaces</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rubik:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#1a1a1a;--or:#f03d01;--c0:#2b62d9;--c1:#0b9d93;--c2:#f4be1b;--card:#fffaf0}
+*{box-sizing:border-box;margin:0}html,body{background:#f8efd6}body{overflow-x:hidden}
+#stage{position:relative;width:1440px;height:900px;overflow:hidden;font:500 16px/1.25 Rubik,sans-serif;color:var(--ink);background:radial-gradient(rgba(0,0,0,.07) 1.5px,transparent 2px) 0 0/14px 14px,linear-gradient(90deg,transparent 719px,rgba(0,0,0,.14) 719px 721px,transparent 721px),#f8efd6}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;background:none}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+#road{position:absolute;left:0;top:0}
+/* the 89 spaces */
+.s{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid var(--ink);background:var(--card);color:var(--c);display:grid;place-items:center}
+.s svg{width:22px}.s[data-v]{background:var(--c);color:#fff}.s.t2{color:#b98700}.s.t2[data-v]{color:var(--ink)}
+.s.m,.s.m[data-v]{color:var(--or)}.s.m[data-v]{color:#fff}
+.s.L{width:50px;height:50px;margin:-25px;border-width:4px;z-index:1}
+.s[data-picked],#mast [data-picked]{outline:4px solid var(--ink);outline-offset:2px;z-index:2}
+.s.go{background:var(--ink)}.s.go::before{content:"";width:16px;height:18px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.f{position:absolute;width:88px;height:46px;margin:-23px -44px;border:3px solid var(--ink);border-radius:10px;background:var(--card);box-shadow:3px 3px 0 var(--ink);font:800 12px/1 Rubik;z-index:3}
+.f b{display:block;font:400 15px/1.1 Caprasimo}.f[data-s=past]{background:var(--ink);color:#fff}.f[data-s=on]{background:var(--or);color:#fff}
+#tok{position:absolute;left:0;top:0;margin:-82px 0 0 -21px;z-index:4;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));pointer-events:none}
+/* the middle of the board */
+#base{position:absolute;left:158px;top:742px;width:226px;height:50px;border-radius:50%;background:var(--or);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+#me{position:absolute;left:150px;top:240px;transform-origin:50% 100%}
+#word{position:absolute;left:436px;top:186px;font:400 168px/1 Caprasimo;white-space:nowrap;color:var(--c0);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink);transform-origin:0 60%}
+#card{position:absolute;left:440px;top:396px;width:500px;height:226px;border:4px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:8px 8px 0 var(--ink);overflow:hidden;--c:var(--ink)}
+#ch{display:block;height:50px;padding:0 20px;background:var(--c);color:#fff;font:800 19px/50px Rubik;white-space:nowrap}#card[data-t="2"] #ch{color:var(--ink)}
+#cb{padding:16px 20px 0;font-size:21px;line-height:28px}#cf{position:absolute;left:20px;bottom:14px;font-weight:700;color:#6b6250}
+#die{position:absolute;left:992px;top:396px;width:120px;height:156px;font:800 15px/1 Rubik;letter-spacing:1px}
+#die b{display:grid;place-items:center;width:112px;height:112px;margin:0 0 14px;border:4px solid var(--ink);border-radius:24px;background:#fff;box-shadow:6px 6px 0 var(--ink);font:400 40px/1 Caprasimo;letter-spacing:0}
+#die[aria-disabled=true]{opacity:.45}
+#pts{position:absolute;left:1132px;top:404px;font-weight:700}#pts b{display:block;font:400 64px/1 Caprasimo;color:var(--or)}
+#mast{position:absolute;left:440px;top:656px;display:flex;gap:10px;align-items:flex-start}
+#mast p{width:96px;font-weight:800;padding-top:14px}
+#mast button{width:92px;font:700 13px/1.1 Rubik;display:grid;justify-items:center;gap:6px}
+#mast i{width:52px;height:52px;border-radius:50%;border:3px dashed #b9ac8c;color:#b9ac8c;display:grid;place-items:center}#mast svg{width:26px}
+#mast .on i{border:3px solid var(--ink);background:var(--or);color:#fff}#mast button:not(.on){color:#8d8268}
+</style></head><body><main id="stage">
+<svg id="road" width="1440" height="900" aria-hidden="true"><rect x="44" y="100" width="1352" height="758" rx="60" fill="none" stroke="#1a1a1a" stroke-width="62"/><rect x="44" y="100" width="1352" height="758" rx="60" fill="none" stroke="#e9d9ae" stroke-width="54"/></svg>
+<div id="sp"></div><div id="tok" aria-hidden="true"></div>
+<i id="base"></i><div id="me" role="img" aria-label="Ryan as a cardboard playing piece"></div>
+<h1 id="word"></h1>
+<section id="card"><b id="ch"></b><p id="cb"></p><span id="cf"></span></section>
+<button id="die" data-next aria-label="Roll for the next level"><b></b>ROLL</button>
+<p id="pts"><b></b>of 89 points</p>
+<div id="mast"></div>
+</main><script src="../kit.js"></script><script>
+const {$,$$,lerp,seg}=K,S=RYAN.stops,X0=44,Y0=100,W=1352,H=758,R=60,Q=Math.PI*R/2,P=2*(W-2*R)+2*(H-2*R)+4*Q,ST=P/90,PI=Math.PI;
+/* a point d pixels along the track: clockwise from the top left */
+function pt(d){const w=W-2*R,h=H-2*R,arc=(cx,cy,a)=>[cx+R*Math.cos(a+d/R),cy+R*Math.sin(a+d/R)];
+ if(d<w)return[X0+R+d,Y0];d-=w;if(d<Q)return arc(X0+W-R,Y0+R,-PI/2);d-=Q;if(d<h)return[X0+W,Y0+R+d];d-=h;if(d<Q)return arc(X0+W-R,Y0+H-R,0);d-=Q;
+ if(d<w)return[X0+W-R-d,Y0+H];d-=w;if(d<Q)return arc(X0+R,Y0+H-R,PI/2);d-=Q;if(d<h)return[X0,Y0+H-R-d];d-=h;return arc(X0+R,Y0+R,PI)}
+/* every point Ryan earned is one space, in the order it was earned */
+const SP=[],TOT=S.map((_,i)=>RYAN.total(i)),G=TOT.map((t,i)=>t-(i?TOT[i-1]:0)),tree=id=>RYAN.trees.findIndex(t=>t.id===RYAN.skill(id).tree);
+S.forEach((s,i)=>Object.entries(s.points).forEach(([id,n])=>{for(let k=1;k<=n;k++)SP.push({id,r:RYAN.rank(i,id)-n+k})}));
+const xy=n=>pt(n*ST).map(v=>+v.toFixed(1));
+$('#sp').innerHTML=`<i class="s go" style="left:${xy(0)[0]}px;top:${xy(0)[1]}px"></i>`+SP.map((q,n)=>{const [x,y]=xy(n+1);return `<button class="s t${tree(q.id)}${q.r===5?' m':''}${TOT.includes(n+1)?' L':''}" data-skill="${q.id}" style="left:${x}px;top:${y}px;--c:var(--${q.r===5?'or':'c'+tree(q.id)})" aria-label="Point ${n+1}: ${RYAN.skill(q.id).name}, ${q.r} of 5">${RYAN.icon(q.id,2.2)}</button>`}).join('')
+ +S.map((s,i)=>{const p=xy(TOT[i]),c=i===6?[118,212]:p[1]===Y0?[p[0],153]:p[0]===X0+W?[1322,p[1]]:[p[0]-72,805];return `<button class="f" data-go="${i}" style="left:${c[0]}px;top:${c[1]}px" aria-label="Level ${s.lv}, ${s.word}, space ${TOT[i]}">LV ${s.lv}<b>${s.word}</b></button>`}).join('');
+const M=['typography','cms','html','tokens','figma','prototyping'];
+$('#mast').innerHTML='<p></p>'+M.map(id=>`<button data-skill="${id}"><i>${RYAN.icon(id,2)}</i>${RYAN.skill(id).name}</button>`).join('');
+const sp=$$('#sp button.s'),fl=$$('.f'),ms=$$('#mast button'),tok=$('#tok'),me=$('#me'),word=$('#word'),card=$('#card'),die=$('#die b');
+const putTok=K.sprite(tok,'hero.webp',{cols:7,w:256.15,h:560,scale:.16}),putMe=K.sprite(me,'hero.webp',{cols:7,w:256.15,h:560,scale:.95});
+const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};let pk=null,lv=-1,vis=-1;
+function show(){if(lv<0)return;const s=S[lv],k=pk&&RYAN.skill(pk);set(word,s.word);
+ set($('#ch'),k?k.name:`LV ${s.lv} · ${s.name}${s.date?' · '+s.date:''}`);set($('#cb'),k?k.means:s.line);set($('#cf'),k?`${RYAN.rank(lv,pk)} of 5 · ${RYAN.trees[tree(pk)].name}`:s.apps.join(' / '));
+ card.style.setProperty('--c',k?`var(--c${tree(pk)})`:'var(--ink)');card.dataset.t=k?tree(pk):'';
+ fl.forEach((f,i)=>f.dataset.s=i<lv?'past':i===lv?'on':'');ms.forEach(b=>b.classList.toggle('on',RYAN.rank(lv,b.dataset.skill)===5));set($('#mast p'),`Mastered ${RYAN.mastered(lv).length}/6`)}
+kit({hold:1.3,move:2.4,tail:['skills-and-plugins','internal-tools'],
+ pick(id){pk=id;show()},
+ render(p,s){const mid=s.u<1,u=mid?s.u:1,a=s.from,b=s.to,f=lerp(TOT[a],TOT[b],mid?seg(u,.16,.8):1),i=Math.floor(f),fr=f-i,A=pt(i*ST),B=pt(Math.min(89,i+1)*ST);
+  /* the piece hops one space for every point */
+  tok.style.transform=`translate(${lerp(A[0],B[0],fr)}px,${lerp(A[1],B[1],fr)-(s.still?0:16*Math.sin(PI*fr))}px)`;
+  const n=b>=a?Math.floor(f+.01):Math.ceil(f-.01);if(n!==vis){vis=n;sp.forEach((el,k)=>el.toggleAttribute('data-v',k<n));set($('#pts b'),''+n)}
+  /* at the landmark the cardboard Ryan, the word and the card turn over */
+  const t=mid?seg(u,.8,.98):1,L=t<.5?a:b,c=s.still?1:Math.abs(Math.cos(PI*t));putMe(L);putTok(L);if(L!==lv){lv=L;show()}
+  me.style.transform=`scaleX(${c})`;word.style.transform=`scaleY(${c})`;card.style.transform=`scaleX(${c})`;
+  const d=mid&&!s.still?seg(u,0,.2):1;die.style.transform=`rotate(${d*720}deg)`;set(die,'+'+G[d<1?Math.floor(d*9)%7:b])}
+});
+</script><script>/* the note's own level buttons drive this screen */addEventListener('message',e=>{const k=window.__kit;if(k&&e.data&&e.data.go!=null)k.go(+e.data.go)});let was=-1;setInterval(()=>{const k=window.__kit;if(!k)return;const n=Math.round(k.p);if(n!==was){was=n;parent.postMessage({lv:n},'*')}},120)</script></body></html>

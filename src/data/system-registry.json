@@ -769,6 +769,40 @@
         "DeskNotes",
         "NotesMast"
       ]
+    },
+    "Prompt": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/notes/Prompt.tsx",
+      "blocks": [
+        "notes"
+      ],
+      "relatives": [
+        "NotePage",
+        "NotesPage",
+        "PaperArtboardGallery"
+      ]
+    },
+    "SkillTreeGames": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "this branch",
+      "path": "src/components/notes/SkillTreeGames.tsx",
+      "blocks": [
+        "note-embed",
+        "notes",
+        "segmented",
+        "sr-only",
+        "text-link"
+      ],
+      "relatives": [
+        "SkillMastery",
+        "SkillHistory",
+        "DesignSystem"
+      ]
     }
   },
   "patterns": {

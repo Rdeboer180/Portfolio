@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width"><meta name="scene" content="21.15"><title>Power up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reggae+One&family=RocknRoll+One&display=swap">
+<style>
+:root{--ink:#0a0a14;--or:#f03d01;--sun:#ffd60a;--sky:#1f6bff;--deep:#0b2a9c;--night:#0a1240}
+*{box-sizing:border-box;margin:0}html,body{background:var(--ink)}body{overflow-x:hidden}
+#stage{position:relative;width:1440px;height:900px;overflow:hidden;font:20px/1.3 "RocknRoll One",sans-serif;color:#fff;background:var(--night)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#c,#sky{position:absolute;left:0;top:0}
+.side{position:absolute;top:0;width:700px;height:900px;background:repeating-linear-gradient(104deg,#ffffff0a 0 6px,transparent 6px 22px),var(--night)}
+#L{left:0;clip-path:polygon(0 0,412px 0,188px 900px,0 900px)}#R{right:0;clip-path:polygon(296px 0,700px 0,700px 900px,72px 900px)}
+.gut{position:absolute;top:-20px;width:16px;height:940px;background:#fff;border:solid var(--ink);border-width:0 5px;transform:skewX(-14deg)}
+#shake{position:absolute;inset:0}
+#hero{position:absolute;left:452px;top:20px}#hero div{position:absolute;left:0;top:0}
+/* level shards */
+#lv{position:absolute;left:0;top:0}
+#lv button{position:absolute;width:236px;height:72px;transform:skewX(-14deg);border:5px solid #fff;background:#24398c;overflow:hidden;box-shadow:0 0 0 5px var(--ink)}
+#lv button[data-past]{background:linear-gradient(90deg,#ffb400,var(--sun))}#lv button[data-on]{background:linear-gradient(90deg,#ff8a00,var(--or))}
+#lv .f{position:absolute;transform:skewX(14deg)}#lv button:not([data-past]) .f{filter:brightness(0) opacity(.7)}
+#lv b{position:absolute;right:16px;top:0;line-height:62px;font:400 40px/62px "Reggae One";transform:skewX(8deg);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}#lv button:hover{filter:brightness(1.12)}
+#lv small{font-size:18px;margin-right:6px}
+/* right column */
+#pw{position:absolute;right:44px;top:8px;text-align:right;font:400 100px/100px "Reggae One";color:var(--sun);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;transform:skewX(-10deg)}#pw small{display:block;font:20px/24px "RocknRoll One";color:#fff;-webkit-text-stroke:6px var(--ink);margin-top:2px}
+#sk{position:absolute;right:26px;top:152px;width:476px}
+#sk button{position:absolute;width:232px;height:46px;transform:skewX(-14deg);background:#fff;color:var(--ink);border-bottom:6px solid #9fb4ff;box-shadow:0 0 0 4px var(--ink)}
+#sk span{position:absolute;left:18px;top:3px;transform:skewX(14deg);font-size:17px;line-height:22px;white-space:nowrap}
+#sk i{position:absolute;left:14px;bottom:4px;display:flex;gap:4px}#sk u{width:22px;height:7px;background:#c8cfe6}#sk u.on{background:var(--deep)}
+#sk .max{background:var(--or);color:#fff;border-color:#8e2200}#sk .max u.on{background:#fff}#sk button[data-picked]{background:var(--sun);color:var(--ink)}#sk button[data-picked] u.on{background:var(--ink)}
+#ms{position:absolute;right:62px;top:482px;display:flex;gap:12px}
+#ms button{width:62px;height:56px;transform:skewX(-14deg);background:#1a2768;color:#5e70c4;box-shadow:0 0 0 4px var(--ink);padding:8px 11px}#ms svg{display:block;width:40px;height:40px;transform:skewX(14deg)}#ms .max{background:var(--or);color:#fff}#ms button[data-picked]{background:var(--sun);color:var(--ink)}
+/* title card */
+#word{pointer-events:none;z-index:2;position:absolute;left:0;width:1440px;top:564px;height:230px;transform-origin:50% 55%;font-weight:400}
+#word span{position:absolute;left:0;right:0;top:0;text-align:center;font-family:"Reggae One";line-height:230px;white-space:nowrap;text-transform:uppercase}
+#word .a{-webkit-text-stroke:54px var(--ink)}#word .b{-webkit-text-stroke:34px #fff}#word .c{-webkit-text-stroke:16px var(--ink)}#word .d{background:linear-gradient(#fffbd0 26%,var(--sun) 42%,#ff9a00 56%,var(--or) 60%,#d62f00 78%);-webkit-background-clip:text;color:transparent}
+#sub{position:absolute;left:80px;width:1280px;top:808px;height:80px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:25px;line-height:31px;color:#fff;background:var(--ink);border:4px solid #fff;border-width:4px 0;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)}#sub b{color:var(--sun);font-weight:400}
+/* cut-in */
+#cut{position:absolute;left:-120px;width:1680px;top:230px;height:380px;transform:rotate(-8deg);overflow:hidden;visibility:hidden;border:solid #fff;border-width:14px 0;box-shadow:0 0 0 8px var(--ink)}#cut div{position:absolute;left:-60px;top:-30px;width:1800px;height:450px;background:url(eyes.webp) 0 0/1800px 450px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body><main id="stage">
+<div id="shake"><canvas id="c" width="1440" height="900" aria-hidden="true"></canvas>
+<div id="hero" role="img" aria-label="Cartoon Ryan powering up"><div></div><div></div></div></div>
+<div class="side" id="L"></div><div class="side" id="R"></div><div class="gut" style="left:292px"></div><div class="gut" style="left:914px"></div>
+<nav id="lv" aria-label="Pick a level"></nav>
+<div id="pw"></div><div id="sk"></div><div id="ms"></div>
+<div id="cut" aria-hidden="true"><div></div></div><div id="flash" aria-hidden="true"></div>
+<h1 id="word"><span class="a" aria-hidden="true"></span><span class="b" aria-hidden="true"></span><span class="c" aria-hidden="true"></span><span class="d"></span></h1>
+<p id="sub" aria-live="polite"></p>
+</main><script src="../kit.js"></script><script>
+const {$,$$,lerp,clamp,seg,ease}=K,six=['typography','html','cms','figma','tokens','prototyping'],g=$('#c').getContext('2d');
+const H={cols:7,w:387.43,h:860},[A,B]=$$('#hero div'),fa=K.sprite(A,'hero.webp',{...H,scale:.96}),fb=K.sprite(B,'hero.webp',{...H,scale:.96});
+$('#lv').innerHTML=RYAN.stops.map((s,i)=>`<button data-go="${i}" aria-label="Level ${s.lv}, ${s.word}"><span class="f"></span><b><small>LV</small>${s.lv}</b></button>`).join('');
+$$('#lv .f').forEach((e,i)=>{K.sprite(e,'hero.webp',{...H,scale:.62})(i);e.style.left='-62px';e.style.top='-112px'});
+$('#ms').innerHTML=six.map(id=>`<button data-skill="${id}">${RYAN.icon(id,2.2)}</button>`).join('');
+const R=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+function lines(f,a,cx,cy){g.fillStyle=`rgba(190,225,255,${a})`;for(let i=0;i<64;i++){const t=(i+R(i+f*3))*Math.PI/32,w=.006+R(i*7+f)*.02,r=330+R(i*3+f)*260;g.beginPath();g.moveTo(cx+Math.cos(t)*r,cy+Math.sin(t)*r);g.lineTo(cx+Math.cos(t-w)*1300,cy+Math.sin(t-w)*1300);g.lineTo(cx+Math.cos(t+w)*1300,cy+Math.sin(t+w)*1300);g.fill()}}
+/* the aura is as big as the real point total, redrawn on twos like the show would */
+function aura(z,f,cx,base){[['#ff7a00',1.16,0],['#ffd60a',1,9],['#fff7b8',.74,21]].forEach(([c,k,sd])=>{const w=(120+z*225)*k,h=(560+z*330)*k,n=15;g.fillStyle=c;g.beginPath();g.moveTo(cx-w*.9,base+140);const P=[];for(let i=0;i<=n;i++){const a=Math.PI*(1-i/n),b=Math.sin(a);P.push([cx+Math.cos(a)*w*(1.02-.1*b),base-b*h*.86-20,a])}
+ for(let i=0;i<=n;i++){const [x,y,a]=P[i];g.quadraticCurveTo(i?(P[i-1][0]+x)/2+Math.cos(a)*4:x-12,i?Math.max(P[i-1][1],y)+26:y+60,x,y);if(i<n){const m=(a+P[i+1][2])/2,q=R(i*5+f*13+sd),l=(26+z*120)*(.45+q)*k,X=cx+Math.cos(m)*(w+l*.55),Y=base-Math.sin(m)*h*.86-20-l*(.9+.5*Math.sin(m));g.quadraticCurveTo(x+(X-x)*.15,y+(Y-y)*.75,X,Y);const [x2,y2]=P[i+1];g.quadraticCurveTo(x2+(X-x2)*.35,y2+(Y-y2)*.3,(x2+X)/2*.3+x2*.7,(y2+Y)/2*.2+y2*.8)}}g.lineTo(cx+w*.9,base+140);g.fill()})}
+let cur=0,pk=null;const cv=document.createElement('canvas').getContext('2d');
+function fit(){const w=RYAN.stops[cur].word.toUpperCase();cv.font='200px "Reggae One"';const m=cv.measureText(w).width/200,z=Math.min(238,1130/m),x=Math.min(1.32,1130/(m*z));$$('#word span').forEach(e=>{e.textContent=w;e.style.fontSize=z+'px';e.style.transform=`scaleX(${x})`})}
+function sub(){const s=RYAN.stops[cur],k=pk&&RYAN.skill(pk);$('#sub').innerHTML=k?`<span><b>${k.name} ${RYAN.rank(cur,pk)}/5</b> ${k.means}</span>`:`<b>${s.name}${/^\d|BFA/.test(s.date)?', '+s.date:''}</b><span>${s.line}</span>`}
+kit({move:1.5,hold:1.35,tail:['figma','ai-tools'],idle:true,fonts:fit,
+ stop(i){cur=i;const s=RYAN.stops[i],ids=Object.keys(s.points).sort((a,b)=>RYAN.rank(i,b)-RYAN.rank(i,a));fit();sub();
+  $('#sk').innerHTML=ids.map((id,k)=>{const r=RYAN.rank(i,id),row=k>>1;return`<button data-skill="${id}" class="${r===5?'max':''}" style="right:${(k&1?0:246)+row*13}px;top:${row*53}px" aria-label="${RYAN.skill(id).name}, ${r} of 5"><span>${RYAN.skill(id).name}</span><i>${[0,1,2,3,4].map(q=>`<u class="${q<r?'on':''}"></u>`).join('')}</i></button>`}).join('');
+  $$('#ms button').forEach((b,k)=>{const r=RYAN.rank(i,six[k]);b.className=r===5?'max':'';b.setAttribute('aria-label',RYAN.skill(six[k]).name+', '+r+' of 5')})},
+ pick(id){pk=id;sub()},
+ render(p,s){const mid=s.u<1,u=mid?s.u:1,f=s.still?0:Math.floor(s.t*12),cx=640,base=800;
+  const z0=RYAN.total(s.from)/89,z1=RYAN.total(s.to)/89,z=!mid?z1:u<.3?lerp(z0,z0*.35,ease(seg(u,0,.3))):u<.5?z0*.35:lerp(Math.min(1.5,z1+.55),z1,ease(seg(u,.5,.95)));
+  const bg=g.createRadialGradient(cx,430,80,cx,430,820);bg.addColorStop(0,'#58c4ff');bg.addColorStop(.45,'#1f6bff');bg.addColorStop(1,'#0b2a9c');g.fillStyle=bg;g.fillRect(0,0,1440,900);
+  lines(mid||!s.still?f:0,mid?.75:.34,cx,430);aura(z,f,cx,base);
+  const k=mid?(u<.3?seg(u,0,.3)*7:u<.5?0:(1-seg(u,.5,.85))*12):0;$('#shake').style.transform=k?`translate(${(R(f*3)-.5)*2*k}px,${(R(f*7)-.5)*2*k}px)`:'';
+  fa(s.from);fb(s.to);const sw=u>=.47;A.style.opacity=mid&&!sw?1:0;B.style.opacity=mid&&!sw?0:1;
+  const gr=mid&&u<.3?1-.02*seg(u,0,.3):mid&&sw?1+.05*(1-ease(seg(u,.5,.9))):1;$('#hero').style.transformOrigin='190px 800px';$('#hero').style.transform=`scale(${gr})`;
+  /* the eyes slash across, the screen goes white, then the burst */
+  const c=mid&&u>.2&&u<.52,o=ease(seg(u,.2,.3)),q=seg(u,.44,.52);$('#cut').style.visibility=c?'visible':'hidden';$('#cut').style.clipPath=`inset(${50-50*o+q*50}% 0 ${50-50*o+q*50}% 0)`;$('#cut div').style.transform=`translateX(${lerp(60,-60,seg(u,.2,.52))}px)`;
+  $('#flash').style.opacity=mid?clamp(1-Math.abs(u-.5)/.07):0;
+  const wd=!mid?1:u<.47?1:lerp(1.9,1,ease(seg(u,.5,.72)));$('#word').style.transform=`rotate(-4deg) skewX(-10deg) scale(${wd})`;$('#word').style.opacity=mid?(u<.2?1:u<.5?0:1):1;$('#sub').style.opacity=mid&&u>.2&&u<.55?0:1;
+  $('#pw').innerHTML=`${Math.round(lerp(RYAN.total(s.from),RYAN.total(s.to),mid?ease(seg(u,.5,.9)):1))}<small>of 89 points</small>`;
+  $$('#lv button').forEach((b,i)=>{const d=Math.max(0,1-Math.abs(p-i)),y=22+i*86;b.style.left=112-(y*.249)+72+d*26+'px';b.style.top=y+'px'})}
+});
+</script><script>/* the note's own level buttons drive this screen */addEventListener('message',e=>{const k=window.__kit;if(k&&e.data&&e.data.go!=null)k.go(+e.data.go)});let was=-1;setInterval(()=>{const k=window.__kit;if(!k)return;const n=Math.round(k.p);if(n!==was){was=n;parent.postMessage({lv:n},'*')}},120)</script></body></html>

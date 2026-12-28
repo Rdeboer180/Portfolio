@@ -32,14 +32,14 @@ export const NoteFigure: React.FC<{
   height: number;
   /** A phone screen: narrower than the column, so it sits centred on Cool Paper. */
   phone?: boolean;
-  /** The caption. */
-  children: React.ReactNode;
+  /** The caption. Left out when the next line of the note is the caption. */
+  children?: React.ReactNode;
 }> = ({ src, alt, width, height, phone, children }) => (
   <figure className={`notes__figure${phone ? ' notes__figure--plate' : ''}`}>
     <FullSize src={src} alt={alt} className="notes__zoom">
       <img src={src} alt={alt} width={width} height={height} loading="lazy" />
       <span className="sr-only"> Opens full size.</span>
     </FullSize>
-    <figcaption>{children}</figcaption>
+    {children && <figcaption>{children}</figcaption>}
   </figure>
 );
