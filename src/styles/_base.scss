@@ -115,7 +115,7 @@ a {
 .cs__section-bullets a,
 .cs__section-body a,
 .faq__answer a,
-.notes__body a,
+.notes__body a:where(:not(.btn)),
 .about__body a,
 .about-story a {
   text-decoration: underline;

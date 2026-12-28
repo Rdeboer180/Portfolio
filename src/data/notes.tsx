@@ -46,6 +46,24 @@ export const KIND_LABEL: Record<NoteKind, string> = {
 
 export const NOTES: Note[] = [
   {
+    slug: 'my-skill-tree-was-accurate',
+    kind: 'exploration',
+    date: 'December 28, 2026',
+    dateISO: '2026-12-28',
+    title: 'My skill tree was accurate. I wanted to play it.',
+    dek: 'Twenty cartoon versions of me, and the prompts that picked one.',
+    read: '3 min',
+  },
+  {
+    slug: 'my-about-page-needed-a-dragon-ball',
+    kind: 'exploration',
+    date: 'December 28, 2026',
+    dateISO: '2026-12-28',
+    title: 'My About page needed a Dragon Ball',
+    dek: 'The old one took two paragraphs to mention I’m a dad.',
+    read: '3 min',
+  },
+  {
     slug: 'designing-by-dictation',
     kind: 'reflection',
     date: 'December 9, 2026',

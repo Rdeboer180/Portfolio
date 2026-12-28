@@ -535,6 +535,74 @@
   &--plate img { width: min(300px, 100%); margin-inline: auto; }
 }
 
+// ── Prompts ─────────────────────────────────────────────────────────────────
+// What Ryan typed, as he typed it (DESIGN.md, Prompt display; notes/Prompt.tsx).
+// Prompts sent in a row stack in one turn, under one avatar and one name.
+.notes__body .notes__prompt {
+  display: flex;
+  gap: $spacing-md;
+
+  &-who {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: $color-neutral-dark;
+    font: #{$font-weight-extrabold} 15px/1 $font-family-heading;
+    color: $color-white;
+  }
+
+  &-said { flex: 1; min-width: 0; display: grid; gap: $spacing-sm; }
+
+  &-name { display: block; font: #{$font-weight-semibold} 16px/1.4 $font-family-primary; color: $color-neutral-dark; }
+
+  blockquote {
+    padding: 14px 18px;
+    border: 0;
+    border-radius: $radius-2xl;
+    background: $color-secondary-lightest;
+
+    p { margin: 0; font-size: 17px; line-height: 1.55; color: $color-neutral-dark; text-wrap: pretty; }
+  }
+
+  @media (max-width: 519px) {
+    gap: $spacing-sm;
+
+    &-who { width: 32px; height: 32px; font-size: 11px; }
+    blockquote p { font-size: 15px; }
+  }
+}
+
+// ── The five games ──────────────────────────────────────────────────────────
+// Two segmented rows drive one screen: which game, and which level it is on.
+.notes__games {
+  display: grid;
+  gap: $spacing-md;
+  justify-items: start;
+
+  .segmented { flex-wrap: wrap; }
+
+  &-screen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid $color-border-default;
+    border-radius: $card-border-radius;
+    background: $color-secondary-lightest;
+  }
+
+  .notes__body & figcaption { margin-top: 0; }
+
+  // A thumb needs the 44px, and the rows fill the width.
+  @media (max-width: #{$breakpoint-md - 1}) {
+    justify-items: stretch;
+
+    .segmented button { flex: 1 1 auto; height: 44px; padding: 0 $spacing-sm; }
+  }
+}
+
 .notes__zoom {
   display: block;
   cursor: zoom-in;

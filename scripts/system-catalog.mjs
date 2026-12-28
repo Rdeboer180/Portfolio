@@ -115,6 +115,8 @@ Snapshot: commit ${catalog.commit}, ${catalog.components.length} components, ${O
 - [Command Taste](${site}/work/command-taste/): design judgment for coding agents
 - [Writing a design skill](${site}/notes/ryan-design-taste-skill/): how Ryan uses his design preferences with agents
 - [Eight wrong first drafts](${site}/notes/eight-wrong-first-drafts/): lessons from prototyping PlayDraft
+- [My skill tree was accurate. I wanted to play it.](${site}/notes/my-skill-tree-was-accurate/): twenty versions of the skill tree, the prompts that steered them, and five to play
+- [My About page needed a Dragon Ball](${site}/notes/my-about-page-needed-a-dragon-ball/): how the About page got its top tens, with the prompts
 
 ## The design system
 - [Design system](${site}/design-system/): how the system works, the foundations and the components, for people
