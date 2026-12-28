@@ -1,7 +1,7 @@
+import { pressPaper } from '../utils/pressedPaper';
 import { attachCardLight } from '../utils/cardLight';
 import { PROTECTED_WORK } from '../data/protectedWork';
 import { mountHeroNotebook } from './heroNotebookMotion';
-import { mountFourthCard } from './fourthCardMotion';
 // Keep the foil and card transforms on a single animation clock. React owns
 // the static content, and this controller lives only as long as its hero.
 export function mountPocketPack(root) {
@@ -111,6 +111,13 @@ export function mountPocketPack(root) {
     spark = $('spark');
   const cards = [...root.querySelectorAll('.dcard')],
     scans = [...root.querySelectorAll('.scan')];
+  // Ridges are drawn here, once, while the cards are still in the pack.
+  for (const card of cards)
+    pressPaper(
+      { id: card.dataset.press, paper: card.dataset.paper, width: 294, height: 420, lines: 30, top: 0.72, rise: 118 },
+      card.querySelector('.pressed__ridges'),
+      card.querySelector('.card-light'),
+    );
   const motionQuery = matchMedia('(prefers-reduced-motion:reduce)');
   let reduce = motionQuery.matches;
   const cl = (x) => Math.max(0, Math.min(1, x));
@@ -120,7 +127,7 @@ export function mountPocketPack(root) {
   const studies = [
     [
       ['Tire Categories', 'tire-categories'],
-      ['LoopStack', 'loopstack'],
+      ['PlayDraft', 'playdraft'],
     ],
     [
       ['Retail Design System', 'aem-component-system'],
@@ -128,7 +135,7 @@ export function mountPocketPack(root) {
     ],
     [
       ['AEM Retail Redesign', 'aem-retail-redesign'],
-      ['PlayDraft', 'playdraft'],
+      ['LoopStack', 'loopstack'],
     ],
   ];
   const studyRow = $('cardStudies');
@@ -392,7 +399,6 @@ export function mountPocketPack(root) {
     });
     syncHero(t, open, moving, width);
     showStudies(open, active);
-    if (open) fourth.saw(active);
     setText(captionText, open ? 'Bring a card forward' : 'Three sides of my work');
   }
   function render() {
@@ -427,7 +433,7 @@ export function mountPocketPack(root) {
     raf = requestAnimationFrame(step);
   }
   function toggle() {
-    if (busy || drag || fourth.putBack()) return;
+    if (busy || drag) return;
     if (notebookOpen) {
       setNotebookOpen(false);
       return;
@@ -583,7 +589,6 @@ export function mountPocketPack(root) {
     notebook.resize();
     render();
   });
-  const fourth = mountFourthCard(root, listen);
   const notebook = mountHeroNotebook(root, motionQuery, listen, setNotebookOpen);
   $('heroSketch').inert = true;
   render();
@@ -594,7 +599,6 @@ export function mountPocketPack(root) {
     clearTimeout(clickTimer);
     stopFlip();
     notebook.destroy();
-    fourth.destroy();
     cancelAnimationFrame(raf);
     ribs.forEach((el) => el.remove());
     for (const el of root.querySelectorAll('button,.dcard')) {

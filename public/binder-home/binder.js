@@ -276,7 +276,7 @@ window.mountBinder = function (document) {
         const x0 = Math.max(cx0, r.x), y0 = Math.max(top, r.y), x1 = Math.min(cx1, r.x + r.w), y1 = Math.min(cy1, r.y + r.h);
         return x1 > x0 && y1 > y0 ? `M${x0} ${y0}H${x1}V${y1}H${x0}Z` : '';
       };
-      geo.slots.forEach((r, el) => { if (el !== p) sleeves += cut(r); });
+      geo.slots.forEach((r) => { sleeves += cut(r); });
       geo.faces.forEach((o, el) => { if (el !== p) d += cut(o); });
     });
     const key = `${geo.bw}x${geo.bh}|${d}|${sleeves}`;
@@ -538,7 +538,7 @@ precision mediump float;
 #endif
 varying vec2 v;
 uniform vec2 uRes; uniform vec2 uLight; uniform vec2 uOptic; uniform float uTime; uniform float uMove;
-uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleOwner[3]; uniform float uHoleN;
+uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleN;
 float g(float x, float w){ return exp(-(x * x) / (w * w)); }
 float rrect(vec2 p, vec4 r, float rad){ vec2 q = abs(p - (r.xy + r.zw * .5)) - (r.zw * .5 - rad); return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - rad; }
 void main(){
@@ -575,19 +575,16 @@ void main(){
   // a fixed dither, half a step of 8-bit either way: these gradients are faint
   // enough to fall into visible bands, and bands crawl (flicker) as the lamp moves
   float dn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
-  // the light falls on the sleeves only, less wherever a raised card stands over
-  // another pocket's plastic (it rides over its neighbours, under its own sleeve)
+  // the light falls on the sleeves only, less wherever a raised card stands over them
   float m = 0.;
   for (int k = 0; k < 12; k++) {
     if (float(k) >= uSlotN) break;
     float cov = clamp(.5 - rrect(px, uSlot[k], 5.5) * .5, 0., 1.);
     for (int j = 0; j < 3; j++) {
       if (float(j) >= uHoleN) break;
-      if (abs(uHoleOwner[j] - float(k)) > .5) {
-        vec4 h = uHole[j];
-        vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
-        cov *= 1. - o.x * o.y;
-      }
+      vec4 h = uHole[j];
+      vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
+      cov *= 1. - o.x * o.y;
     }
     m = max(m, cov);
   }
@@ -614,7 +611,7 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleOwner', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     sheet.prepend(canvas);
     stage.classList.add('stage--flair');
     const SCALE = .5;
@@ -622,7 +619,7 @@ void main(){
     const W = 4.4, ZETA = .86;                 // the spring home: a slower return with little overshoot
     let raf = 0, running = false, last = 0;
     let pos = [...LAMP], vel = [0, 0], kick = [0, 0], steelY = -1, move = 0;
-    const slotArr = new Float32Array(48), holeArr = new Float32Array(12), ownArr = new Float32Array(3), owners = new Map();
+    const slotArr = new Float32Array(48), holeArr = new Float32Array(12);
     // scrolling throws the light: down the page as the page goes up, a little across
     let lastScroll = window.scrollY;
     const onScroll = () => {
@@ -670,17 +667,16 @@ void main(){
       // the sleeves, half a pixel and a bit in (the canvas is half size, so its
       // edge is soft), and the raised cards where they are this frame, a pixel out
       let n = 0;
-      owners.clear();
-      geo.slots.forEach((q, el) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); owners.set(el, n); n++; } });
+      geo.slots.forEach((q) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); n++; } });
       let hn = 0;
       lifted.forEach((p) => {
         if (hn >= 3 || p.classList.contains('is-flying') || p.classList.contains('is-open')) return;
         const cb = p.querySelector('.card').getBoundingClientRect();
         holeArr.set([(cb.left - r.left) * kx - 1, (cb.top - r.top) * ky - 1, cb.width * kx + 2, cb.height * ky + 2], hn * 4);
-        ownArr[hn] = owners.get(p) ?? -1; hn++;
+        hn++;
       });
       gl.uniform4fv(U.uSlot, slotArr); gl.uniform1f(U.uSlotN, n);
-      gl.uniform4fv(U.uHole, holeArr); gl.uniform1fv(U.uHoleOwner, ownArr); gl.uniform1f(U.uHoleN, hn);
+      gl.uniform4fv(U.uHole, holeArr); gl.uniform1f(U.uHoleN, hn);
       gl.uniform2f(U.uRes, size.w, size.h);
       gl.uniform2f(U.uLight, pos[0], pos[1]);
       gl.uniform2f(U.uOptic, (innerWidth / 2 - r.left) * kx, (innerHeight / 2 - r.top) * ky);
@@ -1863,9 +1859,6 @@ void main(){
       { offset: gone, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
     ], opts),
-    p.sleeve.animate([
-      { offset: 0, zIndex: 5 }, { offset: end, zIndex: 5 }, { offset: end + .001, zIndex: 3 }, { offset: 1, zIndex: 3 },
-    ], opts),
   ];
   const panelIn = ({ from, to, scrim: [s0, s1], fade: [f0, f1] }, opts) => ON_HOME ? [] : [
     flyout.animate([
@@ -2073,9 +2066,6 @@ void main(){
       { offset: 0, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: from, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, ...shadowAt(endY), zIndex: 3 },
-    ], opts),
-    p.sleeve.animate([
-      { offset: 0, zIndex: 3 }, { offset: from, zIndex: 3 }, { offset: from + .001, zIndex: 5 }, { offset: 1, zIndex: 5 },
     ], opts),
   ];
 

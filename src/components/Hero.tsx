@@ -3,16 +3,80 @@ import { Link } from 'react-router-dom';
 import { OPEN_TO_SHORT, PROOF, ROLE_LINE } from '../data/site';
 import SiteNav from './SiteNav';
 import { mountPocketPack } from './pocketPack';
-import { FourthCard, FourthNight } from './FourthCard';
 import HeroNotebook from './HeroNotebook';
+import type { Paper } from '../utils/pressedPaper';
 import '../styles/components/pocketHero.scss';
 import '../styles/components/_heroNotebook.scss';
-import '../styles/components/_fourthCard.scss';
 
 // The sealed pack, torn edges and folds all sample this same texture.
 const PACK_ART = '/images/press/hero-pack.webp';
 // The phone layout scales the 442px wrapper to at most 204 CSS pixels.
 const PHONE_PACK_ART = '/images/press/hero-pack-624.webp';
+
+// The three cards in the pack. pocketPack.js deals them, turns them and presses
+// each one's ridges; the finish is _pressed-paper.scss.
+const PACK_CARDS: { id: string; paper: Paper; title: string; proof: string; line: string; mark: React.ReactNode }[] = [
+  {
+    id: 'product',
+    paper: 'cool',
+    title: 'Product design',
+    proof: '16 years',
+    line: 'I redesigned Tire Categories so drivers could compare their options side by side.',
+    mark: (
+      <>
+        <path d="M14 50 40 24l6 6-26 26H14z" />
+        <path d="m40 24 6-6 6 6-6 6" />
+        <circle cx="22" cy="18" r="7" />
+      </>
+    ),
+  },
+  {
+    id: 'systems',
+    paper: 'steel',
+    title: 'Systems',
+    proof: '200+ tokens',
+    line: 'I designed WheelRack’s purchase controls to handle different front and rear wheel sizes.',
+    mark: (
+      <>
+        <rect x="8" y="8" width="20" height="20" rx="3" />
+        <rect x="36" y="8" width="20" height="20" rx="3" />
+        <rect x="8" y="36" width="20" height="20" rx="3" />
+        <rect x="36" y="36" width="20" height="20" rx="10" />
+      </>
+    ),
+  },
+  {
+    id: 'code',
+    paper: 'peach',
+    title: 'Code',
+    proof: '12+ years',
+    line: 'I measured our AEM components from phone to desktop and wrote the Sass to fix layout bugs.',
+    mark: <path d="M22 18 8 32l14 14M42 18l14 14-14 14M36 12 28 52" />,
+  },
+];
+
+function PackCard({ id, paper, title, proof, line, mark }: (typeof PACK_CARDS)[number]) {
+  return (
+    <div className="dcard" role="button" tabIndex={-1} data-card-slot="" data-press={id} data-paper={paper}>
+      <div className={`pressed pressed--${paper}`} data-foil-card="">
+        <i className="pressed__ridges" />
+        <i className="pressed__lamp" />
+        <div className="in">
+          <div className="row">
+            <svg viewBox="0 0 64 64">{mark}</svg>
+            <b>RD</b>
+          </div>
+          <strong>{title}</strong>
+          <span className="tenure">{proof}</span>
+          <p>{line}</p>
+          <div className="studySlot"></div>
+          <i className="scan"></i>
+        </div>
+        <span className="card-light card-light--pressed" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
 
 const Hero: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
@@ -38,7 +102,6 @@ const Hero: React.FC = () => {
       <SiteNav home />
 
       <div className="wrap packLayout" ref={root}>
-        <FourthNight />
         <div className="pitch">
           <div className="head">
             <div className="tag">{ROLE_LINE}</div>
@@ -61,17 +124,17 @@ const Hero: React.FC = () => {
                 </span>
                 <div style={{ display: 'grid' }} aria-live="polite" aria-atomic="true">
                   <p aria-hidden="true">
-                    For <Link to="/work/tire-categories/">Tire Categories</Link>, I put the performance
-                    chart first so drivers could compare winter traction before picking a tire type.
+                    I took <Link to="/work/playdraft/">PlayDraft</Link> from brand to TestFlight in twelve
+                    weeks. Now I’m cutting XP and competitive modes so friends get to the draft sooner.
                   </p>
                   <p aria-hidden="true">
                     On <Link to="/work/wheelrack/">WheelRack</Link>, changing a wheel’s finish could rule
                     out the size a dealer picked. I designed that state once for twelve partners to share.
                   </p>
                   <p aria-hidden="true">
-                    On a 375px phone, the buttons ran off the edge of our{' '}
-                    <Link to="/work/aem-retail-redesign/">AEM homepage</Link>. I fixed the overflow in
-                    Sass and documented the layout for authors.
+                    Buttons overflowed our <Link to="/work/aem-retail-redesign/">AEM homepage</Link> on
+                    phones. I fixed it in Sass, then built an HTML checklist of before and after previews
+                    to hand to testing.
                   </p>
                   <p aria-hidden="false">
                     I care as much about the last pull request as I do about the first sketch. The tools will
@@ -133,78 +196,7 @@ const Hero: React.FC = () => {
                 <div className="ripLight"></div>
               </div>
               <div className="cards" id="cards">
-                <div className="dcard" role="button" tabIndex={-1} data-card-slot="">
-                  <div data-foil-card="">
-                    <div className="in">
-                      <div className="row">
-                        <span>Card 01</span>
-                        <span className="tenure">16 years</span>
-                        <b>RD</b>
-                      </div>
-                      <svg viewBox="0 0 64 64">
-                        <path d="M14 50 40 24l6 6-26 26H14z" />
-                        <path d="m40 24 6-6 6 6-6 6" />
-                        <circle cx="22" cy="18" r="7" />
-                      </svg>
-                      <div>
-                        <strong>Product design</strong>
-                        <p>
-                          I redesigned Tire Categories so drivers could compare their options side by side.
-                        </p>
-                      </div>
-                      <div className="studySlot"></div>
-                      <i className="scan"></i>
-                    </div>
-                    <span className="card-light" aria-hidden="true" />
-                  </div>
-                </div>
-                <div className="dcard" role="button" tabIndex={-1} data-card-slot="">
-                  <div data-foil-card="">
-                    <div className="in">
-                      <div className="row">
-                        <span>Card 02</span>
-                        <b>RD</b>
-                      </div>
-                      <svg viewBox="0 0 64 64">
-                        <rect x="8" y="8" width="20" height="20" rx="3" />
-                        <rect x="36" y="8" width="20" height="20" rx="3" />
-                        <rect x="8" y="36" width="20" height="20" rx="3" />
-                        <rect x="36" y="36" width="20" height="20" rx="10" />
-                      </svg>
-                      <div>
-                        <strong>Systems</strong>
-                        <p>
-                          I designed WheelRack’s purchase controls to handle different front and rear wheel sizes.
-                        </p>
-                      </div>
-                      <div className="studySlot"></div>
-                      <i className="scan"></i>
-                    </div>
-                    <span className="card-light" aria-hidden="true" />
-                  </div>
-                </div>
-                <div className="dcard" role="button" tabIndex={-1} data-card-slot="">
-                  <div data-foil-card="">
-                    <div className="in">
-                      <div className="row">
-                        <span>Card 03</span>
-                        <span className="tenure">12+ years</span>
-                        <b>RD</b>
-                      </div>
-                      <svg viewBox="0 0 64 64">
-                        <path d="M22 18 8 32l14 14M42 18l14 14-14 14M36 12 28 52" />
-                      </svg>
-                      <div>
-                        <strong>Code</strong>
-                        <p>I measured our AEM components from phone to desktop and wrote the Sass to fix layout bugs.</p>
-                      </div>
-                      <div className="studySlot"></div>
-                      <i className="scan"></i>
-                    </div>
-                    <span className="card-light" aria-hidden="true" />
-                  </div>
-                </div>
-                <FourthCard />
+                {PACK_CARDS.map((card) => <PackCard key={card.id} {...card} />)}
               </div>
 
               <div className="caption">

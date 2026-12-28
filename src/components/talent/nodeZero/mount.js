@@ -7,6 +7,7 @@ import { mountFidget } from './fidget';
 import { runStudy, studyMarkup } from './motionStudy';
 import { carried, held, names } from './tools';
 import { shell } from './shell';
+import { PAPERS, pressPaper } from '../../../utils/pressedPaper';
 import { reviewHref } from '../../../utils/reviewRoutes';
 const RYAN = ((d) => {
   const all = d.trees.flatMap((t) => t.skills.map((s) => ({ ...s, tree: t.id }))),
@@ -384,12 +385,13 @@ export function mountNodeZero(host, { today: openToday = false } = {}) {
   $('#cards div').innerHTML = six
     .map(
       (id, k) =>
-        `<button class="cd k${k % 3}" data-skill="${id}" style="--c:${
-          ['#d5dbe6', '#1b1b1b', '#fdece7'][k % 3]
-        }"><em>0${k + 1}</em>${RYAN.icon(id, 1.6)}<span>${RYAN.skill(id).name}<b>.</b></span></button>`
+        `<button class="cd pressed pressed--${PAPERS[k % 3]}" data-skill="${id}"><i class="pressed__ridges"></i><em>0${k + 1}</em>${RYAN.icon(id, 1.6)}<span>${RYAN.skill(id).name}<b>.</b></span></button>`
     )
     .join('');
   const CD = $$('.cd');
+  CD.forEach((el, k) =>
+    pressPaper({ id: six[k], paper: PAPERS[k % 3], width: 84, height: 100, lines: 8, top: 0.82, rise: 20 }, el.firstElementChild)
+  );
   $('#plinth').insertAdjacentHTML(
     'beforeend',
     S.map(
@@ -744,8 +746,7 @@ export function mountNodeZero(host, { today: openToday = false } = {}) {
             .filter((s) => s.points[id])
             .map((s) => s.name + ' +' + s.points[id])
             .join(' · ') || 'First point at ' + S.find((s) => s.points[id])?.name;
-    const tone = num % 3,
-      ink = tone === 1,
+    const paper = PAPERS[Math.max(0, num % 3)],
       /* what this skill's points were for, where Ryan has named them, up to this chapter */
       learned = S.slice(0, cur + 1).flatMap((s) => s.learned?.[id] || []),
       /* today's words on a skill, and the work it shipped in, belong to today's chapter */
@@ -756,13 +757,9 @@ export function mountNodeZero(host, { today: openToday = false } = {}) {
     veil.hidden = false;
     hold(true);
     veil.innerHTML =
-      '<article id="foil" style="--face:' +
-      (['#d5dbe6', '#1b1b1b', '#fdece7'][tone] || 'white') +
-      ';--print:' +
-      (ink ? 'white' : 'var(--ink)') +
-      ';--stamp:' +
-      (ink ? 'var(--or)' : 'var(--ink)') +
-      '"><button class="overlay-button" aria-label="Close card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><small>' +
+      '<article id="foil" class="pressed pressed--' +
+      paper +
+      '"><i class="pressed__ridges"></i><i class="pressed__lamp"></i><i class="pressed__lit"></i><button class="overlay-button" aria-label="Close card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><small>' +
       (num < 0 ? 'SKILL' : String(num + 1).padStart(2, '0')) +
       '　/　' +
       (k >= 0
@@ -788,6 +785,7 @@ export function mountNodeZero(host, { today: openToday = false } = {}) {
       '</footer></article>';
     const f = $('#foil'),
       b = $('#foil button');
+    pressPaper({ id: a.id, paper, width: 428, height: 528, lines: 24, top: 0.86, rise: 100 }, f.children[0], f.children[2]);
     actions(f, id, k, num);
     if (learned.length) runStudy(f, { frame, ease, still: motion.matches });
     b.onclick = dismiss;
@@ -797,12 +795,14 @@ export function mountNodeZero(host, { today: openToday = false } = {}) {
       let box = f.getBoundingClientRect(),
         x = (e.clientX - box.left) / box.width,
         y = (e.clientY - box.top) / box.height;
-      f.style.setProperty('--shine', 100 * (1 - x) + '%');
-      f.style.transform = 'rotateX(' + (0.5 - y) * 11 + 'deg) rotateY(' + (x - 0.5) * 15 + 'deg)';
+      f.style.setProperty('--light-x', 100 * x - 50 + '%');
+      f.style.setProperty('--light-y', 100 * y - 50 + '%');
+      f.dataset.lit = '';
+      f.style.transform = 'rotateX(' + (0.5 - y) * 5.5 + 'deg) rotateY(' + (x - 0.5) * 7.5 + 'deg)';
     };
     f.onpointerleave = () => {
       f.style.transform = '';
-      f.style.removeProperty('--shine');
+      delete f.dataset.lit;
     };
   }
   veil.onclick = (e) => {

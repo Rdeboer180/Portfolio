@@ -282,29 +282,15 @@
   .cd b {
     color: var(--or);
   }
+  // Mastered: pressed paper (_pressed-paper.scss). Until then, a dashed outline.
   .cd.on {
-    border: 2px solid rgba(0, 0, 0, 0);
-    color: var(--ink);
-    background: linear-gradient(var(--c), var(--c)) padding-box,
-      linear-gradient(
-          135deg,
-          var(--rd-paper),
-          rgb(159 176 208) 28%,
-          rgb(255 201 182) 50%,
-          var(--rd-paper) 68%,
-          rgb(143 155 181)
-        )
-        border-box;
-    box-shadow: 0 3px 0 var(--out);
+    border: 1.5px solid transparent;
+    color: var(--rd-ink);
+    background: var(--press-stock) padding-box, var(--press-edge) border-box;
+    box-shadow: 0 1px 1px rgb(60 70 82 / .25), 0 5px 9px -3px rgb(60 70 82 / .3);
+    svg { filter: drop-shadow(0 1px 0 var(--press-cut)); }
   }
-  .cd.on.k1 {
-    color: var(--rd-paper);
-  }
-  .cd.on em,
-  .cd.on svg,
-  .cd.on span {
-    margin: -0.5px;
-  }
+  .cd:not(.on) .pressed__ridges { display: none; }
   /* Ryan */
   #hero {
     transform-origin: 50% 100%;
@@ -520,24 +506,21 @@
   .cd {
     overflow: hidden;
   }
-  .cd.on:after,
-  #foil:after {
+  .cd.on:after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(
         110deg,
-        transparent 35%,
-        rgba(255, 255, 255, 0.08) 43%,
-        rgba(255, 255, 255, 0.8) 49%,
-        rgba(255, 197, 150, 0.28) 51%,
+        transparent 34%,
+        color-mix(in srgb, var(--rd-steel-dark) 16%, transparent) 41%,
+        rgb(255 255 255 / .92) 49%,
         transparent 60%
       )
       var(--shine, 120%) center/300% 100%;
   }
-  .cd.on:hover:after,
-  #foil:after {
+  .cd.on:hover:after {
     animation: nz-glint 0.85s ease;
   }
   @keyframes nz-glint {
@@ -646,10 +629,6 @@
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    background: linear-gradient(var(--face), var(--face)) padding-box,
-      linear-gradient(125deg, white, rgb(146 172 218), rgb(255 209 172), white, rgb(154 205 210)) border-box;
-    border: 5px solid transparent;
-    color: var(--print);
     box-shadow: 0 28px 85px rgba(0, 0, 0, 0.467);
     padding: 28px;
     animation: nz-deal $overlay-in $ease-out;
@@ -668,11 +647,19 @@
   #foil svg {
     display: block;
     width: 118px;
-    color: var(--stamp);
+    filter: drop-shadow(0 1px 0 var(--press-cut));
   }
+  #foil .pressed__lit {
+    opacity: 0;
+    transition: opacity 175ms ease-out;
+  }
+  #foil[data-lit] .pressed__lit { opacity: 1; }
+  #foil .pressed__ridges,
+  #foil .pressed__lit { background-size: 100% auto; }
   #foil h2 {
     font: 850 40px/0.99 var(--hub);
     letter-spacing: -2px;
+    text-shadow: 0 1px 0 var(--press-cut);
     margin: 18px 0 12px;
   }
   #foil h2 b {
@@ -696,7 +683,7 @@
     font: 13px var(--mono);
   }
   #foil footer {
-    border-top: 1px solid currentColor;
+    border-top: 1px solid var(--press-rule);
     padding-top: 16px;
     margin-top: 24px;
     font: 14px/1.55 var(--txt);
@@ -726,20 +713,13 @@
     letter-spacing: 0;
   }
   #stage #cards button span {
-    letter-spacing: -0.35px;
+    letter-spacing: -0.6px;
   }
   #stage #links g:not(.on) {
     stroke: var(--dim);
   }
-  #foil:after {
-    z-index: 1;
-  }
   #foil button:focus:not(:focus-visible) {
     outline: none;
-  }
-  #stage:not(.night):not(.inspecting) .cd.on.k1,
-  #stage:not(.night) .cd.on.k1.changed {
-    background-color: var(--ink);
   }
   #hero {
     pointer-events: none;
@@ -1220,6 +1200,7 @@
     border: 1px solid rgb(196 204 214);
     box-shadow: none;
   }
+  #stage.inspecting .cd:not(.changed) .pressed__ridges { display: none; }
   #stage.inspecting .nd:not(.changed) .r {
     background: rgb(230 234 240);
     color: rgb(71 83 100);

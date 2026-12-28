@@ -26,7 +26,8 @@ function prepare(light: HTMLElement) {
     point.className = 'card-light__' + name;
     return point;
   });
-  const matte = light.classList.contains('card-light--matte');
+  // Paper, not foil: no flecks, and it turns half as far.
+  const matte = light.matches('.card-light--matte, .card-light--pressed');
   const stars = matte ? [] : flecks.map(([x, y, size]) => {
     const star = document.createElement('i');
     star.className = 'card-light__star';

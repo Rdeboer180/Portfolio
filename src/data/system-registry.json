@@ -710,25 +710,6 @@
         "PaperArtboardGallery"
       ]
     },
-    "FourthCard": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "this branch",
-      "path": "src/components/FourthCard.tsx",
-      "blocks": [
-        "btn",
-        "card-light",
-        "fourth",
-        "night",
-        "tag"
-      ],
-      "relatives": [
-        "ArchiveCard",
-        "CaseStudyCard",
-        "Hero"
-      ]
-    },
     "NextRow": {
       "size": "playground",
       "documented": null,
@@ -1089,6 +1070,11 @@
       "status": "proposed",
       "introduced": "PR #105",
       "stylesheet": "src/styles/components/_sunday-edition.scss"
+    },
+    "pressed": {
+      "status": "proposed",
+      "introduced": "PR #106",
+      "stylesheet": "src/styles/components/_pressed-paper.scss"
     }
   }
 }

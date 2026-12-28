@@ -503,61 +503,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       opacity: 0;
       overflow: hidden;
     }
-    .dcard .in {
-      height: 100%;
-      background: var(--rd-paper);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--line);
-      position: relative;
-    }
-    .dcard:nth-child(2) .in {
-      background: var(--ink);
-      color: var(--rd-paper);
-      border-color: var(--ink);
-    }
-    .dcard:nth-child(3) .in {
-      background: var(--tint);
-    }
-    .dcard .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font:
-        600 10.5px Menlo,
-        monospace;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-    .dcard .row b {
-      font: 900 17px/1 'Hubot Sans';
-      letter-spacing: -0.08em;
-      color: var(--o);
-    }
-    .dcard svg {
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.6;
-    }
-    .dcard strong {
-      display: block;
-      font: 800 27px/1.02 'Hubot Sans';
-      letter-spacing: -0.045em;
-    }
-    .dcard p {
-      color: inherit;
-      opacity: 0.78;
-    }
-    .dcard .scan {
-      position: absolute;
-      inset: 0;
-      border-radius: 8px;
-      background: linear-gradient(135deg, transparent 40%, rgb(255 255 255/0.55) 50%, transparent 60%);
-      background-size: 100% 300%;
-      mix-blend-mode: overlay;
-      opacity: 0;
-    }
     .caption {
       position: absolute;
       bottom: 6px;
@@ -670,50 +615,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     .cards {
       z-index: 1;
     }
-    .dcard .in {
-      border-radius: 11px;
-    }
-    .dcard .row b {
-      font-size: 24px;
-    }
-    .dcard strong {
-      margin-bottom: 10px;
-    }
-    .dcard p {
-      max-width: 240px;
-    }
-    .dcard svg {
-      flex-shrink: 0;
-    }
-    .dcard .scan {
-      pointer-events: none;
-    }
-    .dcard[data-side='1'] .in {
-      text-align: right;
-      align-items: flex-end;
-    }
-    .dcard[data-side='1'] .row,
-    .dcard[data-side='-1'] .row {
-      width: 100%;
-    }
-    .dcard:not([data-side='0']) p {
-      opacity: 0;
-    }
-    .dcard:not([data-side='0']) strong {
-      overflow-wrap: normal;
-    }
-    .dcard[data-side='1'] strong {
-      margin-left: auto;
-    }
-    .dcard[data-side='1'] .row:last-of-type {
-      flex-direction: row-reverse;
-    }
-    .dcard[data-side='0'] p {
-      opacity: 0.8;
-    }
-    .dcard:not([data-side='0']) .row:last-of-type {
-      font-size: 12px;
-    }
     .dcard:focus-visible {
       outline: 3px solid var(--o);
       outline-offset: 3px;
@@ -739,12 +640,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       .dcard {
         padding: 13px;
       }
-      .dcard .row {
-        font-size: 16px;
-      }
-      .dcard p {
-        font-size: 22px;
-      }
     }
     @media (prefers-reduced-motion: reduce) {
       .cards.switching .dcard {
@@ -769,23 +664,11 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       .caption em {
         font-size: 31px;
       }
-      .dcard strong {
-        font-size: 24px;
-      }
     }
     @media (prefers-reduced-motion: reduce) {
       * {
         transition: none !important;
       }
-    }
-    .dcard:not([data-side='0']) .row:last-of-type span:nth-child(2) {
-      visibility: hidden;
-    }
-    .dcard[data-side='1'] .row:first-child span {
-      visibility: hidden;
-    }
-    .dcard[data-side='-1'] .row:first-child b {
-      visibility: hidden;
     }
     .packstage.unwrapped .caption svg {
       display: none;
@@ -823,36 +706,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       border-radius: 17px;
       transform-origin: 50% 78%;
       transition: translate 0.32s cubic-bezier(0.2, 0.8, 0, 1);
-    }
-    .dcard .in {
-      padding: 20px 18px;
-    }
-    .dcard strong {
-      font-size: 33px;
-    }
-    .dcard p {
-      font-size: 17px;
-      line-height: 1.45;
-    }
-    .dcard .row {
-      font-size: 13px;
-    }
-    .dcard svg {
-      width: 78px;
-      height: 78px;
-    }
-    .dcard:not([data-side='0']) strong {
-      font-size: 24px;
-      max-width: 106px;
-    }
-    .dcard:not([data-side='0']) p {
-      visibility: hidden;
-    }
-    .dcard[data-side='-1'] svg {
-      margin-left: -5px;
-    }
-    .dcard[data-side='1'] svg {
-      margin-right: -5px;
     }
     .packstage.unwrapped .caption {
       bottom: 59px;
@@ -1077,13 +930,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
         height: 414px;
         margin-left: -145px;
       }
-      .dcard .in {
-        padding: 19px 15px;
-      }
-      .dcard:not([data-side='0']) strong {
-        font-size: 23px;
-        max-width: 94px;
-      }
       .packstage.unwrapped .caption {
         bottom: 62px;
       }
@@ -1177,46 +1023,8 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       11.3% 26%
     );
   }
-  #cards .dcard[data-side='0'] p {
-    max-width: none;
-    opacity: 0.92;
-  }
-  #cards .dcard:not([data-side='0']) p {
-    display: none;
-  }
-  #cards .dcard svg circle,
-  #cards .dcard svg rect:last-child {
-    stroke: var(--o);
-  }
-  #cards .dcard strong:after {
-    content: '.';
-    color: var(--o);
-  }
-  #cards .dcard .row:last-of-type {
-    padding-top: 9px;
-    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  }
 
-  #cards .dcard .row {
-    flex-direction: row;
-    gap: 4px;
-    width: 100%;
-  }
-  #cards .dcard[data-side='1'] .row:last-of-type {
-    flex-direction: row-reverse;
-  }
-  #cards .dcard:not([data-side='0']) .row:last-of-type {
-    border: none;
-  }
 
-  @media (max-width: 720px) {
-    #cards .dcard[data-side='0'] p {
-      line-height: 1.28;
-    }
-    #cards .dcard[data-side='0'] strong {
-      font-size: 31px;
-    }
-  }
 
   .packstage.unwrapped .caption {
     bottom: 10px;
@@ -1277,33 +1085,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   #stage.unwrapped .caption {
     bottom: 52px;
   }
-  #cards .dcard .in > .row:first-child {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    justify-content: flex-start;
-  }
-  #cards .dcard .row:first-child b {
-    margin-left: auto;
-  }
-  #cards .dcard:not([data-side='0']) .tenure {
-    display: none;
-  }
-  #cards .dcard[data-side='0'] .in {
-    padding: 16px 17px 10px;
-  }
-  #cards .dcard[data-side='0'] svg {
-    width: 56px;
-    height: 56px;
-  }
-  #cards .dcard[data-side='0'] strong {
-    font-size: 30px;
-    margin-bottom: 7px;
-  }
-  #cards .dcard[data-side='0'] p {
-    font-size: 17px;
-    line-height: 1.32;
-  }
   #cards .studySlot {
     width: 100%;
     height: 76px;
@@ -1312,7 +1093,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     display: grid;
     gap: 0;
     margin: 0;
-    border-top: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+    border-top: 1px solid var(--press-rule);
   }
   #cards #cardStudies[hidden] {
     display: none;
@@ -1324,14 +1105,15 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     justify-content: space-between;
     color: inherit;
     font-size: 15px;
+    letter-spacing: -.015em;
     font-weight: 650;
     text-decoration: none;
   }
   #cards #cardStudies a + a {
-    border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-top: 1px solid var(--press-rule);
   }
   #cards #cardStudies a span {
-    color: var(--o);
+    color: inherit;
     font-size: 18px;
   }
   #cards #cardStudies a:is(:hover, :focus-visible) {
@@ -1345,31 +1127,10 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     translate: 0;
   }
   @media (max-width: 720px) {
-    #cards .dcard[data-side='0'] .in {
-      padding: 14px 14px 8px;
-    }
-    #cards .dcard[data-side='0'] svg {
-      width: 48px;
-      height: 48px;
-    }
-    #cards #cardStudies a {
-      font-size: 18px;
-      min-height: 42px;
-    }
-    #cards .studySlot {
-      height: 86px;
-    }
-    #cards .dcard[data-side='0'] p {
-      font-size: 18px;
-    }
   }
   #cards #cardStudies {
     grid-template-columns: 1fr;
     justify-content: stretch;
-  }
-  #cards .tenure {
-    border-left: 1px solid var(--rd-steel);
-    padding-left: 9px;
   }
   #cards .dcard[data-side='0']:focus-visible {
     outline-offset: 2px;
@@ -1388,10 +1149,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     filter: brightness(1.028);
   }
 
-  #cards .dcard:nth-child(2) #cardStudies a {
-    font-size: 15px;
-    letter-spacing: -0.015em;
-  }
   .newPack {
     --ink: var(--rd-ink);
     --s: var(--rd-slate);
@@ -1456,9 +1213,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     display: flex;
     align-items: center;
   }
-  .newPack .dcard strong {
-    color: inherit;
-  }
   .packLayout.open .visual .cue {
     left: auto;
     bottom: 6%;
@@ -1490,19 +1244,6 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     .packLayout.open .actions {
       justify-content: space-between;
       gap: 7px;
-    }
-    #cards .dcard[data-side='0'] p {
-      font-size: 21px;
-    }
-    #cards #cardStudies a {
-      font-size: 20px;
-      min-height: 49px;
-    }
-    #cards .studySlot {
-      height: 102px;
-    }
-    #cards .dcard[data-side='0'] strong {
-      font-size: 33px;
     }
   }
 
@@ -1588,20 +1329,8 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   #cards [data-foil-card] {
     position: absolute;
     inset: 0;
-    padding: 4px;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgb(27 27 27 / .14), 0 16px 32px rgb(27 27 27 / .17);
     transition: transform .32s cubic-bezier(.2,.8,0,1), rotate .15s ease-out;
-    background: linear-gradient(
-      125deg,
-      var(--rd-steel-dark),
-      var(--rd-paper) 18%,
-      var(--rd-orange-soft) 37%,
-      var(--rd-steel-light) 62%,
-      var(--rd-paper) 84%,
-      var(--rd-steel-dark)
-    );
-    border-radius: 11px;
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .newPack #cards.ready .dcard:not([data-side='0']) {
@@ -1616,15 +1345,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       }
       &[data-side='1']::before { inset: 0 0 0 52%; }
       &:hover::before { top: -18%; }
-      &:has([data-lit]) {
-        z-index: 4 !important;
-        strong { max-width: none; font-size: 30px; }
-        p { display: block; visibility: visible; opacity: .92; max-width: none; }
-        .tenure { display: inline; }
-        .in { text-align: left; align-items: stretch; }
-        .row:first-child { flex-direction: row; }
-        svg { margin-inline: 0; }
-      }
+      &:has([data-lit]) { z-index: 4 !important; }
     }
     #cards.ready [data-foil-card][data-lit] { transform: translateY(-17%) scale(1.055); }
     #cards.ready [data-side='0'] [data-lit] { transform: translateY(-10%) scale(1.035); }
@@ -1632,9 +1353,128 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   @media (prefers-reduced-motion: reduce) {
     #cards [data-foil-card] { transition: none; }
   }
-  #cards .dcard .in {
-    border: 0;
-    border-radius: 8px;
+  // What is printed on the three cards. The paper itself is _pressed-paper.scss.
+  #cards .pressed {
+    border-radius: 18px;
+    box-shadow: var(--press-lift);
+    &::after {
+      // The second, inner bevel. It fades down the sides, away from the lamp.
+      content: '';
+      mask-image: linear-gradient(170deg, black, transparent 38% 74%, black);
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgb(255 255 255 / .55);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+  }
+  #cards .dcard:has(> .pressed) { border-radius: 18px; }
+  #cards .pressed__ridges { transition: transform .62s cubic-bezier(.2,.8,0,1); }
+  // The card in front carries its links low, so its ridges sit lower too.
+  #cards [data-side='0'] .pressed__ridges,
+  #cards [data-lit] > .pressed__ridges { transform: translateY(17.6%); }
+  #cards .pressed .in {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px 12px;
+  }
+  #cards .pressed .row {
+    justify-content: space-between;
+    align-items: flex-start;
+    svg {
+      width: 56px;
+      height: 56px;
+      margin: -4px 0 0 -4px;
+      flex-shrink: 0;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 0 var(--press-cut));
+    }
+    b {
+      font: 900 24px/1 'Hubot Sans';
+      letter-spacing: -.08em;
+      color: var(--deep);
+    }
+  }
+  #cards .pressed strong {
+    max-width: 190px;
+    margin-top: 14px;
+    font: 850 32px/1 'Hubot Sans';
+    letter-spacing: -.04em;
+    text-shadow: 0 1px 0 var(--press-cut);
+    &::after {
+      content: '.';
+      color: var(--o);
+    }
+  }
+  #cards .pressed .tenure {
+    margin-top: 8px;
+    font: 14.5px/1.4 Menlo, monospace;
+  }
+  #cards .pressed p {
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.36;
+  }
+  #cards .pressed .studySlot { margin-top: auto; }
+  #cards .pressed .scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(135deg, transparent 40%, rgb(255 255 255 / .55) 50%, transparent 60%);
+    background-size: 100% 300%;
+    mix-blend-mode: overlay;
+  }
+  #cards .dcard:not([data-side='0']) .pressed {
+    p, b { visibility: hidden; }
+    strong { max-width: 112px; font-size: 24px; }
+  }
+  #cards .dcard[data-side='1'] .pressed {
+    .in { align-items: flex-end; text-align: right; }
+    .row { align-self: stretch; flex-direction: row-reverse; }
+    svg { margin: -4px -4px 0 0; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    // A side card under the pointer comes up and reads in full.
+    #cards.ready .dcard:not([data-side='0']) .pressed[data-lit] {
+      p, b { visibility: visible; }
+      strong { max-width: 190px; font-size: 32px; }
+      .in { align-items: stretch; text-align: left; }
+      .row { flex-direction: row; }
+      svg { margin: -4px 0 0 -4px; }
+    }
+  }
+  // The whole pack is scaled to fit its column, so the type goes up as it
+  // shrinks. These land at 12px or close to it on the screen.
+  @media (max-width: 1250px) {
+    #cards .pressed .tenure,
+    #cards #cardStudies a { font-size: 16px; }
+  }
+  @media (max-width: 1023px) {
+    #cards .pressed .in { padding: 16px 14px 8px; }
+    #cards .pressed .tenure { margin-top: 6px; font-size: 21px; }
+    #cards #cardStudies a {
+      min-height: 49px;
+      gap: 4px;
+      font-size: 20px;
+      letter-spacing: -.035em;
+    }
+    #cards .studySlot { height: 102px; }
+    #cards [data-side='0'] .pressed {
+      strong { max-width: none; margin-top: 8px; font-size: 33px; }
+      p { margin-top: 8px; font-size: 22px; line-height: 1.24; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cards .pressed__ridges { transition: none; }
   }
   .packLayout .story strong {
     white-space: nowrap;
@@ -1833,11 +1673,12 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     font-size: 13px;
     line-height: 1.4;
 
+    // the words set each column's width, so the space is the same on both sides of a rule
     li {
-      max-width: 176px;
       padding-right: v.$spacing-lg;
       + li { padding-left: v.$spacing-lg; border-left: 1px solid var(--rd-steel-light); }
     }
+    span { display: block; max-width: 10.25em; }
     b { display: block; font: 820 20px/1.25 'Hubot Sans', sans-serif; letter-spacing: -0.035em; color: var(--rd-ink); }
 
     @media (max-width: 1050px) {
@@ -1846,7 +1687,8 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       font-size: 14px;
       line-height: 1.45;
 
-      li { display: inline; padding: 0; }
+      li, span { display: inline; }
+      li { padding: 0; }
       li:not(:last-child)::after { content: '. '; }
       li + li { padding: 0; border: 0; }
       li:last-child::after { content: '.'; }

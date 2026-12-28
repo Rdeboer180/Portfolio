@@ -590,9 +590,11 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
     0 0 0 1px rgba(0,0,0,.5);
   transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s linear var(--d-lift);
 }
-/* a raised card rides over its neighbours' plastic and under its own;
-   the stacking drops back only once the card has settled */
-.pocket--raised .sleeve { z-index: 5; transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s; }
+/* a raised card stands in front of all the plastic, its own lip and its
+   shadow's included, from the first frame out (Ryan, 28 December 2026: "that
+   little lip should be behind the card"). The stacking drops back only once
+   the card has settled, and the lip's shade then fades in over it. */
+.pocket--raised .sleeve { z-index: 2; transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s; }
 .sleeve::before {            /* the lip: the open mouth at the top */
   content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 7px 7px 0 0;
   background: linear-gradient(to bottom, rgba(255,255,255,.34), rgba(255,255,255,.10) 55%, rgba(255,255,255,0));
@@ -601,7 +603,9 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
 .sleeve::after {             /* the lip's shadow onto whatever is inside */
   content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 10px;
   background: linear-gradient(to bottom, rgba(0,0,0,.46), rgba(0,0,0,.14) 35%, transparent);
+  transition: opacity 180ms ease var(--d-lift);
 }
+.pocket--raised .sleeve::after { opacity: 0; transition: none; }
 /* Let the clear lip catch the light above a seated card. Empty pockets
    keep their single thin seam. */
 .pocket[data-i] .sleeve::before {
@@ -1783,7 +1787,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <ul>
       <li><b>One light for the whole page.</b> A lamp hangs over the middle of the binder, and sheets lie over every pocket at once: one dims the page away from the lamp, and three slide with its reflection, a band of light, the rainbow the foil throws round it and the glare on the plastic. The rainbow falls only on the cards' foil, never on the art. Each card's own film and glitter are laid across the binder, so neighbours continue one sheet of foil.</li>
       <li><b>The pointer tilts the page.</b> The reflection slides the opposite way, so it crosses the binder card by card and never sits on the card you are pointing at. Left alone, the page sways and the reflection drifts round every card.</li>
-      <li><b>Hover lifts a card a tenth of the way out.</b> It rises 10% from behind the plastic, so its top clears the mouth while the rest stays glossed.</li>
+      <li><b>Hover lifts a card a tenth of the way out.</b> It rises 10% and stands in front of the plastic from the first frame, so the lip never crosses its title.</li>
       <li><b>The card you click is the card at the top of the study.</b> It turns once on its way to the panel, its back (the intro video's first frame) flashing past, and tucks into the panel's own sleeve under its plastic. Beside the video, the reel then draws out from behind it. Close plays it in reverse.</li>
       <li><b>The spine is the work's index.</b> On desktop the binder's spine lists All work, Product Design, System Design and AEM, as the site files them; a short page keeps its empty sleeves. Below desktop the same tabs run along the cover's top edge.</li>
       <li><b>Every word is real copy.</b> The cards and the panel come from the project data through a build script; the panel uses the same fields as the site's fly-out.</li>
@@ -2081,7 +2085,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
         const x0 = Math.max(cx0, r.x), y0 = Math.max(top, r.y), x1 = Math.min(cx1, r.x + r.w), y1 = Math.min(cy1, r.y + r.h);
         return x1 > x0 && y1 > y0 ? `M${x0} ${y0}H${x1}V${y1}H${x0}Z` : '';
       };
-      geo.slots.forEach((r, el) => { if (el !== p) sleeves += cut(r); });
+      geo.slots.forEach((r) => { sleeves += cut(r); });
       geo.faces.forEach((o, el) => { if (el !== p) d += cut(o); });
     });
     const key = `${geo.bw}x${geo.bh}|${d}|${sleeves}`;
@@ -2343,7 +2347,7 @@ precision mediump float;
 #endif
 varying vec2 v;
 uniform vec2 uRes; uniform vec2 uLight; uniform vec2 uOptic; uniform float uTime; uniform float uMove;
-uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleOwner[3]; uniform float uHoleN;
+uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleN;
 float g(float x, float w){ return exp(-(x * x) / (w * w)); }
 float rrect(vec2 p, vec4 r, float rad){ vec2 q = abs(p - (r.xy + r.zw * .5)) - (r.zw * .5 - rad); return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - rad; }
 void main(){
@@ -2380,19 +2384,16 @@ void main(){
   // a fixed dither, half a step of 8-bit either way: these gradients are faint
   // enough to fall into visible bands, and bands crawl (flicker) as the lamp moves
   float dn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
-  // the light falls on the sleeves only, less wherever a raised card stands over
-  // another pocket's plastic (it rides over its neighbours, under its own sleeve)
+  // the light falls on the sleeves only, less wherever a raised card stands over them
   float m = 0.;
   for (int k = 0; k < 12; k++) {
     if (float(k) >= uSlotN) break;
     float cov = clamp(.5 - rrect(px, uSlot[k], 5.5) * .5, 0., 1.);
     for (int j = 0; j < 3; j++) {
       if (float(j) >= uHoleN) break;
-      if (abs(uHoleOwner[j] - float(k)) > .5) {
-        vec4 h = uHole[j];
-        vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
-        cov *= 1. - o.x * o.y;
-      }
+      vec4 h = uHole[j];
+      vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
+      cov *= 1. - o.x * o.y;
     }
     m = max(m, cov);
   }
@@ -2419,7 +2420,7 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleOwner', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     sheet.prepend(canvas);
     stage.classList.add('stage--flair');
     const SCALE = .5;
@@ -2427,7 +2428,7 @@ void main(){
     const W = 4.4, ZETA = .86;                 // the spring home: a slower return with little overshoot
     let raf = 0, running = false, last = 0;
     let pos = [...LAMP], vel = [0, 0], kick = [0, 0], steelY = -1, move = 0;
-    const slotArr = new Float32Array(48), holeArr = new Float32Array(12), ownArr = new Float32Array(3), owners = new Map();
+    const slotArr = new Float32Array(48), holeArr = new Float32Array(12);
     // scrolling throws the light: down the page as the page goes up, a little across
     let lastScroll = window.scrollY;
     const onScroll = () => {
@@ -2475,17 +2476,16 @@ void main(){
       // the sleeves, half a pixel and a bit in (the canvas is half size, so its
       // edge is soft), and the raised cards where they are this frame, a pixel out
       let n = 0;
-      owners.clear();
-      geo.slots.forEach((q, el) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); owners.set(el, n); n++; } });
+      geo.slots.forEach((q) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); n++; } });
       let hn = 0;
       lifted.forEach((p) => {
         if (hn >= 3 || p.classList.contains('is-flying') || p.classList.contains('is-open')) return;
         const cb = p.querySelector('.card').getBoundingClientRect();
         holeArr.set([(cb.left - r.left) * kx - 1, (cb.top - r.top) * ky - 1, cb.width * kx + 2, cb.height * ky + 2], hn * 4);
-        ownArr[hn] = owners.get(p) ?? -1; hn++;
+        hn++;
       });
       gl.uniform4fv(U.uSlot, slotArr); gl.uniform1f(U.uSlotN, n);
-      gl.uniform4fv(U.uHole, holeArr); gl.uniform1fv(U.uHoleOwner, ownArr); gl.uniform1f(U.uHoleN, hn);
+      gl.uniform4fv(U.uHole, holeArr); gl.uniform1f(U.uHoleN, hn);
       gl.uniform2f(U.uRes, size.w, size.h);
       gl.uniform2f(U.uLight, pos[0], pos[1]);
       gl.uniform2f(U.uOptic, (innerWidth / 2 - r.left) * kx, (innerHeight / 2 - r.top) * ky);
@@ -3668,9 +3668,6 @@ void main(){
       { offset: gone, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
     ], opts),
-    p.sleeve.animate([
-      { offset: 0, zIndex: 5 }, { offset: end, zIndex: 5 }, { offset: end + .001, zIndex: 3 }, { offset: 1, zIndex: 3 },
-    ], opts),
   ];
   const panelIn = ({ from, to, scrim: [s0, s1], fade: [f0, f1] }, opts) => ON_HOME ? [] : [
     flyout.animate([
@@ -3878,9 +3875,6 @@ void main(){
       { offset: 0, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: from, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, ...shadowAt(endY), zIndex: 3 },
-    ], opts),
-    p.sleeve.animate([
-      { offset: 0, zIndex: 3 }, { offset: from, zIndex: 3 }, { offset: from + .001, zIndex: 5 }, { offset: 1, zIndex: 5 },
     ], opts),
   ];
 
