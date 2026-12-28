@@ -4,50 +4,64 @@
       "title": "First sketch",
       "word": "Open",
       "lv": 1,
-      "line": "I started with a pencil, then opened Photoshop and Illustrator.",
-      "evidence": "I started with two tools. In Photoshop I worked with pixels. In Illustrator I could scale a shape without losing its edges."
+      "line": "Working with my three uncles got me hooked on Photoshop and Illustrator. I took four college courses before graduation.",
+      "evidence": "Three of my uncles were graphic designers. I loved seeing what we could make on a computer. In four years of high school, I spent six semesters learning Photoshop, Illustrator and InDesign.",
+      "date": "2006–2009",
+      "chapter": "Prologue"
     },
     {
       "title": "Design school",
       "word": "Designed",
       "lv": 2,
-      "line": "At Kendall I practiced type, spacing and hierarchy until I could see what was off.",
-      "evidence": "At Kendall, I practiced changing the spacing and weight of type until I could control what someone read first."
+      "line": "I knew the software, so I focused on type, spacing and hierarchy. I loved designing for screens and minored in Web Animation.",
+      "evidence": "At Kendall, I learned I could set the same words in the same typeface and change what you read first just by adjusting the spacing and weight. I still think about that every time I lay out a screen.",
+      "date": "2009–2013",
+      "chapter": "Advanced education"
     },
     {
-      "title": "Packaging",
+      "title": "Print and packaging",
       "word": "Box",
       "lv": 3,
-      "line": "A playset box. Graphics on wooden toys. Print gives you one shot.",
-      "evidence": "Before the playset box went to print, I had to check how the type would read after the cardboard folded."
+      "line": "I designed toys and their packaging. Most days I cut and folded box mockups and got the artwork ready for press.",
+      "evidence": "I laid out a playset box in Illustrator. As part of prepress, I folded a mockup to see how it would read on the shelf. Could you read the whole name from the front, or did a letter slip around the corner?",
+      "date": "2013–2014",
+      "chapter": "Designing for the box"
     },
     {
       "title": "Web design",
       "word": "Why",
       "lv": 5,
-      "line": "Peers with 10+ years of code. I asked why until I could turn an idea into a pull request.",
-      "evidence": "At Tire Rack I learned to read the HTML behind my designs. I could follow a change from the mockup to a pull request."
+      "line": "I learned web design from my teammates. I’d read their pull requests, spot a change I didn’t understand and ask why.",
+      "evidence": "When I joined Tire Rack, the designers around me were already writing code. I brought them questions every day. I’d open a layout in Dreamweaver, ask a senior designer or developer to walk me through the HTML, then try it myself.",
+      "date": "2014–2016",
+      "chapter": "Asking why a million times"
     },
     {
       "title": "Conferences",
       "word": "How",
       "lv": 8,
-      "line": "At HOW, Smashing, An Event Apart and Config, I kept asking how other designers worked.",
-      "evidence": "Seeing how other designers worked gave me new ways to try an interaction before committing to it."
+      "line": "At HOW and Config, I saw how teams tested the kinds of interactions I was learning to build with HTML, Sass and JavaScript.",
+      "evidence": "I was working in Adobe XD and Figma. I wanted to know how other designers decided what to prototype. How much of a screen had to work before they could put it in front of someone?",
+      "date": "2016–2020",
+      "chapter": "Mastering front-end code"
     },
     {
       "title": "Design systems",
       "word": "System",
       "lv": 12,
-      "line": "I learned to connect Figma to Storybook, then designed WheelRack: 200+ tokens and 50+ components for React.",
-      "evidence": "I learned to connect Figma components to Storybook. On this site I can check the buttons against the same rules the code uses."
+      "line": "I spent a year mastering Figma and design systems. Four months with Mizko taught me to connect Tokens Studio, Storybook and React.",
+      "evidence": "I learned to take a decision I made in Figma, define it in Tokens Studio and use it in React. Storybook let me check the result against the design. I still do that with the buttons on this site.",
+      "date": "2021–2024",
+      "chapter": "Exploring atomic design"
     },
     {
       "title": "Prototyping",
       "word": "Dive",
       "lv": 16,
-      "line": "I shipped PlayDraft to the App Store and built agents, plugins and internal tools. I wrote skills to teach my agents what I’d keep, what I’d cut and why.",
-      "evidence": "I built a harness so my agents can look up this site’s components. A check can flag the wrong orange. It can’t tell me if a card stole your attention. I play through that part myself."
+      "line": "I’ve watched about 300 hours of Dive Club and Dive Radio. On Discord, we share our work and talk about where design is headed.",
+      "evidence": "I found Dive Club in the winter of 2025–26. I never miss an episode of Dive Radio. When Ridd and Tommy Geoco walk through a designer’s screen recording, I usually spot something I want to try.",
+      "date": "2025–2026",
+      "chapter": "Deep dive"
     }
   ],
   "trees": [

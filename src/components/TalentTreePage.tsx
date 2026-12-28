@@ -20,9 +20,7 @@ const SCENE = { __html: shell };
 const TalentTreePage: React.FC = () => {
   const [history, setHistory] = useState(false);
   const navigate = useNavigate();
-  // The story starts at Level 1. A link from the résumé or a study asks for
-  // ?level=16, so the numbers it is checked against are today's.
-  const today = new URLSearchParams(useLocation().search).get('level') === '16';
+  const level = Number(new URLSearchParams(useLocation().search).get('level') || 16);
   const host = useRef<HTMLDivElement>(null);
   usePageMeta({
     title: 'Skill tree | Ryan DeBoer',
@@ -32,16 +30,8 @@ const TalentTreePage: React.FC = () => {
   });
 
   useLayoutEffect(() => {
-    if (host.current) return mountNodeZero(host.current, { today });
-  }, [history, today]);
-
-  // The scene's links out go through the router.
-  const follow = (event: React.MouseEvent) => {
-    const link = (event.target as Element).closest<HTMLElement>('a[data-route]');
-    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    navigate(link.dataset.route!);
-  };
+    if (host.current) return mountNodeZero(host.current, { level, navigate });
+  }, [history, level, navigate]);
 
   return (
     <article className="talent-page">
@@ -55,11 +45,7 @@ const TalentTreePage: React.FC = () => {
           <Footer />
         </>
       ) : (
-        <>
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" />
-          {/* The interactive scene owns its subtree after hydration. */}
-          <div className="node-zero" ref={host} onClick={follow} suppressHydrationWarning dangerouslySetInnerHTML={SCENE} />
-        </>
+        <div className="node-zero" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={SCENE} />
       )}
     </article>
   );

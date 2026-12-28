@@ -347,20 +347,19 @@ The idea the component exists to carry: **the system is not owned by Figma or by
 
 ### Skill tree
 
-The main view at /talent-tree/ is a story, so it opens at Level 1: one line ("I started with a pencil."), two sentences beside it, Ryan at LV 1 and one primary button, "Watch my story". There is no title card. "Jump to today" is the text link beside it. Three branches sit beside six mastered cards, under the site header. The story ends on "What’s next?" with 91 points earned and 91 squares still blank. It should never read as a career that is done.
+The main view at /talent-tree/ opens at Level 16 with Prototyping, the completed tree and one invitation to watch the story. Seven dated chapters lead from First sketch to Dive Club. “What’s next?” keeps the 91 earned points and shows five areas of design engineering in progress. The halfway mark is an illustration of work in progress. It awards no points.
 
-- **One button.** Watch my story, Pause, Resume, Play from here, What’s next?, Replay: the same control, saying what it does next. At the end it steps back to secondary and "More about me" takes the primary. "Level up" belongs to the celebration, never to a control.
-- **Chapters.** Seven, 17 seconds in all and 26 on a phone. Each opens with its plain name; Ryan’s own word for it (Open, Designed, Box) sits under it in Orange Deep. Any chapter is a way in. Pressing anything else, scrolling or leaving the tab pauses the story where it is. With reduced motion the button goes a chapter at a time.
-- **Ryan.** One tool a chapter, no picker. Chapters 1 and 2 are the young one: no stubble, shirt out. Left alone at the opening for five seconds he gets bored and taps the pencil on the button (`fidget.js`), three times at most and never with reduced motion. His hands stay in front of the pencil, and its tip lands in front of the button.
-- **The light.** It opens in daylight for everyone. The sun on the ring turns the scene to night and back without stopping the story. Only the scene changes: the header is the site’s, day or night. The scene’s colours are the five `--nz-*` properties, registered so they cross together.
-- **The strip** is Ink for what was there and Signal Orange for the chapter on screen; it takes no other colour.
-- **Evidence is one press away.** "What I learned" opens the chapter’s own work and points. Each skill opens its rank; equipped abilities link to work from the same proof records. Where Ryan has named what a skill’s points were for (`learned` in history.ts), its card shows each one: Motion’s two run on the tree’s own Motion mark (`motionStudy.js`). "Compare motion" at Dive plays the mastery as it was first cut and as Ryan edited it (`compareMotion.js`).
+- **Playback.** Watch my story runs about 20 seconds on desktop and 29 on a phone. Pause, Resume, Play from here and Replay share that control. Visitors can jump to any chapter. Reduced motion steps through one chapter per press.
+- **Progress.** Each marker represents a skill. As the rail fills, the markers fall onto their skills. The whole gain lands together. The next chapter’s five markers stay in the rail.
+- **Ryan.** One drawing per chapter, with one tool. The portrait and the full outfit use the same drawing and movement. At Dive he holds the pen for two seconds before letting one hand fall. Keep his head in the ring as the scene gains height.
+- **Light.** Start at night. The switch on the ring changes the scene while the site header stays white. Seven buildings share a landscape. Only the active chapter lights up.
+- **Evidence.** What I learned opens the work and the points from that chapter. Skill and ability cards link to shipped work. The Motion card demonstrates both studies. Compare motion lets the visitor play the first pass and the edit.
 
-The controls and the tree fit one viewport on a desktop. Phones run in one column with the chapters fixed at the bottom. On About, link the entire Level 16 preview to the tree. With reduced motion, show the finished preview immediately. The tree and cards are styled in `_node-zero.scss`, the story over them in `_node-zero-story.scss`.
+The controls and the tree fit a desktop viewport. Phones and portrait tablets use a single column with chapter navigation fixed at the bottom. Keep the text version available through Read the version history.
 
-### Pressed paper (the pack and the skill tree)
+### Pressed paper (the pack)
 
-The finish on the pack's three cards, the six mastered tiles and every opened skill card. `.pressed` in `_pressed-paper.scss`, the ridges in `utils/pressedPaper.ts`.
+The finish on the pack’s three cards uses `.pressed` in `_pressed-paper.scss` and the ridges in `utils/pressedPaper.ts`. The skill tree has its own light foil treatment for mastered cards.
 
 - **Three stocks:** Cool, Steel and Peach, light at the top and deeper at the foot, each mixed from the brand tokens. Never a dark face.
 - **Ridges:** a blind emboss, white over a groove, one curve per subject: a peak for product design, three steps for systems, a wave for code. A skill always gets the same curve.
