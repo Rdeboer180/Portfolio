@@ -803,6 +803,50 @@
         "SkillHistory",
         "DesignSystem"
       ]
+    },
+    "CopyEmail": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #105",
+      "path": "src/components/CopyEmail.tsx",
+      "blocks": [
+        "copy-email",
+        "sr-only"
+      ],
+      "relatives": []
+    },
+    "StudyAsk": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #105",
+      "path": "src/components/StudyAsk.tsx",
+      "blocks": [
+        "btn",
+        "study-ask"
+      ],
+      "relatives": [
+        "CaseStudyBinder",
+        "CaseStudyCard",
+        "CaseStudyPage"
+      ]
+    },
+    "StudyResults": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #105",
+      "path": "src/components/StudyResults.tsx",
+      "blocks": [
+        "sr-only",
+        "study-results"
+      ],
+      "relatives": [
+        "CaseStudyBinder",
+        "CaseStudyCard",
+        "CaseStudyPage"
+      ]
     }
   },
   "patterns": {
@@ -1025,6 +1069,26 @@
       "status": "proposed",
       "introduced": "this branch",
       "stylesheet": "src/styles/components/_wayfinding.scss"
+    },
+    "copy-email": {
+      "status": "proposed",
+      "introduced": "PR #105",
+      "stylesheet": "src/styles/components/_footer.scss"
+    },
+    "study-ask": {
+      "status": "proposed",
+      "introduced": "PR #105",
+      "stylesheet": "src/styles/components/_study-results.scss"
+    },
+    "study-results": {
+      "status": "proposed",
+      "introduced": "PR #105",
+      "stylesheet": "src/styles/components/_study-results.scss"
+    },
+    "sunday-topics": {
+      "status": "proposed",
+      "introduced": "PR #105",
+      "stylesheet": "src/styles/components/_sunday-edition.scss"
     }
   }
 }
