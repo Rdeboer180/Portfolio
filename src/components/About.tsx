@@ -99,7 +99,7 @@ const About: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
                     <span className="about__edge-title">{RYAN_CLASS_SHORT}</span>
                     <span className="about__edge-cta">Sixteen years, by skill: see my skill tree <span aria-hidden="true">→</span></span>
                   </Link>
-                  <Link to="/about" className="about__read-more">The fuller story behind the work →</Link>
+                  <Link to="/about/" className="about__read-more">The fuller story behind the work →</Link>
                 </>
               ) : (
                 <>
@@ -129,7 +129,7 @@ export const CareerTimeline: React.FC<{ showMore?: boolean }> = ({ showMore = tr
           <p className="about__body about__timeline-closing">Alongside the team work, <Link to="/work/playdraft/" className="about__inline-link">PlayDraft</Link> and <Link to="/work/loopstack/" className="about__inline-link">LoopStack</Link> keep me close to the tradeoffs, edge cases, and maintenance decisions that only appear in a working product.</p>
           {showMore && (
             <div className="about__cta-links">
-              <Link to="/about" className="about__read-more">The fuller story behind the work →</Link>
+              <Link to="/about/" className="about__read-more">The fuller story behind the work →</Link>
             </div>
           )}
         </div>

@@ -123,7 +123,7 @@
     .tools { gap:12px }
     .master { gap:10px }
     .master b { font-size:15px }
-    .master small { font-size:11px }
+    .master small { font-size:12px }
     .craft p,.skills p,.demo p { font-size:16px }
   }
   .skills { margin-bottom:22px }
@@ -139,9 +139,9 @@
   .album { isolation:isolate;position:relative;display:grid;grid-template-columns:21% 46px minmax(0,1fr);padding:14px;border-radius:18px;color:white;background:linear-gradient(93deg,rgb(27 27 27/.04) 20%,rgb(255 255 255/.08) 24%,rgb(27 27 27/.16) 27%,rgb(255 255 255/.05) 125%),var(--press-grain),var(--ink);background-blend-mode:normal,soft-light,normal;box-shadow:inset 0 2px 1px rgb(255 255 255/.2),0 4px var(--ink),0 12px 19px rgb(27 27 27/.16) }
   .leather { padding:30px 20px;border-radius:10px;border:1px dashed var(--d);background:rgb(255 255 255/.05);box-shadow:inset 0 0 0 4px rgb(27 27 27/.24) }
   .emboss { font:900 34px/1 "Hubot Sans";letter-spacing:-.045em;color:var(--rd-steel);text-shadow:0 -1px 2px var(--ink),0 1px 1px white;margin:2px 8px 38px }
-  .leather small { color:var(--line);text-transform:uppercase;display:block;letter-spacing:.12em;font-size:11px;margin:28px 10px 12px }
+  .leather small { color:var(--line);text-transform:uppercase;display:block;letter-spacing:.12em;font-size:12px;margin:28px 10px 12px }
   .leather button { display:flex;align-items:center;gap:8px;width:100%;padding:13px 8px;border-radius:6px;font:13px Menlo;color:var(--cool);border-left:2px solid transparent;text-align:left }
-  .leather button span { font-size:11px;margin-left:auto;opacity:.85 }
+  .leather button span { font-size:12px;margin-left:auto;opacity:.85 }
   .leather button[aria-pressed=true] { background:rgb(240 61 1/.20);border-color:var(--o);color:var(--rd-orange-soft) }
   .leather button[disabled] { opacity:.35;cursor:default }
   .leather button:enabled:hover { background:rgb(255 255 255/.13) }
@@ -191,7 +191,7 @@
     .sleeve { padding:4px }
     .archive { padding:46px 0 }
     .archive .chapter em { margin:0 }
-    .pagebar small { font-size:11px }
+    .pagebar small { font-size:12px }
     .pagebar button { font-size:13px }
   }
   @media(max-width:600px) {
@@ -214,7 +214,7 @@
   .catalog button b { font-size:21px;flex:1 }
   .catalog button[aria-pressed=true] { color:var(--deep) }
   .catalog button[aria-pressed=true]:after { content:'→';font-size:23px;line-height:1 }
-  .catalog button small { font-size:11px }
+  .catalog button small { font-size:12px }
   .projectCopy { min-height:176px }
   .projectCopy p { margin:14px 0 }
   .room { position:relative;min-width:0;height:570px }
@@ -225,7 +225,7 @@
     .projectCopy { min-height:0 }
   }
   @media(max-width:760px) {
-    .catalog button small:last-child { font-size:10px }
+    .catalog button small:last-child { font-size:12px }
     .catalog button b { font-size:17px }
     .catalog button { gap:8px }
   }
@@ -296,7 +296,7 @@
     .dcard .in { height:100%;border-radius:8px;background:var(--rd-paper);padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);position:relative }
     .dcard:nth-child(2) .in { background:var(--ink);color:var(--rd-paper);border-color:var(--ink) }
     .dcard:nth-child(3) .in { background:var(--tint) }
-    .dcard .row { display:flex;justify-content:space-between;align-items:center;font:600 10.5px Menlo,monospace;letter-spacing:.05em;text-transform:uppercase }
+    .dcard .row { display:flex;justify-content:space-between;align-items:center;font:600 12px Menlo,monospace;letter-spacing:.05em;text-transform:uppercase }
     .dcard .row b { font:900 17px/1 "Hubot Sans";letter-spacing:-.08em;color:var(--o) }
     .dcard svg { width:62px;height:62px;stroke:currentColor;fill:none;stroke-width:1.6 }
     .dcard strong { display:block;font:800 27px/1.02 "Hubot Sans";letter-spacing:-.045em;margin-bottom:8px }
@@ -372,7 +372,7 @@
     @media(max-width:720px) {
       .proofmain { padding-top:32px }
       .packstage { --pack-natural-width:646px;zoom:calc((100vw - 36px)/var(--pack-natural-width));margin-top:14px }
-      .meta { font-size:11px }
+      .meta { font-size:12px }
       .lede p { font-size:16px;margin:18px 0 }
       .actions { font-size:14px;gap:17px;margin-top:18px }
       .primary { padding:12px 14px;gap:12px }
@@ -450,13 +450,13 @@
   .newPack .lede strong { color:var(--ink) }
   @media(max-width:760px) {
     .newPack .lede p { font-size:16px }
-    .newPack .lede .meta { font-size:11px }
+    .newPack .lede .meta { font-size:12px }
   }
   .noteRow:is(:hover,:focus-visible) img,.pinCard.revealed .noteRow:nth-child(2) img { transform:translateY(-2px) rotate(0) scale(1.08) }
   #reviews { padding:60px 0 }
   #reviews .slab { position:relative;transform:rotate(2deg);background:linear-gradient(110deg,var(--line),var(--p) 34%,var(--line) 60%,var(--p));box-shadow:inset 0 0 0 4px var(--line),inset 0 0 0 7px var(--p),2px 4px 0 var(--rd-steel),6px 18px 28px rgb(27 27 27/.09) }
   .slab .plate { border-width:5px;border-radius:5px;padding:10px 16px }
-  .slab .plate small,.sign small { display:block;font-size:11px }
+  .slab .plate small,.sign small { display:block;font-size:12px }
   .slab .plate b { display:block;letter-spacing:.015em;font-size:19px }
   .slab .bars { width:161px;margin:5px 0 2px;height:17px }
   .slab .mint { text-align:center;border-left:1px solid var(--line);padding-left:20px }
@@ -479,9 +479,9 @@
     .slab .plate b { font-size:15px }
     .slab .bars { width:120px }
     .slab .mint { padding-left:10px }
-    .slab .mint b { font-size:10px }
+    .slab .mint b { font-size:12px }
     .slab .mint strong { font-size:44px }
-    .slab .plate small { font-size:10px }
+    .slab .plate small { font-size:12px }
     .slab .gradecard p { font-size:16px;line-height:1.5 }
     .bench .projectCopy { min-height:0;margin-bottom:20px }
   }
@@ -525,12 +525,12 @@
   #reviews .plate { border-color:var(--deep) }
   #reviews .mint { background:var(--deep);color:var(--p);padding:8px 12px;border:none;border-radius:3px }
   #reviews .mint :is(b,small,strong) { color:inherit }
-  #reviews .mint small { font:600 11px/1.4 Menlo,monospace }
+  #reviews .mint small { font:600 12px/1.4 Menlo,monospace }
   #reviews .mint strong { font-size:58px }
   #reviews .plate { padding:8px 8px 8px 14px }
   #reviews .gradecard { min-height:365px }
   #reviews .rdProof small { color:var(--d) }
-  #reviews .seal { flex:none;border-radius:50%;width:108px;aspect-ratio:1;display:grid;justify-items:center;align-content:center;color:var(--p);background:var(--deep);transform:rotate(8deg);outline:1px dashed var(--p);outline-offset:-5px;font:700 10px/1.2 Menlo,monospace }
+  #reviews .seal { flex:none;border-radius:50%;width:108px;aspect-ratio:1;display:grid;justify-items:center;align-content:center;color:var(--p);background:var(--deep);transform:rotate(8deg);outline:1px dashed var(--p);outline-offset:-5px;font:700 12px/1.2 Menlo,monospace }
   #reviews .seal strong { font:825 49px/.99 'Hubot Sans',sans-serif;letter-spacing:-.06em }
   #reviews .seal small { font:inherit;color:inherit }
   #reviews .peerpick .subject { display:block;font:12px/1.4 Menlo,monospace;margin-top:3px }
@@ -542,16 +542,16 @@
     #reviews .people { grid-template-columns:1fr 1fr }
     #reviews .peerpick { gap:5px;font-size:13px;padding:8px }
     #reviews .peerpick .avatar { display:none }
-    #reviews .peerpick .subject { font-size:10px }
+    #reviews .peerpick .subject { font-size:12px }
     #reviews .plate { padding:5px }
     #reviews .bars { max-width:31vw }
     #reviews .mint { padding:7px }
     #reviews .mint strong { font-size:44px }
-    #reviews .plate small { font-size:9px }
+    #reviews .plate small { font-size:12px }
     #reviews .plate b { font-size:13px }
-    #reviews .mint b { font-size:10px }
+    #reviews .mint b { font-size:12px }
     #reviews .gradecard { min-height:0 }
-    #reviews .seal { width:88px;font-size:9px }
+    #reviews .seal { width:88px;font-size:12px }
     #reviews .seal strong { font-size:38px }
   }
   #reviews .mint { background:var(--ink) }
@@ -679,16 +679,16 @@
   }
   #play .display { container-type:inline-size }
   #play .demo { height:100%;display:flex;align-items:center;justify-content:space-evenly;flex-direction:column;background:var(--cool);padding:3cqw 5cqw;gap:1cqw }
-  #play .demo small { font:500 max(10px,2.1cqw) Menlo,monospace;color:var(--d);letter-spacing:.04em }
+  #play .demo small { font:500 max(12px,2.1cqw) Menlo,monospace;color:var(--d);letter-spacing:.04em }
   #play .demo b { font:800 4.8cqw/1.08 "Hubot Sans",sans-serif;letter-spacing:-.045em }
-  #play .demo button { font:650 max(11px,2.5cqw) Inter,sans-serif;padding:1.8cqw 2.4cqw;background:var(--p);border-radius:1.5cqw;border:1px solid var(--line);min-height:34px }
+  #play .demo button { font:650 max(12px,2.5cqw) Inter,sans-serif;padding:1.8cqw 2.4cqw;background:var(--p);border-radius:1.5cqw;border:1px solid var(--line);min-height:34px }
   #play .demo button:hover { border-color:var(--deep) }
   #play .swatches { display:grid;grid-template-columns:repeat(23,1fr);gap:.55cqw;width:100% }
   #play .swatches i { height:6cqw;border-radius:.6cqw;background:var(--d) }
   #play .swatches i:nth-child(3n) { background:var(--rd-steel) }
   #play .swatches i:nth-child(4n) { background:var(--ink) }
   #play .swatches i:nth-child(n+34) { background:var(--foil) }
-  #play .curtain output { font:600 max(11px,2.6cqw) Inter,sans-serif }
+  #play .curtain output { font:600 max(12px,2.6cqw) Inter,sans-serif }
   @media(max-width:510px) {
     #play .demo button { padding:1.2cqw 1.6cqw }
     #play .demo { padding:2cqw 3cqw }

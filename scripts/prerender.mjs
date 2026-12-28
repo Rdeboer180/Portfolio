@@ -54,7 +54,11 @@ const EXTRA_ROUTES = ['/about', '/design-system', '/sitemap', '/demo/tire-fitmen
 // file and went straight into the sitemap with no robots tag, because nobody
 // added it here. A hidden study is now rendered and noindexed by the same
 // derivation, so the pair cannot fall out of step again.
-const NOINDEX_ROUTES = new Set(['/design-system', '/demo/tire-fitment', '/prototypingPlayground', ...HIDDEN_WORK_ROUTES]);
+// The site's own "page not found", for the host to serve at any wrong address
+// (nginx: error_page 404 /404.html;). Written to build/404.html, never a folder.
+const NOT_FOUND = '/404';
+
+const NOINDEX_ROUTES = new Set([NOT_FOUND, '/design-system', '/demo/tire-fitment', '/prototypingPlayground', ...HIDDEN_WORK_ROUTES]);
 
 // Content routes seeded deterministically from the data files so the sitemap
 // never depends on link-discovery timing. The /notes children were occasionally
@@ -160,7 +164,7 @@ async function main() {
   const page = await context.newPage();
 
   const seen = new Set();
-  const queue = ['/', ...EXTRA_ROUTES, ...contentRoutes(), REVIEW_BASE];
+  const queue = ['/', ...EXTRA_ROUTES, ...contentRoutes(), REVIEW_BASE, NOT_FOUND];
 
   while (queue.length) {
     const route = queue.shift();
@@ -322,7 +326,7 @@ async function main() {
       html = html.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
     }
     if (isReviewRoute(route)) html = reviewHead(html);
-    const outPath = route === '/' ? join(BUILD_DIR, 'index.html') : join(BUILD_DIR, route, 'index.html');
+    const outPath = route === '/' ? join(BUILD_DIR, 'index.html') : route === NOT_FOUND ? join(BUILD_DIR, '404.html') : join(BUILD_DIR, route, 'index.html');
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
     const title = await page.title();

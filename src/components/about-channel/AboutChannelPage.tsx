@@ -37,7 +37,7 @@ const ART = Object.fromEntries([
 
 const canonical = `${SITE.portfolioUrl}/about/`;
 const title = 'About Ryan DeBoer | Product Design Engineer';
-const description = 'Ryan DeBoer is a product design engineer in South Bend, Indiana. Explore his work on design systems at Tire Rack, WheelRack, Figma plugins and PlayDraft.';
+const description = 'Ryan DeBoer is a product design engineer in Granger, Indiana. Explore his work on design systems at Tire Rack, WheelRack, Figma plugins and PlayDraft.';
 
 // Preserve the engine's notebook and event handlers across hash navigation.
 // React rewrites innerHTML if it receives a new object on each router render.

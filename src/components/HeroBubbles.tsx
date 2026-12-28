@@ -27,9 +27,9 @@ type Word = { text: string; to?: string; desktop?: number; mid?: number; midLift
 const WORDS: Word[] = [
   { text: 'Ambitious', desktop: -145, mid: -118, midLift: 0, mobile: -125 },
   { text: 'Point of View' },
-  { text: 'System Driven', to: '/design-system', desktop: -108, mid: -102, midLift: 30, mobile: -55 },
+  { text: 'System Driven', to: '/design-system/', desktop: -108, mid: -102, midLift: 30, mobile: -55 },
   { text: 'Craft' },
-  { text: 'Ruthlessly Curious', to: '/talent-tree', desktop: -72, mid: -65, midLift: 50, mobile: 125 },
+  { text: 'Ruthlessly Curious', to: '/talent-tree/', desktop: -72, mid: -65, midLift: 50, mobile: 125 },
   { text: 'Committed', to: '/work/wheelrack/', desktop: -35, mid: -48, midLift: 0, mobile: 55 },
   { text: 'Care' },
   { text: 'Visual Problem Solver' },

@@ -37,7 +37,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     @media (max-width: 1050px) {
       transform: translate(-50%, -50%) translate(-52px, 17px) rotate(-11deg) scale(0.54);
     }
-    @media (max-width: 799px) {
+    @media (max-width: 719px) {
       --pack-image: var(--phone-pack-image);
       transform: translate(-50%, -50%) translate(-44px, 6px) rotate(-11deg) scale(0.46);
     }
@@ -148,7 +148,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  @media (min-width: 800px) {
+  @media (min-width: 720px) {
     .packLayout.wrap {
       column-gap: 40px;
     }
@@ -178,7 +178,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   :where(.packLayout) button:where(:not(.btn)) {
     cursor: pointer;
   }
-  @media (min-width: 800px) {
+  @media (min-width: 720px) {
     .packLayout.wrap {
       display: grid;
       grid-template-rows: auto;
@@ -192,7 +192,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   .actions {
     justify-content: start;
   }
-  @media (min-width: 800px) {
+  @media (min-width: 720px) {
     .pitch {
       grid-area: 1/1;
     }
@@ -200,7 +200,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       font-size: clamp(44px, 4vw, 60px);
     }
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .pitch {
       display: contents;
     }
@@ -288,7 +288,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   .actions .btn {
     white-space: nowrap;
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .packLayout.wrap {
       max-width: 520px;
     }
@@ -305,7 +305,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       font-size: 19px;
     }
   }
-  @media (min-width: 800px) {
+  @media (min-width: 720px) {
     .packLayout.wrap {
       margin-top: 88px;
       grid-template-columns: 1.05fr 1fr;
@@ -330,7 +330,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       margin-top: 18px;
     }
     .head h1 {
-      font-size: clamp(36px, 4vw, 58px);
+      font-size: clamp(44px, 4vw, 58px);
       margin: 21px 0;
     }
     .actions {
@@ -341,12 +341,12 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       font-size: 13px;
     }
   }
-  @media (min-width: 800px) and (max-width: 1170px) {
+  @media (min-width: 720px) and (max-width: 1170px) {
     .visual {
       height: 486px;
     }
     .head h1 {
-      font-size: 3.94vw;
+      font-size: clamp(44px, 4vw, 58px);
     }
   }
 
@@ -367,7 +367,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       height: 446px;
     }
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .head,
     .introText {
       display: contents;
@@ -396,7 +396,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     bottom: 7px;
   }
 
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .packLayout.wrap {
       padding-top: 24px;
     }
@@ -1476,7 +1476,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   .packLayout .actions {
     justify-content: start;
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .visual {
       overflow: clip;
       overflow-clip-margin: 16px;
@@ -1551,7 +1551,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     bottom: 3%;
     left: auto;
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .packLayout.wrap .introText {
       order: 1;
     }
@@ -1735,7 +1735,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   .packLayout .wash i:last-child {
     width: 57%;
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .packLayout.wrap:before {
       background: linear-gradient(
         var(--rd-cool-paper),
@@ -1808,7 +1808,7 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     outline: 2px solid var(--rd-orange-deep);
     outline-offset: 1px;
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .packLayout.wrap .visual .packReset {
       bottom: 30px;
       font-size: 13px;
@@ -1821,8 +1821,8 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
     }
   }
 
-  // Three results before the first scroll: a row under the intro, two small
-  // lines on a phone.
+  // Three results before the first scroll: a row under the intro on desktop, one
+  // short paragraph on a tablet or phone. A result never loses its qualifier.
   .proof {
     display: flex;
     max-width: 540px;
@@ -1839,20 +1839,53 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
       + li { padding-left: v.$spacing-lg; border-left: 1px solid var(--rd-steel-light); }
     }
     b { display: block; font: 820 20px/1.25 'Hubot Sans', sans-serif; letter-spacing: -0.035em; color: var(--rd-ink); }
-    i { font-style: normal; }
 
-    @media (max-width: 799px) {
-      order: 1;
+    @media (max-width: 1050px) {
       display: block;
-      margin: v.$spacing-md 0 0;
-      font: 12px/18px Menlo, monospace;
-      color: var(--rd-steel-dark);
+      margin: 18px 0 0;
+      font-size: 14px;
+      line-height: 1.45;
 
-      li { display: inline; padding: 0; white-space: nowrap; } // a line breaks between results, never inside one
+      li { display: inline; padding: 0; }
+      li:not(:last-child)::after { content: '. '; }
       li + li { padding: 0; border: 0; }
-      li + li::before { content: ' · '; white-space: pre-wrap; }
-      b { display: inline; font: inherit; letter-spacing: 0; }
-      i { display: none; }
+      li:last-child::after { content: '.'; }
+      b { display: inline; font: inherit; font-weight: 650; letter-spacing: 0; }
     }
+    @media (max-width: 719px) { order: 1; }
+    // The first card below says the tokens again, so a phone skips them here.
+    @media (max-width: v.$breakpoint-xs) {
+      li:last-child { display: none; }
+      li:nth-last-child(2)::after { content: '.'; }
+    }
+  }
+
+  // Side by side on a tablet, the row is as tall as its words, not the desktop's.
+  @media (min-width: 720px) and (max-width: 1050px) {
+    // one 32px gutter, on the line the sections below start from
+    .packLayout.wrap { width: calc(100% - 2 * #{v.$spacing-2xl}); min-height: 0; padding-block: v.$spacing-2xl v.$spacing-2xl; }
+    .packLayout.wrap .visual { height: 446px; }
+    .packLayout.wrap .introText p { font-size: 16px; }
+    // "Passionate Designer" fits its column on one line from 720px up
+    .packLayout.wrap .head h1 { font-size: min(44px, calc(5.2vw - 5px)); }
+    .packLayout.wrap .actions { gap: v.$spacing-md; margin-top: v.$spacing-lg; flex-wrap: nowrap; }
+  }
+
+  // The level and remote, in one line. On desktop it hangs under the buttons, so the
+  // hero keeps its height; a phone shows it with the buttons, after the pack.
+  .packLayout .pitch { position: relative; }
+  @media (min-width: 1051px) { .packLayout .actions .secondary { justify-content: flex-start; } }
+  .packLayout .openTo {
+    position: absolute;
+    top: calc(100% + #{v.$spacing-lg});
+    left: 0;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--rd-ink);
+
+    @media (max-width: 1050px) { position: static; margin-top: v.$spacing-lg; }
+    @media (max-width: 719px) { order: 3; margin-top: v.$spacing-md; font-size: 14px; text-align: center; }
   }
 }

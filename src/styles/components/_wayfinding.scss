@@ -25,10 +25,18 @@
 }
 
 // ── Where: the page's own link in the header and the phone menu ─────────────
-.hero__nav-links a[aria-current='page'],
+// In the bar the square hangs beside the word, so no link moves from page to page.
+.hero__nav-links a[aria-current='page'] {
+  position: relative;
+  &::before { @include tag-square; position: absolute; right: calc(100% + #{$spacing-xs}); top: 50%; translate: 0 -50%; }
+}
 .hero__nav-menu a[aria-current='page'] {
   &::before { @include tag-square; margin-right: $spacing-sm; }
 }
+
+// The header's links and menu button are full taps, and look no larger.
+.hero__nav-links > a:not(.btn) { padding-block: 6px; } // no display here: phones hide these links
+.hero__nav .hero__nav-toggle { min-height: 44px; }
 
 // ── The header at the top of the reading panel (ProjectPanel.tsx) ───────────
 // It scrolls with nothing: the panel's first row, over the article's.
@@ -45,7 +53,7 @@
 
   @media (max-width: #{$breakpoint-lg - 1}) {
     padding-inline: $spacing-2xl;
-    .hero__nav-links { gap: $spacing-lg; }
+    .hero__nav-links { gap: $spacing-xl; }
   }
 
   // A phone keeps the name, the menu and the way out. Email is in the menu.

@@ -100,6 +100,11 @@ export const RYAN_NODE_NOTES: Record<string, { note: string; agent?: boolean }> 
   typescript: { agent: true, note: 'Agents write the TypeScript while I direct them, and I have learned to read the output.' },
   react: { note: 'React was the foundation of WheelRack. I learned the terminology and the codebase well enough to design, direct, and build within the system.' },
   'react-native': { agent: true, note: 'Agents wrote PlayDraft’s React Native while I directed them, and I have learned to read the output.' },
+  css: { note: 'I write production Sass for our AEM components and ship it through pull requests.' },
+  // The three below hold no points: the tree has 91, and the code's two gates
+  // took the last of them. The work is real, so the card shows the work.
+  'information-architecture': { note: 'On Tire Categories I put the comparison first and cut each category to three takeaways, for someone arriving straight from search.' },
+  performance: { note: 'I worked with AEM engineers on 10+ reusable components. WebPageTest measured the pages loading 60% faster.' },
   'production-ownership': { note: 'PlayDraft, this portfolio, and Heatherwood went to production from my own builds, and I work through pull requests at Tire Rack every week.' },
 };
 
@@ -144,7 +149,14 @@ export const RYAN_NODE_PROOF: Record<string, Proof[]> = {
   'ai-tools': [{ to: '/work/design-enablement/', label: 'Internal tools', detail: 'Product design with an AI-assisted build.' }],
   'internal-tools': [{ to: '/work/design-enablement/', label: 'Internal tools', detail: 'On test 363: 12 saves, 115 ratings, 13 charts and 0 High findings.' }],
   css: [{ to: '/work/aem-retail-redesign/', label: 'AEM Retail Redesign', detail: 'Production Sass in the branch, including hero buttons that overflowed 375px phones.' }],
+  react: [{ to: '/work/wheelrack/', label: 'WheelRack', detail: '50+ components, designed with the senior React developer who built them.' }],
   'react-native': [{ to: '/work/playdraft/', label: 'PlayDraft', detail: 'A social drafting game, from brand to App Store.' }],
+  'information-architecture': [{ to: '/work/tire-categories/', label: 'Tire Categories', detail: 'One hierarchy across 30+ category pages.' }],
+  performance: [{ to: '/work/aem-retail-redesign/', label: 'AEM Retail Redesign', detail: '60% faster page loads with the new components, measured in WebPageTest.' }],
+  'production-ownership': [
+    { to: '/work/playdraft/', label: 'PlayDraft', detail: 'On the iOS App Store.' },
+    { to: '/work/heatherwood/', label: 'Heatherwood', detail: 'A WordPress site its owner runs.' },
+  ],
 };
 
 /** The one thing to open for an unlocked ability: the claim, then the work. */
@@ -158,7 +170,7 @@ export const RYAN_ABILITY_PROOF: Record<string, { to: string; label: string }> =
 /** The two authored card lines. Everyone else gets their primary ability's. */
 export const RYAN_OVERRIDES = {
   passive: 'Turns complex workflows into clear product experiences and shared patterns teams can build on.',
-  quest: 'Strengthen the connection between discovery, product priorities, and measurable outcomes.',
+  quest: 'Explore motion design, so the story no longer has to remain static.',
 };
 
 /**

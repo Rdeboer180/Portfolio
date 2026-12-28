@@ -96,7 +96,7 @@
 /* the selected-layer frame and its chip, as the About desk draws them */
 :where(.about-channel) .sel{position:absolute;inset:-12px;border:1.5px solid var(--rd-signal);pointer-events:none;opacity:0;transition:opacity 160ms ease-out}
 :where(.about-channel) .sel::before{content:'';position:absolute;inset:-4.5px;background:linear-gradient(var(--rd-signal) 0 0) top left/7px 7px no-repeat,linear-gradient(var(--rd-signal) 0 0) top right/7px 7px no-repeat,linear-gradient(var(--rd-signal) 0 0) bottom left/7px 7px no-repeat,linear-gradient(var(--rd-signal) 0 0) bottom right/7px 7px no-repeat}
-:where(.about-channel) .sel__chip{position:absolute;left:-1.5px;bottom:calc(100% + 7px);padding:4px 7px;border-radius:3px;background:var(--rd-deep);color:#fff;font:11px/1 var(--rd-mono);white-space:nowrap}
+:where(.about-channel) .sel__chip{position:absolute;left:-1.5px;bottom:calc(100% + 7px);padding:4px 7px;border-radius:3px;background:var(--rd-deep);color:#fff;font:12px/1 var(--rd-mono);white-space:nowrap}
 :where(.about-channel) .is-selected>.sel{opacity:1}
 
 /* the desk's Game Boy Color, Atomic Purple */
@@ -169,7 +169,7 @@
 :where(.about-channel) .pitch .h1{margin-top:18px}
 :where(.about-channel) .pitch .lead{margin-top:20px;max-width:44ch}
 :where(.about-channel) .glance{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:28px;padding-top:18px;border-top:1px solid var(--rd-border)}
-:where(.about-channel) .glance dt{font:11px/1.3 var(--rd-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rd-steel-dark)}
+:where(.about-channel) .glance dt{font:12px/1.3 var(--rd-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rd-steel-dark)}
 :where(.about-channel) .glance dd{margin-top:5px;font:600 14px/1.35 var(--rd-body)}
 :where(.about-channel) .actions{display:flex;align-items:center;gap:28px;margin-top:36px}
 :where(.about-channel) .stage{position:relative;height:650px}
@@ -236,9 +236,9 @@
 :where(.about-channel) #opening{position:relative;isolation:isolate;overflow:hidden;color:var(--skin);background:radial-gradient(ellipse at 58% 23%,color-mix(in srgb,var(--wash),white 14%),transparent 62%),var(--wash)}
 :where(.about-channel) #opening:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--art-grain);opacity:.12;mix-blend-mode:overlay}
 :where(.about-channel) .stageWrap{width:min(90%,1186px);margin:auto;display:grid;grid-template-columns:30% 40% 23%;align-items:center;gap:3.5%;min-height:790px;padding:110px 0 75px}
-:where(.about-channel) .pitch{z-index:1}:where(.about-channel) .pitch h1{font:800 clamp(42px,4vw,68px)/1.02 'Hubot Sans';letter-spacing:-.055em;margin:21px 0;text-wrap:balance}:where(.about-channel) .pitch p{color:inherit;opacity:.87;max-width:37ch;font-size:17px;line-height:1.58}
+:where(.about-channel) .pitch{z-index:1}:where(.about-channel) .pitch h1{font:800 clamp(42px,4vw,68px)/1.02 'Hubot Sans';letter-spacing:-.055em;margin:21px 0;text-wrap:balance}:where(.about-channel) .pitch p{color:inherit;max-width:37ch;font-size:17px;line-height:1.58}
 :where(.about-channel) .role,
-:where(.about-channel) .down{font:600 11px/1.5 Menlo,monospace;text-transform:uppercase;letter-spacing:.075em}
+:where(.about-channel) .down{font:600 12px/1.5 Menlo,monospace;text-transform:uppercase;letter-spacing:.075em}
 :where(.about-channel) .role{opacity:.79}:where(.about-channel) .down{display:inline-block;padding:15px 0 6px;border-bottom:1px solid;margin-top:14px}:where(.about-channel) .down:hover{color:inherit;opacity:.75}
 :where(.about-channel) .indexRD{max-width:320px;position:relative;z-index:1}:where(.about-channel) .indexRD .role{margin-bottom:20px}
 :where(.about-channel) .machine{position:relative;display:grid;place-items:center}
@@ -266,7 +266,7 @@
  :where(.about-channel) #opening .machine{width:100%;margin:10px auto 42px}
  :where(.about-channel) #opening .indexRD{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-width:490px}
  :where(.about-channel) #opening .indexRD .role{display:none}:where(.about-channel) .storyNav{gap:8px;padding-left:6px}:where(.about-channel) .storyNav button{width:32px;height:32px}
- :where(.about-channel) main .divide strong{font-size:10px;line-height:1.2;padding:0 8px}
+ :where(.about-channel) main .divide strong{font-size:12px;line-height:1.2;padding:0 8px}
  :where(.about-channel) main{padding-top:54px}
 }
 @media(prefers-reduced-motion:reduce){:where(.about-channel) #opening *{transition:none!important}}
@@ -393,7 +393,7 @@
 :where(.about-channel) #opening .machine .snap8{width:57%;left:1%;top:3%;rotate:-4deg;padding:2cqw 2cqw 0}
 :where(.about-channel) #opening .machine .snap8 img{aspect-ratio:1/1.12}
 :where(.about-channel) #opening .machine .snap8 span{font:600 4cqw/2 Caveat;text-align:center;padding:0}
-:where(.about-channel) .photoNav8{position:absolute;top:91%;left:8%;width:42%;min-height:34px;white-space:pre;font:700 max(11px,1.9cqw) Menlo;color:var(--deep)}
+:where(.about-channel) .photoNav8{position:absolute;top:91%;left:8%;width:42%;min-height:34px;white-space:pre;font:700 max(12px,1.9cqw) Menlo;color:var(--deep)}
 :where(.about-channel) #opening .set8:first-of-type{pointer-events:none}
 :where(.about-channel) #opening .set8:has(.tally8){pointer-events:none}
 :where(.about-channel) #opening .tally8{width:59%;rotate:-2deg}

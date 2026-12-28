@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { PROOF, ROLE_LINE } from '../data/site';
+import { OPEN_TO_SHORT, PROOF, ROLE_LINE } from '../data/site';
 import SiteNav from './SiteNav';
 import { mountPocketPack } from './pocketPack';
 import { FourthCard, FourthNight } from './FourthCard';
@@ -33,8 +33,8 @@ const Hero: React.FC = () => {
     >
       {/* React hoists these into the prerendered head. Match the .newPack breakpoint
           so the browser requests only the texture it will paint. */}
-      <link rel="preload" as="image" href={PHONE_PACK_ART} media="(max-width: 799px)" fetchPriority="high" />
-      <link rel="preload" as="image" href={PACK_ART} media="not all and (max-width: 799px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={PHONE_PACK_ART} media="(max-width: 719px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={PACK_ART} media="not all and (max-width: 719px)" fetchPriority="high" />
       <SiteNav home />
 
       <div className="wrap packLayout" ref={root}>
@@ -49,8 +49,8 @@ const Hero: React.FC = () => {
             </h1>
             <div className="introText">
               <p>
-                I’m a product designer and a systems thinker at heart. For 12 years at Tire Rack, I’ve
-                designed and built tools that help people choose tires.
+                I’ve designed for 16 years, 12 of them at Tire Rack. I work directly in the build, put
+                agents on the routine work and write the rules a system runs on.
               </p>
               <div className="story">
                 <span className="pulse" aria-hidden="true"></span>
@@ -66,7 +66,7 @@ const Hero: React.FC = () => {
                   </p>
                   <p aria-hidden="true">
                     On <Link to="/work/wheelrack/">WheelRack</Link>, changing a wheel’s finish could rule
-                    out the size a dealer picked. I designed that state once for ten partners to share.
+                    out the size a dealer picked. I designed that state once for twelve partners to share.
                   </p>
                   <p aria-hidden="true">
                     On a 375px phone, the buttons ran off the edge of our{' '}
@@ -85,21 +85,22 @@ const Hero: React.FC = () => {
               </div>
             </div>
             <ul className="proof">
-              {PROOF.map(({ value, label, more }) => (
+              {PROOF.map(({ value, label }) => (
                 <li key={value}>
-                  <b>{value}</b> <span>{label}<i>{more}</i></span>
+                  <b>{value}</b> <span>{label}</span>
                 </li>
               ))}
             </ul>
           </div>
+          <p className="openTo">{OPEN_TO_SHORT}</p>
           <div className="actions" data-button-row="">
-            <button className="btn btn--primary btn--lg" id="turn">
-              Open the pack →
-            </button>
-
-            <a href="#projects" className="secondary" data-button-link="">
+            <a href="#projects" className="btn btn--primary btn--lg">
               See the work ↓
             </a>
+
+            <button type="button" className="secondary" data-button-link="" id="turn">
+              Open the pack →
+            </button>
           </div>
         </div>
         <div className="visual">

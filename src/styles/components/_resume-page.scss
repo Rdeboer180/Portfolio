@@ -106,6 +106,8 @@
   &__job li + li { margin-top: $spacing-sm; }
   &__job li::marker { color: $color-neutral-muted; }
   &__job .resume-page__project-link { font-size: $font-size-body-sm; }
+  // 24px or taller, so a thumb finds them
+  @media screen { &__project-link a, &__work-links a, &__start-link { display: inline-block; padding-block: 3px; } }
   // one per line, "Label: typed address", as the PDF lists them
   &__work-links { display: flex; flex-direction: column; gap: $spacing-xs; padding: 0; margin: 0 0 $spacing-md; list-style: none; overflow-wrap: anywhere; }
   &__section .resume-page__note { color: $color-text-secondary; font-size: $font-size-body-sm; }

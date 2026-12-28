@@ -234,7 +234,7 @@
   .night[data-fade='lamp'] {
     --pool: 520px;
     --dusk: color-mix(in srgb, var(--rd-orange-deep) 24%, var(--rd-ink));
-    @media (max-width: 799px) { --pool: 250px; }
+    @media (max-width: 719px) { --pool: 250px; }
     opacity: 0;
     transition: opacity 420ms v.$ease-out;
     .night__edge {
@@ -283,10 +283,10 @@
     transition: opacity 320ms v.$ease-out 860ms;
   }
 
-  @media (min-width: 800px) {
+  @media (min-width: 720px) {
     .nightCopy { grid-area: 1 / 1; }
   }
-  @media (max-width: 799px) {
+  @media (max-width: 719px) {
     .fourth { transform: translate(119px, 32px) rotate(1deg) scale(.83); }
     .is-turned .fourth[data-found] { transform: translate(0, -20px) rotate(2.7deg) scale(1.04); }
     .nightCopy {

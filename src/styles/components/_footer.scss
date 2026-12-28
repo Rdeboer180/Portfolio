@@ -80,11 +80,16 @@
 
   &__meta-links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: $spacing-xl;
+    gap: $spacing-xs $spacing-xl;
   }
 
+  // 32px tall, so each is an easy tap.
   &__site-index {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
     font-family: $font-family-primary;
     font-size: $font-size-caption;
     color: $color-neutral-muted;
@@ -95,6 +100,47 @@
       color: $color-primary;
     }
   }
+}
+
+// The address in plain sight, with a button that copies it (CopyEmail).
+.copy-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-xs $spacing-md;
+  margin: $spacing-xs 0 0;
+  font-family: $font-family-primary;
+  font-size: $font-size-body;
+
+  &__address {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-weight: $font-weight-semibold;
+    color: $color-neutral-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__button {
+    min-width: 72px;
+    min-height: 32px;
+    padding: 0 $spacing-md;
+    border: 1px solid $color-border-default;
+    border-radius: $radius-md;
+    background: $color-white;
+    font: inherit;
+    font-size: $font-size-body-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-neutral-dark;
+    cursor: pointer;
+    transition: border-color $transition-fast;
+
+    &:hover { border-color: $color-neutral-dark; }
+  }
+
+  &__address:focus-visible,
+  &__button:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; border-radius: $radius-md; }
 }
 
 // ==========================================
@@ -129,7 +175,7 @@
     }
 
     &__meta-links {
-      gap: $spacing-lg;
+      gap: $spacing-xs $spacing-lg;
     }
   }
 }

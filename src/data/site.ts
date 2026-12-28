@@ -7,7 +7,8 @@
 export const SITE = {
   name: 'Ryan DeBoer',
   email: 'rdeboer180@gmail.com',
-  location: 'South Bend, Indiana',
+  /** Home, as the résumé's contact line gives it. The Tire Rack job is in South Bend. */
+  location: 'Granger, Indiana',
   portfolioUrl: 'https://www.rdeboerdesigns.com',
   /** Canonical LinkedIn profile URL (profile root — activity deep links are auth-walled). */
   linkedinUrl: 'https://www.linkedin.com/in/ryandeboerdesigns/',
@@ -30,12 +31,19 @@ export const ROLE = 'Product Design Engineer';
 export const ROLE_LINE = `${SITE.name} / ${ROLE}`;
 /** The longer line a hiring manager reads: the role, the title held, and how long. About and the résumé. */
 export const HEADLINE = `${ROLE} · Senior Web Designer at Tire Rack · 16 years in design`;
-/** Three results a visitor meets before scrolling (components/Hero.tsx). Each is public in its study. Phones leave out `more`. */
+/** Three results a visitor meets before scrolling (components/Hero.tsx). Each is public in its study, which gives the full comparison. */
 export const PROOF = [
-  { value: '200+', label: 'design tokens', more: ', reused in Wholesale' },
-  { value: 'Up to 50%', label: 'conversion lift', more: ' on top pages, first month' },
-  { value: 'PlayDraft', label: 'on the App Store', more: '' },
+  { value: 'Up to 50%', label: 'conversion lift on top pages, first month' },
+  { value: 'PlayDraft', label: 'on the App Store' },
+  { value: '200+', label: 'design tokens behind 50+ components' },
 ];
-/** What Ryan is open to. The footer, the FAQ and About's last pick all say it this way. */
+/** What Ryan is open to, in full: the FAQ and About's last pick. The footer has just followed the FAQ, so it says OPEN_TO. */
 export const AVAILABILITY =
-  'Senior product design, design systems or design engineering, close to the build. Remote in the US.';
+  'Senior product design, design systems or design engineering, close to the build. 100% remote in the US.';
+/** What matters most to me in a team, in one line under the offer. */
+export const LOOKING_FOR = 'What matters most to me is the culture: a team with a growth mindset.';
+/** The same offer in the footer, without how I work. */
+export const OPEN_TO =
+  'Open to senior product design, design systems or design engineering. 100% remote in the US.';
+/** And on the first screen, in one line at every width. The FAQ and footer name the lanes. */
+export const OPEN_TO_SHORT = 'Open to senior product design. 100% remote.';

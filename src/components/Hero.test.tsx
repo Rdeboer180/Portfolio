@@ -27,8 +27,8 @@ test('the document head preloads the exact foil textures used by the hero', () =
   const hero = container.querySelector<HTMLElement>('.pocketHero')!;
   const links = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="image"]'));
   for (const [media, property] of [
-    ['(max-width: 799px)', '--phone-pack-image'],
-    ['not all and (max-width: 799px)', '--pack-image'],
+    ['(max-width: 719px)', '--phone-pack-image'],
+    ['not all and (max-width: 719px)', '--pack-image'],
   ]) {
     const link = links.find(item => item.media === media);
     expect(link).toHaveAttribute('fetchpriority', 'high');

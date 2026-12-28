@@ -42,7 +42,7 @@ export function EarlyWorkTile({ onOpen }: { onOpen: (index: number) => React.Mou
             {projects.map(({ slug, title, subtitle, hero }, i) => (
               <button key={slug} type="button" data-active={index === i} aria-label={`Open ${title}, ${subtitle}`} aria-haspopup="dialog"
                 onPointerEnter={() => select(i)} onFocus={() => select(i)} onClick={onOpen(i)}>
-                <b aria-hidden="true" style={hero ? { backgroundImage: `url(${hero})` } : undefined}>{(title + ' ').repeat(6)}</b>
+                <b aria-hidden="true" style={hero ? { backgroundImage: `url(/images/archive/titles/${slug}.webp)` } : undefined}>{(title + ' ').repeat(6)}</b>
                 {hero && <img alt="" loading="lazy" src={`/images/archive/worn/${slug}.webp`} />}
                 <small aria-hidden="true">{number(i)}</small>
               </button>

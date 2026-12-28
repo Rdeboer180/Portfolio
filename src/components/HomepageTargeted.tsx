@@ -191,7 +191,7 @@ const TargetedHero: React.FC<{ content: TargetedHomepageContent }> = ({ content 
         <div className="hero__nav-links">
           <a href={`#/${slug}#about`}>About Me</a>
           <a href={`#/${slug}#projects`}>My Work</a>
-          <Link to="/resume">Résumé</Link>
+          <Link to="/resume/">Résumé</Link>
           <a href={EMAIL_HREF} className="hero__nav-cta btn btn--secondary btn--md">Email me</a>
         </div>
       </nav>
@@ -329,7 +329,7 @@ const TargetedAbout: React.FC<{ content: TargetedHomepageContent }> = ({ content
               There's more to how I think (and how I help teams do better work) than what fits here.
             </p>
             <div className="about__cta-links">
-              <Link to="/about" className="about__read-more">Go deeper on my approach &rarr;</Link>
+              <Link to="/about/" className="about__read-more">Go deeper on my approach &rarr;</Link>
               <span className="about__link-separator">or</span>
               <a href={`#/${meta.slug}#testimonials`} className="about__read-more">see what it's like to work with me &rarr;</a>
             </div>

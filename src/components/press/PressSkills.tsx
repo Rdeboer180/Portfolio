@@ -132,7 +132,7 @@ export default function PressSkills() {
           <p>It started with a pencil sketch. Sixteen years of design decisions gave me a way to fill it in.</p>
           <Link to="/talent-tree/" className="btn btn--secondary btn--md">Explore the skill tree →</Link>
         </div>
-        <Link className="skill-paper" to="/talent-tree/" aria-label="Explore the skill tree at level 16">
+        <Link className="skill-paper" to="/talent-tree/?level=16" aria-label="Explore the skill tree at level 16">
           <PaperTree />
         </Link>
       </div>

@@ -131,7 +131,7 @@ const FrontReveal: React.FC = () => {
       <div className="about-desk__intro reveal-fade" style={delay(1050)}>
         <p>My work spans UX, product design, and design systems for the web and React Native. I partner with engineers to carry interaction and brand decisions into reusable components and working products.</p>
         <p>At Tire Rack, that includes 12+ years of AEM front-end authoring, building component variants and guardrails, and contributing template and Sass code to our internal CMS framework. I also build internal agentic tools and reusable skills to reduce repetitive work and help my team and the teams we work with get from an idea to production sooner.</p>
-        <p>Away from the desk, I’m a husband and dad in South Bend. Sunday dinners, Survivor nights with my mom and my oldest friend, and a dynasty fantasy football league that’s been running for a decade. I like sticking with things long enough to make them better, which is most of what a design system asks for.</p>
+        <p>Away from the desk, I’m a husband and dad just outside South Bend. Sunday dinners, Survivor nights with my mom and my oldest friend, and a dynasty fantasy football league that’s been running for a decade. I like sticking with things long enough to make them better, which is most of what a design system asks for.</p>
       </div>
       <dl className="about-desk__facts reveal-fade" style={delay(1100)} aria-label="Ryan DeBoer at a glance">
         {FACTS.map((f) => (
@@ -183,7 +183,7 @@ const Glance: React.FC = () => (
     </div>
     <div className="glance__links" data-button-row="">
       <a className="btn btn--primary btn--md" href={EMAIL_HREF}>Email me</a>
-      <Link className="btn btn--secondary btn--md" to="/resume">Résumé</Link>
+      <Link className="btn btn--secondary btn--md" to="/resume/">Résumé</Link>
       <LinkedInLink label="LinkedIn" surface="candidate_snapshot" variant="button" />
     </div>
   </section>
@@ -247,7 +247,7 @@ export const WorkPanel: React.FC<{ wiki: Wiki }> = ({ wiki }) => (
       <dl className="kv">
         {TOOL_GROUPS.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.tools}</dd></div>)}
       </dl>
-      <Link className="more text-link" to="/talent-tree">Open the skill tree <i aria-hidden="true">→</i></Link>
+      <Link className="more text-link" to="/talent-tree/">Open the skill tree <i aria-hidden="true">→</i></Link>
       <p className="about-desk__onthedesk">Open <NoteLink note="tree" id="tree-tools">the skill tree</NoteLink></p>
     </section>
     <section aria-labelledby="about-desk-words">
@@ -315,7 +315,7 @@ export const WhoPanel: React.FC<{ wiki: Wiki }> = ({ wiki }) => (
       <p>This is where a Figma decision gets tested in code, a production edge case becomes a new system rule, an agent gets the same context as the team, and an idea gets enough drafts to become something other people can use.</p>
       <p>This is my room, but the habits carry into team projects. I check the build against the designs and update both when testing exposes a problem.</p>
       <dl className="kv">
-        <div><dt>Base</dt><dd>South Bend, Indiana</dd></div>
+        <div><dt>Base</dt><dd>Granger, Indiana</dd></div>
         <div><dt>Time zone</dt><dd>Eastern · US remote</dd></div>
         <div><dt>Workspace</dt><dd>Dedicated home studio</dd></div>
         <div><dt>Working loop</dt><dd>Define → explore → learn → feed back</dd></div>

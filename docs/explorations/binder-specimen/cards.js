@@ -4,7 +4,7 @@ window.BINDER_CARDS = [
     "slug": "wheelrack",
     "index": "01",
     "title": "WheelRack",
-    "subtitle": "Design system to full product",
+    "subtitle": "Design system to product",
     "titleSize": "l",
     "locked": true,
     "group": "product",
@@ -24,25 +24,19 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "6 → 10",
-        "size": "m",
-        "primary": "Retail partners during the build",
-        "secondary": ""
+        "value": "6 → 12",
+        "label": "Retail partners on the platform"
       },
       {
         "value": "200+",
-        "size": "l",
-        "primary": "Design tokens",
-        "secondary": ""
+        "label": "Tokens behind 50+ components"
       },
       {
-        "value": "50+",
-        "size": "l",
-        "primary": "Storybook-integrated components",
-        "secondary": ""
+        "value": "June 2026",
+        "label": "Dealer platform launched"
       }
     ],
-    "year": "2023–2026",
+    "year": "2022–2026",
     "category": "Professional work",
     "back": {
       "intro": {
@@ -59,7 +53,7 @@ window.BINDER_CARDS = [
       }
     },
     "panel": {
-      "eyebrow": "Professional work · 2023 to 2024 design · 2026 launch",
+      "eyebrow": "Professional work · Early 2022 design system · 2026 launch",
       "title": "WheelRack",
       "status": "Live · Dealer platform",
       "role": "I built the design system from scratch and designed the complete dealer product, specified for our React engineer.",
@@ -80,13 +74,13 @@ window.BINDER_CARDS = [
         "Storybook",
         "HTML/CSS"
       ],
-      "context": "Tire Rack is a national online tire and wheel retailer serving drivers and retail partners. WheelRack is its dealer-facing platform for finding wheels, checking vehicle fitment, and placing orders.",
+      "context": "My employer is a national online tire and wheel retailer serving drivers and retail partners. WheelRack is its dealer-facing platform for finding wheels, checking vehicle fitment, and placing orders.",
       "problemPunch": "A dealer interface built for six different partners.",
       "problem": [
         "Dealers used the roughly 20-year-old wheel visualizer on tablets, but the interface was not responsive. Six retail partners carried different versions of the experience, without shared tokens or components.",
         "The redesign had to accommodate partner branding and purchasing rules while proving that the new React and microservices stack could support the full journey."
       ],
-      "deck": "I built WheelRack’s design system from nothing and designed the dealer product from vehicle search through checkout, with every edge case specified for React. Retail partners grew from six to ten during the build.",
+      "deck": "I built WheelRack’s design system from nothing and designed the dealer product from vehicle search through checkout, with every edge case specified for React. Retail partners have grown from six to twelve.",
       "ownership": "I owned the complete design system, product design, and behavior specifications. Cheryl Carpenter owned the React build; we worked together on implementation and review.",
       "evidence": [],
       "decisions": [
@@ -294,7 +288,7 @@ window.BINDER_CARDS = [
         },
         {
           "title": "Add partners as themes on one product",
-          "body": "Partners grew from six to ten during the build. The designs and the dealer experience helped win them, alongside other business factors, and every new partner landed on the same tokens and components. Tire Rack later extended the framework into Wholesale.",
+          "body": "Partners have grown from six to twelve. The designs and the dealer experience helped win them, alongside other business factors, and every new partner landed on the same tokens and components. My employer later extended the framework into Wholesale.",
           "link": null,
           "image": null,
           "images": [],
@@ -306,7 +300,7 @@ window.BINDER_CARDS = [
         }
       ],
       "outcomeMetric": null,
-      "outcome": "The journey is live from vehicle selection through checkout. Partners grew from six to ten during the build, and the framework later extended into Wholesale.",
+      "outcome": "The journey is live from vehicle selection through checkout. Partners have grown from six to twelve, and the framework later extended into Wholesale.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/wheelrack/"
     }
@@ -316,7 +310,7 @@ window.BINDER_CARDS = [
     "index": "02",
     "title": "PlayDraft TestKitchen",
     "subtitle": "A social drafting game",
-    "titleSize": "n",
+    "titleSize": "x",
     "locked": false,
     "group": "product",
     "groupLabel": "Product design",
@@ -335,21 +329,15 @@ window.BINDER_CARDS = [
     "stats": [
       {
         "value": "Launched",
-        "size": "m",
-        "primary": "On the iOS App Store",
-        "secondary": "Solo design & build"
+        "label": "On the iOS App Store"
       },
       {
-        "value": "13",
-        "size": "l",
-        "primary": "Pre-built packs in the catalog",
-        "secondary": "Movies, GOAT Athletes, Sitcoms and more"
+        "value": "12 weeks",
+        "label": "First logo sketch to TestFlight"
       },
       {
-        "value": "37",
-        "size": "l",
-        "primary": "Components in the design system",
-        "secondary": "React Native, reviewed in Paper"
+        "value": "133",
+        "label": "Components across 59 screens"
       }
     ],
     "year": "2026",
@@ -618,7 +606,7 @@ window.BINDER_CARDS = [
     "slug": "aem-component-system",
     "index": "03",
     "title": "AEM Design System",
-    "subtitle": "Figma in the code’s own names",
+    "subtitle": "One name, Figma to code",
     "titleSize": "m",
     "locked": true,
     "group": "aem",
@@ -638,22 +626,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v2",
     "stats": [
       {
+        "value": "4 mo → 3 wks",
+        "label": "By hand, then with Claude Code"
+      },
+      {
         "value": "44",
-        "size": "l",
-        "primary": "Component sets",
-        "secondary": "129 variables tied to CSS names"
+        "label": "Component sets, 23 linked to code"
       },
       {
-        "value": "23",
-        "size": "l",
-        "primary": "Sets linked to code via Code Connect",
-        "secondary": ""
-      },
-      {
-        "value": "3 wks",
-        "size": "l",
-        "primary": "Over MCP",
-        "secondary": "The same job took four months in 2021"
+        "value": "129",
+        "label": "Variables that share the CSS names"
       }
     ],
     "year": "2026",
@@ -691,7 +673,7 @@ window.BINDER_CARDS = [
         "AEM",
         "Sass"
       ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "context": "My employer is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
       "problemPunch": "The components lived in a CSS branch. Figma held a handful of author frames and one Teaser page.",
       "problem": [
         "The branch had the real rules: core component Sass for the layout container, navigation, teaser and title, plus template and policy updates. The Figma file had the author-guidance frames and a single Teaser page.",
@@ -912,21 +894,15 @@ window.BINDER_CARDS = [
     "stats": [
       {
         "value": "90 days",
-        "size": "m",
-        "primary": "Real HealthKit CGM history",
-        "secondary": "Time in range, GMI, variability"
+        "label": "Of real glucose history behind it"
       },
       {
-        "value": "460 tests",
-        "size": "m",
-        "primary": "Vitest suite across 28 files",
-        "secondary": "Guarding what the app may claim"
+        "value": "3⁠–⁠4 weeks",
+        "label": "Concept to working build"
       },
       {
-        "value": "0 directives",
-        "size": "s",
-        "primary": "Every output is evidence or a point to discuss",
-        "secondary": ""
+        "value": "Zero",
+        "label": "Dosing directives in the app"
       }
     ],
     "year": "2026",
@@ -1199,22 +1175,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "~12 h → 1.5⁠–⁠3.5 h",
-        "size": "s",
-        "primary": "Hands-on per tire test",
-        "secondary": "Estimate from the plan"
-      },
-      {
-        "value": "0 High",
-        "size": "m",
-        "primary": "QA findings on the test 363 pilot",
-        "secondary": ""
+        "value": "40+ hrs⁠/⁠mo",
+        "label": "Of routine work saved, my estimate"
       },
       {
         "value": "3 → 1",
-        "size": "l",
-        "primary": "Steps in the photography crop check",
-        "secondary": ""
+        "label": "Steps to check a photo crop"
+      },
+      {
+        "value": "Zero",
+        "label": "Serious errors on the pilot page"
       }
     ],
     "year": "2025–2026",
@@ -1224,8 +1194,8 @@ window.BINDER_CARDS = [
         "src": "../../../public/images/work/design-enablement/internal-tools-reel.mp4",
         "poster": "../../../public/images/work/design-enablement/internal-tools-reel-poster-v2.jpg",
         "captions": null,
-        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on tirerack.com; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
-        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on tirerack.com. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
+        "caption": "tr-tire-tests on the 3C pilot (stage test 363), compressed to five seconds; the finished page for test 363 on my employer’s site; the Hero Crop Simulator in use. The hands-on time in the first part is an estimate from the plan, not yet measured across a full run.",
+        "alt": "Three parts. tr-tire-tests building test 363 on stage: four Workfront documents are read, the plan is approved, the fields, tires and ratings fill in, and an independent QA check reports 0 High findings. Then the finished test page live on my employer’s site. Then the Hero Crop Simulator previewing one hero image at desktop, tablet and mobile crops.",
         "frame": "reel",
         "focus": 0.55,
         "posterAt": 6.9,
@@ -1251,7 +1221,7 @@ window.BINDER_CARDS = [
         "React",
         "VS Code"
       ],
-      "context": "Tire Rack is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
+      "context": "My employer is a national online tire and wheel retailer. Its design, content and photography teams produce the pages, tire tests and imagery behind its digital shopping experience.",
       "problemPunch": "People were retyping documents that already had the answers.",
       "problem": [
         "A tire test page takes about 12 hours hands-on and about 4 days elapsed. Every word and number already exists in four Workfront documents, but someone copies them into the admin by hand: up to 38 ratings for each of 5 to 9 tires, chart grids ticked one box at a time, and QA done by eye.",
@@ -1333,7 +1303,7 @@ window.BINDER_CARDS = [
         }
       ],
       "outcomeMetric": null,
-      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one.",
+      "outcome": "By the plan’s estimate a tire test drops from about 12 hours hands-on and 4 days elapsed to about 1.5 to 3.5 hours and 1 day; the saves on the pilot took about a minute. Those figures have not been measured across a full run yet. The crop simulator took the photography task from three steps to one. By my own estimate, these tools take 40+ hours of routine work off people each month.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/design-enablement/"
     }
@@ -1342,7 +1312,7 @@ window.BINDER_CARDS = [
     "slug": "command-taste",
     "index": "06",
     "title": "⌘ Taste",
-    "subtitle": "A clipboard that learns your taste",
+    "subtitle": "A clipboard that learns",
     "titleSize": "l",
     "locked": false,
     "group": "product",
@@ -1361,22 +1331,16 @@ window.BINDER_CARDS = [
     "heroSource": "supplied file",
     "stats": [
       {
-        "value": "1",
-        "size": "l",
-        "primary": "Shortcut to open from anywhere",
-        "secondary": ""
+        "value": "1 week",
+        "label": "First commit to TestFlight"
       },
       {
-        "value": "3",
-        "size": "l",
-        "primary": "Boards for Paste, Saved and Taste",
-        "secondary": ""
+        "value": "185",
+        "label": "Built-in clues for sorting a save"
       },
       {
-        "value": "0",
-        "size": "l",
-        "primary": "Rules shared without approval",
-        "secondary": ""
+        "value": "33",
+        "label": "Design checks, from voice to type"
       }
     ],
     "year": "2026",
@@ -1384,7 +1348,7 @@ window.BINDER_CARDS = [
     "back": {
       "intro": {
         "src": "../../../public/images/work/command-taste/command-taste-film.mp4",
-        "poster": "../../../public/images/work/command-taste/command-taste-film-poster.jpg?v=20261220",
+        "poster": "../../../public/images/work/command-taste/command-taste-film-poster.webp?v=20261228",
         "captions": null,
         "caption": "The working app first, then the prompts and layout decisions behind it. Only rules I approve reach my agents.",
         "alt": "Commander separates into Voice, Vision and Interaction cards with three highlighted rings. The film shows copying references, reviewing rules, organizing and deploying collections, then the exploration canvas and layout decisions behind the app.",
@@ -1512,7 +1476,7 @@ window.BINDER_CARDS = [
         },
         {
           "title": "Teaching should feel like thinking",
-          "body": "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit.",
+          "body": "Adding a clip to Taste felt like filling in a form. I asked an agent to review the app against Ridd's 14 principles, with that moment first. The Synapse direction puts the brain beside the form, guesses the room, and says why before you commit. The guess needs no model: the app ships with 185 clues, words and sites it already knows how to sort. Behind the brain sit 33 design checks, from voice to type.",
           "link": null,
           "image": {
             "src": "../../../public/images/work/command-taste/halo-synapse.jpg",
@@ -1556,7 +1520,7 @@ window.BINDER_CARDS = [
     "index": "07",
     "title": "Tire Category Redesign",
     "subtitle": "Path to the right tire",
-    "titleSize": "n",
+    "titleSize": "x",
     "locked": true,
     "group": "aem",
     "groupLabel": "AEM",
@@ -1576,21 +1540,15 @@ window.BINDER_CARDS = [
     "stats": [
       {
         "value": "Up to +50%",
-        "size": "m",
-        "primary": "Initial conversion lift",
-        "secondary": ""
+        "label": "Top-page conversion vs. prior month"
       },
       {
         "value": "Up to +400%",
-        "size": "s",
-        "primary": "Initial growth vs. month prior",
-        "secondary": ""
+        "label": "Search entries vs. prior month"
       },
       {
-        "value": "36",
-        "size": "l",
-        "primary": "Icons scaled into a governed sitewide sprite library",
-        "secondary": ""
+        "value": "32 → 100+",
+        "label": "Icons in one shared set"
       }
     ],
     "year": "2024",
@@ -1600,7 +1558,7 @@ window.BINDER_CARDS = [
         "src": "../../../public/images/work/tire-categories/tire-categories-reel.mp4",
         "poster": "../../../public/images/work/tire-categories/tire-categories-reel-poster.jpg",
         "captions": null,
-        "caption": "The live pages on tirerack.com, captured 24 October 2026: the types page and its Performance chart, three category pages, then eight sub-category pages with their icons in place.",
+        "caption": "The live pages on my employer’s site, captured 24 October 2026: the types page and its Performance chart, three category pages, then eight sub-category pages with their icons in place.",
         "alt": "The Tire Categories & Types page and its icon grid; the Performance category modal building its performance chart; the Winter, All-Terrain and Performance category pages; then a flip through eight sub-category pages, each with its Tire Features icons.",
         "frame": "reel",
         "focus": 0.5,
@@ -1619,19 +1577,14 @@ window.BINDER_CARDS = [
         "Decisions",
         "Outcome"
       ],
-      "links": [
-        {
-          "label": "High Performance Summer (live CSS chart)",
-          "url": "https://www.tirerack.com/tires/summer/high-performance"
-        }
-      ],
+      "links": [],
       "tools": [
         "Figma",
         "FigJam",
         "HTML/CSS",
         "Adobe Creative Suite"
       ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "context": "My employer is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
       "problemPunch": "Make tire-performance tradeoffs useful to everyday shoppers.",
       "problem": [
         "The category pages had to explain what a tire's strengths meant for someone's driving. I could not assume a visitor from search already understood the terms our testing team used.",
@@ -1723,11 +1676,7 @@ window.BINDER_CARDS = [
           "quote": null
         }
       ],
-      "outcomeMetric": {
-        "value": "Up to +400%",
-        "label": "Category entry growth",
-        "context": "Natural-search entries to category pages, compared with the month before launch."
-      },
+      "outcomeMetric": null,
       "outcome": "In the first month, Performance All-Season and Performance Summer reached up to a 50% purchase-conversion lift against the month before launch. Niche categories gained 30 to 40% in the same window. We tracked natural-search entries, on-page engagement and whether visitors entering through a category page went on to buy. These are page-level results over that comparison window.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/tire-categories/"
@@ -1758,21 +1707,15 @@ window.BINDER_CARDS = [
     "stats": [
       {
         "value": "60%",
-        "size": "l",
-        "primary": "Faster loads across 120+ pages",
-        "secondary": "WebPageTest"
-      },
-      {
-        "value": "7",
-        "size": "l",
-        "primary": "Component pages in the Figma guide",
-        "secondary": ""
+        "label": "Faster page loads, WebPageTest"
       },
       {
         "value": "10+",
-        "size": "l",
-        "primary": "Reusable components shipped to production",
-        "secondary": ""
+        "label": "Shared components in production"
+      },
+      {
+        "value": "3",
+        "label": "Homepage concepts with a hypothesis"
       }
     ],
     "year": "2024–2026",
@@ -1801,16 +1744,7 @@ window.BINDER_CARDS = [
         "Decisions",
         "Outcome"
       ],
-      "links": [
-        {
-          "label": "Tire Rack Homepage",
-          "url": "https://www.tirerack.com/"
-        },
-        {
-          "label": "Tires Landing",
-          "url": "https://www.tirerack.com/tires"
-        }
-      ],
+      "links": [],
       "tools": [
         "AEM",
         "Figma",
@@ -1819,7 +1753,7 @@ window.BINDER_CARDS = [
         "HTML/CSS",
         "Git"
       ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "context": "My employer is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
       "problemPunch": "A style option in the AEM picker, a frame in Figma, and a rule in Sass described the same component three ways, and none of them showed an author the result at each width.",
       "problem": [
         "The core components from our 2024–2025 rebuild were live, but parts of the shared CSS still carried older behavior, and a few options did not hold up at phone widths.",
@@ -2095,7 +2029,7 @@ window.BINDER_CARDS = [
         }
       ],
       "outcomeMetric": null,
-      "outcome": "The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads across the 120+ pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.",
+      "outcome": "The CSS overhaul is in branch, and the guide covers seven component pages. Template settings still need to move into ui.content before release, and the table stays inline until its rules move under Tr Table. The homepage exploration holds the next options with a test behind each one. The core components from the earlier rebuild are live, and WebPageTest measured 60% faster loads on the pages using them: category landing pages, tires, wheels, parts, research and delivery. With the Figma MCP connection I now push between code and Figma in both directions, under the governance skill I built.",
       "outcomeImages": [],
       "href": "https://www.rdeboerdesigns.com/work/aem-retail-redesign/"
     }
@@ -2104,7 +2038,7 @@ window.BINDER_CARDS = [
     "slug": "bolus-binder",
     "index": "09",
     "title": "T1D Hub",
-    "subtitle": "Brand system to Bolus Binder",
+    "subtitle": "Brand system and app",
     "titleSize": "l",
     "locked": false,
     "group": "product",
@@ -2123,22 +2057,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v2",
     "stats": [
       {
-        "value": "React Native + Expo",
-        "size": "s",
-        "primary": "Agent-assisted iOS build",
-        "secondary": "Running in TestFlight"
+        "value": "Live",
+        "label": "Brand on the clinic’s own site"
       },
       {
-        "value": "1.5×",
-        "size": "l",
-        "primary": "Portion-aware nutrition",
-        "secondary": "Macros and the absorption estimate rescale with the serving"
+        "value": "5 recordings",
+        "label": "Of Dr. Huber, the source for new copy"
       },
       {
         "value": "12",
-        "size": "l",
-        "primary": "Color tokens carrying clinical semantics",
-        "secondary": "In range, above range, urgent low"
+        "label": "Color tokens in the design system"
       }
     ],
     "year": "2026",
@@ -2216,7 +2144,7 @@ window.BINDER_CARDS = [
         },
         {
           "title": "Give the practice a system it can extend without me",
-          "body": "Design System v1.0 went to Brian in June 2026 as a working site: twelve color tokens with clinical meaning, Sora and Inter for type with JetBrains Mono for data, components, a CGM chart language, calm motion rules, and the brand on the website, an office wall, slides and business cards.",
+          "body": "Design System v1.0 went to Brian in June 2026 as a working site: twelve color tokens, with alert colors that mean what they do on a CGM, Sora and Inter for type with JetBrains Mono for data, components, a CGM chart language, calm motion rules, and the brand on the website, an office wall, slides and business cards.",
           "link": null,
           "image": null,
           "images": [
@@ -2245,6 +2173,18 @@ window.BINDER_CARDS = [
               "height": 1853
             }
           ],
+          "wide": null,
+          "artboards": [],
+          "gallery": [],
+          "points": [],
+          "quote": null
+        },
+        {
+          "title": "Start the site from Dr. Huber’s own words",
+          "body": "The first site opened with placeholder copy any clinic could have used. Brian went through the new pages in one Inflight review and left five recordings, about half an hour of him talking. They became a voice guide and a record of where he stands on each topic, and agents draft from those two files: five pages and eight articles so far. They are first drafts on our board, not on the site. Brian owns the words, so nothing goes up until he has read it and said yes.",
+          "link": null,
+          "image": null,
+          "images": [],
           "wide": null,
           "artboards": [],
           "gallery": [],
@@ -2370,22 +2310,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
+        "value": "1⁠–⁠2 weeks",
+        "label": "Per complex page, was ~1 month"
+      },
+      {
         "value": "50+",
-        "size": "l",
-        "primary": "Landing pages personally designed",
-        "secondary": ""
+        "label": "Landing pages I designed and built"
       },
       {
-        "value": "~1 mo → 1⁠–⁠2 wk",
-        "size": "s",
-        "primary": "Complex pages, on the templates",
-        "secondary": ""
-      },
-      {
-        "value": "<1",
-        "size": "l",
-        "primary": "QA issues per page on average",
-        "secondary": ""
+        "value": "2",
+        "label": "Junior designers build on it, I review"
       }
     ],
     "year": "2023–Present",
@@ -2414,16 +2348,7 @@ window.BINDER_CARDS = [
         "Decisions",
         "Outcome"
       ],
-      "links": [
-        {
-          "label": "35-Inch Tires",
-          "url": "https://www.tirerack.com/tires/35-inch"
-        },
-        {
-          "label": "All-Weather Tires",
-          "url": "https://www.tirerack.com/tires/all-weather"
-        }
-      ],
+      "links": [],
       "tools": [
         "AEM",
         "Figma",
@@ -2431,10 +2356,10 @@ window.BINDER_CARDS = [
         "Adobe Creative Suite",
         "ChatGPT"
       ],
-      "context": "Tire Rack is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
+      "context": "My employer is a national online retailer of tires, wheels, and automotive accessories. Its website combines shopping with tire testing, reviews, and buying guidance for drivers.",
       "problemPunch": "Every landing page started from an empty Figma file.",
       "problem": [
-        "Tire Rack uses landing pages to answer high-intent searches for tire sizes, categories, and narrow product needs.",
+        "My employer uses landing pages to answer high-intent searches for tire sizes, categories, and narrow product needs.",
         "SEO and partner teams needed those pages quickly, but every request still started from an empty Figma file and a thin brief.",
         "After enough one-off pages, the design problem became obvious: stop solving the same layout and authoring decisions again."
       ],
@@ -2453,7 +2378,7 @@ window.BINDER_CARDS = [
             "video": false,
             "frame": null,
             "crop": null,
-            "alt": "Three product teaser cards on the live Tire Rack lighting page",
+            "alt": "Three product teaser cards on the live my employer lighting page",
             "caption": "One Teaser pattern, repeated for lighting advice and shopping links. Live capture, October 7, 2026.",
             "width": 1168,
             "height": 484
@@ -2476,7 +2401,7 @@ window.BINDER_CARDS = [
             "video": false,
             "frame": null,
             "crop": null,
-            "alt": "Shipping FAQ accordion on the live Tire Rack site",
+            "alt": "Shipping FAQ accordion on the live my employer site",
             "caption": "The shared Accordion in use on Shipping. Live capture, October 7, 2026.",
             "width": 938,
             "height": 198
@@ -2502,7 +2427,7 @@ window.BINDER_CARDS = [
             "video": false,
             "frame": null,
             "crop": null,
-            "alt": "Thin Hero Teaser on the live Tire Rack suspension page",
+            "alt": "Thin Hero Teaser on the live my employer suspension page",
             "caption": "The thin Hero Teaser gives category pages a shared starting point. Live capture, October 7, 2026.",
             "width": 1280,
             "height": 336
@@ -2569,22 +2494,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "2 runtimes",
-        "size": "m",
-        "primary": "One geometry",
-        "secondary": "CSS keyframes on web, Reanimated + SVG in the app"
+        "value": "~3 weeks",
+        "label": "Mark to shipped intro"
+      },
+      {
+        "value": "2",
+        "label": "Places it ships: web and PlayDraft"
       },
       {
         "value": "~2.2s",
-        "size": "l",
-        "primary": "Full ident runtime",
-        "secondary": "Once per cold launch, never loops"
-      },
-      {
-        "value": "4 pieces",
-        "size": "m",
-        "primary": "Tetrominoes filling a 4×4 board",
-        "secondary": "Every path collision-legal"
+        "label": "Full intro, once per cold launch"
       }
     ],
     "year": "2026",
@@ -2735,22 +2654,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v2",
     "stats": [
       {
-        "value": "4+",
-        "size": "l",
-        "primary": "Weekly hours saved",
-        "secondary": ""
+        "value": "4⁠–⁠5 a day",
+        "label": "Inquiries, was 3–4 a month, rough count"
       },
       {
-        "value": "+600%",
-        "size": "l",
-        "primary": "Service inquiry lift",
-        "secondary": ""
+        "value": "Owner⁠-⁠run",
+        "label": "No agency needed for updates"
       },
       {
-        "value": "Owner⁠-⁠managed",
-        "size": "s",
-        "primary": "Deborah updates it herself, no agency",
-        "secondary": ""
+        "value": "~4 months",
+        "label": "First meeting to brand and site"
       }
     ],
     "year": "2025",

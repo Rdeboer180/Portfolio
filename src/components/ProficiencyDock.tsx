@@ -53,7 +53,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I use tokens and components to settle the decisions a team should not have to remake on
         every screen.{' '}
-        <InlineCTA href="/work/wheelrack" label="See my Figma Design System" />
+        <InlineCTA href="/work/wheelrack/" label="See my Figma Design System" />
       </>
     ),
     icon: <img src="/images/proficiencies/figma-dark.svg" alt="" />,
@@ -74,7 +74,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I use AI to prototype and compare directions sooner. I still choose the references, set the
         constraints, test the result, and decide what earns its way into the product.{' '}
-        <InlineCTA href="/work/wheelrack" label="See how I built this portfolio" />
+        <InlineCTA href="/work/wheelrack/" label="See how I built this portfolio" />
       </>
     ),
     icon: <img src="/images/proficiencies/claude.svg" alt="" />,
@@ -87,7 +87,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I use ChatGPT for first passes on SEO support, alt text, presentations, and system
         documentation, then check each draft against the source and the people who will use it.{' '}
-        <InlineCTA href="/about" label="Read how I think about AI" />
+        <InlineCTA href="/about/" label="Read how I think about AI" />
       </>
     ),
     icon: <img src="/images/proficiencies/openai-chatgpt.svg" alt="" />,
@@ -100,8 +100,8 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I validate interface decisions in code because the browser exposes things a static frame
         cannot: wrapping, state, performance, accessibility, and real content.{' '}
-        <InlineCTA href="/work/aem-retail-redesign" label="AEM Retail Redesign" />{' '}
-        <InlineCTA href="/work/tire-categories" label="Tire Categories" />
+        <InlineCTA href="/work/aem-retail-redesign/" label="AEM Retail Redesign" />{' '}
+        <InlineCTA href="/work/tire-categories/" label="Tire Categories" />
       </>
     ),
     icon: <img src="/images/proficiencies/vscode.svg" alt="" />,
@@ -114,7 +114,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I helped build the AEM patterns behind more than 80% of Tire Rack landing pages, including
         the component rules and documentation authors use to make the next page.{' '}
-        <InlineCTA href="/work/aem-component-system" label="View the AEM design system" />
+        <InlineCTA href="/work/aem-component-system/" label="View the AEM design system" />
       </>
     ),
     icon: <img src="/images/proficiencies/experience-manager.svg" alt="" />,
@@ -128,7 +128,7 @@ const proficienciesByIdRaw: Proficiency[] = [
         Illustrator still feels like home, especially for SVG, iconography, and identity work. The
         construction habits I learned there still shape how I judge an interface at 16 pixels and at
         full scale.{' '}
-        <InlineCTA href="/work/tire-categories" label="View the tire category page" />
+        <InlineCTA href="/work/tire-categories/" label="View the tire category page" />
       </>
     ),
     icon: <img src="/images/proficiencies/adobe cc.svg" alt="" />,
@@ -141,7 +141,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         Analytics gives the assumption something to answer to. In the AEM retail redesign, each
         homepage concept names the data to request before its test runs.{' '}
-        <InlineCTA href="/work/aem-retail-redesign" label="View the retail redesign" />
+        <InlineCTA href="/work/aem-retail-redesign/" label="View the retail redesign" />
       </>
     ),
     icon: <img src="/images/proficiencies/adobe-analytics.svg" alt="" />,
@@ -154,7 +154,7 @@ const proficienciesByIdRaw: Proficiency[] = [
       <>
         I work in shared repositories, review the implementation, and contribute directly when
         that is the clearest way to keep a design decision intact.{' '}
-        <InlineCTA href="/work/aem-retail-redesign" label="Explore implementation" />
+        <InlineCTA href="/work/aem-retail-redesign/" label="Explore implementation" />
       </>
     ),
     icon: <img src="/images/proficiencies/github.svg" alt="" />,

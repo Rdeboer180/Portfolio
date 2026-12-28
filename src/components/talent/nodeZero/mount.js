@@ -1,7 +1,7 @@
 import { HISTORY } from '../../../data/talent/history';
 import outfits from '../../../images/press/level-16/outfits.webp';
 import chapters from './chapters.json';
-import { RYAN_NODE_NOTES } from '../../../data/talent/ryan';
+import { RYAN_NODE_NOTES, RYAN_NODE_PROOF } from '../../../data/talent/ryan';
 import { mountCompare } from './compareMotion';
 import { mountFidget } from './fidget';
 import { runStudy, studyMarkup } from './motionStudy';
@@ -33,7 +33,8 @@ const RYAN = ((d) => {
   });
 })({ ...chapters, stops: HISTORY.map((version, i) => ({ ...version, ...chapters.stops[i] })) });
 // Scope all callbacks to this route, including replay, ambient motion and delayed rewards.
-export function mountNodeZero(host) {
+// `today` opens it on the finished tree, for a visitor who came from the résumé or a study.
+export function mountNodeZero(host, { today: openToday = false } = {}) {
   host.innerHTML = shell;
   const controller = new AbortController();
   const frames = new Set();
@@ -485,6 +486,10 @@ export function mountNodeZero(host) {
     $('#hero').insertAdjacentHTML('beforeend', held(carried[i], i));
     $('#hero').setAttribute('aria-label', 'Ryan with ' + names[carried[i]]);
   }
+  const shipped = (id) =>
+    (RYAN_NODE_PROOF[id] || [])
+      .map((p) => '<p class="shipped"><a class="text-link" data-route="' + p.to + '" href="' + reviewHref(p.to) + '">' + p.label + ' <i>→</i></a> ' + p.detail + '</p>')
+      .join('');
   function actions(f, id, k, num) {
     const foot = $('footer', f),
       buttons =
@@ -508,12 +513,11 @@ export function mountNodeZero(host) {
                   ' →</button>'
               )
               .join('');
+    foot.hidden = !buttons && num < 0;
     foot.innerHTML =
-      '<small>' +
-      (k < 0 ? 'Explore the journey' : 'Explore required skills') +
-      '</small><div>' +
-      buttons +
-      '</div>' +
+      (buttons
+        ? '<small>' + (k < 0 ? 'Explore the journey' : 'Explore required skills') + '</small><div>' + buttons + '</div>'
+        : '') +
       (num >= 0
         ? '<nav><button data-turn="-1">← Previous</button><button data-turn="1">Next →</button></nav>'
         : '');
@@ -743,7 +747,10 @@ export function mountNodeZero(host) {
     const tone = num % 3,
       ink = tone === 1,
       /* what this skill's points were for, where Ryan has named them, up to this chapter */
-      learned = S.slice(0, cur + 1).flatMap((s) => s.learned?.[id] || []);
+      learned = S.slice(0, cur + 1).flatMap((s) => s.learned?.[id] || []),
+      /* today's words on a skill, and the work it shipped in, belong to today's chapter */
+      note = RYAN_NODE_NOTES[id],
+      own = note && (note.agent ? 'Agent-built. ' : '') + note.note;
     originEl = el;
     timeline.pick(null);
     veil.hidden = false;
@@ -762,15 +769,20 @@ export function mountNodeZero(host) {
         ? rank
           ? 'EQUIPPED'
           : 'REQUIRES'
-        : (rank === 5 ? 'MASTERED' : 'RANK') + '　' + rank + ' / 5') +
+        : rank
+        ? (rank === 5 ? 'MASTERED' : 'RANK') + '　' + rank + ' / 5'
+        : cur === 6
+        ? 'NO POINTS LEFT, BUT IT SHIPPED'
+        : 'NOT YET') +
       '</small>' +
       (learned.length ? '' : RYAN.icon(k >= 0 ? AI[a.id] : id, 1.35)) +
       '<h2 id="ct">' +
       a.name +
       '<b>.</b></h2><p>' +
-      (k >= 0 ? details[k] : (learned.length && RYAN_NODE_NOTES[id].note) || (rank === 5 && briefs[id]) || a.means) +
+      (k >= 0 ? details[k] : ((learned.length || cur === 6) && own) || (rank === 5 && briefs[id]) || a.means) +
       '</p>' +
       (learned.length ? studyMarkup(learned) : '') +
+      (k < 0 && cur === 6 ? shipped(id) : '') +
       '<footer>' +
       proof +
       '</footer></article>';
@@ -805,7 +817,7 @@ export function mountNodeZero(host) {
       if (e.key === 'Escape') dismiss();
       if (e.key === 'Tab') {
         e.preventDefault();
-        let a = $$('#veil button');
+        let a = $$('#veil button,#veil a');
         a[(a.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1) + a.length) % a.length].focus();
       }
     },
@@ -845,7 +857,7 @@ export function mountNodeZero(host) {
     const s = S[i] || {
       name: 'Still learning.',
       date: '',
-      line: 'How much of my taste can I teach an agent before it stops surprising me?',
+      line: 'Right now that’s motion design. The story no longer needs to remain static.',
     };
     $('#story b').textContent = s.name;
     $('#story i').textContent = s.date;
@@ -1201,9 +1213,9 @@ export function mountNodeZero(host) {
       (next
         ? '<button id="seeChoice" class="text-link">See the two versions <i>→</i></button>'
         : i === 6
-        ? way('/design-system/', 'See the rules my agents use') + way('/prototypingPlayground/', 'Open the playground')
+        ? way('/work/playdraft/', 'See PlayDraft') + way('/design-system/', 'See the rules my agents use') + way('/prototypingPlayground/', 'Open the playground')
         : i === 5
-        ? way('/design-system/', 'Explore my design system')
+        ? way('/work/wheelrack/', 'See WheelRack') + way('/design-system/', 'Explore my design system')
         : '') +
       '</nav></div><div><small>' +
       (next ? 'SKILLS WITH ROOM TO GROW' : '+' + count + ' POINTS　/　' + entries.length + ' SKILLS') +
@@ -1540,7 +1552,7 @@ export function mountNodeZero(host) {
           n.r.textContent = r;
           n.el.classList.toggle('has', r > 0);
           n.el.classList.toggle('max', r === 5);
-          n.el.setAttribute('aria-label', RYAN.skill(n.id).name + ', ' + r + ' of 5');
+          n.el.setAttribute('aria-label', RYAN.skill(n.id).name + ', ' + (r ? r + ' of 5' : 'no points yet'));
         }
         n.el.style.transform =
           x >= 0 ? `scale(${1 + 0.24 * Math.max(0, 1 - Math.abs(u - a - 0.025) / 0.05)})` : '';
@@ -1605,6 +1617,12 @@ export function mountNodeZero(host) {
      story, so it starts at the start. The end keeps a blank row, so it never reads as finished. */
   timeline.jump(0);
   finish(0);
+  if (openToday) {
+    resetView();
+    elapsed = timeline.landing(6);
+    timeline.jump(6);
+    finish(0);
+  }
 
   return () => {
     controller.abort();

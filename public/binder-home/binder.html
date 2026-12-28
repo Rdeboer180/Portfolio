@@ -166,19 +166,17 @@
   <p class="lock-dialog__sub" id="lockSub"></p>
   <p id="lockBody">Its screens include employer work, so the study is password protected. Unlock it to take the card out of its sleeve.</p>
   <div class="lock-dialog__actions" id="lockAsk">
-    <button type="button" class="btn btn--primary btn--md" id="lockUnlock">Unlock</button>
-    <button type="button" class="btn btn--secondary btn--md" id="lockKeep">Keep it in the sleeve</button>
+    <button type="button" class="btn btn--primary btn--md" id="lockOverview">Read the overview</button>
   </div>
-  <form class="lock-dialog__form" id="lockForm" hidden>
-    <label class="sr-only" for="lockPassword">Password</label>
-    <input class="lock-dialog__input" id="lockPassword" type="password" placeholder="Enter password" autocomplete="current-password" aria-describedby="lockNote">
-    <div class="lock-dialog__actions">
-      <button type="submit" class="btn btn--primary btn--md">Unlock</button>
-      <button type="button" class="btn btn--secondary btn--md" id="lockBack">Back</button>
+  <form class="lock-dialog__form" id="lockForm">
+    <div class="lock-dialog__field"><label for="lockPassword">Password</label><a id="lockResume" href="/resume/" data-route target="_blank" rel="noopener">It’s on my résumé <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+    <div class="lock-dialog__row">
+      <input class="lock-dialog__input" id="lockPassword" type="password" autocomplete="current-password" aria-describedby="lockNote">
+      <button type="submit" class="btn btn--secondary btn--md">Unlock</button>
     </div>
-    <p class="lock-dialog__note" id="lockNote" role="status" hidden>Incorrect password for this demo. <a id="lockSite" href="https://www.rdeboerdesigns.com/" target="_blank" rel="noopener">Unlock it on rdeboerdesigns.com ↗</a></p>
+    <p class="lock-dialog__note" id="lockNote" role="status" hidden>That password didn’t open it on this demo. <a id="lockSite" href="https://www.rdeboerdesigns.com/" target="_blank" rel="noopener">Unlock it on rdeboerdesigns.com ↗</a></p>
   </form>
-  <p class="lock-dialog__alt" id="lockAlt" hidden><a id="lockResume" href="/resume/" data-route>The password is on my résumé →</a><button type="button" id="lockOverview">Read the overview without the screens</button></p>
+  <p class="lock-dialog__alt" id="lockAlt"><button type="button" id="lockKeep">Keep it in the sleeve</button></p>
   <button type="button" class="overlay-button overlay-button--corner" id="lockClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </dialog>
 

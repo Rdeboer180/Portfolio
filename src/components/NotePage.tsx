@@ -53,7 +53,7 @@ const NotePage: React.FC<{ panel?: boolean }> = ({ panel }) => {
       : { title: 'Notes | Ryan DeBoer' }
   );
 
-  if (!note) return <Navigate to="/notes" replace />;
+  if (!note) return <Navigate to="/notes/" replace />;
 
   const next = nextNote(note);
 

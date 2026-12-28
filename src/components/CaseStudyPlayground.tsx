@@ -522,7 +522,7 @@ const CaseStudyPlayground: React.FC = () => {
         return (
           <li key={card.slug} data-slug={card.slug}>
             <ProjectLink
-              to={`/work/${card.slug}`}
+              to={`/work/${card.slug}/`}
               className={`dam__item case-playground__row${locked ? ' dam__item--locked' : ''}${
                 active ? ' case-playground__row--pointed' : ''
               }${isProtected(card.stream) && !card.publicVideo ? ' case-playground__row--protected' : ''}`}
@@ -680,7 +680,7 @@ const CaseStudyPlayground: React.FC = () => {
                 onBlur={isTouch ? undefined : () => handleLeave(card.slug)}
               >
                 <ProjectLink
-                  to={`/work/${card.slug}`}
+                  to={`/work/${card.slug}/`}
                   className="case-playground__story-link"
                   aria-label={`View case study: ${card.title}`}
                   aria-describedby={locked ? `lock-${card.slug}` : undefined}
@@ -785,7 +785,7 @@ const CaseStudyPlayground: React.FC = () => {
                 onBlur={() => setActiveSlug((current) => (current === card.slug ? null : current))}
               >
                 <ProjectLink
-                  to={`/work/${card.slug}`}
+                  to={`/work/${card.slug}/`}
                   className="case-playground__tile-link"
                   aria-label={`View case study: ${card.title}`}
                   aria-describedby={locked ? `lock-${card.slug}` : undefined}

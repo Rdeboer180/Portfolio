@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { ARCHIVE, FRONT_COLUMN, KIND_LABEL, LEAD } from '../data/notes';
+import { ARCHIVE, FRONT_COLUMN, issueDate, KIND_LABEL, LEAD, NoteKind } from '../data/notes';
+import { NOTE_LABELS } from './press/pressData';
 import { preloadNotePage } from '../utils/notePages';
 import Footer from './Footer';
 import NextRow from './NextRow';
@@ -19,8 +20,16 @@ import '../styles/styles.scss';
 
 const Lead = NOTE_ART[LEAD.slug]?.art;
 
+// The archive sorts by the homepage notebook's topics, under the same names.
+type Topic = 'all' | NoteKind;
+const TOPICS = (Object.keys(NOTE_LABELS) as Topic[])
+  .map((key) => ({ key, count: ARCHIVE.filter((n) => key === 'all' || n.kind === key).length }))
+  .filter((t) => t.count > 0);
+
 const NotesPage: React.FC = () => {
   const location = useLocation();
+  const [topic, setTopic] = useState<Topic>('all');
+  const shown = ARCHIVE.filter((n) => topic === 'all' || n.kind === topic);
   usePageMeta({
     title: 'Notes | Ryan DeBoer on craft, systems, and care',
     description:
@@ -51,7 +60,7 @@ const NotesPage: React.FC = () => {
               {Lead && <Lead />}
             </div>
             <p className="sunday-rule">The lead</p>
-            <p className="sunday-meta"><b>{NOTE_ART[LEAD.slug]?.topic ?? KIND_LABEL[LEAD.kind]}</b> · <time dateTime={LEAD.dateISO}>{LEAD.date}</time> · {LEAD.read}</p>
+            <p className="sunday-meta"><b>{NOTE_ART[LEAD.slug]?.topic ?? KIND_LABEL[LEAD.kind]}</b> · <time dateTime={LEAD.dateISO}>{issueDate(LEAD)}</time> · {LEAD.read}</p>
             <h2 className="sunday-lead__title"><Link to={`/notes/${LEAD.slug}/`}>{LEAD.title}</Link></h2>
             <p className="sunday-lead__dek">{LEAD.dek}</p>
             <span className="sunday-lead__go" aria-hidden="true">Read the note <i>→</i></span>
@@ -60,7 +69,7 @@ const NotesPage: React.FC = () => {
           <section className="sunday__column" aria-label="Also on the front">
             {FRONT_COLUMN.map((note) => (
               <Link key={note.slug} to={`/notes/${note.slug}/`} className="sunday-brief">
-                <span className="sunday-meta"><time dateTime={note.dateISO}>{note.date}</time> · {note.read}</span>
+                <span className="sunday-meta"><time dateTime={note.dateISO}>{issueDate(note)}</time> · {note.read}</span>
                 <h3 className="sunday-brief__title">{note.title}</h3>
                 <p className="sunday-brief__dek">{note.dek}</p>
               </Link>
@@ -69,14 +78,20 @@ const NotesPage: React.FC = () => {
         </div>
 
         <section aria-labelledby="notes-archive">
-          <h2 className="sunday-rule" id="notes-archive">Archive</h2>
+          <h2 className="sunday-rule" id="notes-archive">Earlier notes</h2>
+          <div className="sunday-topics" role="group" aria-label="Topic">
+            {TOPICS.map((t) => (
+              <button key={t.key} type="button" aria-pressed={topic === t.key} onClick={() => setTopic(t.key)}>{NOTE_LABELS[t.key]} <span>{t.count}</span></button>
+            ))}
+          </div>
+          <p className="sr-only" role="status">{`${shown.length} notes`}</p>
           <ul className="sunday-archive">
-            {ARCHIVE.map((note) => (
+            {shown.map((note) => (
               <li key={note.slug}>
                 <Link to={`/notes/${note.slug}/`} className="sunday-row">
-                  <time className="sunday-meta" dateTime={note.dateISO}>{note.dateISO.slice(0, 7)}</time>
+                  <time className="sunday-meta" dateTime={note.dateISO}>{issueDate(note)}</time>
                   <span className="sunday-row__title">{note.title}</span>
-                  <span className="sunday-meta sunday-row__read">{note.status === 'draft' ? 'Draft' : note.read}</span>
+                  <span className="sunday-meta sunday-row__read">{note.read}</span>
                   <i className="sunday-row__arrow" aria-hidden="true">→</i>
                 </Link>
               </li>

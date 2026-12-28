@@ -7,6 +7,8 @@ import ProjectPreview from './ProjectPreview';
 import LoopVideo from './LoopVideo';
 import SealedReel from './SealedReel';
 import { SealedStillsProvider, useSealedStill } from '../utils/sealedStills';
+import StudyAsk from './StudyAsk';
+import StudyResults from './StudyResults';
 import { Project, ProjectImage, ProjectOverview as ProjectOverviewData } from '../data/projects';
 import { getProjectsHref } from '../utils/homeSession';
 import { PlayDraftStoreLink } from './PlayDraftRelease';
@@ -156,10 +158,11 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
         <div className="project-overview__tools">
           <p className="project-overview__eyebrow">Tools used</p>
           <ToolBucket slug={project.slug} tools={project.tools} />
-          <Link to="/talent-tree/" className="project-overview__tree text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
+          <Link to="/talent-tree/?level=16" className="project-overview__tree text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
         </div>
       </aside>
       <div className="project-overview__body">
+        <StudyResults metrics={project.metrics} />
         <section id={fromBinder ? undefined : 'project-walkthrough'} aria-label={project.featuredVideo || reel || overview.opening?.isVideo ? 'Product walkthrough' : 'Project evidence'}>
           {!fromBinder && !reel && <ProjectPreview project={project} />}
           {!fromBinder && reel && project.sealedReel && <SealedReel reel={reel} sealed={project.sealedReel} locked={false} variant="overview" />}
@@ -233,6 +236,7 @@ const ProjectOverview: React.FC<{ project: Project }> = ({ project }) => {
             ? <ComparisonRow title="Outcome" images={overview.outcomeImages} />
             : <OverviewMedia image={overview.outcomeImages[0]} />) : null}
         </section>
+        <StudyAsk about={overview.title} />
         <nav className="project-overview__close" aria-label="Continue exploring">
           {overview.relatedNote && <Link to={overview.relatedNote.href}>{overview.relatedNote.label} →</Link>}
           <Link to={playgroundHref(project.slug)}>{PLAYGROUND_CTA} →</Link>

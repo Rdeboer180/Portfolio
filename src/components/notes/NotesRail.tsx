@@ -1,13 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Note, NOTES_BY_DATE } from '../../data/notes';
-
-const month = (iso: string) =>
-  new Date(`${iso.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+import { issueDate, Note, NOTES_BY_DATE } from '../../data/notes';
 
 /** Every month is an issue, newest first, holding its notes. */
 const ISSUES = NOTES_BY_DATE.reduce<{ name: string; notes: Note[] }[]>((issues, note) => {
-  const name = month(note.dateISO);
+  const name = issueDate(note);
   const last = issues[issues.length - 1];
   if (last?.name === name) last.notes.push(note);
   else issues.push({ name, notes: [note] });

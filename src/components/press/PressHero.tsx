@@ -28,7 +28,7 @@ const PressHero: React.FC = () => {
           </p>
           <p className="hero-intro__links">
             <a href="#projects" className="hero-intro__links-work">See the work <span aria-hidden="true">↓</span></a>
-            <Link to="/about#video" className="hero-intro__links-video">Watch how I work</Link>
+            <Link to="/about/#video" className="hero-intro__links-video">Watch how I work</Link>
           </p>
         </section>
         <section className="packstage" id="stage" aria-label="Foil card pack">
@@ -59,7 +59,7 @@ const PressHero: React.FC = () => {
               <div className="in">
                 <div className="row"><span>Card 02</span><b>RD</b></div>
                 <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="3" /><rect x="36" y="8" width="20" height="20" rx="3" /><rect x="8" y="36" width="20" height="20" rx="3" /><rect x="36" y="36" width="20" height="20" rx="10" /></svg>
-                <div><strong>Systems</strong><p>I matched retail components to the code in AEM and built one wholesale library for ten partners.</p></div>
+                <div><strong>Systems</strong><p>I matched retail components to the code in AEM and built one wholesale library for twelve partners.</p></div>
                 <div className="studySlot" />
                 <i className="scan" />
               </div>

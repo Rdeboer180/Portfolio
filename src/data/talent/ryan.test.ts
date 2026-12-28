@@ -135,10 +135,14 @@ describe('where the work shipped', () => {
     return to === '/demo/tire-fitment/';
   };
 
-  it('names only real skills, each holding points, with links that resolve', () => {
+  // A skill with no points still shows where it shipped: the number is a budget, the work is the evidence.
+  it('names only real skills, with links that resolve, and covers every skill that holds no points', () => {
+    Object.keys(RYAN_ALLOCATION).filter((id) => !RYAN_ALLOCATION[id]).forEach((id) => {
+      expect(RYAN_NODE_PROOF[id]).toBeTruthy();
+      expect(RYAN_NODE_NOTES[id]).toBeTruthy();
+    });
     Object.entries(RYAN_NODE_PROOF).forEach(([id, proofs]) => {
       expect(NODES[id]).toBeTruthy();
-      expect(RYAN_ALLOCATION[id]).toBeGreaterThan(0);
       expect(proofs.length).toBeGreaterThan(0);
       proofs.forEach((p) => {
         expect(resolves(p.to)).toBe(true);

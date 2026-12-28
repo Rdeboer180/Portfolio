@@ -108,5 +108,5 @@ export const HISTORY: Version[] = [
   },
 ];
 
-/** The row above the newest version: RYAN_OVERRIDES.quest, cut to a line. */
-export const NEXT_VERSION = 'Tie discovery and priorities to outcomes.';
+/** The row above the newest version, in Ryan's words (28 December 2026). */
+export const NEXT_VERSION = 'I’m exploring motion design. The story no longer needs to remain static.';

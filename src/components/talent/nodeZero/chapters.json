@@ -39,14 +39,14 @@
       "title": "Design systems",
       "word": "System",
       "lv": 12,
-      "line": "I learned to connect Figma to Storybook and design components for React.",
+      "line": "I learned to connect Figma to Storybook, then designed WheelRack: 200+ tokens and 50+ components for React.",
       "evidence": "I learned to connect Figma components to Storybook. On this site I can check the buttons against the same rules the code uses."
     },
     {
       "title": "Prototyping",
       "word": "Dive",
       "lv": 16,
-      "line": "I spent the last year building AI agents, plugins and internal tools. I wrote skills to teach my agents what I’d keep, what I’d cut and why.",
+      "line": "I shipped PlayDraft to the App Store and built agents, plugins and internal tools. I wrote skills to teach my agents what I’d keep, what I’d cut and why.",
       "evidence": "I built a harness so my agents can look up this site’s components. A check can flag the wrong orange. It can’t tell me if a card stole your attention. I play through that part myself."
     }
   ],

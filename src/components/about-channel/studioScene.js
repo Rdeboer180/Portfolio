@@ -6,8 +6,8 @@ import { INKS } from './illustrator';
 import { playImac } from './imacScene';
 
 const HOUSE = 'cubic-bezier(.2,.8,0,1)';
-const disc = 380;
-const wake = disc + 420 / .75;
+const disc = 320;
+const wake = disc + 900;
 const T = { disc, wake, splash: wake + 35, app: wake + 250, head: wake + 260,
   rows: wake + 400, drag: wake + 730, pick: wake + 1310 };
 

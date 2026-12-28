@@ -53,7 +53,7 @@ const PressHome: React.FC = () => {
         <PressSkills />
       </div>
       <FAQ />
-      <NextRow page to="/about" title="Ten picks that shaped how I work" meta="About" />
+      <NextRow page to="/about/" title="Ten picks that shaped how I work" meta="About" />
     </div>
   );
 };

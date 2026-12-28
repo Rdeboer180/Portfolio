@@ -111,13 +111,13 @@ export const DRAFTS: Record<string, DraftSpec> = {
       ['The Martian', '2015'], ['The Avengers', '2012'], ['Fight Club', '1999'], ['The Lion King', '1994'], ['The Empire Strikes Back', '1980'],
     ].map(([title, label]) => ({ title, label })),
   },
-  // the AirPods: a custom draft, Ryan's ten in his order (31 Oct)
+  // the AirPods: a custom draft, Ryan's ten, reordered 28 Dec
   podcasts: {
     title: 'My top 10 podcasts',
     pack: 'custom',
     picks: [
-      'The Fantasy Footballers', 'Rob Has a Podcast', 'Dive Radio', 'Late-Round Fantasy Football', 'Dynasty Nerds',
-      'I Will Teach You to Be Rich', 'Diabetech', 'Dive Club', 'The Daily', 'Mastering Diabetes',
+      'The Fantasy Footballers', 'Dive Club', 'Rob Has a Podcast', 'Dive Radio', 'Dynasty Nerds',
+      'Late-Round Fantasy Football', 'I Will Teach You to Be Rich', 'Diabetech', 'The Daily', 'Mastering Diabetes',
     ].map((title) => ({ title })),
   },
   // the Illustrator CS disc: a custom draft

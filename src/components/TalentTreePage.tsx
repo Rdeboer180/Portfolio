@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Footer from './Footer';
 import SiteNav from './SiteNav';
 import { SITE } from '../data/site';
@@ -20,6 +20,9 @@ const SCENE = { __html: shell };
 const TalentTreePage: React.FC = () => {
   const [history, setHistory] = useState(false);
   const navigate = useNavigate();
+  // The story starts at Level 1. A link from the résumé or a study asks for
+  // ?level=16, so the numbers it is checked against are today's.
+  const today = new URLSearchParams(useLocation().search).get('level') === '16';
   const host = useRef<HTMLDivElement>(null);
   usePageMeta({
     title: 'Skill tree | Ryan DeBoer',
@@ -29,8 +32,8 @@ const TalentTreePage: React.FC = () => {
   });
 
   useLayoutEffect(() => {
-    if (host.current) return mountNodeZero(host.current);
-  }, [history]);
+    if (host.current) return mountNodeZero(host.current, { today });
+  }, [history, today]);
 
   // The scene's links out go through the router.
   const follow = (event: React.MouseEvent) => {

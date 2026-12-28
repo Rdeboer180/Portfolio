@@ -22,11 +22,11 @@
 // The section's header, above the binder: the title alone (the badge pill
 // was retired, 11 Nov 2026), on the site's container.
 .case-binder__intro {
-  max-width: var(--container-max);
+  // the press sections' width, so every heading starts on one line
+  width: min(var(--container-max), 92vw);
   margin: 0 auto 48px;
-  padding: 0 $container-padding-x;
   // room for the binder's layer name, which sits over its selection frame
-  @media (min-width: 600px) { margin-bottom: 80px; }
+  @media (min-width: 460px) { margin-bottom: 80px; }
 }
 
 .case-binder__title {
@@ -62,16 +62,17 @@
     svg { width: 54px; height: 46px; translate: 0 var(--space-lg); }
   }
   // the binder runs 104px past this container from here up, and its sheet with it
-  @media (min-width: 1440px) and (hover: hover) { margin-right: 118px; }
+  @media (min-width: 1280px) and (hover: hover) { margin-right: 218px; }
+  @media (min-width: 1440px) and (hover: hover) { margin-right: 150px; }
 }
 
-// Until the binder mounts (a screen before it is seen), its slot holds about
+// Until the binder has drawn itself (its host is marked is-ready), its slot holds about
 // the room it will take, so nothing below it jumps when it arrives. Measured
 // on the open binder: 978px at 1440 wide, 817 at 1180, 972 at 1024, 1083 at
-// 820 and 1387 at 390; the binder's layout changes at 600, 1024 and 1180.
-.case-binder__slot:empty {
+// 820 and 1387 at 390; the binder's layout changes at 460, 1024 and 1180.
+.case-binder__slot:not(:has(> .is-ready)) {
   min-height: min(355vw, 1500px);
-  @media (min-width: 600px) { min-height: 132vw; }
+  @media (min-width: 460px) { min-height: 132vw; }
   @media (min-width: 1024px) { min-height: 95vw; }
   @media (min-width: 1180px) { min-height: min(68vw, 1100px); }
 }

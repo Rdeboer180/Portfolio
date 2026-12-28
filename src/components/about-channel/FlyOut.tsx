@@ -84,7 +84,7 @@ const BODY: Record<PickId, (props: DetailProps) => React.ReactNode> = {
   ),
   p09: () => (
     <>
-      <LoopVideo src="/images/work/command-taste/command-taste-film.mp4" poster="/images/work/command-taste/command-taste-film-poster.jpg" label="the Command Taste film" />
+      <LoopVideo src="/images/work/command-taste/command-taste-film.mp4" poster="/images/work/command-taste/command-taste-film-poster.webp" label="the Command Taste film" />
       <p className="fly__say">Command Taste keeps what I copy and turns the pieces I like into rules for my agents. The Mac app is live and the iPhone app is on TestFlight.</p>
       <div className="fly__links"><Go href="/work/command-taste/">See Command Taste</Go><Go href="/notes/ryan-design-taste-skill/">Read the skill note</Go></div>
     </>
@@ -101,7 +101,7 @@ const BODY: Record<PickId, (props: DetailProps) => React.ReactNode> = {
         ))}
         <li className="is-open"><span>1.11</span><b>On the clock</b><small>Open to remote roles (US)</small></li>
       </ol>
-      <Go href="/resume">Read my resume</Go>
+      <Go href="/resume/">Read my resume</Go>
     </>
   ),
 };

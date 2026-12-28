@@ -17,6 +17,8 @@ import { AUTHOR } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import ProjectOverview from './ProjectOverview';
+import StudyAsk from './StudyAsk';
+import StudyResults from './StudyResults';
 import FramedViewport from './FramedViewport';
 import Lightbox, { LightboxState } from './Lightbox';
 import { ProjectContext } from './ProjectBrand';
@@ -70,11 +72,13 @@ const CLIENT_PATTERN = /\bTire\s?Rack(?:’s|'s)?/g;
 // ANON_CLIENT, the descriptor that stands in for the client on a locked page,
 // now lives in data/projects.ts so the homepage navigator can use the same one.
 
+// My employer, not a client: Ryan is on staff there. A sentence can open on the name.
 const redactClient = (text: string, locked: boolean): string => {
   if (!locked) return text;
-  return text.replace(CLIENT_PATTERN, (match) =>
-    /(’s|'s)$/.test(match) ? 'the client’s' : 'the client'
-  );
+  return text.replace(CLIENT_PATTERN, (match, offset: number) => {
+    const word = offset === 0 || /[.!?]\s$/.test(text.slice(0, offset)) ? 'My employer' : 'my employer';
+    return /(’s|'s)$/.test(match) ? `${word}’s` : word;
+  });
 };
 
 
@@ -100,24 +104,19 @@ const CaseStudyLocked: React.FC<{ onUnlock: () => void }> = ({ onUnlock }) => (
           <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
         </svg>
       </span>
-      <h2 className="cs__locked-heading">Detailed case study available on request</h2>
+      <h2 className="cs__locked-heading">The rest opens with a password</h2>
       <p className="cs__locked-body">
-        This overview is public. Project screens and implementation details are password
-        protected because they include employer or client work.
+        The project screens and build details include employer work.
       </p>
       <div className="cs__locked-actions">
         <button type="button" className="btn btn--primary btn--md" onClick={onUnlock}>
           Enter password
         </button>
-        <Link to="/resume" className="text-link">The password is on my résumé <i aria-hidden="true">→</i></Link>
+        <a href={reviewHref('/resume/')} target="_blank" rel="noopener" className="text-link">It’s on my résumé <i aria-hidden="true">↗</i><span className="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
 );
-
-/** The three results a study opens on: its own numbers, every qualifier kept. */
-const leadMetrics = ({ metrics, leadMetrics: lead }: Project) =>
-  lead ? lead.flatMap((value) => metrics.filter((metric) => metric.value === value)) : metrics.slice(0, 3);
 
 /**
  * The beat — the one full-bleed moment a study earns. Mother-style scale
@@ -407,7 +406,7 @@ interface CaseStudyPageProps {
  */
 const OutcomeMetrics: React.FC<{ project: Project; locked: boolean }> = ({ project, locked }) => {
   // A locked page is short, and its header already shows the lead results.
-  const metrics = locked ? project.metrics.filter((metric) => !leadMetrics(project).includes(metric)) : project.metrics;
+  const metrics = locked ? project.metrics.slice(3) : project.metrics;
   return (
   <>
               {metrics.length > 0 && <div className="cs__results-grid">
@@ -576,19 +575,7 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
         {/* ==================== Header ==================== */}
         <header className="cs__header">
           <span className="cs__eyebrow">
-            Case Study
-            {project.stream && (
-              <span className={`cs__stream-chip cs__stream-chip--${project.stream} bracketed`}>
-                {project.stream === 'professional' ? 'Shipped' : 'Self-Built'}
-              </span>
-            )}
-            {project.stream && (
-              <span className="cs__stream-name">
-                {project.stream === 'professional'
-                  ? 'Professional & Published'
-                  : 'Passion-Driven Self Creation'}
-              </span>
-            )}
+            {project.stream === 'professional' ? 'Professional work' : 'Independent work'} · {project.year}
           </span>
           {/* The client is the thing under NDA — withheld until unlock. Every
               seoTitle is already client-neutral, so nothing indexable is lost. */}
@@ -601,6 +588,8 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
               <p className="cs__thesis-text">{redactClient(project.thesis, locked)}</p>
             </div>
           )}
+          {/* The results come before who the client is: a reader with ten seconds gets them. */}
+          <StudyResults metrics={project.metrics} text={(value) => redactClient(value, locked)} />
           {project.context && (
             <ProjectContext project={project} locked={locked} className="cs__context">
               {locked && project.publicContext ? project.publicContext : redactClient(project.context, locked)}
@@ -611,14 +600,6 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           )}
           {!locked && project.ownership && <p className="cs__ownership">{project.ownership}</p>}
           {project.slug === 'playdraft' && <PlayDraftLaunch />}
-          <dl className="cs__lead-results" aria-label="Results">
-            {leadMetrics(project).map((metric) => (
-              <div key={metric.label}>
-                <dt>{redactClient(metric.label, locked)}</dt>
-                <dd>{redactClient(metric.value, locked)}</dd>
-              </div>
-            ))}
-          </dl>
         </header>
 
         {project.publicPreview && (
@@ -714,7 +695,7 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
           <div className="cs__meta-item">
             <span className="cs__meta-label">Tools</span>
             <span className="cs__meta-value">{project.tools.join(', ')}</span>
-            <Link to="/talent-tree/" className="cs__meta-link text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
+            <Link to="/talent-tree/?level=16" className="cs__meta-link text-link">Where these sit on the skill tree <i aria-hidden="true">→</i></Link>
           </div>
           <div className="cs__meta-item">
             <span className="cs__meta-label">Timeline</span>
@@ -771,7 +752,7 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
                 {project.publicPlan && (
                   <section className="cs__section cs__section--alt cs__section--plan">
                     <div className="cs__section-header">
-                      <span className="cs__section-number">04</span>
+                      <span className="cs__section-number">02</span>
                       <span className="cs__micro-label">How It Came Together</span>
                       <h2 className="cs__section-heading">{SECTION_LABELS[3]}</h2>
                       {project.annotations?.approach && (
@@ -792,7 +773,8 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
                     floating under the lock panel. */}
                 <section className="cs__section cs__section--outcome">
                   <div className="cs__section-header">
-                    <span className="cs__section-number">{project.compactStory ? '03' : '05'}</span>
+                    {/* The overview counts its own sections, so a locked reader never meets a gap. */}
+                    <span className="cs__section-number">{project.publicPlan ? '03' : '02'}</span>
                     <span className="cs__micro-label">What Changed</span>
                     <h2 className="cs__section-heading">{SECTION_LABELS[4]}</h2>
                   </div>
@@ -1075,20 +1057,16 @@ const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, detailOnly = false 
             {project.slug === 'playdraft' && <PlayDraftDownload />}
           </>
 
-        {/* ==================== Continue — quiet close rail (every layout) ==================== */}
-        <aside className="cs__continue">
-          <span className={`cs__continue-label${project.compactStory ? '' : ' bracketed'}`}>{project.compactStory ? 'Ongoing notes' : 'In Progress'}</span>
-          <p className="cs__continue-body">
-            Case studies show the resolved work. The thinking behind it lands on LinkedIn first.
-          </p>
+        {/* ==================== Continue — the offer, then quieter ways on ==================== */}
+        <StudyAsk about={redactClient(project.title, locked)} />
+        <aside className="cs__continue" aria-label="More of the work">
           <div className="cs__continue-actions">
-            <a href={EMAIL_HREF} className="cs__continue-mail">Email me</a>
             <LinkedInLink label="Follow the work in progress" surface="case_study_close" />
             {/* the playground snippet this work grew into */}
             <Link to={playgroundHref(project.slug)} className="cs__continue-mail">
               {PLAYGROUND_CTA}
             </Link>
-            <Link to="/design-system" className="cs__continue-mail">
+            <Link to="/design-system/" className="cs__continue-mail">
               See this site&rsquo;s own design system
             </Link>
           </div>

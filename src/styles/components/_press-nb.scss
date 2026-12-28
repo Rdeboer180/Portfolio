@@ -33,7 +33,7 @@
   @media(max-width:760px) {
     .press-nb__sheet { padding:36px 0;width:90% }
     article h2 { font-size:24px }
-    small,label,select,output { font-size:11px }
+    small,label,select,output { font-size:12px }
     .all { font-size:14px }
   }
   & { background-color:var(--cool);background-image:radial-gradient(var(--line) .85px,transparent .85px);background-size:22px 22px }
@@ -93,7 +93,7 @@
   .book .flying article { height:100%;min-height:0 }
   .book article:before { content:'';position:absolute;left:40px;top:0;bottom:0;border-left:1px dashed var(--line) }
   .book .loose:before { display:none }
-  .book .folio { position:absolute;top:19px;right:-14px;background:var(--o);color:var(--p);font:700 12px Menlo,monospace;padding:6px 16px 6px 12px;border-radius:2px 4px 4px 2px }
+  .book .folio { position:absolute;top:19px;right:-14px;background:var(--deep);color:var(--p);font:700 12px Menlo,monospace;padding:6px 16px 6px 12px;border-radius:2px 4px 4px 2px }
   .book .loose .folio { background:var(--d) }
   .book .blank { display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
   .blank button { border-bottom:1px solid;padding:10px 0;font-weight:600 }

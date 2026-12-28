@@ -978,7 +978,7 @@ const SystemsInPractice: React.FC = () => {
             <button type="button" className="sip__link sip__link--button" onClick={openVideo} aria-haspopup="dialog">
               Watch how I work, 1:37
             </button>
-            <Link to="/design-system" className="sip__link">
+            <Link to="/design-system/" className="sip__link">
               The live system
             </Link>
           </div>

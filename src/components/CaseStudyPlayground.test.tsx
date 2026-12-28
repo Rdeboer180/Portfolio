@@ -150,7 +150,7 @@ test('locked studies carry the lock line in every layout, name no client, and ea
   expect(screen.getAllByText('Password protected')).toHaveLength(7);
   expect(container.textContent).not.toContain('Tire Rack');
   const rows = container.querySelectorAll<HTMLElement>('.case-playground__list .dam__item');
-  expect(within(rows[0]).getByText(`2023–2026 · ${ANON_CLIENT}`)).toBeInTheDocument();
+  expect(within(rows[0]).getByText(`2022–2026 · ${ANON_CLIENT}`)).toBeInTheDocument();
   expect(rows[0].tagName).toBe('A');
   expect(rows[0]).toHaveAttribute('aria-describedby', 'index-lock-wheelrack');
   expect(container.querySelector('#index-lock-wheelrack')).toHaveTextContent('Password protected');
