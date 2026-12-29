@@ -552,7 +552,9 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
 .pocket[hidden] { display: none !important; }
 /* raised, a card slides straight up out of its sleeve: no tip, no depth.
    The 4° tip-back read oddly under the holo (Ryan, 10 November 2026). */
-.pocket--raised { --lift: -10%; }
+/* An eighth, not a tenth: the front's edge then falls between a card's
+   subtitle and its art instead of through the subtitle (28 December 2026). */
+.pocket--raised { --lift: -12.5%; }
 .pocket__well {
   position: absolute; inset: 0; border-radius: 7px;
   background:
@@ -569,48 +571,60 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
   z-index: -1;
 }
 
-/* ---------- the sleeve (plastic) ---------- */
+/* ---------- the sleeve (plastic) ----------
+   Two layers, like a real one (Ryan, 28 December 2026: "the cases need 2
+   z-index points"). .sleeve is the back wall and its lip, always behind the
+   card, so a card's top edge pokes out in front of it. .sleeve__film is the
+   front, cut lower (--mouth): the card is under it from its shadow down,
+   seated or sliding out. */
+.sleeve, .sleeve__film { position: absolute; border-radius: 7px; pointer-events: none; }
 .sleeve {
-  position: absolute; inset: 0; border-radius: 7px; z-index: 3; pointer-events: none;
-  background:
-    /* two soft wrinkles, fixed to the plastic, each sleeve a different stretch of them */
-    linear-gradient(104deg, transparent 21%, rgba(255,255,255,.075) 23.5%, transparent 26%, transparent 61%, rgba(255,255,255,.05) 63%, transparent 65.5%),
-    /* edge reflections */
-    linear-gradient(to right, rgba(255,255,255,.22), transparent 7%, transparent 93%, rgba(255,255,255,.10)),
-    linear-gradient(to bottom, rgba(255,255,255,.18), transparent 6%, transparent 94%, rgba(0,0,0,.10)),
-    /* the plastic's own tint, blue-gray and faint */
-    linear-gradient(180deg, rgba(214,220,228,.11), rgba(214,220,228,.07));
-  background-size: 170% 100%, auto, auto, auto;
-  background-position: calc(var(--px) * -.31px) 0, 0 0, 0 0, 0 0;
+  --mouth: 15px;             /* how far below the pocket's top the front starts; a card starts at 10px */
+  inset: 0; z-index: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,.18), transparent 6%);
   border: 1px solid var(--weld);
   box-shadow:
     inset 0 0 0 1px rgba(255,255,255,.08),
     inset 0 0 0 4px rgba(0,0,0,.07),      /* welded perimeter, inner line */
     inset 0 0 0 5px rgba(255,255,255,.05),
     0 0 0 1px rgba(0,0,0,.5);
-  transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s linear var(--d-lift);
+  transition: transform 640ms var(--e-out), opacity 300ms ease;
 }
-/* a raised card stands in front of all the plastic, its own lip and its
-   shadow's included, from the first frame out (Ryan, 28 December 2026: "that
-   little lip should be behind the card"). The stacking drops back only once
-   the card has settled, and the lip's shade then fades in over it. */
-.pocket--raised .sleeve { z-index: 2; transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s; }
 .sleeve::before {            /* the lip: the open mouth at the top */
   content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 7px 7px 0 0;
   background: linear-gradient(to bottom, rgba(255,255,255,.34), rgba(255,255,255,.10) 55%, rgba(255,255,255,0));
   border-bottom: 1px solid rgba(255,255,255,.22);
 }
-.sleeve::after {             /* the lip's shadow onto whatever is inside */
-  content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 10px;
-  background: linear-gradient(to bottom, rgba(0,0,0,.46), rgba(0,0,0,.14) 35%, transparent);
-  transition: opacity 180ms ease var(--d-lift);
+.sleeve__film {
+  --mouth: 15px;
+  inset: var(--mouth) 1px 1px; z-index: 3; border-radius: 0 0 6px 6px;
+  background:
+    /* two soft wrinkles, fixed to the plastic, each sleeve a different stretch of them */
+    linear-gradient(104deg, transparent 21%, rgba(255,255,255,.075) 23.5%, transparent 26%, transparent 61%, rgba(255,255,255,.05) 63%, transparent 65.5%),
+    /* edge reflections */
+    linear-gradient(to right, rgba(255,255,255,.22), transparent 7%, transparent 93%, rgba(255,255,255,.10)),
+    linear-gradient(to bottom, transparent 94%, rgba(0,0,0,.10)),
+    /* the plastic's own tint, blue-gray and faint */
+    linear-gradient(180deg, rgba(214,220,228,.11), rgba(214,220,228,.07)),
+    /* and a 5% veil of the case, so what stands out of it reads 5% stronger
+       (Ryan, 28 December 2026) */
+    linear-gradient(rgba(58,62,69,.05), rgba(58,62,69,.05));
+  background-size: 170% 100%, auto, auto, auto, auto;
+  background-position: calc(var(--px) * -.31px) 0, 0 0, 0 0, 0 0, 0 0;
+  transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s linear var(--d-lift);
 }
-.pocket--raised .sleeve::after { opacity: 0; transition: none; }
-/* Let the clear lip catch the light above a seated card. Empty pockets
-   keep their single thin seam. */
-.pocket[data-i] .sleeve::before {
-  box-shadow: inset 0 -2px 0 rgba(255,255,255,.32), 0 2px 2px rgba(6,7,9,.34);
+/* a raised card is over its neighbours' plastic (4) and under its own front */
+.pocket--raised .sleeve__film, .pocket.is-flying .sleeve__film { z-index: 5; transition: transform 640ms var(--e-out), opacity 300ms ease, z-index 0s; }
+/* no room to clear the mouth: the card is picked up through a front that thins out */
+.pocket.is-picked .sleeve__film { opacity: 0; transition: opacity 110ms linear 130ms, z-index 0s; }
+.sleeve__film::before {      /* the front's cut edge, catching the light, and its shadow on the card */
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 11px;
+  background:
+    linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(0,0,0,.46), rgba(0,0,0,.14) 35%, transparent) 0 1px / 100% 10px no-repeat;
 }
+/* Empty pockets keep their single thin seam. */
+.pocket--empty .sleeve__film::before { content: none; }
 /* ---------- the one light: sheets over the whole page ----------
    .binder__light is the lamp's falloff and never moves. The other three are
    drawn once and slid with transforms (set from script), so the compositor
@@ -781,9 +795,9 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
 .leaf__sheen {               /* the lamp sliding off the plastic as the sheet tilts */
   background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.07) 30%, rgba(255,255,255,.2) 50%, rgba(255,255,255,.07) 70%, rgba(255,255,255,0) 100%);
 }
-.stage--no-sleeve .sleeve, .stage--no-sleeve .binder__gloss { opacity: 0; }
+.stage--no-sleeve .sleeve, .stage--no-sleeve .sleeve__film, .stage--no-sleeve .binder__gloss { opacity: 0; }
 .stage--exploded .binder__gloss { transform: translate(26px, -24px) rotate(-1.5deg); }
-.stage--exploded .sleeve { transform: translate(26px, -24px) rotate(-1.5deg); }
+.stage--exploded .sleeve__film { transform: translate(26px, -24px) rotate(-1.5deg); }
 .stage--exploded .pocket:not(.is-flying) .card { transform: translate(-6px, 10px) !important; }
 
 /* ---------- the card ---------- */
@@ -832,6 +846,21 @@ html.binder-open .home-hero { display: block; padding-block: 64px 48px; }
   -webkit-tap-highlight-color: transparent;
 }
 .pocket--raised .card { z-index: 4; transition: transform var(--d-lift) var(--e-out), z-index 0s; }
+/* On the homepage a raised card stands above the page's dimming too (z 6),
+   which stops at the binder's top edge and drew a step across the card where
+   it rose past it. It carries its own piece of that light instead, the same
+   sheet at the same place, and lets go of it as it flies off. */
+:host .pocket--raised .card { z-index: 7; }
+:host .pocket--raised .sleeve__film, :host .pocket.is-flying .sleeve__film { z-index: 8; }
+:host .card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle farthest-corner at calc(var(--kx) * 100%) calc(var(--ky) * 100%),
+    transparent 0%, rgba(0,0,0,.012) 18%, rgba(0,0,0,.067) 50%, rgba(0,0,0,.118) 100%)
+    var(--ox) var(--oy) / calc(var(--bw) * 1px) calc(var(--bh) * 1px) no-repeat;
+  opacity: 0; transition: opacity 0s linear var(--d-lift);
+}
+:host .pocket--raised .card::after { opacity: 1; transition: none; }
+:host .pocket.is-flying .card::after { opacity: 0; transition: opacity 240ms linear; }
 .card { display: block; color: inherit; text-decoration: none; -webkit-user-drag: none; }
 .card:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--signal); }
 @media (forced-colors: active) { .card:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; } }
@@ -901,7 +930,8 @@ html.is-unlocked .cf-lock__open { display: contents; }
     linear-gradient(90deg, var(--card-ink), var(--paper) 13%, var(--silver-2) 23%, var(--silver-4) 48%, var(--steel-dark) 53%, var(--steel) 61%, var(--page-2) 84%, var(--card-ink) 90%);
 }
 .card__edge {
-  position: absolute; top: 0; bottom: 0; width: var(--stock, 3px); left: 0;
+  /* the straight part of the side only: past it the corner has turned away */
+  position: absolute; top: 7px; bottom: 7px; width: var(--stock, 3px); left: 0;
   transform: translateX(-50%) rotateY(-90deg);
 }
 .card__edge--r { left: auto; right: 0; transform: translateX(50%) rotateY(90deg); }
@@ -948,8 +978,8 @@ html.is-unlocked .cf-lock__open { display: contents; }
   padding: calc(var(--cw) * .012) calc(var(--cw) * .016) calc(var(--cw) * .016);
 }
 .cf-index {
-  font: 600 max(12px, calc(var(--cw) * .044))/1 var(--font-mono); color: var(--card-ink-2); letter-spacing: 0;
-  align-self: start; margin-top: calc(var(--cw) * .012);
+  font: 600 calc(var(--cw) * .034)/1 var(--font-mono); color: var(--card-ink-2); letter-spacing: .02em;
+  align-self: start; margin-top: calc(var(--cw) * .016);
 }
 .cf-title .cf-name {
   display: block;   /* not a heading: the card is one button, and its label names it */
@@ -957,14 +987,13 @@ html.is-unlocked .cf-lock__open { display: contents; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .cf-title--m .cf-name { font-size: calc(var(--cw) * .06); }
-.cf-title--n .cf-name { font-size: calc(var(--cw) * .054); }
-.cf-title--x .cf-name { font-size: calc(var(--cw) * .051); }
+.cf-title--n .cf-name { font-size: calc(var(--cw) * .046); }
 .cf-title--w .cf-name {
   font-size: calc(var(--cw) * .052); line-height: 1.08; white-space: normal;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
 .cf-title p {
-  margin: calc(var(--cw) * .008) 0 0; font: 500 max(12px, calc(var(--cw) * .045))/1.15 var(--font-body); color: var(--card-ink-2);
+  margin: calc(var(--cw) * .008) 0 0; font: 500 calc(var(--cw) * .033)/1.15 var(--font-body); color: var(--card-ink-2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .cf-type {
@@ -994,32 +1023,35 @@ html.is-unlocked .cf-lock__open { display: contents; }
   display: inline-flex; align-items: center; gap: calc(var(--cw) * .012);
   padding: calc(var(--cw) * .011) calc(var(--cw) * .022) calc(var(--cw) * .011) calc(var(--cw) * .016);
   border-radius: 999px; background: rgba(14, 18, 24, .82); color: #fff;
-  font: 600 max(12px, calc(var(--cw) * .044))/1 var(--font-body); letter-spacing: 0;
+  font: 600 calc(var(--cw) * .026)/1 var(--font-body); letter-spacing: .01em;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.35);
 }
-.cf-lock svg { width: calc(var(--cw) * .046); height: calc(var(--cw) * .046); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cf-lock svg { width: calc(var(--cw) * .032); height: calc(var(--cw) * .032); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .cf-stats {
   list-style: none; margin: calc(var(--cw) * .02) 0 0; padding: 0 calc(var(--cw) * .024);
   display: flex; flex-direction: column;
   flex: 1; min-height: 0;
-  border-radius: 4px; background: rgba(255,255,255,.5);   /* one pane, so 12px labels hold 4.5:1 on the shimmer */
+  border-radius: 4px; background: rgba(255,255,255,.5);   /* one pane, so small labels hold 4.5:1 on the shimmer */
 }
-/* Three quiet rows: the figure, then what it is. The card's name is the only
+/* Three quiet rows, read like a Pokemon card's attacks: the words on the left,
+   the figure on the right edge (Ryan, 28 December 2026). The card's name is the only
    heavy type on the card (Ryan, 28 December 2026), so a figure is lighter than
-   the smallest name and never larger. */
+   the smallest name and never larger. Every size on the card is a share of its
+   width with no pixel floor, at Ryan's word the same day. A figure is three
+   characters at most (build-cards.mjs checks), which is what its column holds. */
 .cf-stats li {
-  display: grid; grid-template-columns: calc(var(--cw) * .335) minmax(0, 1fr); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cw) * .115); align-items: center;
   flex: 1 1 0; min-height: 0; column-gap: calc(var(--cw) * .026);
 }
 .cf-stats li + li { border-top: 1px solid rgba(20,22,26,.14); }
 .cf-stats .v {
-  font: 600 max(12.5px, calc(var(--cw) * .047))/1.2 var(--font-body); font-variant-numeric: tabular-nums;
-  color: var(--card-ink); white-space: nowrap;
+  font: 600 calc(var(--cw) * .046)/1.2 var(--font-body); font-variant-numeric: tabular-nums;
+  color: var(--card-ink); white-space: nowrap; text-align: right;
 }
 .cf-stats .l {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  font: 400 max(12px, calc(var(--cw) * .044))/1.22 var(--font-body); color: var(--card-ink-2);
+  font: 500 calc(var(--cw) * .034)/1.22 var(--font-body); color: var(--card-ink-2);
 }
 /* a protected study's figures show on its card, as its page shows them; only
    the screens are behind the password (Ryan, 27 December; was locked from 22 October) */
@@ -1027,13 +1059,14 @@ html.is-unlocked .cf-lock__open { display: contents; }
   display: flex; justify-content: space-between; align-items: center; gap: calc(var(--cw) * .03);
   margin-top: calc(var(--cw) * .02);
   padding: calc(var(--cw) * .014) calc(var(--cw) * .02) calc(var(--cw) * .004);
-  font: 500 max(12px, calc(var(--cw) * .044))/1.1 var(--font-body); white-space: nowrap; color: var(--card-ink);
+  font: 700 calc(var(--cw) * .027)/1 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--card-ink-2);
   border-top: 1px solid rgba(20,22,26,.18);
 }
 
 /* Four to a page on a big phone leaves a card 170 to 240px wide: its name, its
    art and its first result, at a size that reads. The study has the rest. */
 @media (min-width: 460px) and (max-width: 679px) {
+  .pocket--raised { --lift: -20%; }   /* the header is a bigger share of a small card; in pixels it rises as far */
   .cf-index, .cf-title p, .cf-stats li:nth-child(n + 2), .cf-foot { display: none; }
   .cf-head { grid-template-columns: minmax(0, 1fr) auto; height: calc(var(--cw) * .25); padding-inline: calc(var(--cw) * .03) 0; }
   .cf-title .cf-name {
@@ -1046,8 +1079,9 @@ html.is-unlocked .cf-lock__open { display: contents; }
   .cf-lock__shut { font-size: 0; }
   .cf-lock svg { width: 14px; height: 14px; }
   .cf-stats { padding-inline: calc(var(--cw) * .03); }
-  .cf-stats li { grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: 2px; }
+  .cf-stats li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
   .cf-stats .v { font-size: max(13px, calc(var(--cw) * .07)); }
+  .cf-stats .l { font-size: 12px; -webkit-line-clamp: 4; }
 }
 
 /* ---------- holo themes: each card takes its hue from its hero ----------
@@ -1164,10 +1198,10 @@ html.is-unlocked .cf-lock__open { display: contents; }
 }
 
 /* ---------- reduced motion ---------- */
-.stage--rm .card, .stage--rm .card__shadow, .stage--rm .card__shadow::before, .stage--rm .card__shadow::after, .stage--rm .sleeve { transition: none !important; }
+.stage--rm .card, .stage--rm .card::after, .stage--rm .card__shadow, .stage--rm .card__shadow::before, .stage--rm .card__shadow::after, .stage--rm .sleeve, .stage--rm .sleeve__film { transition: none !important; }
 .stage--rm .card--nudge { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .card, .card__shadow, .card__shadow::before, .card__shadow::after, .sleeve { transition: none !important; }
+  .card, :host .card::after, .card__shadow, .card__shadow::before, .card__shadow::after, .sleeve, .sleeve__film { transition: none !important; }
   .card--nudge { animation: none; }
 }
 
@@ -1332,8 +1366,8 @@ html.is-unlocked .cf-lock__open { display: contents; }
 }
 .fo-insert__card { position: absolute; left: 10px; top: 10px; z-index: 2; transform-origin: 0 0; opacity: 0; --ry: 0deg; }
 .fo-insert__card.is-seated { opacity: 1; }
-.fo-insert .sleeve { z-index: 3; transition: none; }
-/* the copy of that plastic over the card in flight, placed from script */
+.fo-insert .sleeve, .fo-insert .sleeve__film { transition: none; }
+/* the copy of its front over the card in flight, placed from script */
 .fo-plastic { position: fixed; inset: auto; z-index: 51; opacity: 0; transition: none; --px: 0; }
 /* On the homepage the card flies over the site's own panel, a modal dialog
    in the browser's top layer, so the card (and the plastic over it) fly as
@@ -1608,7 +1642,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <div class="chips">
       <span class="chip">Cards <b>12, in work order</b></span>
       <span class="chip">Light <b>one source for the page</b></span>
-      <span class="chip">Hover <b>lifts 10%</b></span>
+      <span class="chip">Hover <b>lifts 12.5%</b></span>
       <span class="chip">Click <b>tucks into the study</b></span>
       <span class="chip">Spine <b>work by discipline</b></span>
       <span class="chip">Locked <b>7 professional studies</b></span>
@@ -1757,7 +1791,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   <div class="fo-article" id="foArticle"></div>
 </aside>
 
-<div class="sleeve fo-plastic" id="foPlastic" aria-hidden="true"></div>
+<div class="sleeve__film fo-plastic" id="foPlastic" aria-hidden="true"></div>
 
 <dialog class="lock-dialog" id="lockDialog" aria-labelledby="lockTitle" aria-describedby="lockBody">
   <div class="lock-dialog__sleeve" id="lockSleeve" aria-hidden="true"></div>
@@ -1787,7 +1821,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <ul>
       <li><b>One light for the whole page.</b> A lamp hangs over the middle of the binder, and sheets lie over every pocket at once: one dims the page away from the lamp, and three slide with its reflection, a band of light, the rainbow the foil throws round it and the glare on the plastic. The rainbow falls only on the cards' foil, never on the art. Each card's own film and glitter are laid across the binder, so neighbours continue one sheet of foil.</li>
       <li><b>The pointer tilts the page.</b> The reflection slides the opposite way, so it crosses the binder card by card and never sits on the card you are pointing at. Left alone, the page sways and the reflection drifts round every card.</li>
-      <li><b>Hover lifts a card a tenth of the way out.</b> It rises 10% and stands in front of the plastic from the first frame, so the lip never crosses its title.</li>
+      <li><b>Hover lifts a card an eighth of the way out.</b> Its top stands in front of the sleeve's lip; from the front's edge down it stays under the plastic, so what is out reads a little stronger.</li>
       <li><b>The card you click is the card at the top of the study.</b> It turns once on its way to the panel, its back (the intro video's first frame) flashing past, and tucks into the panel's own sleeve under its plastic. Beside the video, the reel then draws out from behind it. Close plays it in reverse.</li>
       <li><b>The spine is the work's index.</b> On desktop the binder's spine lists All work, Product Design, System Design and AEM, as the site files them; a short page keeps its empty sleeves. Below desktop the same tabs run along the cover's top edge.</li>
       <li><b>Every word is real copy.</b> The cards and the panel come from the project data through a build script; the panel uses the same fields as the site's fly-out.</li>
@@ -1863,7 +1897,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   // ---- cards, from cards.js ----
   // a protected card shows its numbers too: they are public, only the screens are not
   const statRow = (s) => `
-    <li><span class="v">${esc(s.value)}</span> <span class="l">${esc(s.label)}</span></li>`;
+    <li><span class="l">${esc(s.label)}</span> <span class="v">${esc(s.value)}</span></li>`;
   const frontHTML = (c, i) => `
     <div class="face face--front">
       <div class="face__holo"></div>
@@ -1916,6 +1950,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
       <p class="sr-only" id="card-stats-${i}">${statsOf(c)}</p>
       <div class="card__shadow" aria-hidden="true"></div>
       <div class="sleeve" aria-hidden="true"></div>
+      <div class="sleeve__film" aria-hidden="true"></div>
     </div>`).join('');
 
   const pockets = [...grid.querySelectorAll('.pocket')];
@@ -1925,6 +1960,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
     <div class="pocket pocket--empty" aria-hidden="true" hidden>
       <div class="pocket__well"></div>
       <div class="sleeve"></div>
+      <div class="sleeve__film"></div>
     </div>`).join(''));
   const blanks = [...grid.querySelectorAll('.pocket--empty')];
 
@@ -1948,7 +1984,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
   const spineTabs = [...document.querySelectorAll('.spine__tab')];
   const parts = pockets.map((p) => ({
     pocket: p, card: p.querySelector('.card'), body: p.querySelector('.card__body'),
-    shadow: p.querySelector('.card__shadow'), sleeve: p.querySelector('.sleeve'),
+    shadow: p.querySelector('.card__shadow'), film: p.querySelector('.sleeve__film'),
     backFoil: p.querySelector('.face--back .face__foil'),
     front: p.querySelector('.face--front'), back: p.querySelector('.face--back'),
   }));
@@ -2085,7 +2121,7 @@ kbd { font: 600 11px/1 var(--font-mono); padding: 2px 5px; border: 1px solid var
         const x0 = Math.max(cx0, r.x), y0 = Math.max(top, r.y), x1 = Math.min(cx1, r.x + r.w), y1 = Math.min(cy1, r.y + r.h);
         return x1 > x0 && y1 > y0 ? `M${x0} ${y0}H${x1}V${y1}H${x0}Z` : '';
       };
-      geo.slots.forEach((r) => { sleeves += cut(r); });
+      geo.slots.forEach((r, el) => { if (el !== p) sleeves += cut(r); });
       geo.faces.forEach((o, el) => { if (el !== p) d += cut(o); });
     });
     const key = `${geo.bw}x${geo.bh}|${d}|${sleeves}`;
@@ -2347,7 +2383,7 @@ precision mediump float;
 #endif
 varying vec2 v;
 uniform vec2 uRes; uniform vec2 uLight; uniform vec2 uOptic; uniform float uTime; uniform float uMove;
-uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleN;
+uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleOwner[3]; uniform float uHoleN;
 float g(float x, float w){ return exp(-(x * x) / (w * w)); }
 float rrect(vec2 p, vec4 r, float rad){ vec2 q = abs(p - (r.xy + r.zw * .5)) - (r.zw * .5 - rad); return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - rad; }
 void main(){
@@ -2384,16 +2420,19 @@ void main(){
   // a fixed dither, half a step of 8-bit either way: these gradients are faint
   // enough to fall into visible bands, and bands crawl (flicker) as the lamp moves
   float dn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
-  // the light falls on the sleeves only, less wherever a raised card stands over them
+  // the light falls on the sleeves only, less wherever a raised card stands over
+  // another pocket's plastic (it rides over its neighbours, under its own front)
   float m = 0.;
   for (int k = 0; k < 12; k++) {
     if (float(k) >= uSlotN) break;
     float cov = clamp(.5 - rrect(px, uSlot[k], 5.5) * .5, 0., 1.);
     for (int j = 0; j < 3; j++) {
       if (float(j) >= uHoleN) break;
-      vec4 h = uHole[j];
-      vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
-      cov *= 1. - o.x * o.y;
+      if (abs(uHoleOwner[j] - float(k)) > .5) {
+        vec4 h = uHole[j];
+        vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
+        cov *= 1. - o.x * o.y;
+      }
     }
     m = max(m, cov);
   }
@@ -2420,7 +2459,7 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleOwner', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     sheet.prepend(canvas);
     stage.classList.add('stage--flair');
     const SCALE = .5;
@@ -2428,7 +2467,7 @@ void main(){
     const W = 4.4, ZETA = .86;                 // the spring home: a slower return with little overshoot
     let raf = 0, running = false, last = 0;
     let pos = [...LAMP], vel = [0, 0], kick = [0, 0], steelY = -1, move = 0;
-    const slotArr = new Float32Array(48), holeArr = new Float32Array(12);
+    const slotArr = new Float32Array(48), holeArr = new Float32Array(12), ownArr = new Float32Array(3), owners = new Map();
     // scrolling throws the light: down the page as the page goes up, a little across
     let lastScroll = window.scrollY;
     const onScroll = () => {
@@ -2476,16 +2515,17 @@ void main(){
       // the sleeves, half a pixel and a bit in (the canvas is half size, so its
       // edge is soft), and the raised cards where they are this frame, a pixel out
       let n = 0;
-      geo.slots.forEach((q) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); n++; } });
+      owners.clear();
+      geo.slots.forEach((q, el) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); owners.set(el, n); n++; } });
       let hn = 0;
       lifted.forEach((p) => {
         if (hn >= 3 || p.classList.contains('is-flying') || p.classList.contains('is-open')) return;
         const cb = p.querySelector('.card').getBoundingClientRect();
         holeArr.set([(cb.left - r.left) * kx - 1, (cb.top - r.top) * ky - 1, cb.width * kx + 2, cb.height * ky + 2], hn * 4);
-        hn++;
+        ownArr[hn] = owners.get(p) ?? -1; hn++;
       });
       gl.uniform4fv(U.uSlot, slotArr); gl.uniform1f(U.uSlotN, n);
-      gl.uniform4fv(U.uHole, holeArr); gl.uniform1f(U.uHoleN, hn);
+      gl.uniform4fv(U.uHole, holeArr); gl.uniform1fv(U.uHoleOwner, ownArr); gl.uniform1f(U.uHoleN, hn);
       gl.uniform2f(U.uRes, size.w, size.h);
       gl.uniform2f(U.uLight, pos[0], pos[1]);
       gl.uniform2f(U.uOptic, (innerWidth / 2 - r.left) * kx, (innerHeight / 2 - r.top) * ky);
@@ -3142,7 +3182,7 @@ void main(){
     } else { syncLanded(); syncSway(); }   // the sheet that just came down lies on the cover
   }
 
-  // ---- hover: a card slips a tenth of the way out of its sleeve ----
+  // ---- hover: a card slips an eighth of the way out of its sleeve ----
   // A pointer or pen over the pocket raises it, and so does keyboard focus.
   // A card's back (the study's intro frame) only shows once it turns over, so
   // it loads when the card is raised or opened, and the visible sheet once it is
@@ -3381,7 +3421,8 @@ void main(){
           <div class="fo-insert">
             <div class="fo-insert__well"></div>
             <div class="fo-insert__card" aria-hidden="true"><div class="card__body">${frontHTML(c, 0)}</div></div>
-            <div class="sleeve fo-insert__sleeve" aria-hidden="true"></div>
+            <div class="sleeve" aria-hidden="true"></div>
+            <div class="sleeve__film fo-insert__film" aria-hidden="true"></div>
           </div>`;
     // the reel's insert: three panels of the intro's first frame, folded
     const face = (back) => `<i class="fo-fold__front"></i><i class="fo-fold__shade"></i>${back ? '<i class="fo-fold__back"></i><i class="fo-fold__shade fo-fold__shade--back"></i>' : ''}`;
@@ -3480,9 +3521,9 @@ void main(){
   // paused frame is any point on it and slow motion is one multiplier.
   //
   // Stacking: pockets make no stacking context, so these all share the root
-  // context. Seated: card 2, sleeves 3, the light 6 to 9. While the card
-  // slides out it rises to 4 under its own sleeve at 5, so it stays under the
-  // plastic and the lamp; once clear it jumps to 50, over the panel (46) and
+  // context. Seated: the sleeve's back and lip 0, card 2, the sleeve's front 3,
+  // the light 6 to 9. While the card slides out it rises to 4 under its own
+  // front at 5, so it stays under the plastic and the lamp; once clear it jumps to 50, over the panel (46) and
   // the scrim (44). The panel's sleeve lives inside the panel, under the card
   // in flight, so while the card tucks in a copy of that plastic (.fo-plastic,
   // 51) lies over it; once seated, the copy of the card in the panel's sleeve
@@ -3494,7 +3535,9 @@ void main(){
   // to leave, and the panel waits for the card (24 Oct).
   const CLOSE_PACE = .6;
   const LIFT_END = .18, HANDOFF = .69, DROP = .7;      // the unfold (last pass), as fractions of its clock
-  const RAISE = .1;   // a raised card stands a tenth of its height out of its sleeve (.pocket--raised's --lift)
+  // a raised card stands an eighth of its height out of its sleeve, a small one
+  // a fifth (.pocket--raised's --lift)
+  const raiseBy = () => (window.matchMedia('(min-width: 460px) and (max-width: 679px)').matches ? .2 : .125);
   let running = [];
   const clearRunning = () => { running.forEach((a) => a.cancel()); running = []; };
   const settled = (anims) => Promise.all(anims.map((a) => a.finished.catch(() => {})));
@@ -3592,9 +3635,35 @@ void main(){
     const fold = foldKind(frame, sleeve.ins);
     return { g: meetSleeve(p, sleeve.ins, sleeve.s), ins: sleeve.ins, frame, fold, clock: clockFor(fold) };
   };
-  const placePlastic = (r) => Object.assign(plastic.style, {
-    left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`,
-  });
+  // the front of the study's sleeve, whose sleeve box is r (.sleeve__film's inset)
+  const placeFront = (el, r) => {
+    const mouth = parseFloat(getComputedStyle(plastic).getPropertyValue('--mouth'));
+    Object.assign(el.style, {
+      left: `${r.left + 1}px`, top: `${r.top + mouth}px`, width: `${r.width - 2}px`, height: `${r.height - mouth - 1}px`,
+    });
+  };
+  const placePlastic = (r) => placeFront(plastic, r);
+  // On the homepage a card in flight is in the top layer, over everything, so
+  // as it leaves its pocket or slides home a copy of the pocket's front goes up
+  // there too and lies over it. The copy and the real front trade places: only
+  // one of them shows at a time.
+  let cover = null, covering = [];
+  const uncover = () => { covering.forEach((x) => x.cancel()); covering = []; cover?.remove(); cover = null; };
+  const coverPocket = (p) => {
+    uncover();
+    if (!ON_HOME) return null;
+    cover = plastic.cloneNode(false);
+    ['id', 'popover', 'style'].forEach((k) => cover.removeAttribute(k));
+    plastic.after(cover);
+    cover.style.setProperty('--px', getComputedStyle(p.pocket).getPropertyValue('--px'));
+    placeFront(cover, p.pocket.getBoundingClientRect());
+    toTop(cover, { x: 0, y: 0, w: 0, h: 0 });
+    return cover;
+  };
+  const showOver = (p, stops, opts) => [
+    cover.animate(stops.map(([offset, on]) => ({ offset, opacity: on })), opts),
+    p.film.animate(stops.map(([offset, on]) => ({ offset, opacity: 1 - on })), opts),
+  ];
   // How far the card rises before it travels: clear of the sleeve's mouth when
   // the screen has room above it; otherwise as high as the screen allows, and
   // it is picked up off the plastic (a 5% lift toward the viewer) from there.
@@ -3660,14 +3729,23 @@ void main(){
     { offset: 1, opacity: 1, transform: 'translateY(0)' },
   ], opts);
   const fadeOut = (el, to, opts) => el.animate([{ offset: 0, opacity: 1 }, { offset: to, opacity: 0 }, { offset: 1, opacity: 0 }], opts);
+  const frontNow = (p) => +getComputedStyle(cover || p.film).opacity;
   // Lifting out of the binder is the same in every layout.
-  const liftAnimations = (p, out, fromY, end, opts, gone = .3) => [
+  const liftAnimations = (p, out, fromY, end, opts, picked, gone = .3) => [
     p.shadow.animate([
       { offset: 0, ...shadowAt(fromY), zIndex: 3 },
       { offset: end, transform: `translate(2px, ${out + 10}px) scale(1.05)`, opacity: .35, zIndex: 3 },
       { offset: gone, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
     ], opts),
+    // under its sleeve's front all the way up; picked up before it is clear,
+    // it comes through a front that thins out over the last of the lift
+    ...((f) => (coverPocket(p) ? showOver(p, [[0, f], [end, 0], [1, 0]], opts)
+      : [p.film.animate([
+        { offset: 0, zIndex: 5, opacity: f }, { offset: end * .55, zIndex: 5, opacity: f },
+        { offset: end, zIndex: 5, opacity: picked ? 0 : 1 }, { offset: end + .001, zIndex: 3, opacity: picked ? 0 : 1 },
+        { offset: Math.min(1, end + .12), zIndex: 3, opacity: 1 }, { offset: 1, zIndex: 3, opacity: 1 },
+      ], opts)]))(frontNow(p)),
   ];
   const panelIn = ({ from, to, scrim: [s0, s1], fade: [f0, f1] }, opts) => ON_HOME ? [] : [
     flyout.animate([
@@ -3712,7 +3790,7 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 1 }, { offset: .58, opacity: 1 }, { offset: HANDOFF, opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
-      ...liftAnimations(p, out, fromY, LIFT_END, opts),
+      ...liftAnimations(p, out, fromY, LIFT_END, opts, pick > 1),
       ...panelIn({ from: LIFT_END, to: .6, scrim: [.14, .5], fade: [.6, .9] }, opts),
       foFrame().animate([
         { offset: 0, opacity: .004, clipPath: g.clip },
@@ -3728,7 +3806,7 @@ void main(){
     const r = foFrame().getBoundingClientRect();
     const top = Math.min(Math.max(r.top, -r.height), window.innerHeight);
     const g = meet(p, { left: r.left, top, width: r.width, height: r.height }, c.back.intro.focus);
-    const endY = raised ? -RAISE * g.cr.h : 0;
+    const endY = raised ? -raiseBy() * g.cr.h : 0;
     const { out, pick } = rise(g.cr, endY);
     return [
       foFrame().animate([
@@ -3749,7 +3827,7 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 0 }, { offset: .24, opacity: 0 }, { offset: .34, opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
-      ...dropAnimations(p, out, endY, raised, DROP, opts),
+      ...dropAnimations(p, out, endY, raised, DROP, opts, pick > 1),
       ...panelOut({ from: .22, to: .62, scrim: [.3, .7], fade: .15 }, opts),
     ];
   };
@@ -3812,7 +3890,7 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 1 }, { offset: at(FOLD_MS.spin[1] - 80), opacity: 1 }, { offset: land, opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
-      ...liftAnimations(p, out, fromY, at(FOLD_MS.lift), opts),
+      ...liftAnimations(p, out, fromY, at(FOLD_MS.lift), opts, pick > 1),
       ...panelIn({ from: at(FOLD_MS.lift), to: at(1140), scrim: [at(260), at(950)], fade: [at(1140), at(1700)] }, opts),
       gate.animate([
         { offset: 0, visibility: 'hidden' }, { offset: shown, visibility: 'hidden' }, { offset: shown + .001, visibility: 'visible' },
@@ -3839,7 +3917,7 @@ void main(){
     const r = foFrame().getBoundingClientRect();
     const top = Math.min(Math.max(r.top, -r.height), window.innerHeight);
     const g = meet(p, { left: r.left, top, width: r.width, height: r.height }, 0);
-    const endY = raised ? -RAISE * g.cr.h : 0;
+    const endY = raised ? -raiseBy() * g.cr.h : 0;
     const { out, pick } = rise(g.cr, endY);
     const { gate, p1, p2 } = foldGeometry(g);
     const swap = at(560), drop = at(1340);
@@ -3865,17 +3943,25 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 0 }, { offset: swap, opacity: 0 }, { offset: at(700), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
-      ...dropAnimations(p, out, endY, raised, drop, opts),
+      ...dropAnimations(p, out, endY, raised, drop, opts, pick > 1),
       ...panelOut({ from: at(420), to: at(1150), scrim: [at(560), at(1350)], fade: at(300) }, opts),
     ];
   };
   // Dropping back into the binder is the same in every layout.
-  const dropAnimations = (p, out, endY, raised, from, opts) => [
+  const dropAnimations = (p, out, endY, raised, from, opts, picked) => [
     p.shadow.animate([
       { offset: 0, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: from, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, ...shadowAt(endY), zIndex: 3 },
     ], opts),
+    // back under its sleeve's front; put down from above it when there was no
+    // room to come in at the mouth, so the front settles over it instead
+    ...(coverPocket(p) ? showOver(p, picked ? [[0, 0], [from, 0], [from + (1 - from) * .45, 1], [1, 1]] : [[0, 0], [from, 0], [from + .001, 1], [1, 1]], opts)
+      : [p.film.animate([
+      { offset: 0, zIndex: 3, opacity: 1 }, { offset: Math.max(0, from - .12), zIndex: 3, opacity: 1 },
+      { offset: from, zIndex: 3, opacity: picked ? 0 : 1 }, { offset: from + .001, zIndex: 5, opacity: picked ? 0 : 1 },
+      { offset: from + (1 - from) * .45, zIndex: 5, opacity: 1 }, { offset: 1, zIndex: 5, opacity: 1 },
+    ], opts)]),
   ];
 
   // The sleeve layouts: the card turns once right round on the way, arrives
@@ -3899,7 +3985,7 @@ void main(){
     const at = (t) => Math.min(1, t / plan.clock.open);
     const opts = { duration: total, fill: 'both', easing: 'linear' };
     const { out, pick } = rise(g.cr, fromY);
-    const sleeveIn = foArticle.querySelector('.fo-insert__sleeve');
+    const filmIn = foArticle.querySelector('.fo-insert__film');
     placePlastic(ins);
     const anims = [
       p.card.animate([
@@ -3911,14 +3997,14 @@ void main(){
         { offset: 1, transform: tf(g.dx, g.dy, g.s), zIndex: 50 },
       ], opts),
       ...spin(p, 0, 360, at(CARD_MS.spin[0]), at(CARD_MS.spin[2]), opts),
-      ...liftAnimations(p, out, fromY, at(CARD_MS.lift), opts, at(450)),
+      ...liftAnimations(p, out, fromY, at(CARD_MS.lift), opts, pick > 1, at(450)),
       ...panelIn({ from: at(CARD_MS.lift), to: at(860), scrim: [at(200), at(700)], fade: [at(900), at(1350)] }, opts),
       // the copy of the pocket's plastic lies over the card as it tucks in,
       // crossed with the real one so the plastic never doubles
       plastic.animate([
         { offset: 0, opacity: 0 }, { offset: at(870), opacity: 0 }, { offset: at(930), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
-      sleeveIn.animate([
+      filmIn.animate([
         { offset: 0, opacity: 1 }, { offset: at(870), opacity: 1 }, { offset: at(930), opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
     ];
@@ -4062,7 +4148,7 @@ void main(){
     const ins = { left: r.left, top, width: r.width, height: r.height, right: r.right };
     const cr = cardBox(p);
     const g = meetSleeve(p, ins, (r.width - 20) / cr.w);
-    const endY = raised ? -RAISE * g.cr.h : 0;
+    const endY = raised ? -raiseBy() * g.cr.h : 0;
     const { out, pick } = rise(g.cr, endY);
     const at = (t) => Math.min(1, t / clock.close);
     const opts = { duration: total, fill: 'both', easing: 'linear' };
@@ -4070,7 +4156,7 @@ void main(){
     const wait = fold ? 760 : 125;
     const up = wait + (fold ? 160 : 200);
     const drop = fold ? 1380 : 875;
-    const sleeveIn = foArticle.querySelector('.fo-insert__sleeve');
+    const filmIn = foArticle.querySelector('.fo-insert__film');
     placePlastic(ins);
     const anims = [
       p.card.animate([
@@ -4085,11 +4171,11 @@ void main(){
       plastic.animate([
         { offset: 0, opacity: 1 }, { offset: at(up - 20), opacity: 1 }, { offset: at(up + 20), opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
-      sleeveIn.animate([
+      filmIn.animate([
         { offset: 0, opacity: 0 }, { offset: at(up - 20), opacity: 0 }, { offset: at(up + 20), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
       foHolder().animate([{ offset: 0, opacity: 0 }, { offset: 1, opacity: 0 }], opts),
-      ...dropAnimations(p, out, endY, raised, at(drop), opts),
+      ...dropAnimations(p, out, endY, raised, at(drop), opts, pick > 1),
       ...panelOut({ from: at(up - 40), to: at(drop - 80), scrim: [at(up), at(drop + 120)], fade: at(fold ? 260 : 190) }, opts),
     ];
     const video = foFrame();
@@ -4228,6 +4314,7 @@ void main(){
         { offset: 0, opacity: 0 }, { offset: at(LOCK_MS.plastic[0]), opacity: 0 }, { offset: at(LOCK_MS.plastic[1]), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
       ...copyOf().map((el) => fadeUp(el, at(LOCK_MS.copy[0]), 1, opts)),
+      ...(coverPocket(a.p) ? showOver(a.p, pick > 1 ? [[0, 1], [at(LOCK_MS.lift * .55), 1], [at(LOCK_MS.lift), 0], [1, 0]] : [[0, 1], [at(LOCK_MS.lift), 1], [at(LOCK_MS.lift) + .001, 0], [1, 0]], opts) : []),
     ];
   };
   // "Keep it in the sleeve" and Escape send the card home the way it came:
@@ -4255,6 +4342,7 @@ void main(){
       ...copyOf().map((el) => fadeOut(el, at(200), opts)),
       dlg.animate([{ offset: 0, ...dialogFace(true) }, { offset: at(140), ...dialogFace(true) }, { offset: at(460), ...dialogFace(false) }, { offset: 1, ...dialogFace(false) }], opts),
       lockSleeve.animate([{ offset: 0, ...sleeveFace(true) }, { offset: at(140), ...sleeveFace(true) }, { offset: at(460), ...sleeveFace(false) }, { offset: 1, ...sleeveFace(false) }], opts),
+      ...(coverPocket(a.p) ? showOver(a.p, [[0, 0], [at(500), 0], [at(700), 1], [1, 1]], opts) : []),
     ];
     a.anims = anims;
     settled(anims).then(() => { leaving = false; if (dlg.open) dlg.close(); });
@@ -4272,6 +4360,7 @@ void main(){
     asking.p.pocket.classList.remove('is-asking');
     asking = null;
     lockSleeve.innerHTML = '';
+    uncover();
     dlg.classList.remove('lock-dialog--card', 'is-flying', 'is-leaving');
   };
   const challenge = () => {
@@ -4303,7 +4392,7 @@ void main(){
       asking.anims = anims;
       settled(anims).then(() => {
         dlg.classList.remove('is-flying');
-        if (asking?.anims === anims) { anims.forEach((x) => x.cancel()); asking.anims = null; }
+        if (asking?.anims === anims) { anims.forEach((x) => x.cancel()); asking.anims = null; uncover(); }
       });
     }
     // the page stays put under the dialog: Safari scrolled it behind the
@@ -4372,9 +4461,9 @@ void main(){
     if (!await playPainted(running, 'opening')) return;
     await settled(running);
     if (state !== 'opening') return;
-    commit([p.card, p.shadow, p.sleeve], () => {
+    commit([p.card, p.shadow, p.film], () => {
       p.pocket.classList.add('is-open');
-      p.pocket.classList.remove('pocket--raised', 'is-flying');
+      p.pocket.classList.remove('pocket--raised', 'is-flying', 'is-picked');
       foFrame().classList.add('is-shown');
       foHolder()?.classList.add('is-seated');
       flyout.classList.remove('is-opening');
@@ -4406,7 +4495,7 @@ void main(){
     if (!await playPainted(running, 'closing')) return;
     await settled(running);
     if (state !== 'closing') return;
-    commit([p.card, p.shadow, p.sleeve], () => {
+    commit([p.card, p.shadow, p.film], () => {
       p.pocket.classList.toggle('pocket--raised', raised);
       p.pocket.classList.remove('is-flying');
       flyout.classList.remove('is-open');
@@ -4462,7 +4551,8 @@ void main(){
       const fromY = liftNow(p.card);
       const { out, pick } = rise(cardBox(p), fromY);
       p.pocket.classList.add('is-flying');
-      p.lift = p.card.animate([{ transform: getComputedStyle(p.card).transform, zIndex: 4 }, { transform: tf(0, out, pick), zIndex: 4 }],
+      p.pocket.classList.toggle('is-picked', pick > 1);
+      p.lift = p.card.animate([{ transform: getComputedStyle(p.card).transform, zIndex: 7 }, { transform: tf(0, out, pick), zIndex: 7 }],
         { duration: duration(CARD_MS.lift), easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'forwards' });
     }
     live.textContent = `Opening ${c.title}.`;
@@ -4475,9 +4565,10 @@ void main(){
       pending = null;
       // the card goes back down the way it came up, not in one frame
       const back = p.lift;
-      const seat = () => { if (p.lift === back) { p.lift = null; offTop(p.card); p.pocket.classList.remove('is-flying'); } };
+      const seat = () => { if (p.lift === back) { p.lift = null; offTop(p.card); uncover(); p.pocket.classList.remove('is-flying'); } };
       if (!back || reduced()) { back?.cancel(); seat(); return; }
       back.reverse();
+      p.pocket.classList.remove('is-picked');
       back.finished.then(() => { seat(); back.cancel(); }, () => {});
     }, 4000);
   }
@@ -4545,8 +4636,8 @@ void main(){
       // open. Forward pressed while a close is still landing the card: that
       // close's animations and its top-layer card go, or they outlive it.
       clearRunning();
-      parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-flying'); });
-      offTop(plastic);
+      parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-flying', 'is-picked'); });
+      offTop(plastic); uncover();
       if (pageOf(i) !== page) showPage(pageOf(i));
       p.pocket.classList.add('is-open');
       p.pocket.classList.remove('pocket--raised');
@@ -4577,14 +4668,14 @@ void main(){
     const unfollow = followPanel(p, plan, fromY, duration(plan.clock.open));
     await settled(running);
     if (state !== 'opening') { unfollow(); return; }
-    commit([p.card, p.shadow, p.sleeve], () => {
+    commit([p.card, p.shadow, p.film], () => {
       p.pocket.classList.add('is-open');
-      p.pocket.classList.remove('pocket--raised', 'is-flying');
+      p.pocket.classList.remove('pocket--raised', 'is-flying', 'is-picked');
       foFrame()?.classList.add('is-shown');
       foHolder()?.classList.add('is-seated');
       clearRunning();
       unfollow();
-      offTop(p.card); offTop(plastic);
+      offTop(p.card); offTop(plastic); uncover();
     });
     state = 'open'; syncControls();
     foVideo()?.play().catch(() => {});
@@ -4634,11 +4725,11 @@ void main(){
       if (!await playPainted(running, 'closing')) return;
       await settled(running);
       if (state !== 'closing') return;
-      commit([p.card, p.shadow, p.sleeve], () => {
+      commit([p.card, p.shadow, p.film], () => {
         p.pocket.classList.toggle('pocket--raised', raised);
         p.pocket.classList.remove('is-flying');
         clearRunning();
-        offTop(p.card); offTop(plastic);
+        offTop(p.card); offTop(plastic); uncover();
       });
       state = 'seated'; syncControls();
       if (relayoutDue) relayout();
@@ -4650,8 +4741,8 @@ void main(){
   // is simply home again.
   function homeReset() {
     clearRunning();
-    parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-open', 'is-flying', 'pocket--raised'); });
-    offTop(plastic);
+    parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-open', 'is-flying', 'is-picked', 'pocket--raised'); });
+    offTop(plastic); uncover();
     state = 'seated'; syncControls();
     if (relayoutDue) relayout();
   }
@@ -4675,7 +4766,14 @@ void main(){
     document.addEventListener('portfolio:reading-panel', (e) => {
       // the panel is open: a card on its way goes over it at once, before the
       // study (loaded on demand) has given the binder its top
-      if (e.detail && pending !== null && parts[pending].lift) toTop(parts[pending].card, cardBox(parts[pending]));
+      if (e.detail && pending !== null && parts[pending].lift) {
+        const p = parts[pending], f = frontNow(p);
+        toTop(p.card, cardBox(p));
+        // still sliding out: its pocket's front goes up with it, and is gone
+        // by the time the panel has slid over that pocket
+        coverPocket(p);
+        covering = showOver(p, [[0, f], [1, 0]], { duration: duration(90), fill: 'both' });
+      }
       // the panel went away without the binder's close (a link, Back)
       if (!e.detail && state !== 'seated' && state !== 'closing') homeReset();
       // or before the study even arrived (Back right after the click), while
@@ -4691,7 +4789,7 @@ void main(){
   // ---- paused frames: any point on the open timeline, held still ----
   function resetPose() {
     clearRunning();
-    pockets.forEach((p) => p.classList.remove('pocket--raised', 'is-flying', 'is-open'));
+    pockets.forEach((p) => p.classList.remove('pocket--raised', 'is-flying', 'is-picked', 'is-open'));
     flyout.classList.remove('is-open'); flyout.hidden = true;
     scrim.classList.remove('is-on');
     poseAt = null;
@@ -4712,7 +4810,7 @@ void main(){
       flyout.classList.add('is-open');
       scrim.classList.add('is-on');
       heldClock = plan.clock.open;
-      running = openAnimations(p, plan, heldClock, -RAISE * plan.g.cr.h, c);
+      running = openAnimations(p, plan, heldClock, -raiseBy() * plan.g.cr.h, c);
       running.forEach((a) => a.pause());
     }
     running.forEach((a) => { a.currentTime = at * heldClock; });

@@ -82,32 +82,37 @@ const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 // title alone that may wrap. That keeps the art windows level across a row.
 const titleSize = (title, subtitle) => {
   if (!subtitle) return 'w';
-  return title.length <= 12 ? 'l' : title.length <= 18 ? 'm' : title.length <= 20 ? 'n' : 'x';
+  return title.length <= 12 ? 'l' : title.length <= 18 ? 'm' : 'n';
 };
 // A value may wrap between words, never inside "4–5/day" or "Owner-managed".
 const joinValue = (value) => value.replace(/(\S)([–\-/])(?=\S)/g, '$1⁠$2⁠');
 const stat = (metric) => ({ value: joinValue(metric.value), label: cap(metric.label) });
 
-// The three results on a card's front, short enough to read at 12px on a 270px
-// card: a value of 12 characters, a label of two lines. Each is a figure its study
-// opens on, with its window or estimate in the label (28 December 2026: the third
-// ones are picks from Ryan's mentor and hiring-manager reviews).
+// The three results on a card's front. The figure is three characters at most, its
+// unit and any "up to" go in the label (Ryan, 28 December 2026), and each one is
+// stated in the study it opens, with its window or estimate beside it.
 const CARD_ROWS = {
-  wheelrack: [{ value: '6 → 12', label: 'Retail partners on the platform' }, { value: '200+', label: 'Tokens behind 50+ components' }, { value: 'June 2026', label: 'Dealer platform launched' }],
-  playdraft: [{ value: 'Launched', label: 'On the iOS App Store' }, { value: '12 weeks', label: 'First logo sketch to TestFlight' }, { value: '133', label: 'Components across 59 screens' }],
-  'aem-component-system': [{ value: '4 mo → 3 wks', label: 'By hand, then with Claude Code' }, { value: '44', label: 'Component sets, 23 linked to code' }, { value: '129', label: 'Variables that share the CSS names' }],
-  loopstack: [{ value: '90 days', label: 'Of real glucose history behind it' }, { value: '3–4 weeks', label: 'Concept to working build' }, { value: 'Zero', label: 'Dosing directives in the app' }],
-  'design-enablement': [{ value: '40+ hrs/mo', label: 'Of routine work saved, my estimate' }, { value: '3 → 1', label: 'Steps to check a photo crop' }, { value: 'Zero', label: 'Serious errors on the pilot page' }],
-  'command-taste': [{ value: '1 week', label: 'First commit to TestFlight' }, { value: '185', label: 'Built-in clues for sorting a save' }, { value: '33', label: 'Design checks, from voice to type' }],
-  'tire-categories': [{ value: 'Up to +50%', label: 'Top-page conversion vs. prior month' }, { value: 'Up to +400%', label: 'Search entries vs. prior month' }, { value: '32 → 100+', label: 'Icons in one shared set' }],
+  wheelrack: [{ value: '12', label: 'Retail partners on the platform, up from 6' }, { value: '50+', label: 'Components on 200+ design tokens' }, { value: '~4', label: 'Months to build the design system' }],
+  playdraft: [{ value: '1', label: 'Designer from first logo to the App Store' }, { value: '12', label: 'Weeks from first logo sketch to TestFlight' }, { value: '133', label: 'Components across 59 screens' }],
+  'aem-component-system': [{ value: '3', label: 'Weeks with Claude Code, was 4 months by hand' }, { value: '44', label: 'Component sets, 23 linked to code' }, { value: '129', label: 'Variables that share the CSS names' }],
+  loopstack: [{ value: '90', label: 'Days of real glucose history behind it' }, { value: '3–4', label: 'Weeks from concept to working build' }, { value: '0', label: 'Dosing directives in the app' }],
+  'design-enablement': [{ value: '40+', label: 'Hours of routine work saved a month, my estimate' }, { value: '1', label: 'Steps to check a photo crop, was 3' }, { value: '0', label: 'Serious errors on the pilot page' }],
+  'command-taste': [{ value: '1', label: 'Weeks from first commit to TestFlight' }, { value: '185', label: 'Built-in clues for sorting a save' }, { value: '33', label: 'Design checks, from voice to type' }],
+  'tire-categories': [{ value: '50%', label: 'Conversion lift at the top end, vs. prior month' }, { value: '5×', label: 'Search entries at the top end, up 400%' }, { value: '30+', label: 'Category pages live in about 2 months' }],
   'aem-retail-redesign': [{ value: '60%', label: 'Faster page loads, WebPageTest' }, { value: '10+', label: 'Shared components in production' }, { value: '3', label: 'Homepage concepts with a hypothesis' }],
-  'bolus-binder': [{ value: 'Live', label: 'Brand on the clinic’s own site' }, { value: '5 recordings', label: 'Of Dr. Huber, the source for new copy' }, { value: '12', label: 'Color tokens in the design system' }],
-  'landing-pages': [{ value: '1–2 weeks', label: 'Per complex page, was ~1 month' }, { value: '50+', label: 'Landing pages I designed and built' }, { value: '2', label: 'Junior designers build on it, I review' }],
+  'bolus-binder': [{ value: '1', label: 'Clinic sites live on the brand, since July' }, { value: '5', label: 'Dr. Huber recordings, the source for new copy' }, { value: '12', label: 'Color tokens in the design system' }],
+  'landing-pages': [{ value: '1–2', label: 'Weeks per complex page, was about a month' }, { value: '50+', label: 'Landing pages I designed and built' }, { value: '2', label: 'Junior designers building on it, I review' }],
   'figma-template-governance': [{ value: '15+', label: 'Designers it is built for' }, { value: '4', label: 'Internal Figma plugins' }],
-  'overscroll-tactics': [{ value: '~3 weeks', label: 'Mark to shipped intro' }, { value: '2', label: 'Places it ships: web and PlayDraft' }, { value: '~2.2s', label: 'Full intro, once per cold launch' }],
-  heatherwood: [{ value: '4–5 a day', label: 'Inquiries, was 3–4 a month, rough count' }, { value: 'Owner-run', label: 'No agency needed for updates' }, { value: '~4 months', label: 'First meeting to brand and site' }],
+  'overscroll-tactics': [{ value: '~3', label: 'Weeks from mark to shipped intro' }, { value: '2', label: 'Places it ships: web and PlayDraft' }, { value: '~2', label: 'Seconds for the intro, once per cold launch' }],
+  heatherwood: [{ value: '4–5', label: 'Inquiries a day, was 3–4 a month, rough count' }, { value: '0', label: 'Agencies needed, the owner runs it' }, { value: '~4', label: 'Months from first meeting to brand and site' }],
 };
-const rowsFor = (project) => CARD_ROWS[project.slug] ?? (project.metrics ?? []).slice(0, 3);
+const rowsFor = (project) => {
+  const rows = CARD_ROWS[project.slug];
+  if (!rows) throw new Error(`build-cards: ${project.slug} needs its results in CARD_ROWS`);
+  const long = rows.find((r) => [...r.value].length > 3);
+  if (long) throw new Error(`build-cards: "${long.value}" on ${project.slug} is over three characters; put the unit in its label`);
+  return rows;
+};
 // and a card's name, where the study's card title says more than Ryan wants
 const CARD_TITLE = { 'landing-pages': 'AEM Landing Governance' };
 // and its subtitle, where the study's is too long for one 12px line (about 24 characters)
