@@ -5,7 +5,10 @@ import OutboundLink from '../components/OutboundLink';
 import PaperArtboardGallery from '../components/PaperArtboardGallery';
 import { NoteFigure } from '../components/notes/FullSize';
 import Prompt from '../components/notes/Prompt';
+import RyanLevels from '../components/notes/RyanLevels';
 import SkillTreeGames from '../components/notes/SkillTreeGames';
+import Takes from '../components/notes/Takes';
+import type { Take } from '../components/notes/Takes';
 import playdraft from './playdraft.json';
 import { SystemsBoard } from '../components/SystemsInPractice';
 import WheelRackFitmentPrototype from '../components/WheelRackFitmentPrototype';
@@ -129,6 +132,23 @@ const StackItem: React.FC<{
   </li>
 );
 
+const SKILL_TREE = '/images/notes/bringing-the-fun-back';
+
+// The day the skill tree's Ryan was redrawn as SVG, and what Ryan said about each one.
+const SVG_FACES: Take[] = [
+  { src: `${SKILL_TREE}/face-1-first-svg.webp`, width: 300, height: 374, label: 'First SVG', said: 'Oh no, that’s not me.', alt: 'A wide, round face with a big grin and blue goggles.' },
+  { src: `${SKILL_TREE}/face-2-aged.webp`, width: 300, height: 374, label: '9:28 am', said: 'im 35 years old but this makes me look 45', alt: 'A narrower face with deep lines around the eyes and mouth.' },
+  { src: `${SKILL_TREE}/face-3-beard.webp`, width: 300, height: 374, label: '10:03 am', said: 'This beard is a little too, uh, prominent.', alt: 'A closed mouth and a dark beard along the jaw.' },
+  { src: `${SKILL_TREE}/face-4-smile.webp`, width: 300, height: 374, label: '10:12 am', said: 'The smile is a little bit creepy.', alt: 'A clean jaw and a wide, toothy smile.' },
+  { src: `${SKILL_TREE}/face-5-shipped.webp`, width: 600, height: 748, label: 'Shipped', alt: 'A slimmer face with light stubble, a small closed smile and faceted blue goggles.' },
+];
+
+const GOGGLES: Take[] = [
+  { src: `${SKILL_TREE}/goggles-1-portholes.webp`, width: 384, height: 480, label: 'Brass portholes', alt: 'Two round brass goggles with amber glass.' },
+  { src: `${SKILL_TREE}/goggles-2-visor.webp`, width: 384, height: 480, label: 'Low-profile visor', alt: 'One curved blue ski visor.' },
+  { src: `${SKILL_TREE}/goggles-3-faceted.webp`, width: 384, height: 480, label: 'Faceted lenses', said: 'Go ahead and ship this one.', alt: 'Two eight-sided blue lenses with gold rims.' },
+];
+
 export const NOTE_BODIES: Record<string, React.ReactNode> = {
   'my-skill-tree-was-accurate': (
     <>
@@ -136,7 +156,7 @@ export const NOTE_BODIES: Record<string, React.ReactNode> = {
         World of Warcraft is third on my all-time top ten games, and I still built a talent tree you had to read.
       </p>
       <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-01-old.webp"
+        src={`${SKILL_TREE}/tree-01-old.webp`}
         width={1440}
         height={900}
         alt="The old skill tree page: a layers panel, a card that opens with a headline and a full paragraph, and a sticky note."
@@ -144,12 +164,15 @@ export const NOTE_BODIES: Record<string, React.ReactNode> = {
         The old one. The first card says “read me first.”
       </NoteFigure>
       <p>
-        <strong>This is my personal project, and I wanted the fun back in it.</strong> The bubbles are my prompts, typed or dictated, typos included.
+        Open a talent tree in WoW and you can see where every point went. <strong>I wanted that for my own career, a tree you can play that shows exactly where my talents are today.</strong>
       </p>
-      <h2>I asked for a journey in as few words as possible</h2>
+      <p>
+        The bubbles are my prompts, typed or dictated, typos included.
+      </p>
+      <h2>The first ideas told the story better</h2>
       <Prompt said={["It needs to read more as a journey and less as a static picture.", "Study some old 60s, 70s bold type artwork."]} />
       <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-02-seven-words.webp"
+        src={`${SKILL_TREE}/tree-02-seven-words.webp`}
         width={1440}
         height={900}
         alt="An early version. The word Open fills the screen under a small headline that reads “Sixteen years. Seven words.”"
@@ -157,24 +180,31 @@ export const NOTE_BODIES: Record<string, React.ReactNode> = {
         Open, Designed, Box, Why, How, System, Dive. That’s sixteen years.
       </NoteFigure>
       <p>
-        This one spent my skill points as you scrolled. I kept the seven words and lost the scrolling.
+        These started from my own taste, and they felt very much like me. You could follow my career from the first word to the last.
       </p>
       <Prompt said={["ditch the paralax on two more ideas"]} />
       <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-03-two-more.webp"
+        src={`${SKILL_TREE}/tree-03-two-more.webp`}
         width={1800}
         height={558}
         alt="Two more versions. One asks “What does this do?” in huge type. The other stacks my skills in three floating layers beside a dated list."
       >
-        I shipped the one on the right that same day. It’s still on the page if you want the dates.
+        I shipped the one on the right that same day.
       </NoteFigure>
+      <h2>None of them had an end frame</h2>
+      <p>
+        You reached the last word and there was nothing left to do. The one I shipped counted my points, but you had to hunt for where they went.
+      </p>
+      <p>
+        I love a lot of these ideas, so I saved them for other projects. I kept the seven words and went back to chasing the tree.
+      </p>
       <h2>Then I went looking for the game</h2>
       <p>
         I put photos of myself on an Inflight canvas and asked for World of Warcraft, Pokémon and Dragon Ball Z, any era.
       </p>
       <Prompt said={["Give me 20 ideas, 10 with Opus, 10 with Fable.", "I want it to be more cartoony than photorealistic."]} />
       <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-04-twenty.webp"
+        src={`${SKILL_TREE}/tree-04-twenty.webp`}
         width={1800}
         height={920}
         alt="Twenty game screens in a grid, from an 8-bit diver to a board game. Ryan is the character in all of them."
@@ -185,63 +215,70 @@ export const NOTE_BODIES: Record<string, React.ReactNode> = {
       <Prompt said={["i love whats going on here it feels like WOW", "this character design feels truest to me"]} />
       <SkillTreeGames />
       <p>
-        I wanted the world from Fantasy talents and the guy from After-school TV. The board game isn’t on my site. The counting is.
+        I wanted the world from Fantasy talents and the guy from After-school TV. I saved the other three for later.
       </p>
       <Prompt said={["take more influence from my current tallent tree page and make the character feel more like me"]} />
       <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-06-plugged-in.webp"
+        src={`${SKILL_TREE}/tree-06-plugged-in.webp`}
         width={1440}
         height={900}
         alt="The skill tree with cartoon Ryan standing in the middle and every branch wired into the ring behind him."
       >
-        So the tree plugs into me now.
+        So the tree plugs into me now. Getting closer.
       </NoteFigure>
-      <h2>Every job got an outfit</h2>
-      <p>
-        I spent a while getting him to look like me. He had to feel like me too.
-      </p>
-      <p>
-        So I talked through my career, from pencil and paper to AI tooling, and asked for a loadout at each stop.
-      </p>
       <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-07-twelve-outfits.webp"
+        src={`${SKILL_TREE}/tree-07-twelve-outfits.webp`}
         width={2580}
         height={984}
         alt="Twelve outfits built from design tools, including a cardboard box helmet, a tire shield and armor made of keycaps."
       >
-        A box for a helmet. A wheel for a shield. That’s roughly how it went.
-      </NoteFigure>
-      <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-08-what-shipped.webp"
-        width={1600}
-        height={612}
-        alt="Cartoon Ryan at levels 1, 3, 8 and 16, going from an orange shirt and a pencil to gold armor and a glowing pen."
-      >
-        Levels 1, 3, 8 and 16 on the site today. The knife is for the box I designed at Round 2.
-      </NoteFigure>
-      <p>
-        The page had a picker too, so you could swap what I’m holding. It’s gone.{' '}
+        Every job got an outfit. A box for a helmet, a wheel for a shield.{' '}
         <a href="/lab/loadout/" target="_blank" rel="noopener noreferrer">
-          All 28 tools<span className="sr-only"> (opens in a new tab)</span>
-        </a>{' '}
-        still work.
+          Try all 28 tools<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </NoteFigure>
+      <h2>Then I asked for all of it in SVG</h2>
+      <p>
+        That Ryan was a flat picture. I wanted him to breathe, blink and hold his own pen, so he had to be redrawn from scratch.
       </p>
-      <Prompt said={["Let's remove the ability to adjust your weapon or whatever."]} />
-      <h2>I left the last row empty</h2>
+      <Prompt said={["I'd like it to be fully SVG and SVG animated in the center so we can incorporate a little bit of movement."]} />
+      <Takes takes={SVG_FACES}>
+        One day, December 28. I didn’t like the first four.
+      </Takes>
+      <p>
+        I gave the same prompt to Claude and Codex, put the two side by side, and asked for the best of both.
+      </p>
+      <h2>I fixed him one piece at a time</h2>
+      <p>
+        All of this happened in Inflight, where every idea is its own page on one canvas. I could push out a few versions of one piece, pick one, and leave the rest of the tree alone.
+      </p>
+      <Prompt said={["…let's branch off just prototyping and let's see. The, uh, the dive goggles in 3 different styles here."]} />
+      <Takes takes={GOGGLES} />
+      <p>
+        The background got its own board, with me and the buttons taken off it. All seven levels got one too, so I could see them in a row.
+      </p>
+      <Prompt said={["make sure that my head shape is the same height and width in all of these."]} />
+      <p>
+        That’s how I caught the small stuff, and the small stuff made the biggest difference. The final screen has 22 saved versions.
+      </p>
+      <Prompt said={["make my arms a little bigger in each", "arms are now a little too big and that hand falling motion at lvl 16 is still so robotic…"]} />
+      <h2>There’s no picture of me in here</h2>
+      <p>
+        Every line is drawn in code, and this is the same drawing the skill tree uses. At Level 16 the hand rests on the pen for two seconds before it drops. That took a few tries.
+      </p>
+      <RyanLevels />
+      <h2>This is the end frame I was chasing</h2>
+      <NoteFigure
+        src={`${SKILL_TREE}/tree-10-end-frame.webp`}
+        width={1800}
+        height={1030}
+        alt="The skill tree at Level 16. Cartoon Ryan in gold armor and an orange cape stands in a ring, with his design, technical and code skills wired into it, six mastered skills beside them and a row of buildings behind."
+      >
+        91 points, and you can see where every one of them went. Each building is a chapter, and the lights are on at the current one.
+      </NoteFigure>
       <Prompt said={["And I don't want it to seem like I've reached my max level."]} />
       <p>
-        I’m not done growing. Every day I’m learning something new. As the models change, so does my process, so do my models, and so does where I spend my time.
-      </p>
-      <NoteFigure
-        src="/images/notes/bringing-the-fun-back/tree-09-whats-next.webp"
-        width={1800}
-        height={1125}
-        alt="The end of the skill tree. “What’s next?” sits above one full row of black squares and one blank row."
-      >
-        91 points earned. 91 squares still blank.
-      </NoteFigure>
-      <p>
-        The story starts at Level 1 and ends on that question.
+        One more screen comes after Level 16. It’s what I’m still working on: motion, interaction, AI agents, AI skills and brand.
       </p>
       <p>
         AI models drew the options and wrote the code. I did the picking, and I kept pushing until the guy felt like me.

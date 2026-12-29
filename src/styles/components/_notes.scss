@@ -575,6 +575,39 @@
   }
 }
 
+// ── Takes ───────────────────────────────────────────────────────────────────
+// Passes at one part of a drawing, side by side (notes/Takes.tsx): the picture,
+// what it was, and what Ryan said when he saw it. On a phone they pair up, and
+// an odd last one, the keeper, gets the full width.
+.notes__body .notes__takes {
+  ol {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: $spacing-md;
+    list-style: none;
+  }
+
+  li { min-width: 0; font-size: $font-size-body-sm; line-height: 1.45; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: $spacing-sm;
+    border: 1px solid $color-border-default;
+    border-radius: $card-border-radius;
+  }
+
+  &-label { display: block; font-weight: $font-weight-semibold; color: $color-neutral-dark; }
+  q { color: $color-neutral-standard; text-wrap: pretty; }
+
+  @media (max-width: #{$breakpoint-md - 1}) {
+    ol { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+}
+
 // ── The five games ──────────────────────────────────────────────────────────
 // Two segmented rows drive one screen: which game, and which level it is on.
 .notes__games {
