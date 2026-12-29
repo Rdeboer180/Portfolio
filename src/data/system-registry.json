@@ -828,6 +828,39 @@
         "CaseStudyCard",
         "CaseStudyPage"
       ]
+    },
+    "RyanLevels": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #109",
+      "path": "src/components/notes/RyanLevels.tsx",
+      "blocks": [
+        "note-embed",
+        "notes",
+        "ryan-levels",
+        "segmented"
+      ],
+      "relatives": [
+        "SkillTreeGames",
+        "CurtainCaught",
+        "DesignSystem"
+      ]
+    },
+    "Takes": {
+      "size": "playground",
+      "documented": null,
+      "status": "proposed",
+      "introduced": "PR #109",
+      "path": "src/components/notes/Takes.tsx",
+      "blocks": [
+        "notes"
+      ],
+      "relatives": [
+        "NotePage",
+        "NotesPage",
+        "PaperArtboardGallery"
+      ]
     }
   },
   "patterns": {
@@ -1075,6 +1108,11 @@
       "status": "proposed",
       "introduced": "PR #106",
       "stylesheet": "src/styles/components/_pressed-paper.scss"
+    },
+    "ryan-levels": {
+      "status": "proposed",
+      "introduced": "PR #109",
+      "stylesheet": "src/styles/components/_ryan-levels.scss"
     }
   }
 }
