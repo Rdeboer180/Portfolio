@@ -107,6 +107,7 @@ window.mountBinder = function (document) {
       <p class="sr-only" id="card-stats-${i}">${statsOf(c)}</p>
       <div class="card__shadow" aria-hidden="true"></div>
       <div class="sleeve" aria-hidden="true"></div>
+      <div class="sleeve__film" aria-hidden="true"></div>
     </div>`).join('');
 
   const pockets = [...grid.querySelectorAll('.pocket')];
@@ -116,6 +117,7 @@ window.mountBinder = function (document) {
     <div class="pocket pocket--empty" aria-hidden="true" hidden>
       <div class="pocket__well"></div>
       <div class="sleeve"></div>
+      <div class="sleeve__film"></div>
     </div>`).join(''));
   const blanks = [...grid.querySelectorAll('.pocket--empty')];
 
@@ -139,7 +141,7 @@ window.mountBinder = function (document) {
   const spineTabs = [...document.querySelectorAll('.spine__tab')];
   const parts = pockets.map((p) => ({
     pocket: p, card: p.querySelector('.card'), body: p.querySelector('.card__body'),
-    shadow: p.querySelector('.card__shadow'), sleeve: p.querySelector('.sleeve'),
+    shadow: p.querySelector('.card__shadow'), film: p.querySelector('.sleeve__film'),
     backFoil: p.querySelector('.face--back .face__foil'),
     front: p.querySelector('.face--front'), back: p.querySelector('.face--back'),
   }));
@@ -276,7 +278,7 @@ window.mountBinder = function (document) {
         const x0 = Math.max(cx0, r.x), y0 = Math.max(top, r.y), x1 = Math.min(cx1, r.x + r.w), y1 = Math.min(cy1, r.y + r.h);
         return x1 > x0 && y1 > y0 ? `M${x0} ${y0}H${x1}V${y1}H${x0}Z` : '';
       };
-      geo.slots.forEach((r) => { sleeves += cut(r); });
+      geo.slots.forEach((r, el) => { if (el !== p) sleeves += cut(r); });
       geo.faces.forEach((o, el) => { if (el !== p) d += cut(o); });
     });
     const key = `${geo.bw}x${geo.bh}|${d}|${sleeves}`;
@@ -538,7 +540,7 @@ precision mediump float;
 #endif
 varying vec2 v;
 uniform vec2 uRes; uniform vec2 uLight; uniform vec2 uOptic; uniform float uTime; uniform float uMove;
-uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleN;
+uniform vec4 uSlot[12]; uniform float uSlotN; uniform vec4 uHole[3]; uniform float uHoleOwner[3]; uniform float uHoleN;
 float g(float x, float w){ return exp(-(x * x) / (w * w)); }
 float rrect(vec2 p, vec4 r, float rad){ vec2 q = abs(p - (r.xy + r.zw * .5)) - (r.zw * .5 - rad); return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - rad; }
 void main(){
@@ -575,16 +577,19 @@ void main(){
   // a fixed dither, half a step of 8-bit either way: these gradients are faint
   // enough to fall into visible bands, and bands crawl (flicker) as the lamp moves
   float dn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
-  // the light falls on the sleeves only, less wherever a raised card stands over them
+  // the light falls on the sleeves only, less wherever a raised card stands over
+  // another pocket's plastic (it rides over its neighbours, under its own front)
   float m = 0.;
   for (int k = 0; k < 12; k++) {
     if (float(k) >= uSlotN) break;
     float cov = clamp(.5 - rrect(px, uSlot[k], 5.5) * .5, 0., 1.);
     for (int j = 0; j < 3; j++) {
       if (float(j) >= uHoleN) break;
-      vec4 h = uHole[j];
-      vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
-      cov *= 1. - o.x * o.y;
+      if (abs(uHoleOwner[j] - float(k)) > .5) {
+        vec4 h = uHole[j];
+        vec2 o = step(h.xy, px) * step(px, h.xy + h.zw);
+        cov *= 1. - o.x * o.y;
+      }
     }
     m = max(m, cov);
   }
@@ -611,7 +616,7 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+    const U = Object.fromEntries(['uRes', 'uLight', 'uOptic', 'uTime', 'uMove', 'uSlot', 'uSlotN', 'uHole', 'uHoleOwner', 'uHoleN'].map((k) => [k, gl.getUniformLocation(prog, k)]));
     sheet.prepend(canvas);
     stage.classList.add('stage--flair');
     const SCALE = .5;
@@ -619,7 +624,7 @@ void main(){
     const W = 4.4, ZETA = .86;                 // the spring home: a slower return with little overshoot
     let raf = 0, running = false, last = 0;
     let pos = [...LAMP], vel = [0, 0], kick = [0, 0], steelY = -1, move = 0;
-    const slotArr = new Float32Array(48), holeArr = new Float32Array(12);
+    const slotArr = new Float32Array(48), holeArr = new Float32Array(12), ownArr = new Float32Array(3), owners = new Map();
     // scrolling throws the light: down the page as the page goes up, a little across
     let lastScroll = window.scrollY;
     const onScroll = () => {
@@ -667,16 +672,17 @@ void main(){
       // the sleeves, half a pixel and a bit in (the canvas is half size, so its
       // edge is soft), and the raised cards where they are this frame, a pixel out
       let n = 0;
-      geo.slots.forEach((q) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); n++; } });
+      owners.clear();
+      geo.slots.forEach((q, el) => { if (n < 12) { slotArr.set([q.x + 1.5, q.y + 1.5, q.w - 3, q.h - 3], n * 4); owners.set(el, n); n++; } });
       let hn = 0;
       lifted.forEach((p) => {
         if (hn >= 3 || p.classList.contains('is-flying') || p.classList.contains('is-open')) return;
         const cb = p.querySelector('.card').getBoundingClientRect();
         holeArr.set([(cb.left - r.left) * kx - 1, (cb.top - r.top) * ky - 1, cb.width * kx + 2, cb.height * ky + 2], hn * 4);
-        hn++;
+        ownArr[hn] = owners.get(p) ?? -1; hn++;
       });
       gl.uniform4fv(U.uSlot, slotArr); gl.uniform1f(U.uSlotN, n);
-      gl.uniform4fv(U.uHole, holeArr); gl.uniform1f(U.uHoleN, hn);
+      gl.uniform4fv(U.uHole, holeArr); gl.uniform1fv(U.uHoleOwner, ownArr); gl.uniform1f(U.uHoleN, hn);
       gl.uniform2f(U.uRes, size.w, size.h);
       gl.uniform2f(U.uLight, pos[0], pos[1]);
       gl.uniform2f(U.uOptic, (innerWidth / 2 - r.left) * kx, (innerHeight / 2 - r.top) * ky);
@@ -1333,7 +1339,7 @@ void main(){
     } else { syncLanded(); syncSway(); }   // the sheet that just came down lies on the cover
   }
 
-  // ---- hover: a card slips a tenth of the way out of its sleeve ----
+  // ---- hover: a card slips an eighth of the way out of its sleeve ----
   // A pointer or pen over the pocket raises it, and so does keyboard focus.
   // A card's back (the study's intro frame) only shows once it turns over, so
   // it loads when the card is raised or opened, and the visible sheet once it is
@@ -1572,7 +1578,8 @@ void main(){
           <div class="fo-insert">
             <div class="fo-insert__well"></div>
             <div class="fo-insert__card" aria-hidden="true"><div class="card__body">${frontHTML(c, 0)}</div></div>
-            <div class="sleeve fo-insert__sleeve" aria-hidden="true"></div>
+            <div class="sleeve" aria-hidden="true"></div>
+            <div class="sleeve__film fo-insert__film" aria-hidden="true"></div>
           </div>`;
     // the reel's insert: three panels of the intro's first frame, folded
     const face = (back) => `<i class="fo-fold__front"></i><i class="fo-fold__shade"></i>${back ? '<i class="fo-fold__back"></i><i class="fo-fold__shade fo-fold__shade--back"></i>' : ''}`;
@@ -1671,9 +1678,9 @@ void main(){
   // paused frame is any point on it and slow motion is one multiplier.
   //
   // Stacking: pockets make no stacking context, so these all share the root
-  // context. Seated: card 2, sleeves 3, the light 6 to 9. While the card
-  // slides out it rises to 4 under its own sleeve at 5, so it stays under the
-  // plastic and the lamp; once clear it jumps to 50, over the panel (46) and
+  // context. Seated: the sleeve's back and lip 0, card 2, the sleeve's front 3,
+  // the light 6 to 9. While the card slides out it rises to 4 under its own
+  // front at 5, so it stays under the plastic and the lamp; once clear it jumps to 50, over the panel (46) and
   // the scrim (44). The panel's sleeve lives inside the panel, under the card
   // in flight, so while the card tucks in a copy of that plastic (.fo-plastic,
   // 51) lies over it; once seated, the copy of the card in the panel's sleeve
@@ -1685,7 +1692,9 @@ void main(){
   // to leave, and the panel waits for the card (24 Oct).
   const CLOSE_PACE = .6;
   const LIFT_END = .18, HANDOFF = .69, DROP = .7;      // the unfold (last pass), as fractions of its clock
-  const RAISE = .1;   // a raised card stands a tenth of its height out of its sleeve (.pocket--raised's --lift)
+  // a raised card stands an eighth of its height out of its sleeve, a small one
+  // a fifth (.pocket--raised's --lift)
+  const raiseBy = () => (window.matchMedia('(min-width: 460px) and (max-width: 679px)').matches ? .2 : .125);
   let running = [];
   const clearRunning = () => { running.forEach((a) => a.cancel()); running = []; };
   const settled = (anims) => Promise.all(anims.map((a) => a.finished.catch(() => {})));
@@ -1783,9 +1792,35 @@ void main(){
     const fold = foldKind(frame, sleeve.ins);
     return { g: meetSleeve(p, sleeve.ins, sleeve.s), ins: sleeve.ins, frame, fold, clock: clockFor(fold) };
   };
-  const placePlastic = (r) => Object.assign(plastic.style, {
-    left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`,
-  });
+  // the front of the study's sleeve, whose sleeve box is r (.sleeve__film's inset)
+  const placeFront = (el, r) => {
+    const mouth = parseFloat(getComputedStyle(plastic).getPropertyValue('--mouth'));
+    Object.assign(el.style, {
+      left: `${r.left + 1}px`, top: `${r.top + mouth}px`, width: `${r.width - 2}px`, height: `${r.height - mouth - 1}px`,
+    });
+  };
+  const placePlastic = (r) => placeFront(plastic, r);
+  // On the homepage a card in flight is in the top layer, over everything, so
+  // as it leaves its pocket or slides home a copy of the pocket's front goes up
+  // there too and lies over it. The copy and the real front trade places: only
+  // one of them shows at a time.
+  let cover = null, covering = [];
+  const uncover = () => { covering.forEach((x) => x.cancel()); covering = []; cover?.remove(); cover = null; };
+  const coverPocket = (p) => {
+    uncover();
+    if (!ON_HOME) return null;
+    cover = plastic.cloneNode(false);
+    ['id', 'popover', 'style'].forEach((k) => cover.removeAttribute(k));
+    plastic.after(cover);
+    cover.style.setProperty('--px', getComputedStyle(p.pocket).getPropertyValue('--px'));
+    placeFront(cover, p.pocket.getBoundingClientRect());
+    toTop(cover, { x: 0, y: 0, w: 0, h: 0 });
+    return cover;
+  };
+  const showOver = (p, stops, opts) => [
+    cover.animate(stops.map(([offset, on]) => ({ offset, opacity: on })), opts),
+    p.film.animate(stops.map(([offset, on]) => ({ offset, opacity: 1 - on })), opts),
+  ];
   // How far the card rises before it travels: clear of the sleeve's mouth when
   // the screen has room above it; otherwise as high as the screen allows, and
   // it is picked up off the plastic (a 5% lift toward the viewer) from there.
@@ -1851,14 +1886,23 @@ void main(){
     { offset: 1, opacity: 1, transform: 'translateY(0)' },
   ], opts);
   const fadeOut = (el, to, opts) => el.animate([{ offset: 0, opacity: 1 }, { offset: to, opacity: 0 }, { offset: 1, opacity: 0 }], opts);
+  const frontNow = (p) => +getComputedStyle(cover || p.film).opacity;
   // Lifting out of the binder is the same in every layout.
-  const liftAnimations = (p, out, fromY, end, opts, gone = .3) => [
+  const liftAnimations = (p, out, fromY, end, opts, picked, gone = .3) => [
     p.shadow.animate([
       { offset: 0, ...shadowAt(fromY), zIndex: 3 },
       { offset: end, transform: `translate(2px, ${out + 10}px) scale(1.05)`, opacity: .35, zIndex: 3 },
       { offset: gone, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
     ], opts),
+    // under its sleeve's front all the way up; picked up before it is clear,
+    // it comes through a front that thins out over the last of the lift
+    ...((f) => (coverPocket(p) ? showOver(p, [[0, f], [end, 0], [1, 0]], opts)
+      : [p.film.animate([
+        { offset: 0, zIndex: 5, opacity: f }, { offset: end * .55, zIndex: 5, opacity: f },
+        { offset: end, zIndex: 5, opacity: picked ? 0 : 1 }, { offset: end + .001, zIndex: 3, opacity: picked ? 0 : 1 },
+        { offset: Math.min(1, end + .12), zIndex: 3, opacity: 1 }, { offset: 1, zIndex: 3, opacity: 1 },
+      ], opts)]))(frontNow(p)),
   ];
   const panelIn = ({ from, to, scrim: [s0, s1], fade: [f0, f1] }, opts) => ON_HOME ? [] : [
     flyout.animate([
@@ -1903,7 +1947,7 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 1 }, { offset: .58, opacity: 1 }, { offset: HANDOFF, opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
-      ...liftAnimations(p, out, fromY, LIFT_END, opts),
+      ...liftAnimations(p, out, fromY, LIFT_END, opts, pick > 1),
       ...panelIn({ from: LIFT_END, to: .6, scrim: [.14, .5], fade: [.6, .9] }, opts),
       foFrame().animate([
         { offset: 0, opacity: .004, clipPath: g.clip },
@@ -1919,7 +1963,7 @@ void main(){
     const r = foFrame().getBoundingClientRect();
     const top = Math.min(Math.max(r.top, -r.height), window.innerHeight);
     const g = meet(p, { left: r.left, top, width: r.width, height: r.height }, c.back.intro.focus);
-    const endY = raised ? -RAISE * g.cr.h : 0;
+    const endY = raised ? -raiseBy() * g.cr.h : 0;
     const { out, pick } = rise(g.cr, endY);
     return [
       foFrame().animate([
@@ -1940,7 +1984,7 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 0 }, { offset: .24, opacity: 0 }, { offset: .34, opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
-      ...dropAnimations(p, out, endY, raised, DROP, opts),
+      ...dropAnimations(p, out, endY, raised, DROP, opts, pick > 1),
       ...panelOut({ from: .22, to: .62, scrim: [.3, .7], fade: .15 }, opts),
     ];
   };
@@ -2003,7 +2047,7 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 1 }, { offset: at(FOLD_MS.spin[1] - 80), opacity: 1 }, { offset: land, opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
-      ...liftAnimations(p, out, fromY, at(FOLD_MS.lift), opts),
+      ...liftAnimations(p, out, fromY, at(FOLD_MS.lift), opts, pick > 1),
       ...panelIn({ from: at(FOLD_MS.lift), to: at(1140), scrim: [at(260), at(950)], fade: [at(1140), at(1700)] }, opts),
       gate.animate([
         { offset: 0, visibility: 'hidden' }, { offset: shown, visibility: 'hidden' }, { offset: shown + .001, visibility: 'visible' },
@@ -2030,7 +2074,7 @@ void main(){
     const r = foFrame().getBoundingClientRect();
     const top = Math.min(Math.max(r.top, -r.height), window.innerHeight);
     const g = meet(p, { left: r.left, top, width: r.width, height: r.height }, 0);
-    const endY = raised ? -RAISE * g.cr.h : 0;
+    const endY = raised ? -raiseBy() * g.cr.h : 0;
     const { out, pick } = rise(g.cr, endY);
     const { gate, p1, p2 } = foldGeometry(g);
     const swap = at(560), drop = at(1340);
@@ -2056,17 +2100,25 @@ void main(){
       p.backFoil.animate([
         { offset: 0, opacity: 0 }, { offset: swap, opacity: 0 }, { offset: at(700), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
-      ...dropAnimations(p, out, endY, raised, drop, opts),
+      ...dropAnimations(p, out, endY, raised, drop, opts, pick > 1),
       ...panelOut({ from: at(420), to: at(1150), scrim: [at(560), at(1350)], fade: at(300) }, opts),
     ];
   };
   // Dropping back into the binder is the same in every layout.
-  const dropAnimations = (p, out, endY, raised, from, opts) => [
+  const dropAnimations = (p, out, endY, raised, from, opts, picked) => [
     p.shadow.animate([
       { offset: 0, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: from, transform: `translate(2px, ${out + 18}px) scale(1.1)`, opacity: 0, zIndex: 3 },
       { offset: 1, ...shadowAt(endY), zIndex: 3 },
     ], opts),
+    // back under its sleeve's front; put down from above it when there was no
+    // room to come in at the mouth, so the front settles over it instead
+    ...(coverPocket(p) ? showOver(p, picked ? [[0, 0], [from, 0], [from + (1 - from) * .45, 1], [1, 1]] : [[0, 0], [from, 0], [from + .001, 1], [1, 1]], opts)
+      : [p.film.animate([
+      { offset: 0, zIndex: 3, opacity: 1 }, { offset: Math.max(0, from - .12), zIndex: 3, opacity: 1 },
+      { offset: from, zIndex: 3, opacity: picked ? 0 : 1 }, { offset: from + .001, zIndex: 5, opacity: picked ? 0 : 1 },
+      { offset: from + (1 - from) * .45, zIndex: 5, opacity: 1 }, { offset: 1, zIndex: 5, opacity: 1 },
+    ], opts)]),
   ];
 
   // The sleeve layouts: the card turns once right round on the way, arrives
@@ -2090,7 +2142,7 @@ void main(){
     const at = (t) => Math.min(1, t / plan.clock.open);
     const opts = { duration: total, fill: 'both', easing: 'linear' };
     const { out, pick } = rise(g.cr, fromY);
-    const sleeveIn = foArticle.querySelector('.fo-insert__sleeve');
+    const filmIn = foArticle.querySelector('.fo-insert__film');
     placePlastic(ins);
     const anims = [
       p.card.animate([
@@ -2102,14 +2154,14 @@ void main(){
         { offset: 1, transform: tf(g.dx, g.dy, g.s), zIndex: 50 },
       ], opts),
       ...spin(p, 0, 360, at(CARD_MS.spin[0]), at(CARD_MS.spin[2]), opts),
-      ...liftAnimations(p, out, fromY, at(CARD_MS.lift), opts, at(450)),
+      ...liftAnimations(p, out, fromY, at(CARD_MS.lift), opts, pick > 1, at(450)),
       ...panelIn({ from: at(CARD_MS.lift), to: at(860), scrim: [at(200), at(700)], fade: [at(900), at(1350)] }, opts),
       // the copy of the pocket's plastic lies over the card as it tucks in,
       // crossed with the real one so the plastic never doubles
       plastic.animate([
         { offset: 0, opacity: 0 }, { offset: at(870), opacity: 0 }, { offset: at(930), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
-      sleeveIn.animate([
+      filmIn.animate([
         { offset: 0, opacity: 1 }, { offset: at(870), opacity: 1 }, { offset: at(930), opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
     ];
@@ -2253,7 +2305,7 @@ void main(){
     const ins = { left: r.left, top, width: r.width, height: r.height, right: r.right };
     const cr = cardBox(p);
     const g = meetSleeve(p, ins, (r.width - 20) / cr.w);
-    const endY = raised ? -RAISE * g.cr.h : 0;
+    const endY = raised ? -raiseBy() * g.cr.h : 0;
     const { out, pick } = rise(g.cr, endY);
     const at = (t) => Math.min(1, t / clock.close);
     const opts = { duration: total, fill: 'both', easing: 'linear' };
@@ -2261,7 +2313,7 @@ void main(){
     const wait = fold ? 760 : 125;
     const up = wait + (fold ? 160 : 200);
     const drop = fold ? 1380 : 875;
-    const sleeveIn = foArticle.querySelector('.fo-insert__sleeve');
+    const filmIn = foArticle.querySelector('.fo-insert__film');
     placePlastic(ins);
     const anims = [
       p.card.animate([
@@ -2276,11 +2328,11 @@ void main(){
       plastic.animate([
         { offset: 0, opacity: 1 }, { offset: at(up - 20), opacity: 1 }, { offset: at(up + 20), opacity: 0 }, { offset: 1, opacity: 0 },
       ], opts),
-      sleeveIn.animate([
+      filmIn.animate([
         { offset: 0, opacity: 0 }, { offset: at(up - 20), opacity: 0 }, { offset: at(up + 20), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
       foHolder().animate([{ offset: 0, opacity: 0 }, { offset: 1, opacity: 0 }], opts),
-      ...dropAnimations(p, out, endY, raised, at(drop), opts),
+      ...dropAnimations(p, out, endY, raised, at(drop), opts, pick > 1),
       ...panelOut({ from: at(up - 40), to: at(drop - 80), scrim: [at(up), at(drop + 120)], fade: at(fold ? 260 : 190) }, opts),
     ];
     const video = foFrame();
@@ -2419,6 +2471,7 @@ void main(){
         { offset: 0, opacity: 0 }, { offset: at(LOCK_MS.plastic[0]), opacity: 0 }, { offset: at(LOCK_MS.plastic[1]), opacity: 1 }, { offset: 1, opacity: 1 },
       ], opts),
       ...copyOf().map((el) => fadeUp(el, at(LOCK_MS.copy[0]), 1, opts)),
+      ...(coverPocket(a.p) ? showOver(a.p, pick > 1 ? [[0, 1], [at(LOCK_MS.lift * .55), 1], [at(LOCK_MS.lift), 0], [1, 0]] : [[0, 1], [at(LOCK_MS.lift), 1], [at(LOCK_MS.lift) + .001, 0], [1, 0]], opts) : []),
     ];
   };
   // "Keep it in the sleeve" and Escape send the card home the way it came:
@@ -2446,6 +2499,7 @@ void main(){
       ...copyOf().map((el) => fadeOut(el, at(200), opts)),
       dlg.animate([{ offset: 0, ...dialogFace(true) }, { offset: at(140), ...dialogFace(true) }, { offset: at(460), ...dialogFace(false) }, { offset: 1, ...dialogFace(false) }], opts),
       lockSleeve.animate([{ offset: 0, ...sleeveFace(true) }, { offset: at(140), ...sleeveFace(true) }, { offset: at(460), ...sleeveFace(false) }, { offset: 1, ...sleeveFace(false) }], opts),
+      ...(coverPocket(a.p) ? showOver(a.p, [[0, 0], [at(500), 0], [at(700), 1], [1, 1]], opts) : []),
     ];
     a.anims = anims;
     settled(anims).then(() => { leaving = false; if (dlg.open) dlg.close(); });
@@ -2463,6 +2517,7 @@ void main(){
     asking.p.pocket.classList.remove('is-asking');
     asking = null;
     lockSleeve.innerHTML = '';
+    uncover();
     dlg.classList.remove('lock-dialog--card', 'is-flying', 'is-leaving');
   };
   const challenge = () => {
@@ -2494,7 +2549,7 @@ void main(){
       asking.anims = anims;
       settled(anims).then(() => {
         dlg.classList.remove('is-flying');
-        if (asking?.anims === anims) { anims.forEach((x) => x.cancel()); asking.anims = null; }
+        if (asking?.anims === anims) { anims.forEach((x) => x.cancel()); asking.anims = null; uncover(); }
       });
     }
     // the page stays put under the dialog: Safari scrolled it behind the
@@ -2563,9 +2618,9 @@ void main(){
     if (!await playPainted(running, 'opening')) return;
     await settled(running);
     if (state !== 'opening') return;
-    commit([p.card, p.shadow, p.sleeve], () => {
+    commit([p.card, p.shadow, p.film], () => {
       p.pocket.classList.add('is-open');
-      p.pocket.classList.remove('pocket--raised', 'is-flying');
+      p.pocket.classList.remove('pocket--raised', 'is-flying', 'is-picked');
       foFrame().classList.add('is-shown');
       foHolder()?.classList.add('is-seated');
       flyout.classList.remove('is-opening');
@@ -2597,7 +2652,7 @@ void main(){
     if (!await playPainted(running, 'closing')) return;
     await settled(running);
     if (state !== 'closing') return;
-    commit([p.card, p.shadow, p.sleeve], () => {
+    commit([p.card, p.shadow, p.film], () => {
       p.pocket.classList.toggle('pocket--raised', raised);
       p.pocket.classList.remove('is-flying');
       flyout.classList.remove('is-open');
@@ -2653,7 +2708,8 @@ void main(){
       const fromY = liftNow(p.card);
       const { out, pick } = rise(cardBox(p), fromY);
       p.pocket.classList.add('is-flying');
-      p.lift = p.card.animate([{ transform: getComputedStyle(p.card).transform, zIndex: 4 }, { transform: tf(0, out, pick), zIndex: 4 }],
+      p.pocket.classList.toggle('is-picked', pick > 1);
+      p.lift = p.card.animate([{ transform: getComputedStyle(p.card).transform, zIndex: 7 }, { transform: tf(0, out, pick), zIndex: 7 }],
         { duration: duration(CARD_MS.lift), easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'forwards' });
     }
     live.textContent = `Opening ${c.title}.`;
@@ -2666,9 +2722,10 @@ void main(){
       pending = null;
       // the card goes back down the way it came up, not in one frame
       const back = p.lift;
-      const seat = () => { if (p.lift === back) { p.lift = null; offTop(p.card); p.pocket.classList.remove('is-flying'); } };
+      const seat = () => { if (p.lift === back) { p.lift = null; offTop(p.card); uncover(); p.pocket.classList.remove('is-flying'); } };
       if (!back || reduced()) { back?.cancel(); seat(); return; }
       back.reverse();
+      p.pocket.classList.remove('is-picked');
       back.finished.then(() => { seat(); back.cancel(); }, () => {});
     }, 4000);
   }
@@ -2736,8 +2793,8 @@ void main(){
       // open. Forward pressed while a close is still landing the card: that
       // close's animations and its top-layer card go, or they outlive it.
       clearRunning();
-      parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-flying'); });
-      offTop(plastic);
+      parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-flying', 'is-picked'); });
+      offTop(plastic); uncover();
       if (pageOf(i) !== page) showPage(pageOf(i));
       p.pocket.classList.add('is-open');
       p.pocket.classList.remove('pocket--raised');
@@ -2768,14 +2825,14 @@ void main(){
     const unfollow = followPanel(p, plan, fromY, duration(plan.clock.open));
     await settled(running);
     if (state !== 'opening') { unfollow(); return; }
-    commit([p.card, p.shadow, p.sleeve], () => {
+    commit([p.card, p.shadow, p.film], () => {
       p.pocket.classList.add('is-open');
-      p.pocket.classList.remove('pocket--raised', 'is-flying');
+      p.pocket.classList.remove('pocket--raised', 'is-flying', 'is-picked');
       foFrame()?.classList.add('is-shown');
       foHolder()?.classList.add('is-seated');
       clearRunning();
       unfollow();
-      offTop(p.card); offTop(plastic);
+      offTop(p.card); offTop(plastic); uncover();
     });
     state = 'open'; syncControls();
     foVideo()?.play().catch(() => {});
@@ -2825,11 +2882,11 @@ void main(){
       if (!await playPainted(running, 'closing')) return;
       await settled(running);
       if (state !== 'closing') return;
-      commit([p.card, p.shadow, p.sleeve], () => {
+      commit([p.card, p.shadow, p.film], () => {
         p.pocket.classList.toggle('pocket--raised', raised);
         p.pocket.classList.remove('is-flying');
         clearRunning();
-        offTop(p.card); offTop(plastic);
+        offTop(p.card); offTop(plastic); uncover();
       });
       state = 'seated'; syncControls();
       if (relayoutDue) relayout();
@@ -2841,8 +2898,8 @@ void main(){
   // is simply home again.
   function homeReset() {
     clearRunning();
-    parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-open', 'is-flying', 'pocket--raised'); });
-    offTop(plastic);
+    parts.forEach((x) => { x.lift?.cancel(); x.lift = null; offTop(x.card); x.pocket.classList.remove('is-open', 'is-flying', 'is-picked', 'pocket--raised'); });
+    offTop(plastic); uncover();
     state = 'seated'; syncControls();
     if (relayoutDue) relayout();
   }
@@ -2866,7 +2923,14 @@ void main(){
     document.addEventListener('portfolio:reading-panel', (e) => {
       // the panel is open: a card on its way goes over it at once, before the
       // study (loaded on demand) has given the binder its top
-      if (e.detail && pending !== null && parts[pending].lift) toTop(parts[pending].card, cardBox(parts[pending]));
+      if (e.detail && pending !== null && parts[pending].lift) {
+        const p = parts[pending], f = frontNow(p);
+        toTop(p.card, cardBox(p));
+        // still sliding out: its pocket's front goes up with it, and is gone
+        // by the time the panel has slid over that pocket
+        coverPocket(p);
+        covering = showOver(p, [[0, f], [1, 0]], { duration: duration(90), fill: 'both' });
+      }
       // the panel went away without the binder's close (a link, Back)
       if (!e.detail && state !== 'seated' && state !== 'closing') homeReset();
       // or before the study even arrived (Back right after the click), while
@@ -2882,7 +2946,7 @@ void main(){
   // ---- paused frames: any point on the open timeline, held still ----
   function resetPose() {
     clearRunning();
-    pockets.forEach((p) => p.classList.remove('pocket--raised', 'is-flying', 'is-open'));
+    pockets.forEach((p) => p.classList.remove('pocket--raised', 'is-flying', 'is-picked', 'is-open'));
     flyout.classList.remove('is-open'); flyout.hidden = true;
     scrim.classList.remove('is-on');
     poseAt = null;
@@ -2903,7 +2967,7 @@ void main(){
       flyout.classList.add('is-open');
       scrim.classList.add('is-on');
       heldClock = plan.clock.open;
-      running = openAnimations(p, plan, heldClock, -RAISE * plan.g.cr.h, c);
+      running = openAnimations(p, plan, heldClock, -raiseBy() * plan.g.cr.h, c);
       running.forEach((a) => a.pause());
     }
     running.forEach((a) => { a.currentTime = at * heldClock; });

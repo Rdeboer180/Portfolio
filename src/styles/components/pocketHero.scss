@@ -1717,6 +1717,10 @@ $marks: '<svg xmlns="http://www.w3.org/2000/svg" width="442" height="663" viewBo
   // hero keeps its height; a phone shows it with the buttons, after the pack.
   .packLayout .pitch { position: relative; }
   @media (min-width: 1051px) { .packLayout .actions .secondary { justify-content: flex-start; } }
+  // Stacked under the pack, the buttons sit on its centre line, like the line above them.
+  @media (max-width: 719px) { .packLayout.wrap .actions { justify-content: center; } }
+  // Side by side, the text link keeps a fixed box wider than its words; 18px puts the ink on the line.
+  @media (min-width: 641px) and (max-width: 719px) { .packLayout.wrap .actions { padding-left: 18px; } }
   .packLayout .openTo {
     position: absolute;
     top: calc(100% + #{v.$spacing-lg});
