@@ -831,7 +831,7 @@
     },
     "RyanLevels": {
       "size": "playground",
-      "documented": null,
+      "documented": "DESIGN.md (Takes and the painted drawing)",
       "status": "proposed",
       "introduced": "PR #109",
       "path": "src/components/notes/RyanLevels.tsx",
@@ -849,7 +849,7 @@
     },
     "Takes": {
       "size": "playground",
-      "documented": null,
+      "documented": "DESIGN.md (Takes and the painted drawing)",
       "status": "proposed",
       "introduced": "PR #109",
       "path": "src/components/notes/Takes.tsx",
