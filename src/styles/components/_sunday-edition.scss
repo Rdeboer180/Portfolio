@@ -338,16 +338,38 @@
     border-bottom: 1px solid $color-secondary-light;
   }
 
-  // The first letter drops three lines into the opening paragraph, as in print.
-  .notes__body > p:first-child::first-letter {
-    float: left;
-    margin: 7px 10px 0 -2px;
+  // The first letter drops two lines into the opening paragraph, as in print: its
+  // top is level with the capitals on line one, its foot on the baseline of line
+  // two. The browser fits it to the lines, so it holds at every text size. An
+  // opening needs two lines for that, so a short one is set narrower, and an
+  // "Updated" line above the opening is passed over.
+  .notes__body > p:first-child:not(.notes__updated)::first-letter,
+  .notes__body > .notes__updated + p::first-letter {
+    margin-right: 10px;
     font-family: $font-family-heading;
-    font-size: 84px;
     font-weight: $font-weight-extrabold;
-    line-height: 0.92;
-    letter-spacing: -0.03em;
     color: $color-neutral-dark;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
+
+  .notes__body > .notes__opening--short { max-width: 600px; }
+
+  // Firefox has no initial-letter. The same fit by hand: one line plus one
+  // capital, over the 0.729 of an em that a Hubot Sans capital stands.
+  @supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+    .notes__body {
+      --drop: calc((32px + 20px * 0.7275) / 0.729);
+      @media (max-width: #{$breakpoint-md - 1}) { --drop: calc((29px + 18px * 0.7275) / 0.729); }
+    }
+
+    .notes__body > p:first-child:not(.notes__updated)::first-letter,
+    .notes__body > .notes__updated + p::first-letter {
+      float: left;
+      margin-top: 8px; // from the top of line one to its capitals
+      font-size: var(--drop);
+      line-height: 0.729;
+    }
   }
 
   &__artifact { margin-bottom: $spacing-xl; }
