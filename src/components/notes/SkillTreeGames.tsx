@@ -7,7 +7,7 @@ const GAMES = [
   { id: 'power-up', name: 'Power-up', caption: 'The eyes fill the screen right before he levels up.' },
   { id: 'board-game', name: 'Board game', caption: 'The piece hops one space for every point.' },
 ];
-const LEVELS = [
+export const LEVELS = [
   { lv: 1, word: 'Open' },
   { lv: 2, word: 'Designed' },
   { lv: 3, word: 'Box' },

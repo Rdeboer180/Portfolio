@@ -410,6 +410,12 @@ How Ryan's own prompts appear anywhere the site or a prototype shows the convers
 - **Compact:** in narrow cards and side panels the avatar drops to 32px and the prompt to 15px. Below 520px wide every prompt uses the compact size.
 - **Why:** it reads as a conversation, so the reader can tell Ryan's words from the narration at a glance, and the outcome label keeps the decision separate from the ask.
 
+### Takes and the painted drawing
+Two figures for showing how a drawing got made. Both are in the skill tree note.
+- **Takes** (`components/notes/Takes.tsx`): passes at one part of a drawing in one row, in the order they were made. Each has a label (Inter 600, 14px, Ink) and what Ryan said about it, quoted as typed. On a phone they pair up, and an odd last one, the keeper, gets the full width. Use it when the difference between versions is the point; use `NoteFigure` for a single picture.
+- **RyanLevels** (`components/notes/RyanLevels.tsx`): the skill tree's live drawing, painted on one side of a Signal Orange line and bare paths on the other. A native range input covers the stage, so the keyboard works. It loads as the reader gets near and moves only while on screen; reduced motion holds it still.
+- **One set of paints:** cartoon Ryan's colors live in `_ryan-paint.scss`. The tree and the note both take them from there.
+
 ### Navigation
 - **One header** (`SiteNav`, 27 December 2026): the wordmark, four links (About, Work, Notes, Résumé) and "Email me". The phone menu lists all six pages. The page you are on has the 7px orange square beside its name. No page draws its own header.
 - **One name per page.** `src/data/pages.ts` holds each page's name and address. Links, labels, tabs and headings read it: "Playground", never "My prototyping playground".

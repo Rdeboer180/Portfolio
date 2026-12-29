@@ -1,0 +1,128 @@
+// The colors cartoon Ryan is drawn with (talent/nodeZero/illustration.js), kept
+// apart from the site theme. The skill tree and the note about it draw the same
+// Ryan, so both take his paints from here. Mixins only: this file prints nothing.
+@mixin ryan-paint {
+  --paint-lilac: rgb(211 179 255);
+  --paint-iris-light: rgb(172 125 255);
+  --paint-heather: rgb(144 86 239);
+  --paint-violet: rgb(109 54 196);
+  --paint-plum: rgb(73 36 131);
+  --paint-violet-deep: rgb(40 21 80);
+  --paint-outline: rgb(32 23 32);
+  --paint-edge: rgb(41 24 33);
+  --paint-night: rgb(14 17 27);
+  --paint-fabric: rgb(24 30 43);
+  --paint-leather: rgb(35 44 60);
+  --paint-metal: rgb(54 61 75);
+  --paint-slate: rgb(70 75 86);
+  --paint-tire: rgb(86 99 115);
+  --paint-rim: rgb(109 119 134);
+  --paint-silver: rgb(123 140 161);
+  --paint-steel: rgb(145 163 182);
+  --paint-plate: rgb(161 168 173);
+  --paint-ice: rgb(204 218 225);
+  --paint-hair: rgb(121 83 51);
+  --paint-lock: rgb(153 104 64);
+  --paint-root: rgb(71 37 29);
+  --paint-bronze: rgb(103 64 40);
+  --paint-oak: rgb(53 34 29);
+  --paint-brow: rgb(82 32 22);
+  --paint-strand: rgb(206 150 103);
+  --paint-temple: rgb(183 167 151);
+  --paint-temple-low: rgb(133 124 118);
+  --paint-grain: rgb(85 70 70);
+  --paint-skin: rgb(255 192 135);
+  --paint-sun: rgb(255 219 171);
+  --paint-cheek: rgb(248 165 115);
+  --paint-chin: rgb(227 147 98);
+  --paint-ear: rgb(205 112 74);
+  --paint-shadow: rgb(190 112 77);
+  --paint-flush: rgb(162 82 53);
+  --paint-lip: rgb(200 101 76);
+  --paint-dimple: rgb(118 57 39);
+  --paint-smile: rgb(97 39 37);
+  --paint-tooth: rgb(255 248 233);
+  --paint-pearl: rgb(240 215 190);
+  --paint-light: rgb(255 241 211);
+  --paint-paper: rgb(255 249 191);
+  --paint-iris: rgb(95 131 132);
+  --paint-iris-shade: rgb(42 62 73);
+  --paint-eye: rgb(171 201 201);
+  --paint-pupil: rgb(16 32 44);
+  --paint-glint: rgb(172 251 255);
+  --paint-sky: rgb(113 217 250);
+  --paint-water: rgb(20 140 206);
+  --paint-ocean: rgb(21 53 105);
+  --paint-cobalt: rgb(24 125 215);
+  --paint-sapphire: rgb(34 60 136);
+  --paint-deep: rgb(20 31 73);
+  --paint-jeans: rgb(68 113 154);
+  --paint-jeans-low: rgb(48 84 119);
+  --paint-jeans-deep: rgb(20 34 53);
+  --paint-seam: rgb(34 57 84);
+  --paint-twill: rgb(36 78 129);
+  --paint-azure: rgb(65 110 180);
+  --paint-navy: rgb(17 36 67);
+  --paint-cinder: rgb(75 17 14);
+  --paint-brick: rgb(128 25 5);
+  --paint-silk: rgb(156 32 8);
+  --paint-cloth: rgb(183 36 8);
+  --paint-red: rgb(199 48 5);
+  --paint-fire: rgb(255 87 11);
+  --paint-flare: rgb(255 117 17);
+  --paint-ember: rgb(242 119 57);
+  --paint-sunset: rgb(255 159 40);
+  --paint-gold: rgb(255 181 39);
+  --paint-gold-edge: rgb(255 202 87);
+  --paint-gold-light: rgb(255 225 135);
+  --paint-gold-flash: rgb(255 245 156);
+  --paint-carton: rgb(236 193 138);
+  --paint-fold: rgb(183 107 52);
+  --paint-strip: rgb(235 178 108);
+  --paint-ochre: rgb(154 75 31);
+  --paint-amber: rgb(211 106 9);
+  --paint-rust: rgb(177 90 5);
+  --paint-copper: rgb(135 67 32);
+  --paint-stamp: rgb(113 54 21);
+  --paint-castle: rgb(98 105 120);
+  --paint-stone: rgb(67 73 86);
+  --paint-road: rgb(55 61 73);
+  --paint-pine: rgb(41 46 56);
+  --paint-rock: rgb(48 53 64);
+  --paint-window: rgb(255 142 57);
+  --paint-flag: rgb(243 192 109);
+}
+
+@mixin ryan-portrait {
+  --portrait-lit: rgb(255 227 193);
+  --portrait-sun: rgb(255 219 173);
+  --portrait-apricot: rgb(253 199 155);
+  --portrait-honey: rgb(242 169 122);
+  --portrait-shade: rgb(198 120 87);
+  --portrait-rose: rgb(234 146 108);
+  --portrait-bronze: rgb(167 87 59);
+  --portrait-mouth-line: rgb(115 55 38);
+  --portrait-maho: rgb(76 37 33);
+  --portrait-mahogany: rgb(89 40 36);
+  --portrait-ivory: rgb(251 236 222);
+  --portrait-bevel: rgb(97 77 65);
+  --portrait-russet: rgb(191 91 71);
+  --portrait-iris-dark: rgb(34 56 75);
+  --portrait-iris-blue: rgb(81 123 143);
+  --portrait-iris-glass: rgb(152 191 197);
+  --portrait-coal: rgb(51 32 27);
+  --portrait-roots: rgb(72 45 33);
+  --portrait-umber: rgb(99 65 46);
+  --portrait-maple: rgb(129 87 61);
+  --portrait-tan: rgb(162 117 78);
+  --portrait-hay: rgb(190 141 93);
+  --portrait-gloss: rgb(234 185 126);
+  --portrait-ash: rgb(201 193 184);
+  --portrait-tin: rgb(154 149 142);
+}
+
+// Two more, for what he holds (nodeZero/tools.js).
+@mixin ryan-tools {
+  --studio-jade: rgb(56 173 102);
+  --studio-orange: rgb(255 103 21);
+}

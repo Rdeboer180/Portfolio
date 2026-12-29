@@ -51,8 +51,8 @@ export const NOTES: Note[] = [
     date: 'December 28, 2026',
     dateISO: '2026-12-28',
     title: 'My skill tree was accurate. I wanted to play it.',
-    dek: 'Twenty cartoon versions of me, and the prompts that picked one.',
-    read: '3 min',
+    dek: 'Twenty cartoon versions of me, and the day I spent redrawing one in SVG.',
+    read: '4 min',
   },
   {
     slug: 'my-about-page-needed-a-dragon-ball',
