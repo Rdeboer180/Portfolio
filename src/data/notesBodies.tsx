@@ -152,7 +152,7 @@ const GOGGLES: Take[] = [
 export const NOTE_BODIES: Record<string, React.ReactNode> = {
   'my-skill-tree-was-accurate': (
     <>
-      <p>
+      <p className="notes__opening--short">
         World of Warcraft is third on my all-time top ten games, and I still built a talent tree you had to read.
       </p>
       <NoteFigure
@@ -682,7 +682,7 @@ changed.`}</code>
   ),
   'steering-into-aem': (
     <>
-      <p><em>Updated November 26, 2026: the Author view described here is switched off. The last paragraph says why.</em></p>
+      <p className="notes__updated"><em>Updated November 26, 2026: the Author view described here is switched off. The last paragraph says why.</em></p>
       <p>Since I started this portfolio, I have wanted it to show how I think, what I can do, and what I am good at. The constraint has never changed. My strongest case studies are employer work, so they sit behind a password, and the work cannot do the heavy lifting on its own. The page around it has to.</p>
       <p>So I keep adding and refining, and I keep watching that no single section gets too loud. One thing the page had never shown was AEM. It mentioned twelve years of it in prose on page after page and showed none of it, even after I wrote about where AEM authoring is heading, including Adobe&rsquo;s Experience Workspace, in <Link to="/notes/aem-meeting-authors-where-they-work/">AEM is starting to meet authors where they work</Link>. Everything a visitor could see spoke Figma: selection frames, a layers panel, spec annotations around the portrait.</p>
       <p>The push came from <a href="https://jessa.art" target="_blank" rel="noopener noreferrer">Jessa Wolfe&rsquo;s portfolio</a>, which she built as a living design canvas. Her post about it made a point I agree with: AI can get a build started, and taste decides whether anyone loves it. I did not want her canvas. I wanted my own vernacular, and the one I know best is the authoring environment.</p>
@@ -884,7 +884,7 @@ changed.`}</code>
   ),
   'aem-meeting-authors-where-they-work': (
     <>
-      <p><em>Updated October 10, 2026.</em></p>
+      <p className="notes__updated"><em>Updated October 10, 2026.</em></p>
       <p>The tools change every time I blink. Adobe's recent Developers Live online sessions, including the <a href="https://www.youtube.com/watch?v=b8IeoY4SKBI" target="_blank" rel="noopener noreferrer">September 8 Experience Workspace demo</a>, have me excited about AEM work again. It feels like the authoring experience is finally catching up with how our teams want to work.</p>
       <p>I spend most of my day in Claude already, building internal tools and automating routine tasks. Much of that work is about keeping our component library and brand assets consistent. Bringing AEM into that process feels like a natural next step.</p>
       <p>I've spent years building in AEM and helping people use it. Some teammates know their content and customers inside out but have been reluctant to open AEM for years. I want a copy change to take less CMS training. That is where I plan to start with our product design, SEO, and content teams.</p>
@@ -924,7 +924,7 @@ changed.`}</code>
   ),
   'the-fundamentals-make-room-for-more': (
     <>
-      <p>I took <Link to="/work/playdraft/">PlayDraft</Link> from an idea to a full mobile app build in two months. That's crazy to me.</p>
+      <p className="notes__opening--short">I took <Link to="/work/playdraft/">PlayDraft</Link> from an idea to a full mobile app build in two months. That's crazy to me.</p>
       <p>For a long time, an idea like that came with a second thought: when would I ever find the time to learn everything needed to make it? I could imagine the experience I wanted. Getting it into something I could actually use was a much bigger commitment.</p>
       <p>Agentic tools gave me a way to start. I could build, ask questions, change things, and learn through an app I wanted to exist. React Native became something I was learning with a reason to keep going.</p>
       <p>I keep coming back to how good that feels. There are ideas I now get to try that I would previously have left alone.</p>
@@ -2054,7 +2054,7 @@ SYSTEM_RIGOR      how strongly output maps to tokens + production
   ),
   'systems-that-make-better-decisions-easier': (
     <>
-      <p>
+      <p className="notes__opening--short">
         A design system is not successful because the original designer can explain it.
       </p>
       <Callout marker="The test">
