@@ -1,2 +1,2 @@
 // Written by docs/explorations/binder-specimen/build-home.mjs. Do not edit by hand.
-export const BINDER_VERSION = 'cc90b91e03';
+export const BINDER_VERSION = '1d87e2037e';

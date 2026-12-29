@@ -24,16 +24,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "6 → 12",
-        "label": "Retail partners on the platform"
+        "value": "12",
+        "label": "Retail partners on the platform, up from 6"
       },
       {
-        "value": "200+",
-        "label": "Tokens behind 50+ components"
+        "value": "50+",
+        "label": "Components on 200+ design tokens"
       },
       {
-        "value": "June 2026",
-        "label": "Dealer platform launched"
+        "value": "~4",
+        "label": "Months to build the design system"
       }
     ],
     "year": "2022–2026",
@@ -310,7 +310,7 @@ window.BINDER_CARDS = [
     "index": "02",
     "title": "PlayDraft TestKitchen",
     "subtitle": "A social drafting game",
-    "titleSize": "x",
+    "titleSize": "n",
     "locked": false,
     "group": "product",
     "groupLabel": "Product design",
@@ -328,12 +328,12 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "Launched",
-        "label": "On the iOS App Store"
+        "value": "1",
+        "label": "Designer from first logo to the App Store"
       },
       {
-        "value": "12 weeks",
-        "label": "First logo sketch to TestFlight"
+        "value": "12",
+        "label": "Weeks from first logo sketch to TestFlight"
       },
       {
         "value": "133",
@@ -626,8 +626,8 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v2",
     "stats": [
       {
-        "value": "4 mo → 3 wks",
-        "label": "By hand, then with Claude Code"
+        "value": "3",
+        "label": "Weeks with Claude Code, was 4 months by hand"
       },
       {
         "value": "44",
@@ -893,15 +893,15 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "90 days",
-        "label": "Of real glucose history behind it"
+        "value": "90",
+        "label": "Days of real glucose history behind it"
       },
       {
-        "value": "3⁠–⁠4 weeks",
-        "label": "Concept to working build"
+        "value": "3⁠–⁠4",
+        "label": "Weeks from concept to working build"
       },
       {
-        "value": "Zero",
+        "value": "0",
         "label": "Dosing directives in the app"
       }
     ],
@@ -1175,15 +1175,15 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "40+ hrs⁠/⁠mo",
-        "label": "Of routine work saved, my estimate"
+        "value": "40+",
+        "label": "Hours of routine work saved a month, my estimate"
       },
       {
-        "value": "3 → 1",
-        "label": "Steps to check a photo crop"
+        "value": "1",
+        "label": "Steps to check a photo crop, was 3"
       },
       {
-        "value": "Zero",
+        "value": "0",
         "label": "Serious errors on the pilot page"
       }
     ],
@@ -1331,8 +1331,8 @@ window.BINDER_CARDS = [
     "heroSource": "supplied file",
     "stats": [
       {
-        "value": "1 week",
-        "label": "First commit to TestFlight"
+        "value": "1",
+        "label": "Weeks from first commit to TestFlight"
       },
       {
         "value": "185",
@@ -1520,7 +1520,7 @@ window.BINDER_CARDS = [
     "index": "07",
     "title": "Tire Category Redesign",
     "subtitle": "Path to the right tire",
-    "titleSize": "x",
+    "titleSize": "n",
     "locked": true,
     "group": "aem",
     "groupLabel": "AEM",
@@ -1539,16 +1539,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "Up to +50%",
-        "label": "Top-page conversion vs. prior month"
+        "value": "50%",
+        "label": "Conversion lift at the top end, vs. prior month"
       },
       {
-        "value": "Up to +400%",
-        "label": "Search entries vs. prior month"
+        "value": "5×",
+        "label": "Search entries at the top end, up 400%"
       },
       {
-        "value": "32 → 100+",
-        "label": "Icons in one shared set"
+        "value": "30+",
+        "label": "Category pages live in about 2 months"
       }
     ],
     "year": "2024",
@@ -2057,12 +2057,12 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v2",
     "stats": [
       {
-        "value": "Live",
-        "label": "Brand on the clinic’s own site"
+        "value": "1",
+        "label": "Clinic sites live on the brand, since July"
       },
       {
-        "value": "5 recordings",
-        "label": "Of Dr. Huber, the source for new copy"
+        "value": "5",
+        "label": "Dr. Huber recordings, the source for new copy"
       },
       {
         "value": "12",
@@ -2310,8 +2310,8 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "1⁠–⁠2 weeks",
-        "label": "Per complex page, was ~1 month"
+        "value": "1⁠–⁠2",
+        "label": "Weeks per complex page, was about a month"
       },
       {
         "value": "50+",
@@ -2319,7 +2319,7 @@ window.BINDER_CARDS = [
       },
       {
         "value": "2",
-        "label": "Junior designers build on it, I review"
+        "label": "Junior designers building on it, I review"
       }
     ],
     "year": "2023–Present",
@@ -2494,16 +2494,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v1",
     "stats": [
       {
-        "value": "~3 weeks",
-        "label": "Mark to shipped intro"
+        "value": "~3",
+        "label": "Weeks from mark to shipped intro"
       },
       {
         "value": "2",
         "label": "Places it ships: web and PlayDraft"
       },
       {
-        "value": "~2.2s",
-        "label": "Full intro, once per cold launch"
+        "value": "~2",
+        "label": "Seconds for the intro, once per cold launch"
       }
     ],
     "year": "2026",
@@ -2654,16 +2654,16 @@ window.BINDER_CARDS = [
     "heroSource": "artwork v2",
     "stats": [
       {
-        "value": "4⁠–⁠5 a day",
-        "label": "Inquiries, was 3–4 a month, rough count"
+        "value": "4⁠–⁠5",
+        "label": "Inquiries a day, was 3–4 a month, rough count"
       },
       {
-        "value": "Owner⁠-⁠run",
-        "label": "No agency needed for updates"
+        "value": "0",
+        "label": "Agencies needed, the owner runs it"
       },
       {
-        "value": "~4 months",
-        "label": "First meeting to brand and site"
+        "value": "~4",
+        "label": "Months from first meeting to brand and site"
       }
     ],
     "year": "2025",
