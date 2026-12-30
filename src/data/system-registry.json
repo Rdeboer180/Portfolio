@@ -385,24 +385,9 @@
       "relatives": []
     },
     "PressSkills": {
-      "size": "playground",
-      "documented": null,
-      "status": "proposed",
-      "introduced": "this branch",
-      "path": "src/components/press/PressSkills.tsx",
-      "blocks": [
-        "link",
-        "master",
-        "meta",
-        "sketch",
-        "skills",
-        "tool",
-        "tools",
-        "wrap"
-      ],
-      "relatives": [
-        "HomepageTargeted"
-      ]
+      "size": "production",
+      "documented": "DESIGN.md (Skill tree)",
+      "path": "src/components/press/PressSkills.tsx"
     },
     "PressSystem": {
       "size": "playground",
@@ -861,6 +846,21 @@
         "NotesPage",
         "PaperArtboardGallery"
       ]
+    },
+    "FeaturedProject": {
+      "size": "production",
+      "documented": "DESIGN.md (Skill tree)",
+      "path": "src/components/talent/FeaturedProject.tsx"
+    },
+    "HandStudy": {
+      "size": "production",
+      "documented": "DESIGN.md (Takes and the painted drawing)",
+      "path": "src/components/notes/HandStudy.tsx"
+    },
+    "SkillComparison": {
+      "size": "production",
+      "documented": "DESIGN.md (Skill tree)",
+      "path": "src/components/talent/SkillComparison.tsx"
     }
   },
   "patterns": {
@@ -1113,6 +1113,16 @@
       "status": "proposed",
       "introduced": "PR #109",
       "stylesheet": "src/styles/components/_ryan-levels.scss"
+    },
+    "skill-compare": {
+      "size": "production",
+      "stylesheet": "src/styles/components/_skill-comparison.scss",
+      "documented": "DESIGN.md (Skill tree)"
+    },
+    "tease": {
+      "size": "production",
+      "stylesheet": "src/styles/components/_skill-comparison.scss",
+      "documented": "DESIGN.md (Skill tree)"
     }
   }
 }

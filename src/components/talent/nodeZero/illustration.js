@@ -1148,7 +1148,7 @@ export const DrawRyan = (() => {
       ) +
       P('M180 270H204V286H180Z', U('brass'), ink, 2.1);
     const pad = divePad();
-    const shoulders = G(pad + G(G(pad, 'translate(384 0) scale(-1 1)'), '', 'padR'), systemFit);
+    const shoulders = G(G(pad, '', 'padL') + G(G(pad, 'translate(384 0) scale(-1 1)'), '', 'padR'), systemFit);
     return { torso: defs + coat + skirt + bib, shoulders };
   }
 
@@ -1387,7 +1387,10 @@ export const DrawRyan = (() => {
     const sleeves = G(upper, 'translate(384 0) scale(-1 1)', 'support') + G(upper, '', 'upper');
     const grip = G(G(vambrace(dive, true), '', 'braceHold'), 'translate(384 0) scale(-1 1)');
     const free = (dive ? G(fingers, '', 'wrist') : '') + G(vambrace(dive, false), '', 'forearm');
-    return { sleeves, front: G(free + grip + hands(true, dive), '', 'armPlane') };
+    // The hand closest to the camera crosses the staff, on the viewer’s left.
+    const arms = dive ? 'translate(384 0) scale(-1 1)' : '';
+    const front = dive ? grip + hands(true, true) + free : free + grip + hands(true, false);
+    return { sleeves: dive ? G(sleeves, arms) : sleeves, front: G(dive ? G(front, arms) : front, '', 'armPlane') };
   }
 
   function folds(t, w, level) {
@@ -1500,25 +1503,35 @@ export const DrawRyan = (() => {
   const slide = (node, value) => node && node.setAttribute('transform', value);
   const alpha = (node, n) => node && node.setAttribute('opacity', lim(n).toFixed(3));
   const pt = (x, y) => 'translate(' + x.toFixed(3) + ' ' + y.toFixed(3) + ')';
-  // Block the path of the hand in drawing space. The elbow opens just enough
-  // to clear the pen, then comes in toward the ribs as the wrist takes the weight.
-  // Angles are in degrees from vertical. Each channel eases through its own extrema.
-  const gesture = [
-    // sec    wrist x    y     upper   palm
-    [0, 214.6, 246.84, 10.4, 69.5],
-    [0.105, 215.9, 247.05, 12.0, 68.9],
-    [0.195, 221.3, 248.75, 15.16, 66.2],
-    [0.28, 229.6, 252.9, 17.5, 62.5],
-    [0.365, 239.5, 261.3, 18.15, 55.8],
-    [0.46, 249.7, 275.8, 16.93, 43.3],
-    [0.56, 256.4, 289.1, 14.7, 27.1],
-    [0.645, 259.25, 295.04, 12.39, 15.2],
-    [0.73, 260.2, 297.12, 10.5, 7.2],
-    [0.81, 259.82, 297.46, 9.22, 3.6],
-    [0.895, 258.96, 297.24, 8.56, 2.9],
-    [1.035, 257.8, 296.89, 8.18, 4.45],
-    [1.22, 257.35, 296.72, 8.1, 5.2],
+  // newMotion_hand.mov, 30 fps. First column is source frame, then the
+  // watch centre in the reference crop and the two local angles in degrees.
+  // Map the wrist into the shorter, frontal character. Keep the source clock
+  // including the slow, uneven return to the thigh. Level 12 uses row zero.
+  const take = [
+    [16, 132, 116, 10.4, 106],
+    [19, 128, 122, 10.1, 104],
+    [21, 123, 134, 9.3, 101],
+    [23, 114, 151, 8.5, 90],
+    [25, 107, 170, 7.9, 73],
+    [27, 98, 189, 7.85, 55],
+    [29, 91, 206, 8.2, 38],
+    [31, 86, 215, 8, 25],
+    [33, 80, 222, 7.6, 15],
+    [35, 75, 226, 7.1, 9],
+    [39, 68, 228, 6.7, 4],
+    [43, 66, 229, 6.4, 0],
+    [46, 70, 232, 6.5, -2],
+    [51, 77, 236, 6.7, 2],
+    [57, 77, 237, 6.65, 6],
+    [66, 73, 236, 6.5, 5],
   ];
+  const gesture = take.map(([frame, x, y, upper, palm]) => [
+    (frame - 16) / 30,
+    214.6 + (132 - x) * 0.766,
+    246.84 + (y - 116) * 0.457,
+    upper,
+    palm,
+  ]);
   const slopes = gesture.map((a, i) =>
     a.map((x, j) => {
       const b = gesture[i - 1],
@@ -1550,18 +1563,19 @@ export const DrawRyan = (() => {
     ['middle', -2.7, 17, 7.2, 7.63, 7.94],
     ['index', -8.13, 15.6, 4.2, 7.35, 6.8],
   ];
-  function poseArm(sleeve, guard, parts, t, breath, shift) {
+  function poseArm(sleeve, guard, parts, t) {
     const [, wx, wy, upper, roll] = jointPose(t),
       rad = Math.PI / 180;
-    const open = hill(t, 0, 0.306, 0.765),
-      weight = hill(t, 0.37, 0.745, 1.21);
-    const sx = 249 + open * 1.8,
-      sy = 169 - 1.22 * open + weight * 1.34;
+    const open = hill(t, 0.01, 0.2, 0.55),
+      weight = ease((t - 0.16) / 0.86);
+    const sx = 249 + open * 0.45,
+      sy = 169 + open * 1.15 + weight * 1.4;
     const a = upper * rad,
       st = Math.sin(a),
       ct = Math.cos(a);
-    const ex = sx + 68.5 * st,
-      ey = sy + 68.5 * ct;
+    const humerus = 68.5 + 5.45 * ease((t - 0.07) / 0.48) + 2.25 * hill(t, 0.1, 0.31, 0.68);
+    const ex = sx + humerus * st,
+      ey = sy + humerus * ct;
     // Reconstruct the bend and foreshortening from the two endpoints. The cuff
     // stays on the wrist even while the forearm swings toward the viewer.
     const dx = ex - wx,
@@ -1599,28 +1613,28 @@ export const DrawRyan = (() => {
     [bend, contour, sheen, pleat, edge].forEach((d, i) => shapes[i].setAttribute('d', d));
     slide(guard, pt(ex, ey) + ' rotate(' + fore + ') scale(1 ' + len / 60 + ')');
     if (!parts) return;
-    const lift = 'rotate(' + (-3.45 * open + 1.7 * weight) + ' 231 159)';
-    slide(parts.padR, lift);
+    slide(parts.padL, 'rotate(' + (1.15 * open - 0.46 * weight) + ' 153 159)');
     if (!parts.wrist) return;
-
-    // The thumb comes off the grip while the fingertips still touch it.
-    // Keep the palm solid. The hand uncurls under the other hand, then drapes
-    // by the hip. Each knuckle finishes a few frames after the wrist.
-    const contact = 1 - ease((t - 0.025) / 0.25);
-    const handX = wx - contact * (1.7 + shift * 0.58),
-      handY = wy + contact * (3.25 + breath * 0.91);
-    slide(parts.wrist, pt(handX, handY) + ' rotate(' + roll + ')');
-    const thumb = 8 + 8 * hill(t, 0, 0.125, 0.32) - 10 * ease((t - 0.35) / 0.37) + 2 * ease((t - 0.72) / 0.39);
+    // First the thumb clears the stationary grip. Turning the palm edge-on
+    // narrows the glove as the hand passes the belt. The fingers close last.
+    const grasp = 1 - ease((t - 0.04) / 0.23),
+      profile = ease((t - 0.29) / 0.54);
+    slide(
+      parts.wrist,
+      pt(wx, wy) + ' rotate(' + roll + ') scale(' + (1 - 0.19 * profile) + ' ' + (1.06 + 0.09 * grasp) + ')'
+    );
+    const thumb = 2 * grasp + 36 * hill(t, 0.012, 0.225, 0.62) + 20 * hill(t, 0.32, 0.55, 0.81) + 7 * weight;
     slide(parts.thumb, 'rotate(' + thumb + ' -8 4)');
     rests.forEach(([key, px, py, curl, knuckle], i) => {
-      const lag = i * 0.031;
-      const peel = ease((t - 0.02 - lag) / 0.247),
-        fall = ease((t - 0.31 - lag) / 0.39);
-      const close = ease((t - 0.5 - lag) / 0.42),
-        soften = ease((t - 0.75 - lag) / 0.42);
-      const trail = -(13 - 1.3 * i) * (1 - peel) - (1 + 3 * i) * (peel - fall) + curl * close;
-      const bend = (31 - 3 * i) * (1 - peel) + (14 - 3 * i) * peel + (16 - i) * soften;
-      const reach = 1 - 0.25 * (1 - peel) - (0.22 - 0.043 * i) * soften;
+      const lag = i * 0.014;
+      const peel = ease((t - 0.042 - lag) / 0.21),
+        fall = ease((t - 0.32 - lag) / 0.35);
+      const fold = ease((t - 0.44 - lag) / 0.39),
+        recover = ease((t - 0.77 - lag) / 0.52);
+      const trail =
+        -(21 - 1.8 * i) * (1 - peel) + (4 + 1.44 * i) * (peel - fall) + curl * fold + 7 * hill(t, 0.43, 0.68, 1.11);
+      const bend = -(18 - i) * (1 - peel) + (12 - 2 * i) * peel + (29 - 2 * i) * fold - 11 * recover;
+      const reach = 1 - 0.18 * (1 - peel) - (0.19 - 0.038 * i) * fold;
       slide(parts[key], pt(px, py) + ' rotate(' + trail + ')');
       slide(parts[key + 'Tip'], pt(0, knuckle) + ' rotate(' + bend + ') scale(1 ' + reach + ')');
     });
@@ -1631,8 +1645,8 @@ export const DrawRyan = (() => {
     // Keep static sleeve paths out of the animation loop.
     let lastRelease = -1;
     if (parts.upper) {
-      poseArm(parts.support, parts.braceHold, null, 0, 0, 0);
-      if (k !== 6) poseArm(parts.upper, parts.forearm, null, 0, 0, 0);
+      poseArm(parts.support, parts.braceHold, null, 0);
+      if (k !== 6) poseArm(parts.upper, parts.forearm, null, 0);
     }
     const hem = parts.cape ? [...parts.cape.querySelectorAll('path')] : [];
     const fireflies = ['far', 'near'].map((side) => (parts[side] ? [...parts[side].children] : []));
@@ -1682,7 +1696,7 @@ export const DrawRyan = (() => {
       const breath = (0.5 - 0.5 * Math.cos(t * 1.43)) * 0.76 + choice('breath') * 1.18;
       const release = (still ? 6 : (options.release ?? 6)) - 2;
       const give = k === 6 ? hill(release, 0, 0.18, 0.62) : 0;
-      const shift = 0.72 * wave(t * 0.94) * rest + 0.96 * choice('breath') - give * 0.84;
+      const shift = 0.72 * wave(t * 0.94) * rest + 0.96 * choice('breath') + give * 0.56;
       const eyeTime = (t + 1.3) % 8.9,
         sideLook = hill(eyeTime, 2.74, 3.32, 4.26);
       const glanceX = rest * (0.63 * sideLook + 1.02 * look[0] + 2.14 * choice('glance'));
@@ -1713,9 +1727,9 @@ export const DrawRyan = (() => {
       if (parts.upper) {
         slide(parts.armPlane, parts.chest.getAttribute('transform'));
         if (k === 6) {
-          const move = Math.min(1.27, Math.max(0, release));
-          if (move !== lastRelease || move < 0.275) {
-            poseArm(parts.upper, parts.forearm, parts, move, breath, shift);
+          const move = Math.min(gesture[gesture.length - 1][0], Math.max(0, release));
+          if (move !== lastRelease) {
+            poseArm(parts.upper, parts.forearm, parts, move);
             lastRelease = move;
           }
         }

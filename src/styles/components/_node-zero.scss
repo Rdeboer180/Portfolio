@@ -1,20 +1,17 @@
 @use '../variables' as *;
 
-// The display cut on this page needs both the weight and width axes.
-// Local Latin subset of Hubot Sans, licensed in public/fonts/OFL-hubotsans.txt.
-@font-face {
-  font-family: 'Hubot Tree';
-  font-style: normal;
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  src: url('../../components/talent/nodeZero/hubot-sans-variable-latin.woff2') format('woff2');
-}
+@use 'tree-type';
 
 // The skill tree's scene: the tree, the cards, the chapters and Ryan. The words, the
 // light and the controls over it are _node-zero-story.scss.
 
 .node-zero {
+  position: relative;
+  &.pastFold #stage.phone #plinth {
+    position: absolute;
+    bottom: 0;
+  }
+
   // Defaults before the viewport fit runs.
   text-rendering: auto;
   --span: 1;

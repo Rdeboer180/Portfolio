@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import SkillCharacter from '../talent/SkillCharacter';
+import SkillComparison from '../talent/SkillComparison';
 import type { OpenFrom } from './FlyOut';
 import { ChecklistProgress, ClockStory, Forecast, SnapLayout, SourceToSite, TasteWipe, ToolbarDock, WheelFit, type Layout } from './careerLive';
 import { PLAYGROUND_PATH } from '../../data/playground';
@@ -46,23 +46,21 @@ function LearnMore() {
       <span className="sel__chip" aria-hidden="true">2 selected</span>
       <h2 id="learn-more">Learn more about me</h2>
       <div className="closer__pair">
-        <a className="pick skill-preview" href="/talent-tree/">
-          <div className="pick__art skill-preview__tree" role="img" aria-label="Ryan with a pencil at level 1 and in orange armor at level 16">
-            <SkillCharacter level={1} />
-            <span>→</span>
-            <SkillCharacter level={16} />
-          </div>
+        <div className="pick skill-preview">
+          <SkillComparison compact />
           <div className="pick__copy">
             <p className="tag">Skill tree</p>
-            <h3>Sixteen years in seven chapters</h3>
-            <p>Follow the jump from packaging to front-end code and design systems.</p>
-            <span className="pick__open">Explore all 30 skills <i aria-hidden="true">→</i></span>
+            <h3>I mapped my design strengths in a talent tree.</h3>
+            <p>Drag to see how I went from learning type and layout to building interactive prototypes.</p>
+            <a className="pick__open goTree" href="/talent-tree/">
+              Explore all 30 skills
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19" /></svg>
+            </a>
           </div>
-        </a>
+        </div>
         <div className="pick pick--film">
           <div className="pick__art">
-            <img src={PICKS.video.image} alt={PICKS.video.alt} loading="lazy" />
-            <code aria-hidden="true"><span>img</span> {'{ width: 100% }'}</code>
+            <img src="/images/about-channel/work.webp" alt={PICKS.video.alt} loading="lazy" />
             <span className="pick__runtime" aria-hidden="true">▶ {FILM_LENGTH}</span>
           </div>
           <div className="pick__copy">

@@ -362,18 +362,21 @@ $pd-gold: $career-pd-gold;
   #next:has(.pick__open:focus-visible) .clockCard,
   .clockCard[data-preview=true] { @include clock-preview; }
 
-  .picks :is(.pick,.skill-preview), .picks :is(.pick,.skill-preview) * { cursor: pointer; }
+  .picks .pick:not(.skill-preview), .picks .pick:not(.skill-preview) * { cursor: pointer; }
   #fundamentals .pick__open { text-wrap: pretty; }
   // ---- the closer: one selection around the skill tree and the film. It is the only
   // box on the page that stays selected, so it needs no colour or finish of its own.
   .closer {
-    --handle: linear-gradient(var(--rd-signal) 0 0);
+    --handle: radial-gradient(circle, var(--rd-paper) 0 4px, var(--rd-signal) 4px 6px, transparent 6px);
     position: relative;
     container-type: inline-size;
-    margin-top: 60px;
+    margin: 60px auto 0;
+    font: 450 17px/1.48 Inter, system-ui, sans-serif;
+    letter-spacing: -.014em;
+    width: min(1186px, 100% - 16px);
     padding: 40px 32px 32px;
     border: 2px solid var(--rd-signal);
-    background: radial-gradient(rgb(27 27 27 / .2) 1px, transparent 1px) 0 0 / 16px 16px var(--rd-cool);
+    background: radial-gradient(var(--rd-steel-light) 1px, transparent 1px) center / 16px 16px var(--rd-cool-paper);
     scroll-margin: 40px;
     // Eight handles, centred on the line.
     &::before {
@@ -387,10 +390,18 @@ $pd-gold: $career-pd-gold;
       background-repeat: no-repeat;
     }
     .sel__chip { left: -2px; bottom: calc(100% + 10px); font-size: 12px; }
-    h2 { margin: 0 0 72px; font: 800 clamp(40px, 5.6vw, 80px)/1 var(--rd-heading); letter-spacing: -.05em; color: var(--rd-ink); text-wrap: balance; }
-    h3 { font-size: clamp(23px, 2vw, 28px); }
-    .pick__copy { padding: 20px 24px 14px; }
-    .pick__copy > p:not(.tag) { font-size: 16px; }
+    h2 { margin: 0 0 60px; font: 800 clamp(40px, 5.6vw, 80px)/1 'Hubot Tree',var(--rd-heading); font-variation-settings: 'wdth' 104; letter-spacing: -.05em; color: var(--rd-ink); text-wrap: balance; }
+    h3 { font-family: 'Hubot Tree', var(--rd-heading); font-variation-settings: 'wdth' 105; font-size: clamp(23px, 2vw, 28px); }
+    .pick { grid-row: auto; border-color: var(--rd-hairline); display: flex; flex-direction: column; }
+    .tag { font: 600 12px/1.35 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .035em; text-transform: uppercase; color: var(--rd-orange-deep); }
+    .tag::before { display: none; }
+    .pick__open { text-decoration: none; font-weight: 710; line-height: 1.25; gap: 8px; letter-spacing: -.02em; }
+    .pick__open:hover { color: var(--rd-orange-deep); }
+    .skill-preview .pick__copy { position: relative; }
+    .skill-preview .pick__open svg { translate: none; }
+
+    .pick__copy { flex: 1; padding: 20px 24px 14px; }
+    .pick__copy > p:not(.tag) { font-size: 16px; letter-spacing: inherit; }
     .pick:is(:hover, :focus-within) { border-color: var(--rd-signal); }
   }
   // The film sets the height, so it is never cropped, and both pictures share it.
@@ -399,50 +410,19 @@ $pd-gold: $career-pd-gold;
     --art: calc(var(--film) * 9 / 16);
     position: relative;
     display: grid;
-    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1.265fr);
-    gap: 0 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.265fr);
+    gap: 24px;
     .pick__art { height: var(--art); border-bottom: 1px solid var(--rd-hairline); }
     // The bar a design tool puts between two layers that move together.
     &::after { content: ''; position: absolute; top: calc(var(--art) / 2 - 32px); right: calc(var(--film) + 12px); width: 4px; height: 64px; border-radius: 4px; background: var(--rd-signal); }
   }
   .closer__cursor { position: absolute; left: calc(100% - 4px); top: calc(100% - 4px); width: 26px; fill: var(--rd-ink); stroke: var(--rd-paper); stroke-width: 2; pointer-events: none; }
-  .skill-preview { color: var(--rd-ink); text-decoration: none; }
-  .skill-preview .pick__open i { font-style: normal; color: var(--rd-deep); }
-  .pick--film .pick__open { text-decoration: none; }
-  .pick--film code, .pick__runtime {
-    position: absolute; background: var(--rd-ink); color: $color-white; padding: 9px 14px; font: 14px var(--rd-mono);
+  .pick__runtime {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--rd-ink); color: var(--rd-paper); border-radius: 22px;
+    padding: 8px 14px; font: 500 14px/1.3 var(--rd-mono);
   }
-  .pick--film code { left: 0; top: 0; opacity: 0; span { color: $career-clock-gold; } }
-  // Up here it clears the film's own captions.
-  .pick__runtime { top: 16px; right: 16px; border-radius: 30px; }
 
-  // Level 16 is drawn a size up and stands out over the top of the card.
-  .skill-preview__tree {
-    --tall: min(90cqh, 62cqw);
-    container-type: size;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    overflow: visible;
-    background: var(--rd-paper);
-    > span { align-self: center; padding-top: 40px; font: 600 32px var(--rd-body); color: var(--rd-signal); }
-    .skill-character {
-      height: var(--tall);
-      margin-inline: calc(var(--tall) * -.097);
-      &[data-level="16"] { --tall: min(116cqh, 80cqw); }
-      &[data-level="16"]::before {
-        content: '';
-        position: absolute;
-        inset: 28% 19% 18%;
-        background: linear-gradient(96deg, rgb(255 149 33), rgb(222 54 3) 16%, rgb(152 37 0) 22%, rgb(237 74 2) 85%, rgb(255 150 33));
-        clip-path: polygon(22% 0,78% 0,100% 100%,53% 91%,0 100%);
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        transition: transform .35s;
-        &:hover { transform: translateY(-5px); }
-      }
-    }
-  }
   .pick__team {
     position:absolute; inset:0; background:$pd-canvas; overflow:hidden;
     img,svg {position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
@@ -482,11 +462,7 @@ $pd-gold: $career-pd-gold;
       &:nth-child(2) {transition-delay:.77s;}
       &:last-child {transition-delay:1s;}
     }
-    .pick--film:is(:hover,:focus-within) {
-      code { animation:film-rule 2.2s; }
-      h3 {animation:film-type 1s step-end;}
-      .pick__runtime {animation:film-label 1.7s step-end;}
-    }
+
   }
 
   // ---- the picks' overlays: a modal, and Early work's fly out (DESIGN.md, Overlays)
@@ -568,15 +544,29 @@ $pd-gold: $career-pd-gold;
     .pickRow .pick { grid-template-rows: minmax(var(--h, 320px), 1fr) auto; }
     .pickRow--1 .pick:last-child, .pickRow--5 .pick:first-child, :is(.pickRow--2, .pickRow--4) .pick { grid-column: 1 / -1; }
   }
-  @media (max-width: 840px) {
-    .closer { padding: 28px 16px 16px; h2 { margin-bottom: clamp(56px, 12cqi, 88px); } }
+  @media (max-width: 1024px) {
+    .closer { padding: 28px 20px 20px; h2 { margin-bottom: 36px; } }
+    .closer .pick__copy { padding: 16px 17px 10px; }
+  }
+  @media (max-width: 900px) {
+    .closer { width: min(650px, 100%); }
+    .closer h2 { font-size: clamp(35px,7vw,50px); margin-bottom: 32px; }
+    .closer h3 { font-size: 24px; }
+    .closer .pick__copy > p:not(.tag) { font-size: 15px; }
     .closer__pair {
       --film: calc(100cqi - 2px);
-      grid-template: none / minmax(0, 1fr);
-      row-gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
       &::after { display: none; }
+      .tease { height: auto; aspect-ratio: 1.4; }
     }
-    .closer__cursor { display: none; }
+  }
+  @media (max-width: 500px) {
+    .closer { padding: 24px 12px 12px; }
+    .closer h2 { margin-bottom: 24px; font-size: 34px; }
+    .closer .pick__copy { padding: 17px 15px 10px; }
+    .closer__cursor { width: 19px; }
   }
   @media (max-width: 640px) {
     .picks__playground { grid-template-columns: 1fr; }
@@ -614,6 +604,3 @@ $pd-gold: $career-pd-gold;
 @keyframes fit-mark { from { background: var(--rd-soft); } }
 @keyframes fly-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes fly-dim { from { opacity: 0; } }
-@keyframes film-rule { 0%,85% {opacity:1;} 100% {opacity:0;} }
-@keyframes film-type { 0%,70% {font-family:serif;letter-spacing:normal;font-weight:400;} 71% {outline:1px solid var(--rd-signal);} }
-@keyframes film-label { 0%,70% {background:var(--rd-ink);border-radius:0;} 71% {outline:2px solid var(--rd-signal);} }

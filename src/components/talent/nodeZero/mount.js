@@ -37,7 +37,7 @@ const RYAN = ((d) => {
 })({ ...chapters, stops: HISTORY.map((version, i) => ({ ...version, ...chapters.stops[i] })) });
 // Scope all callbacks to this route, including replay, ambient motion and delayed rewards.
 
-export function mountNodeZero(host, { level = 16, navigate }) {
+export function mountNodeZero(host, { level = 16, navigate, onChapterChange }) {
   host.innerHTML = shell;
   const controller = new AbortController();
   const frames = new Set();
@@ -851,6 +851,7 @@ export function mountNodeZero(host, { level = 16, navigate }) {
     const count = CD.filter((c) => c.classList.contains('on')).length;
     if (previous !== idx + '/' + count) {
       previous = idx + '/' + count;
+      onChapterChange?.(idx);
       $('#tally').textContent = count + '/6';
       subtitle.innerHTML = done
         ? isCompact()

@@ -1,3 +1,5 @@
+const sceneHeight = () => Math.min(window.innerHeight, 1120);
+
 // The 1440 × 900 drawing starts above the portfolio navigation. Reserve its
 // actual height and scale the rest of the scene into the remaining viewport.
 export function createTimeline({ $, $$, clamp, ease, host, header, listen, motion, narrow, o }) {
@@ -12,18 +14,24 @@ export function createTimeline({ $, $$, clamp, ease, host, header, listen, motio
     to = 0,
     scene = false,
     picked = null;
+  // Leave the chapter bar at the end of the tree as the project scrolls in.
+  function dockChapters() {
+    const docked = stage.classList.contains('phone') && host.getBoundingClientRect().bottom <= window.innerHeight + 1;
+    host.classList.toggle('pastFold', docked);
+  }
+  listen(window, 'scroll', dockChapters);
   function fit() {
     const w = window.innerWidth,
-      h = window.innerHeight;
+      h = sceneHeight();
+    const phone = isCompact();
+    stage.classList.toggle('phone', phone);
     const bar = header?.offsetHeight || 0,
       available = Math.max(1, h - bar);
-    const phone = isCompact(),
-      z = phone ? 1 : Math.min(w / 1440, available / 824);
+    const z = phone ? 1 : Math.min(w / 1440, available / 824);
     const width = w / z,
       height = available / z + 76,
       span = phone ? 1 : width / 1440;
     const extra = Math.max(0, height - 900);
-    stage.classList.toggle('phone', phone);
     Object.assign(stage.style, {
       width: width + 'px',
       height: phone ? '' : height + 'px',
@@ -52,6 +60,7 @@ export function createTimeline({ $, $$, clamp, ease, host, header, listen, motio
     });
 
     o.fonts();
+    dockChapters();
   }
   fit();
   listen(window, 'resize', () => {
@@ -151,6 +160,6 @@ export function createTimeline({ $, $$, clamp, ease, host, header, listen, motio
 }
 export function isCompact() {
   const w = window.innerWidth,
-    h = window.innerHeight;
-  return w < 800 || w / h < 1.12 || (w < 1050 && h < 525);
+    h = sceneHeight();
+  return w < 800 || (w < 1100 && w / h < 1.12) || (w < 1050 && h < 525);
 }

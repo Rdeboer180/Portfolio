@@ -5,6 +5,7 @@ import OutboundLink from '../components/OutboundLink';
 import PaperArtboardGallery from '../components/PaperArtboardGallery';
 import { NoteFigure } from '../components/notes/FullSize';
 import Prompt from '../components/notes/Prompt';
+import HandStudy from '../components/notes/HandStudy';
 import RyanLevels from '../components/notes/RyanLevels';
 import SkillTreeGames from '../components/notes/SkillTreeGames';
 import Takes from '../components/notes/Takes';
@@ -276,6 +277,8 @@ export const NOTE_BODIES: Record<string, React.ReactNode> = {
       >
         91 points, and you can see where every one of them went. Each building is a chapter, and the lights are on at the current one.
       </NoteFigure>
+      <HandStudy />
+      <h2>I left the last row empty</h2>
       <Prompt said={["And I don't want it to seem like I've reached my max level."]} />
       <p>
         One more screen comes after Level 16. It’s what I’m still working on: motion, interaction, AI agents, AI skills and brand.

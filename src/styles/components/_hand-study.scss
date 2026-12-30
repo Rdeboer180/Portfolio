@@ -1,0 +1,315 @@
+@use 'ryan-paint' as *;
+@use 'tree-type';
+
+#i-filmed-my-hand {
+  max-width: 810px;
+  font: 450 17px/1.48 Inter, system-ui, sans-serif;
+  letter-spacing: -.025em;
+  scroll-margin-top: 24px;
+  color: var(--rd-ink);
+  margin: 24px 0;
+  h2 {
+    margin: 0 0 12px;
+    font:
+      760 36px/1.12 'Hubot Tree',
+      Inter,
+      sans-serif;
+    font-variation-settings: 'wdth' 112;
+    letter-spacing: -0.03em;
+  }
+  p {
+    font:
+      400 20px/1.5 Inter,
+      sans-serif;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  figure {
+    margin: 20px 0 2px;
+  }
+  figcaption {
+    font:
+      400 15px/1.5 Inter,
+      sans-serif;
+    letter-spacing: inherit;
+    color: var(--rd-slate);
+    text-wrap: pretty;
+    margin: 0;
+    text-align: left;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .film-key {
+    font:
+      12px/1.5 Menlo,
+      Consolas,
+      monospace;
+    letter-spacing: 0.045em;
+    display: block;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+    color: var(--rd-slate);
+  }
+  .film-key span {
+    color: var(--rd-steel);
+    margin-inline: 4px;
+  }
+  .shot {
+    aspect-ratio: 13/7;
+    overflow: hidden;
+    background:
+      radial-gradient(circle, var(--rd-slate) 1px, transparent 1px) center/18px 18px,
+      var(--rd-ink);
+  }
+  .shot canvas,
+  .actor,
+  .actor svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .actor svg {
+    @include ryan-paint;
+    @include ryan-portrait;
+    @include ryan-tools;
+  }
+  button,
+  input {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  .trough:focus-within {
+    outline: 3px solid var(--rd-signal-orange);
+    outline-offset: 4px;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .filmLabel {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--rd-hairline);
+  }
+  .filmLabel b {
+    font:
+      855 18px/1.02 'Hubot Tree',
+      Inter,
+      sans-serif;
+    font-variation-settings: 'wdth' 112;
+    letter-spacing: -0.035em;
+  }
+  .filmLabel small {
+    text-transform: uppercase;
+    font:
+      12px/1.3 Menlo,
+      Consolas,
+      monospace;
+    letter-spacing: 0.022em;
+  }
+  button[aria-pressed='true'] .filmLabel,
+  button:hover .filmLabel {
+    color: var(--rd-orange-deep);
+    border-color: var(--rd-signal-orange);
+  }
+  .transport {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    min-height: 76px;
+  }
+  .play {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--rd-orange-deep);
+    color: var(--rd-paper);
+  }
+  .play:hover {
+    background: var(--rd-ink);
+  }
+  .play:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+  .trough {
+    position: relative;
+    height: 44px;
+    flex: 1;
+    min-width: 0;
+  }
+  .groove,
+  .groove:before,
+  .groove:after,
+  .ruler {
+    position: absolute;
+    pointer-events: none;
+  }
+  .groove {
+    background: var(--rd-hairline);
+    width: 100%;
+    height: 4px;
+    top: 20px;
+  }
+  .groove:before {
+    content: '';
+    inset-block: 0;
+    left: 0;
+    width: var(--time);
+    background: var(--rd-signal-orange);
+  }
+  .groove:after {
+    content: '';
+    top: -8px;
+    width: 8px;
+    height: 20px;
+    left: var(--time);
+    border-radius: 2px;
+    background: var(--rd-orange-deep);
+    transform: translateX(-50%);
+    outline: 2px solid var(--rd-paper);
+  }
+  .ruler {
+    left: 0;
+    right: 0;
+    top: 4px;
+    height: 6px;
+    background: repeating-linear-gradient(to right, var(--rd-steel) 0px 1px, transparent 1px calc(100% / 48));
+  }
+  #scrub {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: ew-resize;
+  }
+  .counter {
+    white-space: nowrap;
+    font:
+      550 14px/1.3 Menlo,
+      Consolas,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .speed {
+    font:
+      720 14px/1.3 Inter,
+      sans-serif;
+    letter-spacing: -0.02em;
+    border-radius: 5px;
+    padding: 0 10px;
+    border: 1px solid var(--rd-hairline);
+    width: 58px;
+  }
+  .speed:hover {
+    border-color: var(--rd-ink);
+  }
+  .line {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 44px;
+    color: var(--rd-orange-deep);
+    font:
+      675 16px/1.48 Inter,
+      sans-serif;
+    gap: 8px;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .line:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    h2 {
+      font-size: 27px;
+    }
+    p {
+      font-size: 17px;
+    }
+    figure {
+      margin-top: 18px;
+    }
+    .strip {
+      gap: 6px;
+    }
+    .filmLabel {
+      height: 54px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+    }
+    .filmLabel b {
+      font-size: 15px;
+    }
+    .filmLabel small,
+    .film-key,
+    .counter {
+      font-size: 11px;
+    }
+    .transport {
+      gap: 12px;
+      min-height: 72px;
+    }
+    .play {
+      width: 44px;
+      height: 44px;
+    }
+    .panels {
+      gap: 8px;
+    }
+    .shot {
+      aspect-ratio: 1.36;
+    }
+  }
+  @media (max-width: 510px) {
+    .shot {
+      aspect-ratio: 1.12;
+    }
+    .speed {
+      padding: 0 4px;
+      width: 48px;
+      font-size: 13px;
+    }
+    .strip {
+      gap: 10px;
+    }
+  }
+  @media (max-width: 359px) {
+    .counter {
+      display: none;
+    }
+    .film-key {
+      font-size: 10px;
+    }
+  }
+}

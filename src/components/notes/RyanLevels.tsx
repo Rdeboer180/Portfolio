@@ -3,30 +3,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { LEVELS } from './SkillTreeGames';
 import '../../styles/components/_ryan-levels.scss';
 
-type Art = typeof import('../talent/nodeZero/illustration') & typeof import('../talent/nodeZero/tools');
-type Rig = { pose: (seconds: number, options?: object) => void };
-
-const load = async (): Promise<Art> => {
-  const [illustration, tools] = await Promise.all([
-    import('../talent/nodeZero/illustration'),
-    import('../talent/nodeZero/tools'),
-  ]);
-  return { ...illustration, ...tools };
-};
-
-/** What the element scrolls in. A note opens in a panel with its own scroll, and a margin only reaches the root it is given. */
-const scroller = (el: Element): Element | null => {
-  let up = el.parentElement;
-  while (up && up !== document.body && !/auto|scroll/.test(getComputedStyle(up).overflowY)) up = up.parentElement;
-  return up === document.body ? null : up;
-};
-
-/** Calls back each time the element comes on or off the screen. */
-const watch = (el: Element, options: IntersectionObserverInit, told: (seen: boolean) => void) => {
-  const observer = new IntersectionObserver((entries) => told(entries[entries.length - 1].isIntersecting), options);
-  observer.observe(el);
-  return () => observer.disconnect();
-};
+import { drawFigure, loadArt, Rig, useNearView } from '../talent/figure';
 
 /**
  * The skill tree's own drawing of Ryan, twice in one spot: painted left of the
@@ -34,13 +11,14 @@ const watch = (el: Element, options: IntersectionObserverInit, told: (seen: bool
  * watches the handle. It is the live SVG, so a change to the tree shows up here.
  */
 const RyanLevels: React.FC = () => {
-  const [art, setArt] = useState<Art | null>(null);
+  const [art, setArt] = useState<Awaited<ReturnType<typeof loadArt>> | null>(null);
   const [seen, setSeen] = useState(false);
   const [stop, setStop] = useState(LEVELS.length - 1);
   const [cut, setCut] = useState(50);
   const [paths, setPaths] = useState(0);
   const reduced = useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
+  const near = useNearView(stage);
   const paint = useRef<HTMLDivElement>(null);
   const lines = useRef<HTMLDivElement>(null);
   const rigs = useRef<Rig[]>([]);
@@ -50,28 +28,18 @@ const RyanLevels: React.FC = () => {
 
   // The drawing is 90 KB and most of a page away, so it loads as a reader gets near it.
   useEffect(() => {
-    if (!stage.current || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!near || !stage.current) return;
     let gone = false;
-    const near = watch(stage.current, { root: scroller(stage.current), rootMargin: '400px 0px' }, (is) => {
-      if (is) load().then((loaded) => { if (!gone) setArt(loaded); });
-    });
-    const inView = watch(stage.current, { threshold: 0.4 }, setSeen);
-    return () => { gone = true; near(); inView(); };
-  }, []);
+    loadArt().then((loaded) => { if (!gone) setArt(loaded); });
+    if (typeof IntersectionObserver === 'undefined') return () => { gone = true; };
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.4 });
+    observer.observe(stage.current);
+    return () => { gone = true; observer.disconnect(); };
+  }, [near]);
 
   useEffect(() => {
     if (!art) return;
-    const { DrawRyan, choices } = art;
-    const drawing = DrawRyan.render(stop, choices[stop]);
-    rigs.current = [paint, lines].map((sheet, i) => {
-      const el = sheet.current!;
-      // Two copies on one page need two sets of ids.
-      const own = i ? 'lines-' : 'paint-';
-      el.innerHTML = drawing.replaceAll('id="', `id="${own}`).replaceAll('url(#', `url(#${own}`);
-      const rig: Rig = DrawRyan.rig(el.firstElementChild, stop, choices[stop]);
-      rig.pose(0, { still: true });
-      return rig;
-    });
+    rigs.current = [drawFigure(art, paint.current!, stop, 'paint'), drawFigure(art, lines.current!, stop, 'lines')];
     setPaths(lines.current!.querySelectorAll('path').length);
   }, [art, stop]);
 

@@ -126,3 +126,19 @@
   --studio-jade: rgb(56 173 102);
   --studio-orange: rgb(255 103 21);
 }
+
+@mixin ryan-studio {
+  --studio-pencil: rgb(153 162 178);
+  --studio-graphite: rgb(174 184 196);
+  --studio-blue: rgb(80 185 255);
+  --studio-violet: rgb(172 125 255);
+  @include ryan-tools;
+  --studio-grid: rgb(80 85 95);
+  --tool-tier-1: var(--studio-pencil);
+  --tool-tier-2: var(--studio-graphite);
+  --tool-tier-3: var(--rd-paper);
+  --tool-tier-4: var(--studio-jade);
+  --tool-tier-5: var(--studio-blue);
+  --tool-tier-6: var(--studio-violet);
+  --tool-tier-7: var(--studio-orange);
+}
