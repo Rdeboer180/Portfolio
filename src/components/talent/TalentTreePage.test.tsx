@@ -79,10 +79,28 @@ describe('the skill tree, /talent-tree/', () => {
     expect(box('#subtitle')).toHaveTextContent('Deep dive');
     expect(box('#meterPeriod')).toHaveTextContent('2025–2026');
     expect(box('#story')).toHaveTextContent('300 hours');
+    expect(box('#featured-title')).toHaveTextContent('PlayDraft');
+    expect(box('#feature a')).toHaveAttribute('href', '/work/playdraft/');
+    expect(screen.getByRole('link', { name: /Open the playground/ })).toHaveAttribute('href', '/prototypingPlayground/');
     expect(layers('.seat')).toHaveLength(12);
     expect(layers('#cards .cd.on')).toHaveLength(6);
     expect(layers('#abil .on')).toHaveLength(4);
     expect(screen.getByRole('button', { name: 'Watch my story, 20 seconds' })).toBeVisible();
+  });
+
+  it('changes one featured project in place when a chapter is picked', () => {
+    reduced = true;
+    mountTree();
+    const rail = box('#plinth');
+    const feature = box('#feature');
+    const projects = ['Grand LAN', 'Fusion', 'Baxter Building', 'Tire Rack landing pages', 'Seasonal content', 'WheelRack', 'PlayDraft'];
+    projects.forEach((name, index) => {
+      fireEvent.click(box('#plinth [data-go="' + index + '"]'));
+      run(0.1);
+      expect(within(feature).getByRole('heading', { name })).toBeVisible();
+      expect(within(feature).getAllByRole('link')).toHaveLength(1);
+      expect(box('#plinth')).toBe(rail);
+    });
   });
 
   it('replays all seven chapters and keeps the next five interests separate from earned points', () => {
@@ -91,11 +109,15 @@ describe('the skill tree, /talent-tree/', () => {
     run(0.75);
     expect(box('#lv')).toHaveAttribute('aria-label', 'Level 1');
     expect(box('#story')).toHaveTextContent('High school');
+    expect(box('#featured-title')).toHaveTextContent('Grand LAN');
     expect(layers('#dropLayer .loose:not([hidden])').length).toBeGreaterThan(0);
     run(20);
     expect(box('#lv')).toHaveAttribute('aria-label', 'Level 16');
     expect(screen.getByRole('heading', { name: 'What’s next?' })).toBeVisible();
     expect(box('#story')).toHaveTextContent('Still learning.');
+    expect(screen.getByRole('link', { name: 'Watch the hand study' })).toHaveAttribute(
+      'href', '/notes/my-skill-tree-was-accurate/#i-filmed-my-hand'
+    );
     expect(box('#pts')).toHaveAttribute('aria-label', '91 skill points');
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow','50');
     expect(layers('.seat')).toHaveLength(5);

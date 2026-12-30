@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import NextRow from './NextRow';
+import FeaturedProject from './talent/FeaturedProject';
 import Footer from './Footer';
 import SiteNav from './SiteNav';
 import { SITE } from '../data/site';
@@ -18,6 +20,7 @@ import '../styles/components/_node-zero-story.scss';
 const SCENE = { __html: shell };
 
 const TalentTreePage: React.FC = () => {
+  const [chapter, setChapter] = useState(6);
   const [history, setHistory] = useState(false);
   const navigate = useNavigate();
   const level = Number(new URLSearchParams(useLocation().search).get('level') || 16);
@@ -30,7 +33,7 @@ const TalentTreePage: React.FC = () => {
   });
 
   useLayoutEffect(() => {
-    if (host.current) return mountNodeZero(host.current, { level, navigate });
+    if (host.current) return mountNodeZero(host.current, { level, navigate, onChapterChange: setChapter });
   }, [history, level, navigate]);
 
   return (
@@ -45,7 +48,11 @@ const TalentTreePage: React.FC = () => {
           <Footer />
         </>
       ) : (
-        <div className="node-zero" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={SCENE} />
+        <>
+          <div className="node-zero" ref={host} suppressHydrationWarning dangerouslySetInnerHTML={SCENE} />
+          <FeaturedProject chapter={chapter} />
+          <NextRow page to="/prototypingPlayground/" title="Open the playground" meta="Prototypes" />
+        </>
       )}
     </article>
   );

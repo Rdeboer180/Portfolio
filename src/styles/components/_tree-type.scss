@@ -1,0 +1,10 @@
+// The display cut on this page needs both the weight and width axes.
+// Local Latin subset of Hubot Sans, licensed in public/fonts/OFL-hubotsans.txt.
+@font-face {
+  font-family: 'Hubot Tree';
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url('../../components/talent/nodeZero/hubot-sans-variable-latin.woff2') format('woff2');
+}

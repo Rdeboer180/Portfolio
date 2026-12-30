@@ -356,7 +356,10 @@ The main view at /talent-tree/ opens at Level 16 with Prototyping, the completed
 - **Light.** Start at night. The switch on the ring changes the scene while the site header stays white. Seven buildings share a landscape. Only the active chapter lights up.
 - **Evidence.** What I learned opens the work and the points from that chapter. Skill and ability cards link to shipped work. The Motion card demonstrates both studies. Compare motion lets the visitor play the first pass and the edit.
 
-The controls and the tree fit a desktop viewport. Phones and portrait tablets use a single column with chapter navigation fixed at the bottom. Keep the text version available through Read the version history.
+The header and tree fill the desktop viewport together up to 1,120px. Extra height beyond that reveals the project below. Phones and portrait tablets use a single column. Chapter navigation stays at the bottom of the viewport until it reaches the end of the tree. Keep the text version available through Read the version history.
+
+- **FeaturedProject** follows the active chapter, including playback. One project, one link, then the usual Next row to Playground. What’s next opens the filmed hand study inside the existing note.
+- **SkillComparison** shows First sketch and Prototyping on Home and About. Home leaves the landscape inside the ring. About crops the drawing alongside the film. The range works with a pointer, touch or arrow keys. Pressing the current endpoint restores the split. Reduced motion skips the slide.
 
 ### Pressed paper (the pack)
 
@@ -413,6 +416,7 @@ How Ryan's own prompts appear anywhere the site or a prototype shows the convers
 ### Takes and the painted drawing
 Two figures for showing how a drawing got made. Both are in the skill tree note.
 - **Takes** (`components/notes/Takes.tsx`): passes at one part of a drawing in one row, in the order they were made. Each has a label (Inter 600, 14px, Ink) and what Ryan said about it, quoted as typed. On a phone they pair up, and an odd last one, the keeper, gets the full width. Use it when the difference between versions is the point; use `NoteFigure` for a single picture.
+- **HandStudy** pairs the original recording with the Level 16 drawing. Both use the same frame at 30 fps. The reader starts playback, switches to half speed or inspects Hold, Release and Settle with the buttons and range.
 - **RyanLevels** (`components/notes/RyanLevels.tsx`): the skill tree's live drawing, painted on one side of a Signal Orange line and bare paths on the other. A native range input covers the stage, so the keyboard works. It loads as the reader gets near and moves only while on screen; reduced motion holds it still.
 - **One set of paints:** cartoon Ryan's colors live in `_ryan-paint.scss`. The tree and the note both take them from there.
 

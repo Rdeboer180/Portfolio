@@ -1,0 +1,639 @@
+@use 'tree-type';
+@use 'ryan-paint' as *;
+
+// The teaser on About is a cropped comparison inside the selection. On Home
+// the same two levels share the page background, with the road in the ring.
+.tease {
+  container-type: size;
+  position: relative;
+  isolation: isolate;
+}
+.skill-compare {
+  @include ryan-paint;
+  @include ryan-portrait;
+  @include ryan-studio;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  font:
+    450 17px/1.48 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.014em;
+  color: var(--rd-paper);
+  --pop: var(--rd-orange-soft);
+  --edge: var(--studio-grid);
+  --bg: var(--rd-ink);
+  --dots: var(--studio-grid);
+  svg {
+    display: block;
+  }
+  .snap,
+  .wipe {
+    margin: 0;
+    border: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .snap {
+    position: absolute;
+    z-index: 6;
+    top: 3.5%;
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+    padding: 0 1cqw;
+    border-radius: 5px;
+    background: var(--rd-cool-paper);
+    color: var(--rd-ink);
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    font-size: 15px;
+  }
+  .snap:focus-visible {
+    outline: 3px solid var(--rd-signal-orange);
+    outline-offset: 3px;
+  }
+  .snap:active {
+    scale: 0.965;
+  }
+  .snap b {
+    font-weight: 700;
+    font-family: 'Hubot Tree', Inter, sans-serif;
+    font-variation-settings: 'wdth' 110;
+  }
+  .snap span {
+    color: var(--pop);
+    font:
+      600 11px/1.35 ui-monospace,
+      Menlo,
+      Consolas,
+      monospace;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+  .ring {
+    position: absolute;
+    aspect-ratio: 1;
+    left: 50%;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .early .ring {
+    background: var(--rd-paper);
+  }
+  .figure {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+  .figure > svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .split {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .split.early {
+    background:
+      radial-gradient(var(--rd-steel-light) 0.85px, transparent 1px) center/16px 16px,
+      var(--rd-cool-paper);
+  }
+  .split.late {
+    clip-path: inset(0 0 0 var(--pos));
+    background:
+      radial-gradient(var(--dots) 0.85px, transparent 1px) center/16px 16px,
+      var(--bg);
+  }
+  input.wipe {
+    position: absolute;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    gap: normal;
+    appearance: none;
+    z-index: 5;
+    opacity: 0;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  .cut {
+    position: absolute;
+    z-index: 4;
+    left: var(--pos);
+    width: 2px;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-50%);
+    background: var(--rd-signal-orange);
+    pointer-events: none;
+  }
+  .cut span {
+    position: absolute;
+    bottom: 11%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--rd-paper);
+    border: 2px solid var(--rd-signal-orange);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--rd-ink);
+  }
+  &:has(.wipe:focus-visible) .cut span {
+    outline: 3px solid var(--rd-signal-orange);
+    outline-offset: 4px;
+  }
+  .snap.end {
+    right: 2%;
+    align-items: end;
+    color: var(--rd-paper);
+    background: var(--rd-ink);
+  }
+  .snap.begin {
+    left: 2%;
+    --pop: var(--rd-orange-deep);
+  }
+  .snap b {
+    font-size: clamp(13px, 3.1cqw, 18px);
+    letter-spacing: -0.035em;
+  }
+  .ring {
+    width: min(67cqh, 49cqw);
+    top: 11%;
+    box-shadow:
+      0 0 0 4px var(--edge),
+      0 0 0 6px var(--rd-signal-orange);
+  }
+  .early {
+    --edge: var(--rd-steel-light);
+    --quiet: var(--rd-steel-dark);
+    --face: var(--rd-paper);
+    --read: var(--rd-ink);
+    --track: var(--rd-steel);
+  }
+  .late {
+    --quiet: var(--rd-steel-light);
+    --face: var(--rd-ink);
+    --read: var(--rd-paper);
+    --track: var(--rd-steel-dark);
+  }
+  .figure {
+    inset: 6% 0 -1.5%;
+  }
+  .sprig {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .sprig > svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    overflow: visible;
+    fill: none;
+    stroke: var(--track);
+    stroke-linejoin: round;
+  }
+  .sprig > svg path {
+    stroke-width: 1.65;
+    vector-effect: non-scaling-stroke;
+  }
+  .sprig > svg path.current {
+    stroke: var(--rd-signal-orange);
+    stroke-width: 2.25;
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rd-signal-orange) 28%, transparent));
+  }
+  .twig {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    border: 1.5px solid var(--track);
+    border-radius: 50%;
+    background: var(--face);
+    color: var(--quiet);
+    width: clamp(23px, 7.05cqw, 43px);
+    aspect-ratio: 1;
+    box-shadow: 0 0 0 2px var(--face);
+  }
+  .twig > svg {
+    width: 54%;
+    height: 54%;
+    stroke-width: 1.9;
+    overflow: visible;
+  }
+  .twig.have {
+    border: 2px solid var(--rd-signal-orange);
+    color: var(--read);
+  }
+  .late .twig.gained {
+    background: var(--rd-signal-orange);
+    border-color: var(--rd-signal-orange);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--rd-signal-orange) 18%, transparent);
+  }
+  .twig strong {
+    position: absolute;
+    top: calc(100% + 4px);
+    background: var(--face);
+    padding: 1px 3px;
+    border-radius: 3px;
+    letter-spacing: -0.025em;
+    color: var(--quiet);
+    font:
+      590 clamp(9px, 2.15cqw, 13px)/1.25 Inter,
+      system-ui,
+      sans-serif;
+    white-space: nowrap;
+  }
+  .twig.have strong {
+    font-weight: 710;
+    color: var(--read);
+  }
+  .twig i {
+    font:
+      650 clamp(9px, 1.95cqw, 12px)/1 ui-monospace,
+      Menlo,
+      Consolas,
+      monospace;
+    position: absolute;
+    top: -14%;
+    right: -17%;
+    border-radius: 4px;
+    width: 1.48em;
+    height: 1.5em;
+    display: grid;
+    place-items: center;
+    background: var(--rd-slate);
+    color: var(--rd-paper);
+  }
+  .late .twig.gained i {
+    background: var(--rd-paper);
+    color: var(--rd-ink);
+  }
+  .snap:is(:focus-visible, :hover) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .snap:hover {
+    color: var(--pop);
+  }
+  &.atEdge .cut {
+    opacity: 0;
+  }
+  &.atEdge:focus-within:has(.wipe:focus-visible) {
+    box-shadow: inset 0 0 0 4px var(--rd-signal-orange);
+  }
+  .wipe:focus-visible {
+    outline: none;
+  }
+  @container (max-width:417px) {
+    .snap {
+      top: 1.5%;
+      gap: 0;
+    }
+    .snap span {
+      font-size: 10px;
+    }
+    .snap b {
+      font-size: clamp(11px, 3.3cqw, 13px);
+    }
+    .twig.have {
+      border-width: 1.5px;
+    }
+    .twig i {
+      right: -25%;
+      top: -22%;
+    }
+    .twig strong {
+      top: calc(100% + 3px);
+    }
+    .twig:nth-last-child(2) {
+      --x: 8%;
+    }
+    .cut span {
+      width: 36px;
+      height: 36px;
+    }
+  }
+  @container (max-width:365px) {
+    .twig:last-child,
+    .fork {
+      display: none;
+    }
+    .twig:nth-last-child(2) {
+      left: var(--core);
+    }
+    .twig:nth-last-child(2):before {
+      content: '';
+      position: absolute;
+      width: 1.5px;
+      height: 8.7cqh;
+      bottom: calc(100% + 2px);
+      background: var(--track);
+    }
+    .twig.gained:nth-last-child(2):before {
+      background: var(--rd-signal-orange);
+    }
+    .twig i {
+      font-size: 8px;
+    }
+    .snap span {
+      font-size: 9px;
+    }
+    .snap {
+      top: 0;
+    }
+    .snap b {
+      font-size: 10.5px;
+    }
+    .twig strong {
+      letter-spacing: -0.035em;
+    }
+  }
+  .sprig:after {
+    position: absolute;
+    content: '';
+    width: clamp(6px, 1.65cqw, 10px);
+    aspect-ratio: 1;
+    background: var(--rd-signal-orange);
+    border: 1.5px solid var(--face);
+    left: calc(50% - min(33.5cqh, 24.5cqw) - 5px);
+    top: 44%;
+    transform: translate(-50%, -50%);
+    border-radius: 1px;
+  }
+  .sprig:nth-child(2):after {
+    left: calc(50% + min(33.5cqh, 24.5cqw) + 5px);
+  }
+  .early .sprig:nth-child(2):after {
+    background: var(--track);
+  }
+  @container (max-width:365px) {
+    .twig:nth-last-child(2):before {
+      height: 11cqh;
+      z-index: -1;
+    }
+    .twig:nth-last-child(3) {
+      z-index: 1;
+    }
+  }
+
+  .sky {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at 50% 52%,
+      color-mix(in srgb, var(--tool-tier-7) 21%, transparent),
+      transparent 57%
+    );
+  }
+  .sky #landscape {
+    height: 100%;
+    width: 100%;
+    display: block;
+    mask-image: linear-gradient(
+      transparent 37%,
+      color-mix(in srgb, var(--rd-ink) 46%, transparent) 61%,
+      color-mix(in srgb, var(--rd-ink) 80%, transparent) 73%,
+      var(--rd-ink) 94%
+    );
+  }
+  [data-masonry] {
+    filter: brightness(0.76);
+  }
+  [data-terraces] {
+    display: none;
+  }
+  #sunset {
+    opacity: 0.34;
+  }
+
+  &.skill-compare--open {
+    color: var(--rd-ink);
+    .sky {
+      background: radial-gradient(
+        ellipse at 54% 65%,
+        color-mix(in srgb, var(--tool-tier-7) 23%, transparent),
+        transparent 74%
+      );
+    }
+    .sky #landscape {
+      opacity: 0.8;
+    }
+    &:before {
+      content: '';
+      position: absolute;
+      inset: -5% -3.5% 3%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--rd-steel-light) 0.9px, transparent 1.25px) center/17px 17px;
+      mask-image: radial-gradient(
+        ellipse closest-side,
+        var(--rd-ink) 28%,
+        color-mix(in srgb, var(--rd-ink) 83%, transparent) 66%,
+        transparent 101%
+      );
+    }
+    .split {
+      background: none;
+      overflow: visible;
+      --read: var(--rd-ink);
+      --track: var(--rd-steel);
+      --quiet: var(--rd-steel-dark);
+      --face: var(--rd-paper);
+    }
+    .split.early {
+      clip-path: inset(-5% calc(100% - var(--pos)) -2% -2%);
+    }
+    .split.late {
+      clip-path: inset(-5% -2% -2% var(--pos));
+    }
+    .split .ring {
+      overflow: hidden;
+      isolation: isolate;
+      top: 7%;
+      width: 48%;
+      border-radius: 50%;
+      background: var(--rd-paper);
+      box-shadow:
+        0 0 0 4px var(--rd-steel-light),
+        0 0 0 6px var(--rd-signal-orange);
+    }
+    .split.late .ring {
+      background: var(--rd-ink);
+      box-shadow:
+        0 0 0 4px var(--studio-grid),
+        0 0 0 7px var(--rd-signal-orange);
+    }
+    .split .figure {
+      inset: -1.6% 0 8.1%;
+    }
+    .sprig {
+      inset: 2% 0 12%;
+    }
+    .sprig:after {
+      left: calc(26% - 4px);
+      top: 40%;
+      border-color: var(--rd-ink);
+    }
+    .sprig:nth-child(2):after {
+      left: calc(74% + 4px);
+    }
+    .twig {
+      box-shadow: 0 0 0 2px var(--rd-paper);
+    }
+    .late .twig.have {
+      background: var(--rd-ink);
+      color: var(--rd-paper);
+    }
+    .late .twig.gained {
+      background: var(--rd-signal-orange);
+      color: var(--rd-paper);
+      box-shadow: 0 0 0 4px var(--rd-orange-tint);
+    }
+    .late .twig i {
+      background: var(--rd-ink);
+      color: var(--rd-paper);
+    }
+    .late .twig strong {
+      color: var(--rd-ink);
+    }
+    .twig strong {
+      font-size: clamp(10px, 2.1cqw, 13px);
+    }
+    .snap {
+      align-items: center;
+      text-align: center;
+      background: none;
+      color: var(--rd-ink);
+      padding: 0 1%;
+      --pop: var(--rd-orange-deep);
+      top: 4%;
+    }
+    .snap.begin {
+      left: 13%;
+      translate: -50% 0;
+    }
+    .snap.end {
+      right: 13%;
+      translate: 50% 0;
+    }
+    .snap span {
+      color: var(--rd-orange-deep);
+      font-size: clamp(10px, 1.95cqw, 12px);
+    }
+    .snap b {
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .cut {
+      width: 1.5px;
+      bottom: 5%;
+      top: -3%;
+      background: linear-gradient(transparent, var(--rd-signal-orange) 12%, var(--rd-signal-orange) 92%, transparent);
+    }
+    .cut span {
+      bottom: 0;
+      transform: translate(-50%, 50%);
+      box-shadow:
+        0 0 0 4px var(--rd-paper),
+        0 0 0 5px var(--color-border-default);
+    }
+    .cut span svg {
+      width: 54%;
+    }
+    .wipe {
+      z-index: 5;
+      outline: none;
+    }
+    .wipe:hover + .snap {
+      cursor: pointer;
+    }
+    &:has(.wipe:hover) .cut span {
+      background: var(--rd-orange-tint);
+    }
+    &.atEdge:has(.wipe:focus-visible) {
+      box-shadow: none;
+    }
+    &.atEdge:has(.wipe:focus-visible) .cut {
+      opacity: 1;
+    }
+    &.atEdge:has(.wipe:focus-visible) .cut span {
+      bottom: 12%;
+    }
+    @container (max-width:465px) {
+      .snap {
+        top: 0%;
+      }
+      .snap b {
+        font-size: clamp(11px, 3.34cqw, 15px);
+      }
+      .cut span {
+        width: 34px;
+        height: 34px;
+      }
+      .twig strong {
+        font-size: clamp(9px, 2.5cqw, 11px);
+      }
+      .split .ring {
+        box-shadow:
+          0 0 0 2.5px var(--rd-steel-light),
+          0 0 0 4px var(--rd-signal-orange);
+      }
+      .split.late .ring {
+        box-shadow:
+          0 0 0 2.5px var(--studio-grid),
+          0 0 0 4px var(--rd-signal-orange);
+      }
+    }
+    @container (max-width:365px) {
+      .twig:nth-last-child(2):before {
+        height: 10.25cqh;
+      }
+      .snap {
+        top: 0;
+      }
+    }
+    @container (max-width:320px) {
+      .twig strong {
+        font-size: 9px;
+      }
+      .snap b {
+        font-size: 10px;
+      }
+      .cut span {
+        width: 30px;
+        height: 30px;
+      }
+      .snap {
+        top: -1.5%;
+      }
+    }
+  }
+}
