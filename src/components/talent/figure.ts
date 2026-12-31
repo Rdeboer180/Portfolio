@@ -12,7 +12,7 @@ export async function loadArt() {
 type Art = Awaited<ReturnType<typeof loadArt>>;
 
 // The same drawing can be on the page, in a comparison and in a panel at once.
-export function drawFigure({ DrawRyan, choices }: Art, el: HTMLElement, stop: number, prefix: string): Rig {
+export function drawFigure({ DrawRyan, choices }: Art, el: HTMLElement | SVGGElement, stop: number, prefix: string): Rig {
   const drawing = DrawRyan.render(stop, choices[stop]);
   el.innerHTML = drawing.replaceAll('id="', `id="${prefix}-`).replaceAll('url(#', `url(#${prefix}-`);
   const rig = DrawRyan.rig(el.firstElementChild, stop, choices[stop]);

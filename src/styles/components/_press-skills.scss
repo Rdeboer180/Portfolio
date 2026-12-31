@@ -1,18 +1,23 @@
 @use 'tree-type';
+@use 'ryan-paint' as *;
 
 .press #skill-tree {
-  margin: 0 32px;
-  padding: 46px 0;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--rd-paper);
+  padding: 0;
   color: var(--rd-ink);
   font: 450 17px/1.48 Inter, system-ui, sans-serif;
   letter-spacing: -0.014em;
   .wrap {
     margin: auto;
-    width: min(98%, 1186px);
+    width: min(90%, 1186px);
+    min-height: 720px;
+    padding: 50px 0;
     display: grid;
-    grid-template-columns: minmax(0, 0.818fr) minmax(0, 1.182fr);
+    grid-template-columns: minmax(0, 0.805fr) minmax(0, 1.195fr);
     align-items: center;
-    gap: clamp(42px, 6vw, 90px);
+    gap: clamp(42px, 5.6vw, 84px);
   }
   .copy small {
     display: block;
@@ -79,7 +84,8 @@
     width: 17px;
   }
   .goTree:focus-visible {
-    outline-offset: 6px;
+    outline: 3px solid var(--rd-orange-deep);
+    outline-offset: 8px;
   }
   .goTree:hover {
     color: var(--rd-orange-deep);
@@ -94,52 +100,102 @@
       transform: translateY(-2px) rotate(-0.6deg);
     }
   }
-  .tease {
-    aspect-ratio: 1.16;
-    overflow: visible;
-  }
-  @media (max-width: 1024px) {
-    .copy p {
-      font-size: 16px;
+  .skillSketch {
+    position: relative;
+    display: block;
+    container-type: inline-size;
+    aspect-ratio: 680 / 576;
+    user-select: none;
+    line-height: 1;
+    letter-spacing: 0;
+    touch-action: manipulation;
+    &:focus-visible {
+      outline-offset: 10px;
     }
+  }
+  .sketchPaper {
+    position: absolute;
+    top: 11%;
+    left: 4%;
+    width: 80%;
+    rotate: -4deg;
+    svg {
+      display: block;
+      width: 100%;
+      filter: drop-shadow(.2cqw .3cqw .17cqw rgb(27 27 27 / 13%))
+        drop-shadow(.3cqw 1.8cqw 2.2cqw rgb(52 47 42 / 16%));
+    }
+  }
+  .sketchTape {
+    position: absolute;
+    top: -1%;
+    left: 35%;
+    width: 29%;
+    height: 7.2%;
+    rotate: 7deg;
+    opacity: .88;
+    background:
+      repeating-linear-gradient(84deg, transparent 0 .39cqw, rgb(243 131 72 / 12%) .41cqw .49cqw),
+      linear-gradient(to bottom, rgb(255 255 255 / 40%), transparent 18% 84%, rgb(223 119 76 / 20%)),
+      color-mix(in srgb, var(--rd-orange-soft) 81%, var(--rd-paper));
+    box-shadow: inset 0 -.16cqw .15cqw rgb(193 108 77 / 19%), inset 0 .1cqw .15cqw var(--rd-paper);
+    clip-path: polygon(0 0,100% 0,98% 12.5%,100% 25%,98% 37.5%,100% 50%,98% 62.5%,100% 75%,98% 87.5%,100% 100%,0 100%,2.4% 87.5%,0 75%,2.4% 62.5%,0 50%,2.4% 37.5%,0 25%,2.4% 12.5%);
+  }
+  .sketchSticker {
+    @include ryan-paint;
+    @include ryan-portrait;
+    @include ryan-studio;
+    @include ryan-tools;
+    position: absolute;
+    width: 30%;
+    left: 69.8%;
+    top: 33%;
+    overflow: visible;
+    rotate: 4deg;
+    transform-origin: 36% 17%;
+    filter: drop-shadow(.14cqw .18cqw .09cqw rgb(27 27 27 / 26%))
+      drop-shadow(.54cqw .72cqw .93cqw rgb(27 27 27 / 17%));
+    path[data-fold] {
+      filter: drop-shadow(-.23cqw -.14cqw .33cqw rgb(55 47 38 / 20%))
+        drop-shadow(-.59cqw -.52cqw .76cqw rgb(55 47 38 / 36%));
+    }
+  }
+  .sketchLines {
+    position: absolute;
+    width: 7.8%;
+    left: 89.3%;
+    top: 27.4%;
+    transform-origin: 12% 93%;
+    rotate: 3deg;
+  }
+  .sketchPencil {
+    position: absolute;
+    bottom: 5%;
+    left: -1.5%;
+    rotate: 9deg;
+    width: 46%;
+    filter: drop-shadow(1px 2px 1px rgb(27 27 27 / 30%)) drop-shadow(4px 9px 5px rgb(42 35 25 / 15%));
+  }
+  @media (max-width: 1140px) {
+    .copy p { font-size: 17px; }
   }
   @media (max-width: 900px) {
-    padding: 44px 0 36px;
-    margin: 0;
     .wrap {
-      gap: 44px;
-      width: min(609px, 100% - 44px);
-      grid-template-columns: 1fr;
+      grid-template-columns: 100%;
+      width: min(88%, 640px);
+      gap: 34px;
+      min-height: 0;
+      padding: 58px 0;
     }
-    h2 {
-      max-width: 21ch;
-      font-size: clamp(34px, 7.8vw, 48px);
-      letter-spacing: -0.048em;
-      line-height: 1.025;
-    }
-    .copy small {
-      margin-bottom: 20px;
-    }
-    .copy p {
-      max-width: 40ch;
-      margin: 18px 0 24px;
-    }
+    h2 { font-size: clamp(36px, 6vw, 48px); }
+    .copy { max-width: 500px; }
+    .copy small { font-size: 12px; margin-bottom: 17px; }
+    .copy p { max-width: 47ch; margin: 16px 0 23px; }
   }
-  @media (max-width: 500px) {
-    .goTree {
-      padding: 0 13px;
-      font-size: 14px;
-    }
-    .copy small {
-      margin-bottom: 16px;
-    }
-    .copy p {
-      margin: 15px 0 18px;
-    }
-  }
-  @media (max-width: 382px) {
-    h2 {
-      font-size: clamp(28px, 8.7vw, 33px);
-    }
+  @media (max-width: 560px) {
+    .wrap { padding: 48px 0 40px; gap: 28px; }
+    .copy p { font-size: 16px; line-height: 1.5; }
+    .sketchLines { left: 88.7%; }
+    h2 { font-size: clamp(31px, 8.7vw, 39px); }
   }
 }
