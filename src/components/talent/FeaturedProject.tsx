@@ -73,13 +73,13 @@ const projects = [
   },
   {
     stage: 'What’s next?',
-    title: 'My skill tree',
+    title: 'Why I filmed my hand',
     description:
-      'At level 16, one hand lets go of the pen. I filmed my own hand to see what I’d missed in the animation.',
+      'When I animated the pen release, my elbow moved like a hinge. I filmed myself letting go of a pole to see what I’d missed.',
     img: '/images/skill-tree/hand-preview.webp',
     alt: 'My hands on a pole beside the same pose in the Level 16 animation.',
     url: '/notes/my-skill-tree-was-accurate/#i-filmed-my-hand',
-    cta: 'Watch the hand study',
+    cta: 'See the case study behind the animation',
   },
 ];
 

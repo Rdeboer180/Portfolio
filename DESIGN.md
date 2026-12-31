@@ -358,8 +358,9 @@ The main view at /talent-tree/ opens at Level 16 with Prototyping, the completed
 
 The header and tree fill the desktop viewport together up to 1,120px. Extra height beyond that reveals the project below. Phones and portrait tablets use a single column. Chapter navigation stays at the bottom of the viewport until it reaches the end of the tree. Keep the text version available through Read the version history.
 
-- **FeaturedProject** follows the active chapter, including playback. One project, one link, then the usual Next row to Playground. What’s next opens the filmed hand study inside the existing note.
-- **SkillComparison** shows First sketch and Prototyping on Home and About. Home leaves the landscape inside the ring. About crops the drawing alongside the film. The range works with a pointer, touch or arrow keys. Pressing the current endpoint restores the split. Reduced motion skips the slide.
+- **FeaturedProject** follows the active chapter, including playback. One project, one link, then the usual Next row to Playground. What’s next links to the case study at “I filmed my hand” inside the existing note.
+- **PressSkills** pairs the original graph paper sketch with a Level 16 sticker and a pencil on Home. Both the sketch and the link lead to the full tree. Hover or keyboard focus lifts the sticker corner once. The composition reads at rest, including with reduced motion.
+- **SkillComparison** shows First sketch and Prototyping on About, cropped alongside the film. The range works with a pointer, touch or arrow keys. Pressing the current endpoint restores the split. Reduced motion skips the slide.
 
 ### Pressed paper (the pack)
 

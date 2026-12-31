@@ -115,7 +115,8 @@ describe('the skill tree, /talent-tree/', () => {
     expect(box('#lv')).toHaveAttribute('aria-label', 'Level 16');
     expect(screen.getByRole('heading', { name: 'What’s next?' })).toBeVisible();
     expect(box('#story')).toHaveTextContent('Still learning.');
-    expect(screen.getByRole('link', { name: 'Watch the hand study' })).toHaveAttribute(
+    expect(box('#featured-title')).toHaveTextContent('Why I filmed my hand');
+    expect(screen.getByRole('link', { name: 'See the case study behind the animation' })).toHaveAttribute(
       'href', '/notes/my-skill-tree-was-accurate/#i-filmed-my-hand'
     );
     expect(box('#pts')).toHaveAttribute('aria-label', '91 skill points');
